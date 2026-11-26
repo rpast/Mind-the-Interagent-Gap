@@ -4096,6 +4096,10 @@ class UpdateRun:
         with self.lock:
             if self.data["trace"]:
                 return
+        # the run's date, taken when it starts: a server that has been up since an
+        # earlier day must not stamp that day (loaded_on, decided_on, file names)
+        global TODAY
+        TODAY = date.today().isoformat()
         self._refresh(None, "start")
 
     def _refresh(self, sid, event):

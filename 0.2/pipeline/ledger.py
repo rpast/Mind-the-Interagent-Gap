@@ -178,5 +178,13 @@ def write(path: Path, owner: str, updates: dict[str, dict], *, keep_absent=False
             w.writeheader()
             for key in sorted(rows, key=natural):
                 w.writerow(rows[key])
+            # on disk before the swap, so a power cut never leaves a short ledger
+            fh.flush()
+            os.fsync(fh.fileno())
         os.replace(tmp, path)
+        dir_fd = os.open(path.parent, os.O_RDONLY)
+        try:
+            os.fsync(dir_fd)            # and the swap itself
+        finally:
+            os.close(dir_fd)
     return len(updates)
