@@ -2273,7 +2273,10 @@ winTitle(null); flowWarn();
 if (scroller.clientWidth < 700) setZoom(0.7); else fit();
 route(); say(IDLE); syncButtons();
 if (byId[location.hash.slice(1)]) openSheet(byId[location.hash.slice(1)]);
-addEventListener("resize", () => { if (zoom < 1 || scroller.clientWidth < CW) fit(); });
+// a hidden map (the docs tab is open) has no width: fitting it then would lose the zoom
+addEventListener("resize", () => {
+  if (scroller.clientWidth && (zoom < 1 || scroller.clientWidth < CW)) fit();
+});
 try { detect(); } catch (e) { noServer(); }
 </script>
 <script>
@@ -2295,6 +2298,7 @@ const DOCS = __DOCS__;
   });
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   let current = null;
+  let leftAt = null;       // the window's width when the map was last hidden
 
   function setTab(tab) {
     document.body.dataset.tab = tab;
@@ -2304,9 +2308,13 @@ const DOCS = __DOCS__;
     });
     if (tab === "map") {
       if (location.hash.startsWith("#doc/")) history.replaceState(null, "", location.pathname + location.search);
-      window.dispatchEvent(new Event("resize"));
-    } else if (!current && docs.length) {
-      show(docs[0].path, null, false);
+      // the map skips resizes while hidden; fit it now only if the window changed, so
+      // a zoom set by hand survives a visit to the docs
+      if (leftAt !== null && leftAt !== innerWidth) window.dispatchEvent(new Event("resize"));
+      leftAt = null;
+    } else {
+      if (leftAt === null) leftAt = innerWidth;
+      if (!current && docs.length) show(docs[0].path, null, false);
     }
   }
 
