@@ -1648,12 +1648,14 @@ def instances_due():
                 for s in meta.get("sources") or []]
         if meta.get("instances"):
             listed.update(refs)
+        # every record of a dossier is the dossier's: it is due, or not, as the incident
+        # is, and never listed again on its own below
+        seen.update(refs)
         if meta.get("multi_agent") is not True \
                 or meta.get("multi_agent_label_source") != "ours" \
                 or meta.get("instances") or not refs or any(r in have for r in refs):
             continue
         key = next((r for r in refs if r[0] == meta.get("canonical_source")), refs[0])
-        seen.update(refs)
         out.append({"record_key": record_key(*key), "source_id": key[0],
                     "source_record_id": key[1], "why": "dossier",
                     "dossier": meta.get("mig_key", path.stem)})
