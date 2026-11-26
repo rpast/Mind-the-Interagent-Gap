@@ -19131,13 +19131,17 @@ const DOCS = [{"path":"README.md","group":"Start here","title":"Mind the Interag
   }
 
   function open(href, push) {
-    const [path, anchor] = decodeURIComponent(href.slice(5)).split("::");
+    let ref = href.slice(5);
+    try { ref = decodeURIComponent(ref); } catch (e) { /* a lone % is read as written */ }
+    const [path, anchor] = ref.split("::");
     if (document.body.dataset.tab !== "docs") setTab("docs");
     show(path, anchor || null, push);
   }
 
+  // Back and Forward: a #doc/ address opens its doc; any other address is the map
   function route() {
     if (location.hash.startsWith("#doc/")) open(location.hash, false);
+    else if (document.body.dataset.tab === "docs") setTab("map");
   }
 
   const follow = e => {
@@ -19151,10 +19155,16 @@ const DOCS = [{"path":"README.md","group":"Start here","title":"Mind the Interag
   body.addEventListener("click", follow);
   list.addEventListener("click", follow);
   $("tabmap").addEventListener("click", () => setTab("map"));
-  $("tabdocs").addEventListener("click", () => setTab("docs"));
+  $("tabdocs").addEventListener("click", () => {
+    setTab("docs");
+    // back on the tab: the address names the doc again, so a reload stays on it
+    const hash = current ? "#doc/" + current : "";
+    if (hash && location.hash !== hash) history.replaceState(null, "", hash);
+  });
   find.addEventListener("input", () => renderList(find.value.trim().toLowerCase()));
+  // popstate comes on Back, Forward and a typed address alike; hashchange would only
+  // run route a second time
   window.addEventListener("popstate", route);
-  window.addEventListener("hashchange", route);
   renderList("");
   document.body.dataset.tab = "map";
   route();
