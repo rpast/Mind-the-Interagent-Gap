@@ -37,6 +37,7 @@ class Renderer:
     def __init__(self, link=None):
         self.link = link or (lambda href: (href, "external" if "://" in href else "local"))
         self.ids = {}
+        self.used = set()
         self.keep = []
 
     # ------------------------------------------------------------ blocks
@@ -239,9 +240,16 @@ class Renderer:
         plain = re.sub(r"<[^>]+>", "", self.inline(text))
         plain = html.unescape(plain).lower()
         s = re.sub(r"[^\w\- ]", "", plain).strip().replace(" ", "-")
+        # self.used holds every id handed out, so `a-1` made for a second `A` is never
+        # given again to a heading that reads `A 1`
         n = self.ids.get(s, 0)
+        cand = s if n == 0 else f"{s}-{n}"
+        while cand in self.used:
+            n += 1
+            cand = f"{s}-{n}"
         self.ids[s] = n + 1
-        return s if n == 0 else f"{s}-{n}"
+        self.used.add(cand)
+        return cand
 
     def inline(self, text):
         # one list for every call, so a fragment held by an outer call (a code span in a
