@@ -297,6 +297,8 @@ TEST_PEEK = {("read", "waiting"): "read/context",
              ("judge", "waiting"): "judge/proposals",
              ("review", "waiting"): "review/incidents",
              ("check", "failed"): "check/incidents"}
+# The steps that wait for work (/classify-incidents or a person) and so offer Skip.
+SKIPPABLE = ("read", "judge", "review")
 DEFAULT_NOTE = ("In this test run, Try again runs the step again on the scratch "
                 "workspace; nothing outside it is touched.")
 
@@ -418,6 +420,11 @@ def cli(real_rm, discover=False, refetch=False, manual=False, skip=()):
     if bad:
         print(f"error: --skip {' '.join(bad)}: no such step; the steps are "
               f"{', '.join(ids)}", file=sys.stderr)
+        return 2
+    never = [s for s in skip if s not in SKIPPABLE]
+    if never:
+        print(f"error: --skip {' '.join(never)}: that step never waits, so it cannot be "
+              f"skipped; the steps that wait are {', '.join(SKIPPABLE)}", file=sys.stderr)
         return 2
     answers = {}
 

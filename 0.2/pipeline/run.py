@@ -4507,7 +4507,7 @@ def main():
     tr.add_argument("--manual", action="store_true",
                     help="include the sample hand-written write-up")
     tr.add_argument("--skip", nargs="+", action="extend", default=[], metavar="STEP",
-                    help="answer `skip` at these steps instead of continuing")
+                    help="answer `skip` at these steps instead of continuing: read, judge or review")
 
     rs = sub.add_parser("runs", help="list the retained run logs, or show one run's trace")
     rs.add_argument("run", nargs="?", help="a run id, or its log's file name")
