@@ -439,6 +439,8 @@ body[data-tab="docs"] .main, body[data-tab="docs"] .maponly { display: none !imp
 .md pre code { background: none; padding: 0; white-space: pre; }
 .md .codenote { font-size: 11px; font-style: italic; margin: 0 0 2px; }
 .md pre.frontmatter { border-style: dashed; }
+.md .diagram { margin: 0 0 14px; overflow-x: auto; }
+.md .diagram svg { max-width: 100%; height: auto; }
 .md blockquote { margin: 0 0 10px; padding: 2px 12px; border-left: 3px solid var(--ink); }
 .md hr { border: 0; border-top: 1px solid var(--ink); margin: 18px 0; }
 .md .tablewrap { overflow-x: auto; margin: 0 0 12px; }
@@ -19140,8 +19142,79 @@ const DOCS = [{"path":"README.md","group":"Start here","title":"Mind the Interag
     } else {
       body.scrollTop = 0;
     }
+    drawDiagrams(path);
     const hash = "#doc/" + path + (anchor ? "::" + anchor : "");
     if (location.hash !== hash) history[push ? "pushState" : "replaceState"](null, "", hash);
+  }
+
+  // Mermaid diagrams. The renderer is 5.5 MB, too big to build into the page, so it is
+  // loaded from the CDN the first time a doc with a diagram is opened: one pinned
+  // version, checked against its hash (a changed file is refused). Offline, or if it
+  // fails, the diagram stays shown as its source.
+  const MERMAID = {
+    src: "https://cdn.jsdelivr.net/npm/mermaid@12.3.0/dist/mermaid.min.js",
+    integrity: "sha384-HHW54r639fK42Ip0coGF3mz8oSiGn0eEoWNTLs75X7H63pLSDBa0Tqs0RwGmLlXE",
+  };
+  let mermaidLoad = null, diagramSeq = 0;
+  function loadMermaid() {
+    if (!mermaidLoad) {
+      mermaidLoad = new Promise((resolve, reject) => {
+        const s = document.createElement("script");
+        s.src = MERMAID.src;
+        s.integrity = MERMAID.integrity;
+        s.crossOrigin = "anonymous";
+        s.onload = () => window.mermaid ? resolve(window.mermaid) : reject(new Error("no mermaid"));
+        s.onerror = () => reject(new Error("could not load"));
+        document.head.appendChild(s);
+      });
+    }
+    return mermaidLoad;
+  }
+  function darkTheme() {
+    const set = document.documentElement.dataset.theme;
+    if (set === "dark" || set === "light") return set === "dark";
+    return matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  async function drawDiagrams(path) {
+    const blocks = [...body.querySelectorAll("pre.lang-mermaid")];
+    if (!blocks.length) return;
+    let mermaid;
+    try {
+      mermaid = await loadMermaid();
+    } catch (e) {
+      mermaidLoad = null;           // try again on the next doc opened
+      blocks.forEach(pre => {
+        const note = pre.previousElementSibling;
+        if (note && note.classList.contains("codenote"))
+          note.textContent = "A diagram in Mermaid notation, shown as its source: the " +
+            "diagram renderer could not be loaded (no network?).";
+      });
+      return;
+    }
+    mermaid.initialize({ startOnLoad: false, securityLevel: "strict",
+                         theme: darkTheme() ? "dark" : "default" });
+    for (const pre of blocks) {
+      if (current !== path || !pre.isConnected) return;   // another doc was opened meanwhile
+      const id = "mermaid-" + (++diagramSeq);
+      try {
+        const { svg } = await mermaid.render(id, pre.textContent);
+        if (current !== path || !pre.isConnected) return;
+        const fig = document.createElement("div");
+        fig.className = "diagram";
+        fig.innerHTML = svg;
+        const note = pre.previousElementSibling;
+        if (note && note.classList.contains("codenote")) note.remove();
+        pre.replaceWith(fig);
+      } catch (e) {
+        // a failed render leaves its scratch element in the page
+        const left = document.getElementById("d" + id);
+        if (left) left.remove();
+        const note = pre.previousElementSibling;
+        if (note && note.classList.contains("codenote"))
+          note.textContent = "A diagram in Mermaid notation, shown as its source: it " +
+            "could not be drawn (" + (e && e.message ? e.message.split("\n")[0] : "error") + ").";
+      }
+    }
   }
 
   function open(href, push) {
