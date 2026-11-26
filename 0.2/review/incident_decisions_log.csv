@@ -1,1 +1,8 @@
 mig_key,label,proposed,decision,final,reason,decided_on,sheet_generated_on
+MIG-0001,failure_mode,none,none,none,,2026-11-26,2026-11-26
+MIG-0001,instances,I34,I34; I12,I34; I12,,2026-11-26,2026-11-26
+MIG-0001,evidence_type,synthetic,synthetic,synthetic,,2026-11-26,2026-11-26
+MIG-0001,interaction_kind,unclear,communication,communication,,2026-11-26,2026-11-26
+MIG-0001,last_verified,2026-10-26,2026-11-26,2026-11-26,,2026-11-26,2026-11-26
+MIG-0001,verification_note,,"I12 as error propagation happened between agents; FM1 means agents fail to align behaviour. Here they did align, just on something false.","I12 as error propagation happened between agents; FM1 means agents fail to align behaviour. Here they did align, just on something false.",,2026-11-26,2026-11-26
+MIG-0002,verification_note,,out of scope – it is a single system,out of scope – it is a single system,,2026-11-26,2026-11-26
