@@ -468,7 +468,9 @@ RECORDS_HELP = [
     "ask: yes = decide this; check = the rules leave it out, decide only to sample-check "
     "them; duplicate = you decided it in, it still needs duplicate_of; decided = decided "
     "before and in no incident: its decision shows, change it to decide again (the log "
-    "keeps the old one).",
+    "keeps the old one); incident = the record of an incident decided out or unclear, "
+    "which is not on sheet 2: its scope shows, change scope_decision to in to put the "
+    "incident back on sheet 2 (duplicate_of is not asked: it already is that incident).",
     "An ok to a proposal that changed after this sheet was written is refused; the row "
     "comes back with the new proposal.",
     "Right of the yellow columns: everything the pipeline extracted for the record "
@@ -478,16 +480,28 @@ RECORDS_HELP = [
 ]
 
 
+def incident_left(row):
+    """Did a person decide this incident (its canonical ledger row) out of scope, or
+    unclear? Then it is not in the index and not on sheet 2."""
+    return bool(row.get("incident_scope_decision")) and \
+        row.get("incident_scope_final") in ("out", "unclear")
+
+
 def records_state(rm, records=None):
-    """The records sheet 1 lists: record_key -> ask (yes, check, duplicate, decided).
-    Every record with a verdict that is in no incident: the undecided ones to decide, the
-    decided ones so a decision can be changed."""
+    """The records sheet 1 lists: record_key -> ask (yes, check, duplicate, decided,
+    incident). Every record with a verdict that is in no incident: the undecided ones to
+    decide, the decided ones so a decision can be changed. And the canonical record of
+    every incident decided out or unclear (`incident`): its scope is the incident's."""
     rows = ledger.read(rm.LEDGER)
     dec = record_decisions(rm)
     gates = rm.proposal_rows("extract_gate")
     out = {}
     for key, r in rows.items():
         if r["incident_key"]:
+            # an incident a person put out of scope, or unclear, is not on sheet 2; its
+            # canonical record is listed here, decided, so its scope can be changed
+            if r["canonical"] == "true" and incident_left(r):
+                out[key] = "incident"
             continue
         if not (r["rules_status"] or r["source_id"] == rm.MANUAL):
             continue
@@ -510,7 +524,7 @@ def records_rows(rm, state, records):
     rows = ledger.read(rm.LEDGER)
     dec = record_decisions(rm)
     out = []
-    order = {"yes": 0, "duplicate": 0, "check": 1, "decided": 2}
+    order = {"yes": 0, "duplicate": 0, "check": 1, "decided": 2, "incident": 2}
     for key in sorted(state, key=lambda k: (order[state[k]], rm.natural(k))):
         r, pair = rows[key], rm.split_key(key)
         row = dict(evidence.get(pair, {}))
@@ -521,6 +535,14 @@ def records_rows(rm, state, records):
                     "duplicate_of_why": r["duplicate_of_why"]})
         if state[key] in ("duplicate", "decided"):
             row["scope_decision"] = dec[key]["scope"]["final"]
+        elif state[key] == "incident":
+            # the incident's scope, decided on sheet 2 or here; it already is an incident,
+            # so there is no duplicate_of to decide
+            row["scope_decision"] = r["incident_scope_final"]
+            row["duplicate_of_proposed"] = r["incident_key"]
+            row["duplicate_of_why"] = (f"it is incident {r['incident_key']}, decided "
+                                       f"{r['incident_scope_final']}: change scope_decision "
+                                       f"to in to put it back on sheet 2")
         out.append(row)
     return out
 
@@ -586,6 +608,10 @@ def read_records_sheet(rm, records):
             continue
         seen.add(key)
         lr = ledger_rows[key]
+        if state[key] == "incident":
+            n = decide_incident_scope(rm, lr, scope_cell, snap, c, generated, where)
+            logged += [None] * n
+            continue
         try:
             if scope_then and scope_cell == scope_then:
                 scope, scope_dec = scope_then, None
@@ -660,6 +686,43 @@ def read_records_sheet(rm, records):
     return len(logged), fresh
 
 
+def decide_incident_scope(rm, lr, cell, snap, c, generated, where):
+    """Sheet 1, the row of an incident decided out or unclear: a new scope decision is
+    the incident's, so it goes into the incident log and the incident's ledger columns
+    (render writes the dossier). `in` puts the incident back on sheet 2. Returns the
+    number of log rows written."""
+    inc = lr["incident_key"]
+    if lr["incident_scope_final"] != snap.get("scope_decision", ""):
+        rm.info(f"  warn  {where}: the scope of {inc} was decided again after the sheet was "
+                f"written; not read, the record comes back")
+        return 0
+    if c.get("duplicate_of_decision"):
+        rm.info(f"  warn  {where}: it already is incident {inc}, so duplicate_of_decision is "
+                f"not read")
+    if not cell.strip():
+        rm.info(f"  warn  {where}: a decision is not taken back by blanking it; write in, "
+                f"out or unclear. Not read")
+        return 0
+    try:
+        final, dec = resolve(cell, lr["scope_proposed"], snap.get("scope_proposed", ""), SCOPES)
+    except ValueError as e:
+        rm.info(f"  warn  {where}: {e}. Not logged; the record comes back.")
+        return 0
+    if final == lr["incident_scope_final"]:
+        return 0
+    ledger.write(rm.LEDGER, "incidents",
+                 {lr[ledger.KEY]: {**{col: lr[col] for col in ledger.INCIDENT_COLUMNS},
+                   "incident_scope_decision": dec, "incident_scope_final": final}},
+                 keep_absent=True)
+    append_log(rm, "incident", [{
+        "mig_key": inc, "label": "incident_scope", "proposed": lr["incident_scope_proposed"],
+        "decision": dec, "final": final, "reason": c.get("reason", ""),
+        "decided_on": rm.TODAY, "sheet_generated_on": generated}])
+    rm.info(f"  ok    {inc}: incident_scope {final}, decided on sheet 1"
+            + (": back on sheet 2" if final == "in" else ""))
+    return 1
+
+
 def sentence(text):
     """The text ending in exactly one full stop (or its own ? or !); "" stays ""."""
     text = (text or "").strip().rstrip(".").rstrip()
@@ -689,6 +752,9 @@ def join_incident(rm, inc, pair, rec):
 
 INCIDENT_HELP = [
     "Decide incidents: confirm or correct each incident's labels and facts.",
+    "Only incidents that are in scope, or not yet decided, are listed. Decide one out or "
+    "unclear and it leaves this sheet on the next run: its record shows on sheet 1 (ask "
+    "= incident), where its scope can be changed back to in.",
     "For each label - incident_scope, failure_mode, instances, evidence_type - the "
     "proposal, its reason, and your decision (yellow). Write `ok` to agree with the "
     "proposal, or your own value. A decision you made before shows as its value; change "
@@ -751,6 +817,8 @@ def incident_rows(rm):
     for inc, r in sorted(canonical_rows(rm).items()):
         row = {"mig_key": inc, "title": r["incident_title"], "url": srcs.get(inc, ""),
                "ask": "; ".join(l for l in LABELS if not r[f"{l}_decision"])}
+        if incident_left(r):
+            continue        # out or unclear: not in the index; its record is on sheet 1
         for label in LABELS:
             row[f"{label}_proposed"] = r[f"{label}_proposed"]
             if label in NAMED:

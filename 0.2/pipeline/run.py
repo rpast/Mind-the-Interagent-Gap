@@ -2075,8 +2075,10 @@ def stage_review():
         if "incidents" not in unreadable:
             decide.write_incidents_sheet(THIS, typed)
     state = decide.records_state(THIS, records)
-    open_labels = sum(1 for r in decide.canonical_rows(THIS).values()
-                      if any(not r[f"{l}_decision"] for l in decide.LABELS))
+    # sheet 2 holds the incidents not decided out or unclear
+    on_sheet2 = [r for r in decide.canonical_rows(THIS).values() if not decide.incident_left(r)]
+    open_labels = sum(1 for r in on_sheet2 if any(not r[f"{l}_decision"] for l in decide.LABELS))
+    n = len(on_sheet2)
     for kind, k in (("records", "scope"), ("incidents", "edit")):
         REVIEW_DECIDED[k] += decided[kind]
     result = {"openpyxl": openpyxl is not None, "incidents_total": n}

@@ -41,7 +41,8 @@ Every label on both sheets has three columns:
 One row per record that has a verdict and is in no incident yet, with no decision. Column
 `ask`: `yes` (the rules propose in, or the model's confidence is low: decide it), `check`
 (the rules propose out: decide only to sample-check them), `duplicate` (you decided it in;
-it still needs `duplicate_of`).
+it still needs `duplicate_of`), `decided` (decided before; change it to decide again),
+`incident` (the record of an incident decided out or unclear; see sheet 2).
 
 - `scope_decision`: `ok`, `in`, `out` or `unclear`.
   - in: two or more AI agents, and the harm came from them acting on each other;
@@ -62,7 +63,11 @@ with quotes, the rules' steps, the reading of the source).
 
 ## Sheet 2: decide incidents
 
-One row per incident. For `incident_scope` (in, out, unclear), `failure_mode` (FM1, FM2,
+One row per incident that is in scope, or not yet decided: what the index holds. An
+incident decided `out` or `unclear` leaves the sheet on the next run. Its dossier and MIG
+key stay, and its canonical record shows on sheet 1 with `ask` `incident` and the
+incident's scope in `scope_decision`; changing that to `in` puts the incident back on
+sheet 2 (the decision goes into the incident log). For `incident_scope` (in, out, unclear), `failure_mode` (FM1, FM2,
 FM3, none), `instances` (ids separated by `;`, or none) and `evidence_type` (real_world,
 synthetic, lab, theoretical): the proposal, its reason, and your decision. A label you
 decided before shows its value in the decision column; change it to change the label.
