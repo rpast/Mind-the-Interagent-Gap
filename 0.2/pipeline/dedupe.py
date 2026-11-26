@@ -20,6 +20,7 @@ import math
 import re
 from collections import Counter
 from datetime import date
+from urllib.parse import urlsplit
 
 TEXT_CHARS = 2000         # how much of a record's text is compared
 STRONG = 0.30             # cosine that names a duplicate on its own
@@ -97,7 +98,16 @@ def days_apart(a: str, b: str):
 
 
 def norm_url(u: str) -> str:
-    return re.sub(r"^https?://(www\.)?", "", str(u or "")).rstrip("/").lower()
+    """The url as a page key: no scheme, www, fragment, tracking parameters or trailing
+    slash. A site's front page (no path) names no one event, so it gives ""."""
+    p = urlsplit(str(u or "").strip())
+    host = re.sub(r"^www\.", "", p.netloc.lower())
+    path = p.path.rstrip("/").lower()
+    if not host or not path:
+        return ""
+    query = "&".join(q for q in p.query.split("&")
+                     if q and not q.lower().startswith(("utm_", "fbclid=", "gclid=")))
+    return f"{host}{path}" + (f"?{query}" if query else "")
 
 
 def propose(key: str, rec: dict, incidents: dict, records: dict, index: Index):
