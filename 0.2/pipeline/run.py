@@ -1303,9 +1303,12 @@ def stage_prefilter():
     records = latest_records()
     if not records:
         info("  skip  prefilter: no records; run normalise first")
-        return []
     rows = prefilter_rows(records)
-    ledger.write(LEDGER, "prefilter", {r["record_key"]: prefilter_columns(r) for r in rows})
+    # written even when empty: the queue is replaced, never left as it was
+    if LEDGER.exists():
+        ledger.write(LEDGER, "prefilter", {r["record_key"]: prefilter_columns(r) for r in rows})
+    if not records:
+        return rows
     info(f"  ok    prefilter: {len(rows)} candidates of {len(records)} records "
          f"-> {LEDGER.relative_to(ROOT)}")
     for basis, n in sorted(basis_counts(rows).items()):
