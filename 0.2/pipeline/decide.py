@@ -375,7 +375,7 @@ def book(rm, title, columns, rows, editable, choices, help_lines, snap_cols, pat
         c.fill = ask_head if name in editable else head
         c.alignment = Alignment(vertical="top", wrap_text=True)
         ws.column_dimensions[get_column_letter(i)].width = (
-            40 if name.endswith(("_why", "_quote", "reason", "_note", "_names"))
+            40 if name.endswith(("_why", "_quote", "reason", "_note", "_names", "_basis"))
             or name == "title"
             else 30 if name.endswith("_reading") else 13)
     for row in rows:
@@ -389,7 +389,7 @@ def book(rm, title, columns, rows, editable, choices, help_lines, snap_cols, pat
         for i, name in enumerate(columns, 1):
             c = ws.cell(r, i)
             c.alignment = Alignment(vertical="top", wrap_text=name.endswith(
-                ("_why", "_quote", "reason", "_note", "_names")) or name == "title")
+                ("_why", "_quote", "reason", "_note", "_names", "_basis")) or name == "title")
             if name in editable:
                 c.fill = ask
                 c.number_format = "@"
@@ -461,9 +461,9 @@ def read_book(rm, cfg, needed):
 RECORDS_LEAD = ["mig_key", "source_id", "source_key", "ask", "title", "date", "url",
                 "scope_proposed", "scope_why", "scope_decision",
                 "duplicate_of_proposed", "duplicate_of_why", "duplicate_of_decision",
-                "reason"]
+                "reason", "scope_basis"]
 RECORDS_EDIT = ["scope_decision", "duplicate_of_decision", "reason"]
-RECORDS_SNAP = ["scope_proposed", "duplicate_of_proposed", "scope_decision"]
+RECORDS_SNAP = ["scope_proposed", "duplicate_of_proposed", "scope_decision", "ask"]
 RECORDS_HELP = [
     "Decide records: is each record a multi-agent incident, and is it one the index "
     "already holds?",
@@ -476,7 +476,12 @@ RECORDS_HELP = [
     "duplicate_of_decision, needed for every record you decide in: new (a new incident, "
     "a dossier is made) or the MIG key of the incident it already is (the record joins "
     "that dossier), or ok to take the proposal.",
-    "reason is optional; a line is worth writing. It goes into the log.",
+    "reason is optional; a line is worth writing. It goes into the log; on an incident's "
+    "row (ask incident) it is added to the dossier's scope basis, with or without a new "
+    "scope decision.",
+    "scope_basis, for reading: why the scope is what it is now. For an incident, its "
+    "dossier's multi_agent_basis; for a decided record, the reason logged with the "
+    "decision.",
     "ask: yes = decide this; check = the rules leave it out, decide only to sample-check "
     "them; duplicate = you decided it in, it still needs duplicate_of; decided = decided "
     "before and in no incident: its decision shows, change it to decide again (the log "
@@ -547,7 +552,13 @@ def records_rows(rm, state, records):
                     "duplicate_of_why": r["duplicate_of_why"]})
         if state[key] in ("duplicate", "decided"):
             row["scope_decision"] = dec[key]["scope"]["final"]
+            said = dec[key]["scope"]
+            row["scope_basis"] = (f"{said['final']} on {said['decided_on'] or 'an earlier '
+                                  'sheet'}: {said['reason']}" if said.get("reason")
+                                  else f"{said['final']}, no reason given")
         elif state[key] == "incident":
+            meta, _ = rm.read_dossier(rm.dossier_path(r["incident_key"]))
+            row["scope_basis"] = meta.get("multi_agent_basis") or "no basis written"
             # the incident's scope, decided on sheet 2 or here; it already is an incident,
             # so there is no duplicate_of to decide
             row["scope_decision"] = r["incident_scope_final"]
@@ -608,7 +619,9 @@ def read_records_sheet(rm, records):
         # A decision shown because it was made before is not made again by being there.
         scope_cell = c.get("scope_decision", "")
         scope_then = (snapshot.get(mig) or {}).get("scope_decision", "")
-        if scope_cell == scope_then and not c.get("duplicate_of_decision"):
+        # an incident's row (ask incident) is also read for a reason alone
+        if scope_cell == scope_then and not c.get("duplicate_of_decision") and not (
+                c.get("reason") and (snapshot.get(mig) or {}).get("ask") == "incident"):
             continue
         where = f"{RECORDS['file']} row {r['row']} {mig}"
         pair = by_key.get(mig)
@@ -699,10 +712,11 @@ def read_records_sheet(rm, records):
 
 
 def decide_incident_scope(rm, lr, cell, snap, c, generated, where):
-    """Sheet 1, the row of an incident decided out or unclear: a new scope decision is
-    the incident's, so it goes into the incident log and the incident's ledger columns
-    (render writes the dossier). `in` puts the incident back on sheet 2. Returns the
-    number of log rows written."""
+    """Sheet 1, the row of an incident decided out or unclear. A new scope decision is the
+    incident's: it goes into the incident log and the incident's ledger columns (render
+    writes the dossier's labels); `in` puts the incident back on sheet 2. A reason, with
+    or without a new decision, is added to the dossier's scope basis and logged. Returns
+    the number of log rows written."""
     inc = lr["incident_key"]
     if lr["incident_scope_final"] != snap.get("scope_decision", ""):
         rm.info(f"  warn  {where}: the scope of {inc} was decided again after the sheet was "
@@ -715,24 +729,60 @@ def decide_incident_scope(rm, lr, cell, snap, c, generated, where):
         rm.info(f"  warn  {where}: a decision is not taken back by blanking it; write in, "
                 f"out or unclear. Not read")
         return 0
-    try:
-        final, dec = resolve(cell, lr["scope_proposed"], snap.get("scope_proposed", ""), SCOPES)
-    except ValueError as e:
-        rm.info(f"  warn  {where}: {e}. Not logged; the record comes back.")
+    final = lr["incident_scope_final"]
+    changed = cell.strip().lower() != final
+    if changed:
+        try:
+            final, dec = resolve(cell, lr["scope_proposed"], snap.get("scope_proposed", ""),
+                                 SCOPES)
+        except ValueError as e:
+            rm.info(f"  warn  {where}: {e}. Not logged; the record comes back.")
+            return 0
+        changed = final != lr["incident_scope_final"]
+    reason = (c.get("reason") or "").strip()
+    said = {k: r["final"] for k, r in newest(read_log(rm, "incident")).items()}
+    if reason and not changed and reason == said.get((inc, "reason"), "").strip():
+        rm.info(f"  note  {where}: the reason is the one already written; not added again")
+        reason = ""
+    if not changed and not reason:
         return 0
-    if final == lr["incident_scope_final"]:
-        return 0
-    ledger.write(rm.LEDGER, "incidents",
-                 {lr[ledger.KEY]: {**{col: lr[col] for col in ledger.INCIDENT_COLUMNS},
-                   "incident_scope_decision": dec, "incident_scope_final": final}},
-                 keep_absent=True)
-    append_log(rm, "incident", [{
-        "mig_key": inc, "label": "incident_scope", "proposed": lr["incident_scope_proposed"],
-        "decision": dec, "final": final, "reason": c.get("reason", ""),
-        "decided_on": rm.TODAY, "sheet_generated_on": generated}])
-    rm.info(f"  ok    {inc}: incident_scope {final}, decided on sheet 1"
-            + (": back on sheet 2" if final == "in" else ""))
-    return 1
+    base = {"mig_key": inc, "reason": reason, "decided_on": rm.TODAY,
+            "sheet_generated_on": generated}
+    rows = []
+    if changed:
+        ledger.write(rm.LEDGER, "incidents",
+                     {lr[ledger.KEY]: {**{col: lr[col] for col in ledger.INCIDENT_COLUMNS},
+                                       "incident_scope_decision": dec,
+                                       "incident_scope_final": final}},
+                     keep_absent=True)
+        rows.append({**base, "label": "incident_scope",
+                     "proposed": lr["incident_scope_proposed"], "decision": dec,
+                     "final": final})
+    if reason:
+        rows.append({**base, "label": "reason", "proposed": "", "decision": reason,
+                     "final": reason})
+    append_log(rm, "incident", rows)
+    path = rm.dossier_path(inc)
+    meta, body = rm.read_dossier(path)
+    meta["multi_agent_basis"] = scope_basis(rm, meta.get("multi_agent_basis"), 1,
+                                            final if changed else None, reason)
+    rm.write_dossier_body(path, meta, body)
+    rm.info(f"  ok    {inc}: " + ", ".join(
+        [f"incident_scope {final}, decided on sheet 1"
+         + (": back on sheet 2" if final == "in" else "")] * changed
+        + ["scope reason added to the dossier"] * bool(reason)))
+    return len(rows)
+
+
+def scope_basis(rm, basis, sheet, scope, reason):
+    """A dossier's multi_agent_basis with what a person said on a sheet added: the new
+    scope decision, if there is one, and the reason, if one was given."""
+    if scope:
+        said = f"Scope decided `{scope}` by a person on sheet {sheet} on {rm.TODAY}"
+        said += f": {reason.strip()}" if reason and reason.strip() else "; no reason given"
+    else:
+        said = f"Scope reason given by a person on sheet {sheet} on {rm.TODAY}: {reason.strip()}"
+    return f"{sentence(basis or '')} {sentence(said)}".strip()
 
 
 def sentence(text):
@@ -1015,10 +1065,13 @@ def read_incidents_sheet(rm):
         path = rm.dossier_path(inc)
         meta, body = rm.read_dossier(path)
         new_meta = frontmatter_from(rm, meta, new)
-        if notes.get("reason"):
-            new_meta["multi_agent_basis"] = (
-                f"{sentence(meta.get('multi_agent_basis') or '')} Scope reason given by a "
-                f"person on sheet 2 on {rm.TODAY}: {sentence(notes['reason'])}").strip()
+        # a scope that changed is written into the basis; an ok to the scope it had is not
+        scope_now = next((e["final"] for e in entries if e["label"] == "incident_scope"
+                          and e["final"] != (now["incident_scope_final"]
+                                             if now["incident_scope_decision"] else "")), None)
+        if notes.get("reason") or scope_now:
+            new_meta["multi_agent_basis"] = scope_basis(
+                rm, meta.get("multi_agent_basis"), 2, scope_now, notes.get("reason", ""))
         new_body = body
         if notes.get("verification_note"):
             new_body = rm.add_to_section(body, "Verification notes",
