@@ -264,6 +264,9 @@ class Renderer:
         # code spans first: nothing inside them is markup
         text = re.sub(r"(`+)(.+?)\1", lambda m: hold(
             f"<code>{html.escape(m.group(2).strip())}</code>"), text)
+        # a backslash escape: the character is shown as written, never read as markup
+        text = re.sub(r"\\([\\*_\[\]()#+\-.!|~{}<>])", lambda m: hold(html.escape(m.group(1))),
+                      text)
         # links, before escaping, so the target is read as written
         def link(m):
             label, href = m.group(1), m.group(2).strip()
@@ -279,7 +282,9 @@ class Renderer:
             attrs = ' target="_blank" rel="noopener"' if kind == "external" else ""
             return hold(f'<a href="{html.escape(target, quote=True)}" data-kind="{kind}"'
                         f"{attrs}>{label_html}</a>")
-        text = re.sub(r"\[((?:[^\[\]]|\[[^\]]*\])+)\]\(([^)\s]+(?:\s+\"[^\"]*\")?)\)", link, text)
+        # a target may hold balanced parentheses: `http://a.com/(b)`
+        text = re.sub(r"\[((?:[^\[\]]|\[[^\]]*\])+)\]"
+                      r"\(((?:[^()\s]|\([^()\s]*\))+(?:\s+\"[^\"]*\")?)\)", link, text)
         text = re.sub(r"<(https?://[^>\s]+)>", lambda m: hold(
             f'<a href="{html.escape(m.group(1))}" target="_blank" rel="noopener" '
             f'data-kind="external">{html.escape(m.group(1))}</a>'), text)
@@ -290,11 +295,16 @@ class Renderer:
             f'<a href="{m.group(1)}" target="_blank" rel="noopener" data-kind="external">'
             f"{m.group(1)}</a>"), text)
         # emphasis may run over the lines of one paragraph
+        # an opening * never follows a word character or a slash (`0.2/*.md`); `__init__`,
+        # a name, is not bold
         s = re.S
-        text = re.sub(r"\*\*(?=\S)(.+?)(?<=\S)\*\*", r"<strong>\1</strong>", text, flags=s)
-        text = re.sub(r"(?<![\w*])__(?=\S)(.+?)(?<=\S)__(?![\w*])", r"<strong>\1</strong>",
+        text = re.sub(r"(?<![\w*/])\*\*\*(?=\S)(.+?)(?<=\S)\*\*\*", r"<strong><em>\1</em></strong>",
                       text, flags=s)
-        text = re.sub(r"(?<![\w*])\*(?=[^\s*])(.+?)(?<=[^\s*])\*(?![\w*])", r"<em>\1</em>",
+        text = re.sub(r"(?<![\w*/])\*\*(?=\S)(.+?)(?<=\S)\*\*", r"<strong>\1</strong>", text,
+                      flags=s)
+        text = re.sub(r"(?<![\w*])__(?!\w+__(?!\w))(?=\S)(.+?)(?<=\S)__(?![\w*])",
+                      r"<strong>\1</strong>", text, flags=s)
+        text = re.sub(r"(?<![\w*/])\*(?=[^\s*])(.+?)(?<=[^\s*])\*(?![\w*])", r"<em>\1</em>",
                       text, flags=s)
         text = re.sub(r"(?<![\w_])_(?=[^\s_])(.+?)(?<=[^\s_])_(?![\w_])", r"<em>\1</em>",
                       text, flags=s)
