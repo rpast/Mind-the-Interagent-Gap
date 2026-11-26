@@ -269,7 +269,9 @@ class Renderer:
             f'<a href="{html.escape(m.group(1))}" target="_blank" rel="noopener" '
             f'data-kind="external">{html.escape(m.group(1))}</a>'), text)
         text = html.escape(text, quote=False)
-        text = re.sub(r"(?<![\w/\"'=])(https?://[^\s<)\]]+[^\s<)\].,;:!?'\"])", lambda m: hold(
+        # the text is escaped already, but quotes are not: a quote ends the url, so none
+        # reaches the href attribute
+        text = re.sub(r"(?<![\w/\"'=])(https?://[^\s<)\]\"']*[^\s<)\].,;:!?'\"])", lambda m: hold(
             f'<a href="{m.group(1)}" target="_blank" rel="noopener" data-kind="external">'
             f"{m.group(1)}</a>"), text)
         # emphasis may run over the lines of one paragraph
