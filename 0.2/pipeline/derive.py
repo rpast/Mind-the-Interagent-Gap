@@ -4,7 +4,8 @@
 Call 1 (`0.2/prompts/extract_gate.v4.md`) extracts facts and answers the two gate
 questions; it does not decide labels. This module decides them, by rule, the same way
 every time. `run.py derive` applies it to every extract_gate proposal and writes the
-result to 0.2/state/verdicts.jsonl; `0.2/gold/score_gate1.py` applies it to a gold run.
+result to the derive columns of 0.2/ledger/ledger.csv; `0.2/gold/score_gate1.py`
+applies it to a gold run.
 The rules are written out in plain words in 0.2/docs/classifiers.md and
 0.2/docs/definitions.md; where those and this file disagree, this file is what runs.
 

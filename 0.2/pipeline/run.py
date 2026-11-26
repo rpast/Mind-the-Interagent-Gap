@@ -15,12 +15,14 @@ Stages, in the order an update runs them:
     judge      (claude code skill /classify-incidents; see 0.2/docs/classifiers.md)
     derive     the labels, by rule (derive.py), from the newest extract_gate proposal
                of each record -> 0.2/ledger/ledger.csv
-    review     two spreadsheets in 0.2/review/: a person decides scope on sheet 1, then
-               says on sheet 2 which in-scope records get a dossier; this step reads
-               the filled sheets, logs the decisions, scaffolds the dossiers, and writes
-               fresh sheets (`review` alone does the same). `promote` still makes one
-               dossier by hand; `instances-due` lists the records a person put in
-               scope with no risk-instance proposal
+    review     two spreadsheets in 0.2/review/: a person decides each record's scope
+               and duplicate_of on sheet 1, and each incident's labels and facts on
+               sheet 2; this step reads the filled sheets, logs the decisions, makes
+               the dossiers, writes their frontmatter from the ledger, and writes fresh
+               sheets (`review` alone does the same). An update waits on sheet 1 only:
+               open labels on sheet 2 are counted, not waited for. `promote` still
+               makes one dossier by hand; `instances-due` lists the records a person
+               put in scope with no risk-instance proposal
     check      validate the layer; exits non-zero on any problem
     index      regenerate 0.2/out/incident_index.csv and 0.2/state/pipeline.json
     viz        render the pipeline flowchart, 0.2/out/pipeline_flow.html
@@ -1783,7 +1785,7 @@ OPENPYXL_HINT = "install openpyxl: pip install -r requirements.txt"
 NOTHING_LEFT = "(nothing is left on this sheet)"
 # Decisions logged since the current update run began (an update run resets it): the
 # review step can run more than once in a run, and says the total.
-REVIEW_DECIDED = {"scope": 0, "promote": 0, "edit": 0}
+REVIEW_DECIDED = {"scope": 0, "edit": 0}
 HAND_ADDED_REASON = "added by hand: in scope on the curator's word"
 
 
@@ -4048,7 +4050,7 @@ class UpdateRun:
         self.on_change = on_change or (lambda run: None)
         self.lock = threading.RLock()
         self.cancelled = False
-        REVIEW_DECIDED.update(scope=0, promote=0, edit=0)
+        REVIEW_DECIDED.update(scope=0, edit=0)
         self.log_path = None             # the retained log, claimed on the first save
         self.ended = None                # when the run stopped, for the retained log
         self.data = {
@@ -4426,7 +4428,6 @@ class UpdateRun:
         due = stage_instances_due()
         sheets = res["openpyxl"]
         scope_left = res["records"]["asked"] if sheets else 0
-        promote_left = 0
         self.count(step, "Decided on sheet 1 this run", REVIEW_DECIDED["scope"])
         self.count(step, "Records on sheet 1", res["records"]["left"])
         self.count(step, "Of those, asking for your judgement", res["records"]["asked"])
@@ -4444,7 +4445,7 @@ class UpdateRun:
         for r in due[:50]:
             info(f"  todo  assign instances to {r['record_key']} (/classify-incidents, "
                  f"call 2)")
-        if (scope_left or promote_left or manual or due) and override != "recheck":
+        if (scope_left or manual or due) and override != "recheck":
             parts = []
             if scope_left:
                 parts.append(f"{scope_left} record(s) wait for a decision: fill "
@@ -4455,16 +4456,20 @@ class UpdateRun:
                 parts.append(f"{len(manual)} hand-added incident(s) have no dossier: "
                              f"`python 0.2/pipeline/run.py promote <mig_key>` makes it")
             text = ("; ".join(parts) + ". ") if parts else ""
-            if scope_left or promote_left:
+            if scope_left:
                 text += ("Save the sheets, then press Continue (on a command-line run, "
                          "run `python 0.2/pipeline/run.py review`, or this update again): "
                          "the filled sheets are read and fresh ones written. ")
+            if res["incidents"]["left"]:
+                text += (f"{res['incidents']['left']} incident(s) have labels still to "
+                         f"decide on {decide.INCIDENTS['file']}; the run does not wait for "
+                         f"them, and reads that sheet whenever review runs. ")
             if due:
                 text += (f"{len(due)} record(s) a person put in scope have no "
                          f"risk-instance proposal "
                          f"(`python 0.2/pipeline/run.py instances-due` lists them): run "
                          f"/classify-incidents, which assigns their instances. ")
-            command = ("python 0.2/pipeline/run.py review" if scope_left or promote_left
+            command = ("python 0.2/pipeline/run.py review" if scope_left
                        else "/classify-incidents" if due else "")
             raise StepOutcome("waiting", text.strip(), command=command,
                               actions=("continue", "skip"))
@@ -4640,7 +4645,9 @@ def main():
 
     sub.add_parser("readiness")
     sub.add_parser("derive", help="derive the labels from the extract_gate proposals, "
-                                  "by rule, into ledger/ledger.csv")
+                                  "by rule, into ledger/ledger.csv; then run review, so "
+                                  "the sheets show them (an update's Derive step does not: "
+                                  "its Review step follows)")
     dd = sub.add_parser("dedupe", help="propose, for each record not yet in an incident, "
                                        "the existing incident it duplicates, or new")
     dd.add_argument("--measure", action="store_true",
@@ -4689,8 +4696,9 @@ def main():
     elif args.cmd == "dedupe":
         stage_dedupe(measure=args.measure)
     elif args.cmd == "derive":
-        # a fresh verdicts file gives fresh sheets. This is the whole review step, not
-        # only the writing: a sheet a person has filled in is read before it is replaced.
+        # fresh labels give fresh sheets. This is the whole review step, not only the
+        # writing: a sheet a person has filled in is read before it is replaced. An
+        # update's Derive step does not do this, since its Review step comes next.
         stage_derive()
         stage_review()
     elif args.cmd == "review":
