@@ -21,6 +21,8 @@ HR = re.compile(r"^ {0,3}([-*_])(\s*\1){2,}\s*$")
 ITEM = re.compile(r"^( *)([-*+]|\d{1,9}[.)])( +|$)(.*)$")
 TABLE_SEP = re.compile(r"^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$")
 QUOTE = re.compile(r"^ {0,3}> ?(.*)$")
+# an href may be a web or mail link, or one with no scheme (a path or an anchor)
+SAFE_HREF = re.compile(r"^(https?:|mailto:|(?![a-z][a-z0-9+.-]*:))", re.I)
 
 
 def indent(line: str) -> int:
@@ -258,6 +260,8 @@ class Renderer:
                 href = href[1:-1]
             target, kind = self.link(href)
             label_html = self.inline(label)
+            if not SAFE_HREF.match(target):
+                kind = "file"               # javascript:, data: and the like: no href
             if kind == "file":
                 return hold(f'<span class="filelink" title="{html.escape(href)}">'
                             f"{label_html}</span>")

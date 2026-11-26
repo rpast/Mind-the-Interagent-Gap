@@ -3688,8 +3688,10 @@ def docs_payload():
         here = Path(rel).parent
 
         def link(href, here=here):
-            if re.match(r"^[a-z][a-z0-9+.-]*:", href, re.I):
+            if re.match(r"^(https?|mailto):", href, re.I):
                 return href, "external"
+            if re.match(r"^[a-z][a-z0-9+.-]*:", href, re.I):
+                return href, "file"         # any other scheme is shown, never followed
             target, _, anchor = href.partition("#")
             if not target:
                 return f"#doc/{rel}::{anchor}", "doc"
