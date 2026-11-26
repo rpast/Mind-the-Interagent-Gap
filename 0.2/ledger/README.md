@@ -8,8 +8,8 @@ produced for it. It is the source of truth for every column it holds. The design
   (`SELECT queue_basis, count(*) FROM 'ledger.csv' GROUP BY 1`). No build step.
 - **Never edit it by hand.** Each column has one owner, the step that writes it; a step
   writes only its own columns, and replaces them on every row each time it runs.
-- **Values are short.** Lists are `;`-separated, booleans `true` / `false`, missing values
-  empty. Quotes, readings and reasons stay in the evidence files the `*_ref` columns name.
+- **Values are short.** Lists are `;`-separated (a `;` inside an element is written
+  `\;`), booleans `true` / `false`, missing values empty. Quotes, readings and reasons stay in the evidence files the `*_ref` columns name.
 - One row per record, keyed by `record_key` (`aiid:794`), the pipeline's internal key.
 
 ## Columns, by owner

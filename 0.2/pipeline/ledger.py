@@ -82,7 +82,8 @@ def cell(value) -> str:
     if isinstance(value, bool):
         return "true" if value else "false"
     if isinstance(value, (list, tuple)):
-        return "; ".join(cell(v) for v in value)
+        # a ';' inside an element is escaped, so as_list gives the element back whole
+        return "; ".join(cell(v).replace("\\", "\\\\").replace(";", "\\;") for v in value)
     return str(value).replace("\r\n", " ").replace("\r", " ").replace("\n", " ")
 
 
@@ -91,7 +92,22 @@ def as_bool(text: str):
 
 
 def as_list(text: str) -> list[str]:
-    return [p.strip() for p in text.split(";") if p.strip()]
+    """A list cell's elements: split on ';', but not on an escaped '\\;'."""
+    parts, buf, i = [], "", 0
+    while i < len(text):
+        ch = text[i]
+        if ch == "\\" and i + 1 < len(text) and text[i + 1] in "\\;":
+            buf += text[i + 1]
+            i += 2
+            continue
+        if ch == ";":
+            parts.append(buf)
+            buf = ""
+        else:
+            buf += ch
+        i += 1
+    parts.append(buf)
+    return [p.strip() for p in parts if p.strip()]
 
 
 def natural(key: str):

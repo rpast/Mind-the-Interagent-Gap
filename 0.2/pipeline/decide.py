@@ -275,10 +275,12 @@ def frontmatter_from(rm, meta, row):
     ac = row.get("actor_count", "")
     new["actor_count"] = int(ac) if ac.isdigit() else (ac or "unclear")
     new["interaction_kind"] = row.get("interaction_kind", "") or "unclear"
-    # A system name may hold a ';' (six PoC dossiers do); while the ledger cell still
-    # says what the dossier's list says, the list is kept as it is, not split on it.
-    new["systems"] = list(meta.get("systems") or []) \
-        if ledger.cell(meta.get("systems") or []) == row.get("systems", "") \
+    # A system name may hold a ';' (six PoC dossiers do). The ledger escapes it now
+    # (ledger.cell); a cell written before, unescaped, that still says what the
+    # dossier's list says keeps the list as it is, not split on the ';'.
+    systems = list(meta.get("systems") or [])
+    new["systems"] = systems \
+        if row.get("systems", "") == "; ".join(str(s) for s in systems) \
         else ledger.as_list(row.get("systems", ""))
     new["instances_presumed"] = ledger.as_list(row.get("instances_presumed", ""))
     new["verification"] = row.get("verification", "") or "unverified"
