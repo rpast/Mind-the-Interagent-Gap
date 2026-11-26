@@ -794,7 +794,7 @@ def read_incidents_sheet(rm):
     ledger_all = ledger.read(rm.LEDGER)
     choices = rm.edit_choices()
     env = None
-    logged, updates, seen, refused = [], {}, set(), {}
+    logged, updates, seen, refused, dossiers = [], {}, set(), {}, []
 
     def refuse(inc, c):
         refused[inc] = {k: v for k, v in c.items() if v}
@@ -898,7 +898,7 @@ def read_incidents_sheet(rm):
                     + " | ".join(p.split(": ", 1)[-1] for p in fresh))
             refuse(inc, c)
             continue
-        rm.write_dossier_body(path, new_meta, new_body)
+        dossiers.append((path, new_meta, new_body))
         updates[inc] = new
         for k, v in notes.items():
             entries.append({"label": k, "proposed": "", "decision": v, "final": v})
@@ -914,4 +914,8 @@ def read_incidents_sheet(rm):
                             for col in ledger.INCIDENT_COLUMNS}
         ledger.write(rm.LEDGER, "incidents", out, keep_absent=True)
     append_log(rm, "incident", logged)
+    # the dossiers last: their frontmatter is a copy of the ledger, so a run stopped
+    # before this point loses nothing the next render cannot write again
+    for path, new_meta, new_body in dossiers:
+        rm.write_dossier_body(path, new_meta, new_body)
     return len(logged), refused
