@@ -2366,6 +2366,7 @@ def ledger_stages():
 
 
 def stage_index():
+    write_taxonomy_doc()
     if LEDGER.exists():
         decide.place_incidents(THIS)
         out = ledger_outcome()
@@ -3416,6 +3417,10 @@ def stage_check():
     check_review_logs(records, problems, warnings)
     # --- the ledger (0.2/ledger/ledger.csv) ---------------------------------
     check_ledger(records, problems, warnings)
+    # --- the code list (0.2/docs/taxonomy.md), made from 0.2/taxonomy/ -------
+    if not TAXONOMY_DOC.exists() or TAXONOMY_DOC.read_text(encoding="utf-8") != taxonomy_doc():
+        warnings.append(f"{TAXONOMY_DOC.relative_to(ROOT)} differs from "
+                        f"{TAXONOMY.relative_to(ROOT)}/; run index or viz to write it again")
     for wline in warnings:
         info(f"  warn  {wline}")
 
@@ -3788,7 +3793,7 @@ DOC_SKIP = re.compile(r"(^|/)(poc|mvp|standins|\.dev|\.claude|node_modules|venv|
                       r"|^[^/]+/(incidents|raw|out|state|records|context|proposals)/"
                       r"|/testenv/(aiid|manual)/")
 DOC_FIRST = ["README.md", "0.2/README.md", "0.2/docs/how_it_works.md",
-             "0.2/docs/glossary.md", "0.2/docs/plan.md"]
+             "0.2/docs/glossary.md", "0.2/docs/taxonomy.md", "0.2/docs/plan.md"]
 
 
 def doc_group(rel):
@@ -3861,8 +3866,107 @@ def docs_payload():
     return out
 
 
+# ------------------------------------------------------------------- taxonomy doc
+#
+# One page with every code the labels use and what it means, made from the CSVs in
+# taxonomy/ (hand-curated, the source of truth), so it cannot drift from them. Written by
+# `index` and `viz`; `check` warns when it is stale.
+
+TAXONOMY_DOC = TREE / "docs" / "taxonomy.md"
+
+
+def md_cell(value):
+    """A CSV value as one Markdown table cell."""
+    return " ".join(str(value or "").split()).replace("|", "\\|") or "—"
+
+
+def md_table(head, rows):
+    lines = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
+    lines += ["| " + " | ".join(md_cell(c) for c in r) + " |" for r in rows]
+    return "\n".join(lines)
+
+
+def taxonomy_doc():
+    risks = read_csv(TAXONOMY / "risks.csv")
+    insts = read_csv(TAXONOMY / "instances.csv")
+    evid = read_csv(TAXONOMY / "evidence_types.csv")
+    assoc = read_csv(TAXONOMY / "associations.csv")
+    name = {r["risk_id"]: r["risk"] for r in risks}
+    fms = [r for r in risks if r["risk_id"].startswith("FM")]
+    rfs = [r for r in risks if r["risk_id"].startswith("RF")]
+    t = TAXONOMY.relative_to(ROOT).as_posix()
+    out = [
+        "# Taxonomy: every code and what it means",
+        "",
+        f"Every code a label uses, in one place: failure modes, risk factors, instances, "
+        f"evidence types, and the links between failure modes and risk factors. Made by "
+        f"`run.py index` and `run.py viz` from the CSVs in `{t}/`, which are hand-curated "
+        f"and the source of truth. Do not edit this page: edit the CSV, then run `index`. "
+        f"How each label is decided is in [definitions.md](definitions.md).",
+        "",
+        "## Failure modes",
+        "",
+        "From the Gate 2 tree only ([definitions.md](definitions.md#gate-2--which-failure-mode)). "
+        "`none` on sheet 2: the incident is in scope but no failure mode fits. Hammond et "
+        "al. 2025, section 2.",
+        "",
+        md_table(["id", "name", "section", "definition"],
+                 [[r["risk_id"], r["risk"], r["section"], r["definition"]] for r in fms]),
+        "",
+        "## Risk factors",
+        "",
+        "Hammond et al. 2025, section 3. Not a label on sheet 2.",
+        "",
+        md_table(["id", "name", "section", "definition"],
+                 [[r["risk_id"], r["risk"], r["section"], r["definition"]] for r in rfs]),
+        "",
+        "## Instances",
+        "",
+        "Named patterns, assigned independently of the failure mode: neither is derived "
+        "from the other ([definitions.md](definitions.md#instances)). Each sits under the "
+        "risk the paper discusses it with; that says where to read about it, not which "
+        "failure mode an incident gets. `source` is the page in Hammond et al. 2025, or "
+        "`authored by this project`.",
+        "",
+    ]
+    order = [r["risk_id"] for r in risks]
+    for rid in sorted({i["risk_id"] for i in insts},
+                      key=lambda x: order.index(x) if x in order else 99):
+        out += [f"### Under {rid} {name.get(rid, '')}".rstrip(), ""]
+        out += [md_table(["id", "name", "definition", "example", "source"],
+                         [[i["instance_id"], i["instance"], i["definition"], i["examples"],
+                           i["source_ref"]] for i in insts if i["risk_id"] == rid]), ""]
+    out += [
+        "## Evidence types",
+        "",
+        md_table(["id", "name", "criterion", "excludes"],
+                 [[r["evidence_type"], r["display_name"], r["criterion"], r["excludes"]]
+                  for r in evid]),
+        "",
+        "## Failure mode and risk factor links",
+        "",
+        "Only links the paper makes; never inferred from two labels on one incident. A "
+        "pair not listed carries no information.",
+        "",
+        md_table(["failure mode", "risk factor", "basis", "reference"],
+                 [[f"{a['fm_id']} {name.get(a['fm_id'], '')}",
+                   f"{a['rf_id']} {name.get(a['rf_id'], '')}", a["basis"],
+                   a["text_reference"]] for a in assoc]),
+        "",
+    ]
+    return "\n".join(out)
+
+
+def write_taxonomy_doc():
+    text = taxonomy_doc()
+    if not TAXONOMY_DOC.exists() or TAXONOMY_DOC.read_text(encoding="utf-8") != text:
+        TAXONOMY_DOC.write_text(text, encoding="utf-8")
+        info(f"  ok    taxonomy: {TAXONOMY_DOC.relative_to(ROOT)}")
+
+
 def stage_viz():
     """Render the dataflow map, the pipeline flowchart."""
+    write_taxonomy_doc()
     state_path = STATE / "pipeline.json"
     if not state_path.exists():
         info("  skip  viz: no pipeline state; run index first")

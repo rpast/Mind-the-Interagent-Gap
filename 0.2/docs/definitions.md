@@ -272,6 +272,9 @@ incident would have to invent one.
 
 ## Failure modes
 
+Every code with its definition, instances included, is listed in
+[taxonomy.md](taxonomy.md).
+
 | id | name | definition |
 |---|---|---|
 | FM1 | Miscoordination | Agents share a clear common objective but fail to align behaviour to achieve it. |
@@ -295,7 +298,8 @@ An **instance** is a specific, named pattern of the kind a failure mode or risk 
 covers — "Swarm Attacks", "Credit Assignment", "Steganography". The repository is
 `0.2/taxonomy/instances.csv`: 33 taken from the source paper's Table 1 and 3 authored here,
 each with a written definition. The definitions exist because a two-word name is not enough
-to classify from, for a human or a model.
+to classify from, for a human or a model. All 36, with definitions, examples and pages:
+[taxonomy.md](taxonomy.md#instances).
 
 **Instances are descriptive, and they do not assign the failure mode.** An incident's
 failure mode comes from the Gate 2 tree, applied to the definitions of FM1, FM2 and FM3
