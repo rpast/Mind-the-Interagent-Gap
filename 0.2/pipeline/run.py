@@ -3674,6 +3674,23 @@ def doc_group(rel):
     return f"{TREE.name} folders"
 
 
+def doc_title(text, default):
+    """The doc's first level-1 heading outside a code fence, without its code marks."""
+    fence = None
+    for line in text.split("\n"):
+        f = re.match(r"\s*(`{3,}|~{3,})", line)
+        if f:
+            if fence is None:
+                fence = f.group(1)[0]
+            elif f.group(1)[0] == fence:
+                fence = None
+            continue
+        m = re.match(r"#\s+(.+?)\s*$", line)
+        if m and fence is None:
+            return m.group(1).replace("`", "").strip()
+    return default
+
+
 def docs_payload():
     """[{path, group, title, html}] for every doc, in reading order."""
     import mdrender
@@ -3701,16 +3718,14 @@ def docs_payload():
             if resolved in known:
                 return f"#doc/{resolved}" + (f"::{anchor}" if anchor else ""), "doc"
             return href, "file"
-        text = p.read_text(encoding="utf-8")
+        text = p.read_text(encoding="utf-8").replace("\r\n", "\n")
         front = ""
         fm = re.match(r"---\n(.*?)\n---\n", text, re.S)
         if fm:   # YAML frontmatter (a skill's header): shown as it is, not as Markdown
             front = (f'<pre class="frontmatter"><code>'
                      f"{html_escape(fm.group(1))}</code></pre>")
             text = text[fm.end():]
-        m = re.search(r"^#\s+(.+)$", text, re.M)
-        out.append({"path": rel, "group": doc_group(rel),
-                    "title": (m.group(1).strip().strip("`") if m else p.stem),
+        out.append({"path": rel, "group": doc_group(rel), "title": doc_title(text, p.stem),
                     "html": front + mdrender.render(text, link)})
     first = {r: i for i, r in enumerate(DOC_FIRST)}
     out.sort(key=lambda d: (groups.index(d["group"]), first.get(d["path"], 99), d["path"]))
