@@ -110,7 +110,7 @@ dossiers, writes their labels from the ledger, and writes both sheets again. See
 | `prompts/` | versioned prompts: enrichment and the two classifier calls | hand |
 | `gold/` | calibration labels | hand |
 | `skills/classify-incidents/` | the reader and classifier runner | hand |
-| `pipeline/` | `run.py`, `derive.py` (the labelling rules), the source adapters, the map page template, `testenv.py`, and `report/`, the published report's parts | hand |
+| `pipeline/` | `run.py`, `derive.py` (the labelling rules), `ledger.py`, `decide.py` (the review sheets), `dedupe.py`, the source adapters, the map page template with its Documentation tab (`mdrender.py` renders the docs), `testenv.py`, and `report/`, the published report's parts | hand |
 | `testenv/` | the test run's made-up incidents and stand-ins; never read by a real run | hand |
 | `state/` | readiness, instances due, work orders, the map's counts, run state, run logs in `runs/` (gitignored) | `readiness`, `instances-due`, `discover`, `index`, `serve`, `update` |
 | `out/` | the flat index, the pipeline flowchart `pipeline_flow.html`, and the published report `index_report.html` | `index`, `viz`; `report`, run on its own |

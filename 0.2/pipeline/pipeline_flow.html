@@ -402,39 +402,106 @@ dialog .foot { display: flex; justify-content: flex-end; gap: 8px; }
   .wire.flow, .node[data-rs] , .node[data-rs] .nt, .rstep { animation: none !important; }
   .node .num { transition: none !important; }
 }
+
+/* ---- the documentation tab: every Markdown doc of the project, rendered ---- */
+.docs { display: none; flex: 1; min-height: 0; gap: 10px; padding: 10px; }
+body[data-tab="docs"] .docs { display: flex; }
+body[data-tab="docs"] .main, body[data-tab="docs"] .maponly { display: none !important; }
+.docnav {
+  width: 270px; flex: none; overflow: auto; background: var(--paper);
+  border: 1px solid var(--ink); box-shadow: 2px 2px 0 var(--ink); padding: 6px;
+}
+.docnav input { width: 100%; border: 1px solid var(--ink); background: var(--paper); padding: 3px 5px; }
+.docnav h3 { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; margin: 12px 0 3px;
+  border-bottom: 1px solid var(--ink); }
+.docnav a { display: block; padding: 2px 4px; color: inherit; text-decoration: none; }
+.docnav a .p { display: block; font-size: 10px; opacity: .7; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.docnav a:hover { outline: 1px dotted var(--ink); }
+.docnav a[aria-current="page"] { background: var(--ink); color: var(--paper); }
+.docnav .none { font-style: italic; padding: 4px; }
+.docwin { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.docwin .docpath { font-weight: normal; font-family: "Monaco", "DejaVu Sans Mono", monospace; font-size: 10px; }
+.md { flex: 1; overflow: auto; padding: 14px 26px 40px; font-size: 13px; line-height: 1.55;
+  -webkit-font-smoothing: auto; font-smooth: auto; }
+.md > * { max-width: 900px; }
+.md h1 { font-size: 22px; margin: 4px 0 12px; }
+.md h2 { font-size: 17px; margin: 26px 0 8px; padding-bottom: 3px; border-bottom: 1px solid var(--ink); }
+.md h3 { font-size: 14px; margin: 20px 0 6px; letter-spacing: normal; text-transform: none; border: 0; }
+.md h4, .md h5, .md h6 { font-size: 13px; margin: 16px 0 4px; }
+.md p { margin: 0 0 10px; }
+.md ul, .md ol { margin: 0 0 10px; padding-left: 24px; }
+.md li { margin: 2px 0; }
+.md li > ul, .md li > ol { margin: 2px 0 4px; }
+.md li > p { margin: 0 0 6px; }
+.md code { background: color-mix(in srgb, var(--ink) 9%, var(--paper)); padding: 0 3px; }
+.md pre { background: color-mix(in srgb, var(--ink) 6%, var(--paper)); border: 1px solid var(--ink);
+  padding: 8px 10px; overflow: auto; margin: 0 0 12px; }
+.md pre code { background: none; padding: 0; white-space: pre; }
+.md .codenote { font-size: 11px; font-style: italic; margin: 0 0 2px; }
+.md pre.frontmatter { border-style: dashed; }
+.md blockquote { margin: 0 0 10px; padding: 2px 12px; border-left: 3px solid var(--ink); }
+.md hr { border: 0; border-top: 1px solid var(--ink); margin: 18px 0; }
+.md .tablewrap { overflow-x: auto; margin: 0 0 12px; }
+.md table { border-collapse: collapse; font-size: 12px; }
+.md th, .md td { border: 1px solid var(--ink); padding: 3px 7px; vertical-align: top; text-align: left; }
+.md th { background: var(--ink); color: var(--paper); }
+.md a { color: inherit; text-decoration: underline; }
+.md a[data-kind="external"]::after { content: " \2197"; font-size: 10px; }
+.md .filelink { border-bottom: 1px dotted var(--ink); cursor: help; }
+.md mark { background: var(--ink); color: var(--paper); }
+.md :target, .md .flash { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 760px) {
+  body[data-tab="docs"] .docs { flex-direction: column; }
+  .docnav { width: auto; max-height: 30vh; }
+}
 </style>
 </head>
 <body>
 
 <div class="bar" role="toolbar" aria-label="Commands">
   <h1>Mind the Interagent Gap</h1>
-  <span class="grp" role="group" aria-label="Test run: a dry run on made-up incidents, in a scratch folder">
+  <span class="seg tabs" role="tablist" aria-label="View">
+    <button class="btn" role="tab" id="tabmap" aria-selected="true" aria-pressed="true" aria-controls="mainview">Pipeline</button>
+    <button class="btn" role="tab" id="tabdocs" aria-selected="false" aria-pressed="false" aria-controls="docsview">Documentation</button>
+  </span>
+  <span class="grp maponly" role="group" aria-label="Test run: a dry run on made-up incidents, in a scratch folder">
     <span class="glabel">Test run</span>
     <button class="btn" id="tst" disabled aria-describedby="tstnote" title="A dry run: every step, on a handful of made-up incidents in a scratch folder. The project's files are not touched.">Test run&hellip;</button>
     <span class="gnote" id="tstnote">Looking for the front end&hellip;</span>
   </span>
-  <span class="grp" role="group" aria-label="Update: run the real pipeline">
+  <span class="grp maponly" role="group" aria-label="Update: run the real pipeline">
     <span class="glabel">Update</span>
     <button class="btn strong" id="upd" disabled aria-describedby="srvnote" title="Run the real pipeline: reads and writes the project's files">Update&hellip;</button>
     <span class="gnote" id="srvnote">Looking for the front end&hellip;</span>
   </span>
-  <span class="seg" role="group" aria-label="Wording">
+  <span class="seg maponly" role="group" aria-label="Wording">
     <button class="btn" id="plain" aria-pressed="true">Plain words</button>
     <button class="btn" id="tech" aria-pressed="false">Technical</button>
   </span>
   <span class="sp"></span>
-  <span class="seg" role="group" aria-label="Zoom">
+  <span class="seg maponly" role="group" aria-label="Zoom">
     <button class="btn" id="zout" aria-label="Zoom out">&minus;</button>
     <button class="btn" id="zfit">Fit</button>
     <button class="btn" id="zin" aria-label="Zoom in">+</button>
   </span>
-  <button class="btn" id="tidy" title="Put every box back where it started and square up every wire">Tidy</button>
-  <button class="btn" id="helpbtn" aria-pressed="false" aria-controls="help">How to read this map</button>
-  <button class="btn" id="legbtn" aria-pressed="true">Legend</button>
+  <button class="btn maponly" id="tidy" title="Put every box back where it started and square up every wire">Tidy</button>
+  <button class="btn maponly" id="helpbtn" aria-pressed="false" aria-controls="help">How to read this map</button>
+  <button class="btn maponly" id="legbtn" aria-pressed="true">Legend</button>
   <button class="btn" id="colbtn" aria-pressed="false" aria-controls="colours" title="Choose the four colours of the palette">Colours</button>
 </div>
 
-<div class="main">
+<div class="docs" id="docsview" role="tabpanel" aria-labelledby="tabdocs">
+  <nav class="docnav" aria-label="Documents">
+    <input type="search" id="docfind" placeholder="Find a document or a word" aria-label="Find a document or a word">
+    <div id="doclist"></div>
+  </nav>
+  <section class="win docwin" aria-live="polite">
+    <header><span class="t" id="doctitle">Documentation</span><span class="docpath" id="docpath"></span></header>
+    <article class="md" id="docbody"></article>
+  </section>
+</div>
+
+<div class="main" id="mainview" role="tabpanel" aria-labelledby="tabmap">
 <section class="win" id="patchwin" aria-label="Pipeline patch">
   <header><span class="t" id="wintitle">Pipeline</span><span class="testmark" id="wintest" hidden title="The tags on the boxes come from the test run.">Test run on show</span></header>
   <div id="mapinfo" role="status"></div>
@@ -2208,6 +2275,120 @@ route(); say(IDLE); syncButtons();
 if (byId[location.hash.slice(1)]) openSheet(byId[location.hash.slice(1)]);
 addEventListener("resize", () => { if (zoom < 1 || scroller.clientWidth < CW) fit(); });
 try { detect(); } catch (e) { noServer(); }
+</script>
+<script>
+// The documentation tab. DOCS is every Markdown doc of the project, rendered to HTML by
+// run.py (docs_payload, mdrender.py) when this page is built, so it reads the same from
+// disk and from the server. A doc is addressed as #doc/<path>, a heading in it as
+// #doc/<path>::<heading id>.
+const DOCS = __DOCS__;
+(function () {
+  const $ = id => document.getElementById(id);
+  const list = $("doclist"), body = $("docbody"), find = $("docfind");
+  const docs = Array.isArray(DOCS) ? DOCS : [];
+  const byPath = {}, words = {};
+  docs.forEach(d => {
+    byPath[d.path] = d;
+    const t = document.createElement("div");
+    t.innerHTML = d.html;
+    words[d.path] = (d.title + " " + d.path + " " + t.textContent).toLowerCase();
+  });
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  let current = null;
+
+  function setTab(tab) {
+    document.body.dataset.tab = tab;
+    [["tabmap", "map"], ["tabdocs", "docs"]].forEach(([id, t]) => {
+      $(id).setAttribute("aria-selected", String(t === tab));
+      $(id).setAttribute("aria-pressed", String(t === tab));
+    });
+    if (tab === "map") {
+      if (location.hash.startsWith("#doc/")) history.replaceState(null, "", location.pathname + location.search);
+      window.dispatchEvent(new Event("resize"));
+    } else if (!current && docs.length) {
+      show(docs[0].path, null, false);
+    }
+  }
+
+  function renderList(q) {
+    list.innerHTML = "";
+    let group = null, shown = 0;
+    docs.forEach(d => {
+      if (q && !words[d.path].includes(q)) return;
+      if (d.group !== group) {
+        group = d.group;
+        const h = document.createElement("h3");
+        h.textContent = group;
+        list.appendChild(h);
+      }
+      const a = document.createElement("a");
+      a.href = "#doc/" + d.path;
+      a.dataset.path = d.path;
+      a.innerHTML = esc(d.title) + '<span class="p">' + esc(d.path) + "</span>";
+      if (d.path === current) a.setAttribute("aria-current", "page");
+      list.appendChild(a);
+      shown++;
+    });
+    if (!shown) list.innerHTML = '<div class="none">No document has that.</div>';
+  }
+
+  function show(path, anchor, push) {
+    const d = byPath[path];
+    if (!d) {
+      body.innerHTML = "<p>There is no document " + esc(path) + " in this build.</p>";
+      return;
+    }
+    current = path;
+    body.innerHTML = d.html;
+    // the doc's heading ids are prefixed, so none can clash with the map's own ids
+    body.querySelectorAll("[id]").forEach(el => { el.id = "doc-" + el.id; });
+    $("doctitle").textContent = d.title;
+    $("docpath").textContent = d.path;
+    list.querySelectorAll("a").forEach(a => {
+      if (a.dataset.path === path) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+    const target = anchor && body.querySelector('[id="doc-' + CSS.escape(anchor) + '"]');
+    if (target) {
+      target.scrollIntoView({ block: "start" });
+      target.classList.add("flash");
+      setTimeout(() => target.classList.remove("flash"), 1200);
+    } else {
+      body.scrollTop = 0;
+    }
+    const hash = "#doc/" + path + (anchor ? "::" + anchor : "");
+    if (location.hash !== hash) history[push ? "pushState" : "replaceState"](null, "", hash);
+  }
+
+  function open(href, push) {
+    const [path, anchor] = decodeURIComponent(href.slice(5)).split("::");
+    if (document.body.dataset.tab !== "docs") setTab("docs");
+    show(path, anchor || null, push);
+  }
+
+  function route() {
+    if (location.hash.startsWith("#doc/")) open(location.hash, false);
+  }
+
+  const follow = e => {
+    const a = e.target.closest("a");
+    const href = a && a.getAttribute("href");
+    if (href && href.startsWith("#doc/")) {
+      e.preventDefault();
+      open(href, true);
+    }
+  };
+  body.addEventListener("click", follow);
+  list.addEventListener("click", follow);
+  $("tabmap").addEventListener("click", () => setTab("map"));
+  $("tabdocs").addEventListener("click", () => setTab("docs"));
+  find.addEventListener("input", () => renderList(find.value.trim().toLowerCase()));
+  window.addEventListener("popstate", route);
+  window.addEventListener("hashchange", route);
+  renderList("");
+  document.body.dataset.tab = "map";
+  route();
+})();
 </script>
 </body>
 </html>

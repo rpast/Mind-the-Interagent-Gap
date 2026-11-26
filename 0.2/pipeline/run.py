@@ -3635,14 +3635,82 @@ PAGES = ("pipeline_flow.html",)
 
 
 def render_page(name, payload):
-    """A page template with the pipeline state put in; None if there is no template."""
+    """A page template with the pipeline state put in, and the project's docs where the
+    template asks for them (__DOCS__); None if there is no template."""
     template = Path(__file__).resolve().parent / name
     if not template.exists():
         return None
     html = template.read_text(encoding="utf-8")
     if "__DATA__" not in html:
         die(f"{template}: the __DATA__ placeholder is gone")
+    if "__DOCS__" in html:
+        docs = json.dumps(docs_payload(), ensure_ascii=False, separators=(",", ":"))
+        # a "</" inside the data would end the script element early
+        html = html.replace("__DOCS__", docs.replace("</", "<\\/"))
     return html.replace("__DATA__", payload)
+
+
+# The documentation tab of the map page: every Markdown doc of the project, rendered
+# here (mdrender.py, no dependency) so the page reads them from disk or from the server
+# alike. The frozen trees (poc/, mvp/) and the data folders are left out.
+DOC_SKIP = re.compile(r"(^|/)(poc|mvp|standins|\.dev|\.claude|node_modules|venv|\.venv)/"
+                      r"|^[^/]+/(incidents|raw|out|state|records|context|proposals)/"
+                      r"|/testenv/(aiid|manual)/")
+DOC_FIRST = ["README.md", "0.2/README.md", "0.2/docs/how_it_works.md",
+             "0.2/docs/glossary.md", "0.2/docs/plan.md"]
+
+
+def doc_group(rel):
+    if rel in DOC_FIRST:
+        return "Start here"
+    if "/" not in rel or rel.startswith("docs/"):
+        return "Project"
+    if rel.startswith(f"{TREE.name}/docs/"):
+        return f"{TREE.name} docs"
+    if "/prompts/" in rel or "/skills/" in rel:
+        return "Skill and prompts"
+    return f"{TREE.name} folders"
+
+
+def docs_payload():
+    """[{path, group, title, html}] for every doc, in reading order."""
+    import mdrender
+    from html import escape as html_escape
+    paths = sorted({p for p in list(ROOT.glob("*.md")) + list((ROOT / "docs").glob("*.md"))
+                    + list(TREE.rglob("*.md"))
+                    if not DOC_SKIP.search(p.relative_to(ROOT).as_posix())})
+    rels = [p.relative_to(ROOT).as_posix() for p in paths]
+    known = set(rels)
+    groups = ["Start here", "Project", f"{TREE.name} docs", f"{TREE.name} folders",
+              "Skill and prompts"]
+    out = []
+    for p, rel in zip(paths, rels):
+        here = Path(rel).parent
+
+        def link(href, here=here):
+            if re.match(r"^[a-z][a-z0-9+.-]*:", href, re.I):
+                return href, "external"
+            target, _, anchor = href.partition("#")
+            if not target:
+                return f"#doc/{rel}::{anchor}", "doc"
+            resolved = os.path.normpath((here / target).as_posix()).replace(os.sep, "/")
+            if resolved in known:
+                return f"#doc/{resolved}" + (f"::{anchor}" if anchor else ""), "doc"
+            return href, "file"
+        text = p.read_text(encoding="utf-8")
+        front = ""
+        fm = re.match(r"---\n(.*?)\n---\n", text, re.S)
+        if fm:   # YAML frontmatter (a skill's header): shown as it is, not as Markdown
+            front = (f'<pre class="frontmatter"><code>'
+                     f"{html_escape(fm.group(1))}</code></pre>")
+            text = text[fm.end():]
+        m = re.search(r"^#\s+(.+)$", text, re.M)
+        out.append({"path": rel, "group": doc_group(rel),
+                    "title": (m.group(1).strip().strip("`") if m else p.stem),
+                    "html": front + mdrender.render(text, link)})
+    first = {r: i for i, r in enumerate(DOC_FIRST)}
+    out.sort(key=lambda d: (groups.index(d["group"]), first.get(d["path"], 99), d["path"]))
+    return out
 
 
 def stage_viz():

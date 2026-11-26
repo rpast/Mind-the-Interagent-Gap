@@ -531,6 +531,14 @@ as a map of boxes with live numbers, and can start an update. Unlike the termina
 now", "Try again", "Use the snapshot". It listens on 127.0.0.1 only. `0.2/out/pipeline_flow.html`
 opens from disk too, with the last build's numbers, but cannot run anything.
 
+Its second tab, **Documentation**, reads every Markdown doc of the project (the root files,
+`docs/`, and every doc in `0.2/` but the data folders; not the frozen `poc/` and `mvp/`),
+grouped, with a search box. A link from one doc to another opens there; a doc has its own
+address, `#doc/<path>`. The docs are rendered when the page is built (`viz`, or each time
+`serve` sends it) by `0.2/pipeline/mdrender.py`, which needs no package; a Mermaid diagram
+is shown as its source. A doc changed since the last `viz` shows on the disk copy after
+the next one.
+
 ### The test run
 
 `python 0.2/pipeline/run.py testrun`, or the page's "Test run" button, runs the real steps on
