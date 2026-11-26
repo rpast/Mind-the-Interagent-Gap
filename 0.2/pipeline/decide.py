@@ -363,7 +363,8 @@ def book(rm, title, columns, rows, editable, choices, help_lines, snap_cols, pat
         c.fill = ask_head if name in editable else head
         c.alignment = Alignment(vertical="top", wrap_text=True)
         ws.column_dimensions[get_column_letter(i)].width = (
-            40 if name.endswith(("_why", "_quote", "reason", "_note")) or name == "title"
+            40 if name.endswith(("_why", "_quote", "reason", "_note", "_names"))
+            or name == "title"
             else 30 if name.endswith("_reading") else 13)
     for row in rows:
         shown = {**row, **{c: v for c, v in typed.get(row.get("mig_key"), {}).items()
@@ -376,7 +377,7 @@ def book(rm, title, columns, rows, editable, choices, help_lines, snap_cols, pat
         for i, name in enumerate(columns, 1):
             c = ws.cell(r, i)
             c.alignment = Alignment(vertical="top", wrap_text=name.endswith(
-                ("_why", "_quote", "reason", "_note")) or name == "title")
+                ("_why", "_quote", "reason", "_note", "_names")) or name == "title")
             if name in editable:
                 c.fill = ask
                 c.number_format = "@"
@@ -695,6 +696,8 @@ INCIDENT_HELP = [
     "incident_scope: in, out or unclear. failure_mode: FM1, FM2, FM3, or none. "
     "instances: ids separated by ';' (0.2/taxonomy/instances.csv), or none. "
     "evidence_type: real_world, synthetic, lab, theoretical.",
+    "failure_mode_proposed_names and instances_proposed_names repeat the proposal with "
+    "each id's name, for reading only; write ids, not names, in the decision.",
     "The facts (title, date, actor_count, interaction_kind, systems, instances_presumed, "
     "verification, last_verified) show their current value: change a cell to change it.",
     "reason goes into the incident's scope basis; verification_note is added to "
@@ -710,11 +713,32 @@ INCIDENT_HELP = [
 ]
 
 
+# the labels whose values are ids: the sheet shows each proposed id with its name too
+NAMED = ("failure_mode", "instances")
+
+
 def sheet2_columns():
     cols = ["mig_key", "title", "url", "ask"]
     for label in LABELS:
-        cols += [f"{label}_proposed", f"{label}_why", f"{label}_decision"]
+        cols.append(f"{label}_proposed")
+        if label in NAMED:
+            cols.append(f"{label}_proposed_names")
+        cols += [f"{label}_why", f"{label}_decision"]
     return cols + list(FACTS) + NOTES
+
+
+def taxonomy_names(rm):
+    """{id: name} for every failure mode and instance: FM3 -> Collusion."""
+    names = {r["risk_id"]: r["risk"] for r in rm.read_csv(rm.TAXONOMY / "risks.csv")}
+    names.update({r["instance_id"]: r["instance"]
+                  for r in rm.read_csv(rm.TAXONOMY / "instances.csv")})
+    return names
+
+
+def with_names(value, names):
+    """'I26; I28' -> 'I26 Emergent ...; I28 Swarm Attacks'; an unknown id is shown as is."""
+    ids = [v.strip() for v in str(value or "").split(";") if v.strip()]
+    return "; ".join(f"{i} {names[i]}" if i in names else i for i in ids)
 
 
 def incident_rows(rm):
@@ -723,11 +747,14 @@ def incident_rows(rm):
     for p in rm.all_dossiers():
         m, _ = rm.read_dossier(p)
         srcs[m.get("mig_key")] = (m.get("sources") or [{}])[0].get("url", "")
+    names = taxonomy_names(rm)
     for inc, r in sorted(canonical_rows(rm).items()):
         row = {"mig_key": inc, "title": r["incident_title"], "url": srcs.get(inc, ""),
                "ask": "; ".join(l for l in LABELS if not r[f"{l}_decision"])}
         for label in LABELS:
             row[f"{label}_proposed"] = r[f"{label}_proposed"]
+            if label in NAMED:
+                row[f"{label}_proposed_names"] = with_names(r[f"{label}_proposed"], names)
             row[f"{label}_why"] = r[f"{label}_why"]
             row[f"{label}_decision"] = r[f"{label}_final"] if r[f"{label}_decision"] else ""
         for col in FACTS:

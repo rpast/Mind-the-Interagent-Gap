@@ -66,7 +66,9 @@ One row per incident. For `incident_scope` (in, out, unclear), `failure_mode` (F
 FM3, none), `instances` (ids separated by `;`, or none) and `evidence_type` (real_world,
 synthetic, lab, theoretical): the proposal, its reason, and your decision. A label you
 decided before shows its value in the decision column; change it to change the label.
-Column `ask` lists the labels with no decision yet.
+Column `ask` lists the labels with no decision yet. `failure_mode_proposed_names` and
+`instances_proposed_names` repeat the proposal with each id's name (`I28 Swarm Attacks`),
+for reading only; the decision takes ids.
 
 Then the facts, filled with their current value: `incident_title`, `occurrence_date`,
 `actor_count`, `interaction_kind`, `systems`, `instances_presumed`, `verification`,
