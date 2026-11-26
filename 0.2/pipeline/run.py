@@ -1552,8 +1552,14 @@ def stage_derive():
     """Apply the rules to the newest extract_gate proposal of every record."""
     gates = proposal_rows("extract_gate")
     refs = proposal_files("extract_gate")
-    rows, split, updates = [], {s: 0 for s in rules.STATUSES}, {}
+    known = ledger.read(LEDGER)
+    rows, split, updates, stray = [], {s: 0 for s in rules.STATUSES}, {}, []
     for (sid, rid), gate in sorted(gates.items()):
+        # a proposal for a record the ledger does not hold (a mistyped id, a record not
+        # loaded) is reported and left out, so it cannot stop the derive of the rest
+        if record_key(sid, rid) not in known:
+            stray.append(record_key(sid, rid))
+            continue
         v = rules.derive(gate, manual=(sid == MANUAL))
         split[v["status"]] += 1
         v = {"record_key": record_key(sid, rid), "source_id": sid,
@@ -1564,6 +1570,9 @@ def stage_derive():
         updates[v["record_key"]] = derive_columns(gate, v, refs.get((sid, rid), ""))
     ledger.write(LEDGER, "derive", updates)
     write_reading_columns()
+    if stray:
+        info(f"  warn  derive: {len(stray)} extract_gate proposal(s) for records not loaded, "
+             f"left out: {', '.join(stray[:5])}{' ...' if len(stray) > 5 else ''}")
     presumed = sum(1 for r in rows if r["by_presumption"])
     info(f"  ok    derive: {len(rows)} verdict(s), rules {rules.RULES_VERSION} -> "
          f"{LEDGER.relative_to(ROOT)}")
