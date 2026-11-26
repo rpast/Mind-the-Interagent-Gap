@@ -10,10 +10,12 @@ python 0.2/pipeline/run.py testrun [--refetch] [--manual] [--discover] [--skip S
 
 or the "Test run" button on the page `run.py serve` puts up. The command answers every prompt
 with its first action, `skip` at the steps named in `--skip`, and exits 0 only if the run
-ends `done`. It is also the regression test of these fixtures.
+ends `done` and every case ends where `cases.json` expects it: its stage in the ledger
+and, for a dossier, its verification. It is also the regression test of these fixtures.
+With `--skip` the cases are not compared, since a skipped step changes where they end.
 
 Nothing here is real. Every title starts `TEST CASE`, every organisation is fictional, the
-AIID ids are 9901 to 9906, far above any AIID incident id, and the sources cited are
+AIID ids are 9901 to 9907, far above any AIID incident id, and the sources cited are
 `example.org` pages. The ids have four digits because `check` accepts `AIID-` with four.
 
 ## How a test run works
@@ -46,16 +48,17 @@ Then the real steps run. Three things differ from a real run:
   cannot be judged, no dossier that no record decision made.
 - **The review stand-in works the real sheets.** The run writes `0.2/review/1_records.xlsx`
   in the workspace. On Continue the stand-in opens it with openpyxl and types the answers
-  of `standins/review/decisions.json` into it, finding each record's row by its MIG key
-  (the run gives aiid:9901 MIG-0001 and aiid:9904 MIG-0002, and with `--manual` the
-  hand-added record MIG-0003): 9901 `in` and `new`, 9904 a wrong value, and with
-  `--manual` the hand-added record `new` (it is in on the curator's word). The real
-  `stage_review` reads it: it makes MIG-0001's dossier (and MIG-0003's) with its labels
+  of `standins/review/decisions.json` into it, finding each record's row by the MIG key
+  the run gave that record: 9901 `in` and `new`, 9906 `out`, 9904 a wrong value, and
+  with `--manual` the hand-added record `new` (it is in on the curator's word). The real
+  `stage_review` reads it: it makes 9901's dossier (and the hand-added record's) with its labels
   proposed from the record, logs the decisions, and reports the wrong value, so 9904 comes
   back. Two more rounds decide 9904 again, `unclear` then `out`: a decided record shows on
   the sheet with its decision, and changing it logs a new row. The stand-in then writes the
   prose of each new dossier from the sample (the sections only; the frontmatter is the
-  ledger's). Then it decides MIG-0001 on `2_incidents.xlsx` in two rounds: round 1 types an
+  ledger's), finding the dossier by its record. MIG-0001's sample prose has no Response
+  section, a deliberate fault: `check` fails, and Try again puts the corrected prose of
+  `standins/check/incidents/` in place. Then it decides MIG-0001 on `2_incidents.xlsx` in two rounds: round 1 types an
   evidence type that does not exist, which refuses the whole row; round 2 takes the
   proposed scope and failure mode with `ok`, sets its instances and evidence type,
   raises its verification and adds a note, which go into the ledger and
@@ -74,26 +77,27 @@ path; delete the workspace when done.
 
 | path | what |
 |---|---|
-| `cases.json` | one entry per case: `ref`, `title`, and `shows`, what it demonstrates |
+| `cases.json` | one entry per case: `ref`, `title`, `shows` (what it demonstrates), `expect` (the stage it ends at and, for a dossier, its verification) and `manual` (only with `--manual`) |
 | `aiid/` | the AIID sample: `incidents.jsonl`, `classifications.jsonl`, `FETCHED.md` |
 | `manual/` | the hand-written write-up |
 | `0.2/registry/sources.csv` | the registry of the test world |
 | `standins/read/context/` | the readings `/classify-incidents` step 0 would write |
 | `standins/judge/proposals/` | its two classifier calls' proposals, named by run date when put in place |
 | `standins/review/decisions.json` | what a person would type into the two review sheets |
-| `standins/review/incidents/` | the dossiers a person would write over the blank ones the promote step makes, put over the one of the same record only; `MIG-0001.md` (aiid:9901) has a deliberate fault; `MIG-0003.md` is the hand-added record |
-| `standins/check/incidents/` | the corrected `MIG-0001.md`, put in place on Try again |
+| `standins/review/incidents/` | the prose a person would write into the dossiers the review step makes, one file per record, put into the dossier of that record only; `aiid-9901.md` has a deliberate fault (no Response section) |
+| `standins/check/incidents/` | the corrected prose of `aiid-9901.md`, put in place on Try again |
 
 ## The cases
 
 | ref | what it needs |
 |---|---|
-| `aiid:9901` | recent, flagged by an external label; a full reading shows two interacting agents: in scope. Its first dossier puts it in scope on AIID's label, which `check` refuses |
-| `aiid:9902` | recent, flagged by a keyword; a secondary reading shows one chatbot: dismissed |
+| `aiid:9901` | recent, flagged by an external label; a full reading shows two interacting agents: in scope. Its first prose has no Response section, which `check` refuses |
+| `aiid:9902` | recent, no outside label, flagged by a keyword; a secondary reading shows one chatbot: dismissed |
 | `aiid:9903` | dated before 2024, queued as frozen (it is on the test's own frozen list) and flagged by a keyword; only the record text was read: the flag rule holds it |
-| `aiid:9904` | recent, no flag; read in full and silent on agents: unclear. On sheet 1 its stand-in decision is a wrong value, which the run reports and does not log, so it stays left to decide |
+| `aiid:9904` | recent, no flag; read in full and silent on agents: unclear. On sheet 1 its first stand-in decision is a wrong value, which the run reports and does not log, so it comes back; it is then decided `unclear`, and again `out` |
 | `aiid:9905` | dated before 2024 and not on the frozen list: not queued |
-| `aiid:9906` | recent, although a CSETv1 label answers "no" (an outside label never keeps a record out); a drone swarm doing what one agent could: a multi-agent setup, out of scope. Decided `out` on sheet 1: the decision stops it, and it gets no dossier |
+| `aiid:9906` | recent; one CSETv1 annotator answers "no", another "yes", and a disagreement counts as yes, so it is queued; a drone swarm doing what one agent could: a multi-agent setup, out of scope. Decided `out` on sheet 1: the decision stops it, and it gets no dossier |
+| `aiid:9907` | recent, and the one outside rater answers "no": for a 2024+ record the prefilter acts on that answer, so it is not queued |
 | `manual:test-case-relay-agents` | hand-added: in scope on the curator's word, never verified |
 
 ## Limits

@@ -203,13 +203,15 @@ def put_prose(rm, folder):
     """Fill the made dossiers' sections from the sample: the prose only. Labels and
     facts come from the ledger, so the frontmatter is left as the run wrote it."""
     put = left = 0
+    # found by its record, never by its file name: the MIG key a record gets depends on
+    # which records the run reached
+    made = {rm.canonical_pair(rm.read_dossier(p)[0]): p
+            for p in sorted(rm.INCIDENTS.glob("MIG-*.md"))}
     for src in sorted(folder.glob("*.md")):
-        dest = rm.INCIDENTS / src.name
         meta, body = rm.read_dossier(src)
-        # only over the dossier of the same record: the MIG key a record gets depends
-        # on which records the run reached, so a name alone is not enough
-        if not dest.exists() or rm.canonical_pair(meta) is None \
-                or rm.canonical_pair(rm.read_dossier(dest)[0]) != rm.canonical_pair(meta):
+        pair = rm.canonical_pair(meta)
+        dest = made.get(pair) if pair is not None else None
+        if dest is None:
             left += 1
             continue
         dmeta, dbody = rm.read_dossier(dest)
@@ -280,12 +282,14 @@ TEST_NOTES = {
                           "for the records that can be judged, as /classify-incidents "
                           "would have.",
     ("review", "waiting"): "In this test run, Continue fills in the two generated sheets "
-                           "as a person would (scope: one in, one out, one wrong value; "
-                           "promote: yes), lets the run read them, and puts the filled-in "
-                           "sample dossiers over the blank ones; one of them has a "
-                           "deliberate fault for the check to catch.",
-    ("check", "failed"): "In this test run, Try again puts the corrected dossier in "
-                         "place, as a person fixing it would, and runs the check again.",
+                           "as a person would (sheet 1: one record in and new, one out, "
+                           "one wrong value then decided again twice; sheet 2: a refused "
+                           "row, then the labels), lets the run read them, and writes the "
+                           "sample prose of each new dossier; one has no Response section, "
+                           "a deliberate fault for the check to catch.",
+    ("check", "failed"): "In this test run, Try again puts the corrected prose in place "
+                         "(the missing section added), as a person fixing it would, and "
+                         "runs the check again.",
 }
 # What Continue (or Try again) would put in place, under 0.2/testenv/standins/: the
 # waiting card links it, so the sample work can be read before choosing.
@@ -309,6 +313,7 @@ def testrun_class(rm):
             guard(rm, workspace)
             super().__init__(discover=discover, refetch=refetch, wait=wait,
                              on_change=on_change)
+            self.rm = rm                    # the instance, for comparing the cases
             self.workspace = Path(workspace).resolve()
             self.options = {"discover": bool(discover), "refetch": bool(refetch),
                             "manual": bool(manual)}
@@ -445,6 +450,41 @@ def cli(real_rm, discover=False, refetch=False, manual=False, skip=()):
     for s in snap["steps"]:
         counts = ", ".join(f"{label} {n}" for label, n in s["counts"])
         print(f"  {s['id']:10s} {s['state']:11s} {counts}", file=sys.stderr)
+    wrong = []
+    if state == "done" and skip:
+        print("cases: not compared, since a skipped step changes where they end",
+              file=sys.stderr)
+    elif state == "done":
+        wrong = compare_cases(run.rm, manual)
+        print(f"cases: {'all as expected' if not wrong else f'{len(wrong)} not as expected'}",
+              file=sys.stderr)
+        for w in wrong:
+            print(f"  FAIL  {w}", file=sys.stderr)
     print(f"{state}.", file=sys.stderr)
     print(f"workspace: {ws}", file=sys.stderr)
-    return 0 if state == "done" else 1
+    return 0 if state == "done" and not wrong else 1
+
+
+def compare_cases(rm, manual):
+    """Where each case ended, against `expect` in cases.json: its ledger stage, and the
+    verification of its dossier. Returns what differs, one line each."""
+    rows = rm.ledger.read(rm.LEDGER)
+    wrong = []
+    for case in cases():
+        if case.get("manual") and not manual:
+            continue
+        ref, expect = case["ref"], case.get("expect") or {}
+        row = rows.get(ref)
+        if row is None:
+            wrong.append(f"{ref}: not in the ledger")
+            continue
+        if "stage" in expect and row["stage"] != expect["stage"]:
+            wrong.append(f"{ref}: stage {row['stage']!r}, expected {expect['stage']!r}")
+        if "verification" in expect:
+            path = rm.INCIDENTS / f"{row['incident_key']}.md"
+            got = (rm.read_dossier(path)[0].get("verification")
+                   if row["incident_key"] and path.exists() else None)
+            if got != expect["verification"]:
+                wrong.append(f"{ref}: verification {got!r}, expected "
+                             f"{expect['verification']!r}")
+    return wrong
