@@ -2290,10 +2290,13 @@ def ledger_outcome(write=True):
         inc = r["incident_key"]
         if inc:
             c = canon.get(inc, {})
-            scope = decide.effective(c, "incident_scope")
+            # only a decided scope puts an incident in the index or out of it
+            decided = bool(c.get("incident_scope_decision"))
+            scope = c.get("incident_scope_final") if decided else ""
             stage = {"in": "7 Incident: in the index", "out": "6 Incident: out of scope"}.get(
                 scope, "6 Incident: scope unclear")
-            how = "decided" if c.get("incident_scope_decision") else "proposed"
+            how = ("decided" if decided else
+                   f"not decided; proposed {c.get('incident_scope_proposed') or 'nothing'}")
             why = (f"Incident {inc}, scope {scope or 'none'} ({how})"
                    + ("" if r["canonical"] == "true" else "; this record is a further source")
                    + ".")

@@ -256,8 +256,11 @@ def place_incidents(rm, fresh=None):
 def frontmatter_from(rm, meta, row):
     """A dossier's frontmatter with its labels and facts as the ledger row says."""
     new = dict(meta)
-    scope = effective(row, "incident_scope")
-    new["multi_agent"] = {"in": True, "out": False}.get(scope, scope or False)
+    # only a person's decision puts an incident in or out: an undecided scope is shown
+    # as unclear, never as its proposal (a machine label never sets scope)
+    scope = row.get("incident_scope_final") if row.get("incident_scope_decision") \
+        else "unclear"
+    new["multi_agent"] = {"in": True, "out": False}.get(scope, scope or "unclear")
     new["multi_agent_label_source"] = "ours" if row.get("incident_scope_decision") else ""
     fm = effective(row, "failure_mode")
     new["failure_mode"] = None if fm in ("", "none") else fm
