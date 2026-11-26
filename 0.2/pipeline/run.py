@@ -132,7 +132,7 @@ set_paths(Path(__file__).resolve().parents[1])
 TODAY = date.today().isoformat()
 
 EVIDENCE_TYPES = ["real_world", "synthetic", "lab", "theoretical"]
-INTERACTION_KINDS = ["communication", "one-acting-on-another",
+INTERACTION_KINDS = ["communication", "one-acting-on-another", "orchestration",
                      "shared-environment", "none", "unclear"]
 VERIFICATION = ["verified", "partially_verified", "unverified"]
 DATE_PRECISION = ["day", "month", "year"]
