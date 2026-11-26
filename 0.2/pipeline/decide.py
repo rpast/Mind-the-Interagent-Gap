@@ -72,6 +72,10 @@ def check_logs(rm, problems):
     """Both logs: header, labels, keys, values, dates."""
     _, by_key = rm.mig_index()
     incidents = {p.stem for p in rm.all_dossiers()}
+    vocab = ({r["instance_id"] for r in rm.read_csv(rm.TAXONOMY / "instances.csv")},
+             [r["risk_id"] for r in rm.read_csv(rm.TAXONOMY / "risks.csv")
+              if r["risk_id"].startswith("FM")])
+    choices = rm.edit_choices()
     for kind in LOGS:
         p = log_path(rm, kind)
         if not p.exists():
@@ -101,6 +105,14 @@ def check_logs(rm, problems):
                     problems.append(f"{where}: {r['mig_key']!r} is no incident")
                 if r["label"] not in LABELS + list(FACTS) + NOTES:
                     problems.append(f"{where}: label {r['label']!r} is not one sheet 2 sets")
+                # the value logged must be one sheet 2 would have accepted
+                try:
+                    if r["label"] in LABELS:
+                        label_value(rm, r["label"], r["final"], *vocab)
+                    elif r["label"] in FACTS:
+                        rm.parse_edit(FACTS[r["label"]], r["final"], choices)
+                except ValueError as e:
+                    problems.append(f"{where}: {e}")
             for col in ("decided_on", "sheet_generated_on"):
                 if r[col] and not rm.parse_iso(r[col])[0]:
                     problems.append(f"{where}: {col} {r[col]!r} is not an ISO date")
