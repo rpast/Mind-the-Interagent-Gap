@@ -620,8 +620,16 @@ def read_records_sheet(rm, records):
                         f"logged; it comes back.")
                 logged += [x for x in new_rows if x["label"] == "scope"]
                 continue
-            if doc_id:
+            if not doc_id:
+                # its dossier exists already (made by hand, say): `new` made nothing, so
+                # it is not logged, and the record comes back once review has placed it
+                rm.info(f"  warn  {where}: its dossier exists already, so no new one was "
+                        f"made. Its duplicate_of is not logged; it comes back.")
+                logged += [x for x in new_rows if x["label"] == "scope"]
+                continue
+            else:
                 made.append(doc_id)
+                incidents.add(doc_id)   # a later row of this sheet may name it
                 dpath = rm.dossier_path(doc_id)
                 dmeta, dbody = rm.read_dossier(dpath)
                 said = record_decisions(rm).get(key, {}).get("scope", {})
