@@ -811,9 +811,16 @@ def read_incidents_sheet(rm):
             new[col] = canon
             if col == "occurrence_date":
                 new["occurrence_date_precision"] = rm.parse_iso(canon)[1]
-        if any(e["label"] == "verification" for e in entries) and not any(
-                e["label"] == "last_verified" for e in entries) and new["verification"] != "unverified":
+        # raising verification (rm.VERIFICATION runs from highest to lowest) dates it
+        # today, unless the person dated it; lowering it leaves the date as it was
+        rank = {v: i for i, v in enumerate(rm.VERIFICATION)}
+        raised = rank.get(new["verification"], len(rank)) < rank.get(now["verification"]
+                                                                   or "unverified", len(rank))
+        if raised and any(e["label"] == "verification" for e in entries) and not any(
+                e["label"] == "last_verified" for e in entries):
             new["last_verified"] = rm.TODAY
+            entries.append({"label": "last_verified", "proposed": now["last_verified"],
+                            "decision": rm.TODAY, "final": rm.TODAY})
         if bad:
             rm.info(f"  warn  {where}: {'; '.join(bad)}. Nothing in this row is written.")
             continue
