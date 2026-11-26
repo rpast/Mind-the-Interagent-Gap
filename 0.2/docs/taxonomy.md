@@ -1,6 +1,6 @@
 # Taxonomy: every code and what it means
 
-Every code a label uses, in one place: failure modes, risk factors, instances, evidence types, and the links between failure modes and risk factors. Made by `run.py index` and `run.py viz` from the CSVs in `0.2/taxonomy/`, which are hand-curated and the source of truth. Do not edit this page: edit the CSV, then run `index`. How each label is decided is in [definitions.md](definitions.md).
+Every code a label uses, in one place: failure modes, risk factors, instances, evidence types, interaction kinds, and the links between failure modes and risk factors. Made by `run.py index` and `run.py viz` from the CSVs in `0.2/taxonomy/`, which are hand-curated and the source of truth. Do not edit this page: edit the CSV, then run `index`. How each label is decided is in [definitions.md](definitions.md).
 
 ## Failure modes
 
@@ -124,6 +124,18 @@ Named patterns, assigned independently of the failure mode: neither is derived f
 | synthetic | Synthetic evidence | Agents interacting in a simulated or researcher-built environment: modelled markets, commons and wargames, and open-ended agent worlds. | Narrow task probes with no environment, which are lab. |
 | lab | Observed in lab | Controlled experiment on real models in a narrow task probe, with no environment for the agents to act in. | Anything with a persistent environment, which is synthetic. |
 | theoretical | Theoretical | Argument, formal model or non-AI analogue only. No AI system was run. | Any run of an AI system, however small. |
+
+## Interaction kinds
+
+The fact `interaction_kind` on sheet 2: how the agents acted on each other.
+
+| id | name | definition |
+|---|---|---|
+| communication | Communication | Agents exchange content addressed to one another, and each recipient decides for itself what to do with it. Influence runs through what the recipient accepts as true and chooses to act on. The medium does not matter: chat, a shared channel, an exchanged plan, or a note in a shared doc written for others all count. |
+| one-acting-on-another | One acting on another | One agent is the actor and another is the target. The actor takes over, alters or manipulates the target's behaviour, for example through prompt injection, recruiting the target into its own task, deliberate deception, or an attack. Influence is one-directional and usually runs against the target's interests or instructions. |
+| shared-environment | Shared environment | Agents do not address each other. They affect one another through side effects of their actions on a shared world state, such as prices, a depleted resource, or code another agent later runs. Nothing is written for anyone. |
+| none | None | The source shows no interaction between AI agents. |
+| unclear | Unclear | The source does not say how the agents interacted. |
 
 ## Failure mode and risk factor links
 

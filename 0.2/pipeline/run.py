@@ -3418,6 +3418,11 @@ def stage_check():
     # --- the ledger (0.2/ledger/ledger.csv) ---------------------------------
     check_ledger(records, problems, warnings)
     # --- the code list (0.2/docs/taxonomy.md), made from 0.2/taxonomy/ -------
+    kinds = [r["interaction_kind"] for r in read_csv(TAXONOMY / "interaction_kinds.csv")]
+    if kinds != INTERACTION_KINDS:
+        problems.append(f"{(TAXONOMY / 'interaction_kinds.csv').relative_to(ROOT)}: lists "
+                        f"{', '.join(kinds)}; the pipeline allows "
+                        f"{', '.join(INTERACTION_KINDS)}")
     if not TAXONOMY_DOC.exists() or TAXONOMY_DOC.read_text(encoding="utf-8") != taxonomy_doc():
         warnings.append(f"{TAXONOMY_DOC.relative_to(ROOT)} differs from "
                         f"{TAXONOMY.relative_to(ROOT)}/; run index or viz to write it again")
@@ -3899,7 +3904,8 @@ def taxonomy_doc():
         "# Taxonomy: every code and what it means",
         "",
         f"Every code a label uses, in one place: failure modes, risk factors, instances, "
-        f"evidence types, and the links between failure modes and risk factors. Made by "
+        f"evidence types, interaction kinds, and the links between failure modes and risk "
+        f"factors. Made by "
         f"`run.py index` and `run.py viz` from the CSVs in `{t}/`, which are hand-curated "
         f"and the source of truth. Do not edit this page: edit the CSV, then run `index`. "
         f"How each label is decided is in [definitions.md](definitions.md).",
@@ -3942,6 +3948,14 @@ def taxonomy_doc():
         md_table(["id", "name", "criterion", "excludes"],
                  [[r["evidence_type"], r["display_name"], r["criterion"], r["excludes"]]
                   for r in evid]),
+        "",
+        "## Interaction kinds",
+        "",
+        "The fact `interaction_kind` on sheet 2: how the agents acted on each other.",
+        "",
+        md_table(["id", "name", "definition"],
+                 [[r["interaction_kind"], r["display_name"], r["definition"]]
+                  for r in read_csv(TAXONOMY / "interaction_kinds.csv")]),
         "",
         "## Failure mode and risk factor links",
         "",
