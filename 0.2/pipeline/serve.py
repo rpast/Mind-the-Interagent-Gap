@@ -49,7 +49,8 @@ from urllib.parse import urlsplit
 
 MAX_BODY = 64 * 1024
 # What "where it is kept" may open, besides folders: the kinds of file the map points at.
-OPEN_SUFFIXES = {".csv", ".json", ".jsonl", ".md", ".txt", ".html", ".pdf", ".py"}
+# the review sheets are opened in a spreadsheet program, as the map's links to them ask
+OPEN_SUFFIXES = {".csv", ".json", ".jsonl", ".md", ".txt", ".html", ".pdf", ".py", ".xlsx"}
 
 
 def _testenv(rm):
@@ -237,9 +238,13 @@ class Runner:
 
 
 def code_files(rm):
-    """The pipeline code the server loaded at start: run.py and the rules it imports."""
+    """The pipeline code the server loaded at start: run.py, serve.py and every module
+    they import from the pipeline folder (the rules, the ledger, the review sheets,
+    dedupe, the docs renderer, the test run)."""
     here = Path(rm.__file__).resolve().parent
-    return [here / "run.py", here / "derive.py", here / "serve.py"]
+    return [here / f"{name}.py" for name in ("run", "serve", "derive", "ledger", "decide",
+                                             "dedupe", "mdrender", "testenv")
+            if (here / f"{name}.py").exists()]
 
 
 def code_stamp(rm):
