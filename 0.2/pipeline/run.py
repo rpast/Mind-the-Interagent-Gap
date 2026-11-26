@@ -674,8 +674,7 @@ def ledger_load(backfill=False):
             "url": rec.get("url", ""), "loaded_on": first,
             "fetched_at": rec.get("fetched_at", ""),
             "content_hash": rec.get("content_hash", ""),
-            "external_ma_label": [f"{l.get('namespace') or l.get('source')}={l.get('value')}"
-                                  for l in rec.get("external_labels") or []
+            "external_ma_label": [label_text(l) for l in rec.get("external_labels") or []
                                   if l.get("field") == MA_FIELD]}
     # a row whose record is gone from records/ keeps the day it was first loaded, so
     # the record keeps it if it comes back (check reports the row meanwhile)
@@ -1281,6 +1280,14 @@ def flag_counts(queue):
     return out
 
 
+def label_text(label):
+    """An external label as `who=value`: its namespace, else its source, else
+    `unnamed`, so a label that names neither never reads `None=...`."""
+    who = label.get("namespace") or label.get("source") or "unnamed"
+    value = label.get("value")
+    return f"{who}={'' if value is None else value}"
+
+
 def outside_says_no(rec):
     """An outside rater answered the multi-agent question and nobody said yes or maybe:
     at least one MA_FIELD label, and no label in MA_POSITIVE or on the Navigator's
@@ -1374,9 +1381,7 @@ def prefilter_rows(records):
             "title": rec.get("title", ""),
             "basis": basis,
             "flags": ";".join(flags),
-            "label_values": ";".join(
-                f"{l.get('namespace') or l.get('source')}={l.get('value')}"
-                for l in label_hits),
+            "label_values": ";".join(label_text(l) for l in label_hits),
             "keyword_terms": ";".join(terms),
             "url": rec.get("url", ""),
         })
