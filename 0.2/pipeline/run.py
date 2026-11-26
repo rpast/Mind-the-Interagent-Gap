@@ -3643,11 +3643,13 @@ def render_page(name, payload):
     html = template.read_text(encoding="utf-8")
     if "__DATA__" not in html:
         die(f"{template}: the __DATA__ placeholder is gone")
+    fill = {"__DATA__": payload}
     if "__DOCS__" in html:
         docs = json.dumps(docs_payload(), ensure_ascii=False, separators=(",", ":"))
         # a "</" inside the data would end the script element early
-        html = html.replace("__DOCS__", docs.replace("</", "<\\/"))
-    return html.replace("__DATA__", payload)
+        fill["__DOCS__"] = docs.replace("</", "<\\/")
+    # one pass, so a doc that mentions __DATA__ is not filled in a second time
+    return re.sub("|".join(fill), lambda m: fill[m.group()], html)
 
 
 # The documentation tab of the map page: every Markdown doc of the project, rendered
