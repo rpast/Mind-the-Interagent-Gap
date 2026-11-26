@@ -801,6 +801,12 @@ def read_incidents_sheet(rm):
                 bad.append(f"{label}: a decision is not taken back by blanking it; write "
                            f"the value you want")
                 continue
+            # as for the facts: a decision made since this sheet was written is not
+            # overwritten from a stale copy
+            shown_now = now[f"{label}_final"] if now[f"{label}_decision"] else ""
+            if shown_now != snap.get(f"{label}_decision", ""):
+                bad.append(f"{label} was decided again after the sheet was written")
+                continue
             try:
                 if text.strip().lower() == "ok":
                     final, _ = resolve(text, now[f"{label}_proposed"],
