@@ -343,8 +343,11 @@ def latest_records(source_id=None):
 
 
 def parse_iso(value):
-    """Accept YYYY, YYYY-MM or YYYY-MM-DD. Return (ok, precision)."""
+    """Accept YYYY, YYYY-MM or YYYY-MM-DD, zero-padded. Return (ok, precision)."""
     text = str(value)
+    # strptime alone would take 2026-6-5, which is not ISO
+    if not re.fullmatch(r"\d{4}(-\d{2}(-\d{2})?)?", text):
+        return False, None
     for fmt, precision in (("%Y-%m-%d", "day"), ("%Y-%m", "month"), ("%Y", "year")):
         try:
             datetime.strptime(text, fmt)
@@ -2195,10 +2198,17 @@ def parse_edit(field, text, choices):
                              f"2026-06-18)")
         else:
             value = text
+    elif field == "actor_count":
+        if text.isdigit():
+            value = int(text)
+        elif text.lower() == "unclear":
+            value = "unclear"
+        else:
+            raise ValueError(f"actor_count {text!r} is not a whole number or unclear")
     else:
         if not text and field == "title":
             raise ValueError("title is empty")
-        value = int(text) if field == "actor_count" and text.isdigit() else text
+        value = text
     return value, edit_text(field, value)
 
 
@@ -3598,6 +3608,10 @@ def check_dossier(path, meta, body, env):
     if meta.get("interaction_kind") not in INTERACTION_KINDS:
         problems.append(f"{rel}: interaction_kind "
                         f"{meta.get('interaction_kind')!r} not in {INTERACTION_KINDS}")
+    ac = str(meta.get("actor_count", ""))
+    if not (ac.isdigit() or ac == "unclear"):
+        problems.append(f"{rel}: actor_count {meta.get('actor_count')!r} is not a whole "
+                        f"number or unclear")
     if meta.get("verification") not in VERIFICATION:
         problems.append(f"{rel}: verification {meta.get('verification')!r} "
                         f"not in {VERIFICATION}")
