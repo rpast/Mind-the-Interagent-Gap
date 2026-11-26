@@ -19215,7 +19215,10 @@ const DOCS = [{"path":"README.md","group":"Start here","title":"Mind the Interag
       themeCSS: `
         .node rect, .node polygon, .node circle, .node path, .cluster rect
           { stroke-width: 1px !important; rx: 0 !important; ry: 0 !important; filter: none !important; }
-        .flowchart-link, .edgePath path { stroke-width: 1px !important; }
+        .flowchart-link, .edgePath path, .edgePaths path
+          { stroke: ${ink} !important; stroke-width: 1px !important; }
+        .marker, marker path, .arrowheadPath, .arrowMarkerPath
+          { fill: ${ink} !important; stroke: ${ink} !important; }
         .edgeLabel, .edgeLabel p, .edgeLabel rect { background-color: ${paper} !important; fill: ${paper} !important; color: ${ink} !important; }
         .label, .nodeLabel, .edgeLabel { font-size: 11px !important; line-height: 1.3 !important; }
         * { -webkit-font-smoothing: none; }`,
