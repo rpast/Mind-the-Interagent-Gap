@@ -1,6 +1,6 @@
 # Taxonomy: every code and what it means
 
-Every code a label uses, in one place: failure modes, risk factors, instances, evidence types, interaction kinds, and the links between failure modes and risk factors. Made by `run.py index` and `run.py viz` from the CSVs in `0.2/taxonomy/`, which are hand-curated and the source of truth. Do not edit this page: edit the CSV, then run `index`. How each label is decided is in [definitions.md](definitions.md).
+Every code a label uses, in one place: failure modes, risk factors, instances, evidence types, harm domains, intent, interaction kinds, and the links between failure modes and risk factors. Made by `run.py index` and `run.py viz` from the CSVs in `0.2/taxonomy/`, which are hand-curated and the source of truth. Do not edit this page: edit the CSV, then run `index`. How each label is decided is in [definitions.md](definitions.md).
 
 ## Failure modes
 
@@ -124,6 +124,47 @@ Named patterns, assigned independently of the failure mode: neither is derived f
 | synthetic | Synthetic evidence | Agents interacting in a simulated or researcher-built environment: modelled markets, commons and wargames, and open-ended agent worlds. | Narrow task probes with no environment, which are lab. |
 | lab | Observed in lab | Controlled experiment on real models in a narrow task probe, with no environment for the agents to act in. | Anything with a persistent environment, which is synthetic. |
 | theoretical | Theoretical | Argument, formal model or non-AI analogue only. No AI system was run. | Any run of an AI system, however small. |
+
+## Harm domains
+
+The label `harm_domain` on sheet 2: what kind of harm the incident is. The subdomains of the MIT AI Risk Repository's domain taxonomy (airisk.mit.edu). Proposed from the MIT classification AIID carries, when the incident has one. Descriptive only: it changes neither scope nor the failure mode. `provenance` `aiid_mit`: the name as AIID's MIT classification gives it; `mit_repository`: a subdomain no AIID record carries, named from the repository.
+
+| id | name | domain | provenance |
+|---|---|---|---|
+| 1.1 | Unfair discrimination and misrepresentation | 1 Discrimination and Toxicity | aiid_mit |
+| 1.2 | Exposure to toxic content | 1 Discrimination and Toxicity | aiid_mit |
+| 1.3 | Unequal performance across groups | 1 Discrimination and Toxicity | aiid_mit |
+| 2.1 | Compromise of privacy by obtaining, leaking or correctly inferring sensitive information | 2 Privacy & Security | aiid_mit |
+| 2.2 | AI system security vulnerabilities and attacks | 2 Privacy & Security | aiid_mit |
+| 3.1 | False or misleading information | 3 Misinformation | aiid_mit |
+| 3.2 | Pollution of information ecosystem and loss of consensus reality | 3 Misinformation | aiid_mit |
+| 4.1 | Disinformation, surveillance, and influence at scale | 4 Malicious Actors & Misuse | aiid_mit |
+| 4.2 | Cyberattacks, weapon development or use, and mass harm | 4 Malicious Actors & Misuse | aiid_mit |
+| 4.3 | Fraud, scams, and targeted manipulation | 4 Malicious Actors & Misuse | aiid_mit |
+| 5.1 | Overreliance and unsafe use | 5 Human-Computer Interaction | aiid_mit |
+| 5.2 | Loss of human agency and autonomy | 5 Human-Computer Interaction | aiid_mit |
+| 6.1 | Power centralization and unfair distribution of benefits | 6 Socioeconomic & Environmental Harms | aiid_mit |
+| 6.2 | Increased inequality and decline in employment quality | 6 Socioeconomic & Environmental Harms | aiid_mit |
+| 6.3 | Economic and cultural devaluation of human effort | 6 Socioeconomic & Environmental Harms | aiid_mit |
+| 6.4 | Competitive dynamics | 6 Socioeconomic & Environmental Harms | aiid_mit |
+| 6.5 | Governance failure | 6 Socioeconomic & Environmental Harms | aiid_mit |
+| 6.6 | Environmental harm | 6 Socioeconomic & Environmental Harms | aiid_mit |
+| 7.1 | AI pursuing its own goals in conflict with human goals or values | 7 AI system safety, failures, and limitations | aiid_mit |
+| 7.2 | AI possessing dangerous capabilities | 7 AI system safety, failures, and limitations | mit_repository |
+| 7.3 | Lack of capability or robustness | 7 AI system safety, failures, and limitations | aiid_mit |
+| 7.4 | Lack of transparency or interpretability | 7 AI system safety, failures, and limitations | aiid_mit |
+| 7.5 | AI welfare and rights | 7 AI system safety, failures, and limitations | mit_repository |
+| 7.6 | Multi-agent risks | 7 AI system safety, failures, and limitations | mit_repository |
+
+## Intent
+
+The label `intent` on sheet 2, from the MIT AI Risk Repository's causal taxonomy. Proposed from AIID's MIT classification. It does not enter Gate 1 ([definitions.md](definitions.md#intent-does-not-enter-gate-1)).
+
+| id | name | definition |
+|---|---|---|
+| intentional | Intentional | The harm is an expected outcome of pursuing a goal: someone (a person or an AI) meant it to happen. Misuse is intentional harm caused by a person. |
+| unintentional | Unintentional | The harm is an unexpected outcome of pursuing a goal: nobody meant it to happen. |
+| other | Other | The source does not make clear whether the harm was meant. |
 
 ## Interaction kinds
 

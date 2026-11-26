@@ -103,12 +103,12 @@ THIS = _Here()
 # one at a scratch workspace; this instance is set once, here, and never re-pointed.
 PATH_NAMES = ("TREE", "ROOT", "REGISTRY", "MIG_KEYS", "TAXONOMY", "RAW", "RECORDS",
               "INCIDENTS", "PROPOSALS", "CONTEXT", "STATE", "OUT", "RUN_FILE", "RUNS",
-              "REVIEW", "LEDGER")
+              "REVIEW", "LEDGER", "TAXONOMY_DOC")
 
 
 def set_paths(tree_dir):
     global TREE, ROOT, REGISTRY, MIG_KEYS, TAXONOMY, RAW, RECORDS, INCIDENTS, PROPOSALS, \
-        CONTEXT, STATE, OUT, RUN_FILE, RUNS, REVIEW, LEDGER
+        CONTEXT, STATE, OUT, RUN_FILE, RUNS, REVIEW, LEDGER, TAXONOMY_DOC
     TREE = Path(tree_dir).resolve()
     ROOT = TREE.parent
     REGISTRY = TREE / "registry" / "sources.csv"
@@ -125,6 +125,7 @@ def set_paths(tree_dir):
     RUNS = STATE / "runs"           # one retained log per run: <run id>.json
     REVIEW = TREE / "review"         # the two sheets a person fills in, and their logs
     LEDGER = TREE / "ledger" / "ledger.csv"   # one row per record: every step's output
+    TAXONOMY_DOC = TREE / "docs" / "taxonomy.md"   # every code, made from TAXONOMY
 
 
 set_paths(Path(__file__).resolve().parents[1])
@@ -784,8 +785,8 @@ def label_token(label, meta):
         return meta.get("failure_mode") or "none"
     if label == "instances":
         return meta.get("instances") or "none"
-    if label == "evidence_type":
-        return meta.get("evidence_type") or ""
+    if label in ("evidence_type", "harm_domain", "intent"):
+        return str(meta.get(label) or "")
     return ""
 
 
@@ -796,7 +797,9 @@ def label_decided(label, meta):
             "failure_mode": meta.get("failure_mode_source") == "ours"
             or "failure_mode" in by_person,
             "instances": "instances" in by_person,
-            "evidence_type": "evidence_type" in by_person}.get(label, False)
+            "evidence_type": "evidence_type" in by_person,
+            "harm_domain": "harm_domain" in by_person,
+            "intent": "intent" in by_person}.get(label, False)
 
 
 def adoptable_instances(prop):
@@ -823,6 +826,7 @@ def incident_columns(meta, body, row, inst_prop):
         "evidence_type": (row.get("rules_evidence_type", ""),
                           f"rules {row.get('rules_version')} from {row.get('gate_prompt')}"
                           if row.get("rules_status") else ""),
+        **mit_proposals(row),
     }
     out = {"incident_title": meta.get("title", ""),
            "occurrence_date": str(meta.get("occurrence_date") or ""),
@@ -928,6 +932,66 @@ def append_records(source_id, incoming):
         write_jsonl(path, out)
     info(f"  ok    {source_id}: {len(incoming)} records, {added} new or changed")
     return added
+
+
+def harm_domains():
+    """The harm_domain ids, MIT AI Risk Repository subdomains (taxonomy/harm_domains.csv)."""
+    return [r["harm_domain"] for r in read_csv(TAXONOMY / "harm_domains.csv")]
+
+
+def intents():
+    """The intent values, MIT's causal taxonomy (taxonomy/intents.csv)."""
+    return [r["intent"] for r in read_csv(TAXONOMY / "intents.csv")]
+
+
+_MIT = {}
+
+
+def mit_classes():
+    """{AIID incident id: {"harm_domain": "4.2", "intent": "intentional"}} from the MIT
+    taxonomy classification AIID carries (raw/aiid/classifications.jsonl, namespace MIT):
+    the source of the harm_domain and intent proposals. Read from raw/ rather than the
+    records, so adding them changes no record's content hash."""
+    src = RAW / "aiid"
+    files = [src / "incidents.jsonl", src / "classifications.jsonl"]
+    stamp = tuple(p.stat().st_mtime_ns if p.exists() else 0 for p in files)
+    if _MIT.get("stamp") == stamp:
+        return _MIT["value"]
+    mongo = {i.get("_id"): str(i.get("incident_id")) for i in read_jsonl(files[0])}
+    out = {}
+    for c in read_jsonl(files[1]):
+        if c.get("namespace") != "MIT":
+            continue
+        got = {}
+        for attr in c.get("attributes") or []:
+            value = decode_value(attr.get("value_json"))
+            if not isinstance(value, str) or not value:
+                continue
+            if attr.get("short_name") == "Risk Subdomain":
+                m = re.match(r"(\d+\.\d+)\.?\s", value)
+                if m:
+                    got["harm_domain"] = m.group(1)
+            elif attr.get("short_name") == "Intent":
+                got["intent"] = value.strip().lower()
+        for inc in c.get("incidents") or []:
+            iid = mongo.get(inc.get("_id"))
+            if iid and got:
+                out.setdefault(iid, {}).update(got)
+    _MIT.update(stamp=stamp, value=out)
+    return out
+
+
+MIT_WHY = "AIID MIT classification"
+
+
+def mit_proposals(row):
+    """The harm_domain and intent proposals for an incident from its canonical record's
+    ledger row: {label: (value, why)}; empty for a record AIID's MIT team did not class."""
+    if row.get("source_id") != MA_SOURCE:
+        return {}
+    got = mit_classes().get(str(row.get("source_key") or ""), {})
+    return {label: (got[label], f"{MIT_WHY} of AIID {row.get('source_key')}")
+            for label in ("harm_domain", "intent") if got.get(label)}
 
 
 def normalise_aiid():
@@ -2376,6 +2440,11 @@ def stage_index():
     write_taxonomy_doc()
     if LEDGER.exists():
         decide.place_incidents(THIS)
+        # the dossiers' labels are a copy of the ledger: written again here too, so a new
+        # proposal (or a new label) reaches them without waiting for a review run
+        rendered = decide.render(THIS)
+        if rendered:
+            info(f"  ok    wrote the labels and facts of {rendered} dossier(s) from the ledger")
         out = ledger_outcome()
         n_in = len({r["incident_key"] for k, r in ledger.read(LEDGER).items()
                     if r["in_index"] == "true"})
@@ -3633,6 +3702,12 @@ def check_dossier(path, meta, body, env):
     if not (ac.isdigit() or ACTOR_AT_LEAST.match(ac) or ac == "unclear"):
         problems.append(f"{rel}: actor_count {meta.get('actor_count')!r} is not a whole "
                         f"number, a lower bound (100+) or unclear")
+    if str(meta.get("harm_domain") or "") not in ["", *harm_domains()]:
+        problems.append(f"{rel}: harm_domain {meta.get('harm_domain')!r} is not an id in "
+                        f"taxonomy/harm_domains.csv")
+    if str(meta.get("intent") or "") not in ["", *intents()]:
+        problems.append(f"{rel}: intent {meta.get('intent')!r} is not one of "
+                        f"{', '.join(intents())}")
     if meta.get("verification") not in VERIFICATION:
         problems.append(f"{rel}: verification {meta.get('verification')!r} "
                         f"not in {VERIFICATION}")
@@ -3884,9 +3959,6 @@ def docs_payload():
 # taxonomy/ (hand-curated, the source of truth), so it cannot drift from them. Written by
 # `index` and `viz`; `check` warns when it is stale.
 
-TAXONOMY_DOC = TREE / "docs" / "taxonomy.md"
-
-
 def md_cell(value):
     """A CSV value as one Markdown table cell."""
     return " ".join(str(value or "").split()).replace("|", "\\|") or "—"
@@ -3911,7 +3983,8 @@ def taxonomy_doc():
         "# Taxonomy: every code and what it means",
         "",
         f"Every code a label uses, in one place: failure modes, risk factors, instances, "
-        f"evidence types, interaction kinds, and the links between failure modes and risk "
+        f"evidence types, harm domains, intent, interaction kinds, and the links between "
+        f"failure modes and risk "
         f"factors. Made by "
         f"`run.py index` and `run.py viz` from the CSVs in `{t}/`, which are hand-curated "
         f"and the source of truth. Do not edit this page: edit the CSV, then run `index`. "
@@ -3955,6 +4028,29 @@ def taxonomy_doc():
         md_table(["id", "name", "criterion", "excludes"],
                  [[r["evidence_type"], r["display_name"], r["criterion"], r["excludes"]]
                   for r in evid]),
+        "",
+        "## Harm domains",
+        "",
+        "The label `harm_domain` on sheet 2: what kind of harm the incident is. The "
+        "subdomains of the MIT AI Risk Repository's domain taxonomy (airisk.mit.edu). "
+        "Proposed from the MIT classification AIID carries, when the incident has one. "
+        "Descriptive only: it changes neither scope nor the failure mode. `provenance` "
+        "`aiid_mit`: the name as AIID's MIT classification gives it; `mit_repository`: a "
+        "subdomain no AIID record carries, named from the repository.",
+        "",
+        md_table(["id", "name", "domain", "provenance"],
+                 [[r["harm_domain"], r["name"], f"{r['domain']} {r['domain_name']}",
+                   r["provenance"]] for r in read_csv(TAXONOMY / "harm_domains.csv")]),
+        "",
+        "## Intent",
+        "",
+        "The label `intent` on sheet 2, from the MIT AI Risk Repository's causal taxonomy. "
+        "Proposed from AIID's MIT classification. It does not enter Gate 1 "
+        "([definitions.md](definitions.md#intent-does-not-enter-gate-1)).",
+        "",
+        md_table(["id", "name", "definition"],
+                 [[r["intent"], r["name"], r["definition"]]
+                  for r in read_csv(TAXONOMY / "intents.csv")]),
         "",
         "## Interaction kinds",
         "",

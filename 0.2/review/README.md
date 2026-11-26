@@ -67,7 +67,11 @@ One row per incident that is in scope, or not yet decided: what the index holds.
 incident decided `out` or `unclear` leaves the sheet on the next run. Its dossier and MIG
 key stay, and its canonical record shows on sheet 1 with `ask` `incident` and the
 incident's scope in `scope_decision`; changing that to `in` puts the incident back on
-sheet 2 (the decision goes into the incident log). For `incident_scope` (in, out, unclear), `failure_mode` (FM1, FM2,
+sheet 2 (the decision goes into the incident log). `harm_domain` (an MIT AI Risk
+Repository subdomain id, such as `4.2`) and `intent` (intentional, unintentional, other)
+describe what kind of harm it is; both are proposed from AIID's MIT classification when the
+incident has one, and neither changes scope or the failure mode (ids:
+`../docs/taxonomy.md`). For `incident_scope` (in, out, unclear), `failure_mode` (FM1, FM2,
 FM3, none), `instances` (ids separated by `;`, or none) and `evidence_type` (real_world,
 synthetic, lab, theoretical): the proposal, its reason, and your decision. A label you
 decided before shows its value in the decision column; change it to change the label.
@@ -76,10 +80,13 @@ Column `ask` lists the labels with no decision yet. `failure_mode_proposed_names
 for reading only; the decision takes ids.
 
 Then the facts, filled with their current value: `incident_title`, `occurrence_date`,
-`actor_count`, `interaction_kind`, `systems`, `instances_presumed`, `verification`,
-`last_verified`. Change a cell to change the fact. `reason` is added to the incident's
-scope basis; `verification_note` to `## Verification notes`, dated. Raising `verification`
-sets `last_verified` to today unless you set it.
+`actor_count`, `interaction_kind`, `systems`, `verification`, `last_verified`. Change a
+cell to change the fact. `actor_count` is a whole number, a lower bound such as `100+`
+(at least 100 agents) when the source gives no count, or `unclear`. `instances_presumed`
+follows, for reading only: the rules set it, and it is not changed on the sheet. `reason`
+is added to the incident's scope basis; `verification_note` to `## Verification notes`,
+dated, once (the same note again is not added twice). Raising `verification` sets
+`last_verified` to today unless you set it.
 
 A row is not written when a value is not allowed, when a fact changed after the sheet was
 written, or when the result would break a dossier rule (`run.py check`).

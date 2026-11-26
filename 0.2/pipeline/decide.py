@@ -36,7 +36,11 @@ RECORDS = {"file": "1_records.xlsx", "title": "Decide records"}
 INCIDENTS = {"file": "2_incidents.xlsx", "title": "Decide incidents"}
 SNAPSHOT = "_snapshot"
 SCOPES = ("in", "out", "unclear")
-LABELS = ["incident_scope", "failure_mode", "instances", "evidence_type"]
+LABELS = ["incident_scope", "failure_mode", "instances", "evidence_type", "harm_domain",
+          "intent"]
+# labels added after sheets were in use: a sheet written before them lacks their columns,
+# and is read without them
+LATER_LABELS = ("harm_domain", "intent")
 # Facts a person may change on sheet 2, as run.parse_edit knows them (dossier field name).
 FACTS = {"incident_title": "title", "occurrence_date": "occurrence_date",
          "actor_count": "actor_count", "interaction_kind": "interaction_kind",
@@ -196,12 +200,14 @@ def pipeline_proposals(rm, row, inst_prop):
     if inst_prop:
         ids, why = rm.adoptable_instances(inst_prop)
         out["instances"] = ("; ".join(ids) or "none", f"assign_instances: {why or 'none adoptable'}")
+    out.update(rm.mit_proposals(row))
     return out
 
 
 def pipeline_made(why):
     return not why or why.startswith(("rules ", "assign_instances", "not settled",
-                                      "settled by the rules"))
+                                      "settled by the rules",
+                                      "AIID MIT classification"))   # run.MIT_WHY
 
 
 def new_incident(rm, pair, row, inst_prop, rec):
@@ -288,6 +294,8 @@ def frontmatter_from(rm, meta, row):
     inst = effective(row, "instances")
     new["instances"] = [] if inst in ("", "none") else ledger.as_list(inst)
     new["evidence_type"] = effective(row, "evidence_type")
+    new["harm_domain"] = effective(row, "harm_domain")
+    new["intent"] = effective(row, "intent")
     new["title"] = row.get("incident_title") or meta.get("title", "")
     new["occurrence_date"] = row.get("occurrence_date", "")
     new["occurrence_date_precision"] = row.get("occurrence_date_precision", "")
@@ -311,7 +319,7 @@ def frontmatter_from(rm, meta, row):
 RENDERED = ["title", "occurrence_date", "occurrence_date_precision", "actor_count",
             "interaction_kind", "systems", "evidence_type", "multi_agent",
             "multi_agent_label_source", "failure_mode", "failure_mode_source", "instances",
-            "instances_presumed", "verification", "last_verified"]
+            "instances_presumed", "verification", "last_verified", "harm_domain", "intent"]
 
 
 def norm(v):
@@ -766,8 +774,14 @@ INCIDENT_HELP = [
     "incident_scope: in, out or unclear. failure_mode: FM1, FM2, FM3, or none. "
     "instances: ids separated by ';' (0.2/taxonomy/instances.csv), or none. "
     "evidence_type: real_world, synthetic, lab, theoretical.",
-    "failure_mode_proposed_names and instances_proposed_names repeat the proposal with "
-    "each id's name, for reading only; write ids, not names, in the decision.",
+    "harm_domain: what kind of harm, an MIT AI Risk Repository subdomain id such as 4.2 "
+    "(cyberattacks) or 4.3 (fraud, scams, targeted manipulation); intent: intentional, "
+    "unintentional or other (MIT's causal taxonomy; misuse is intentional). Both are "
+    "proposed from AIID's MIT classification when the incident has one; neither changes "
+    "scope or the failure mode. All ids: 0.2/docs/taxonomy.md.",
+    "failure_mode_proposed_names, instances_proposed_names and harm_domain_proposed_names "
+    "repeat the proposal with each id's name, for reading only; write ids, not names, in "
+    "the decision.",
     "The facts (title, date, actor_count, interaction_kind, systems, verification, "
     "last_verified) show their current value: change a cell to change it. actor_count: a "
     "whole number, a lower bound such as 100+ (at least 100 agents) when the source gives "
@@ -788,7 +802,7 @@ INCIDENT_HELP = [
 
 
 # the labels whose values are ids: the sheet shows each proposed id with its name too
-NAMED = ("failure_mode", "instances")
+NAMED = ("failure_mode", "instances", "harm_domain")
 
 
 def sheet2_columns():
@@ -806,6 +820,8 @@ def taxonomy_names(rm):
     names = {r["risk_id"]: r["risk"] for r in rm.read_csv(rm.TAXONOMY / "risks.csv")}
     names.update({r["instance_id"]: r["instance"]
                   for r in rm.read_csv(rm.TAXONOMY / "instances.csv")})
+    names.update({r["harm_domain"]: r["name"]
+                  for r in rm.read_csv(rm.TAXONOMY / "harm_domains.csv")})
     return names
 
 
@@ -850,6 +866,8 @@ def write_incidents_sheet(rm, typed=None):
          {"incident_scope_decision": ["ok", *SCOPES],
           "failure_mode_decision": ["ok", *fms, "none"],
           "evidence_type_decision": ["ok", *rm.EVIDENCE_TYPES],
+          "harm_domain_decision": ["ok", *rm.harm_domains()],
+          "intent_decision": ["ok", *rm.intents()],
           "interaction_kind": rm.INTERACTION_KINDS, "verification": rm.VERIFICATION},
          INCIDENT_HELP, snap_cols, rm.REVIEW / INCIDENTS["file"], typed)
     return rows
@@ -875,6 +893,15 @@ def label_value(rm, label, text, insts, fms):
         if bad or not ids:
             raise ValueError(f"instances {t!r}: not instance ids ({', '.join(bad) or 'empty'})")
         return "; ".join(ids)
+    if label == "harm_domain":
+        if t not in rm.harm_domains():
+            raise ValueError(f"harm_domain {t!r} is not ok or an id in taxonomy/harm_domains.csv "
+                             f"(such as 4.2)")
+        return t
+    if label == "intent":
+        if t.lower() not in rm.intents():
+            raise ValueError(f"intent {t!r} is not ok or one of {', '.join(rm.intents())}")
+        return t.lower()
     if t not in rm.EVIDENCE_TYPES:
         raise ValueError(f"evidence_type {t!r} is not ok or one of {', '.join(rm.EVIDENCE_TYPES)}")
     return t
@@ -885,7 +912,8 @@ def read_incidents_sheet(rm):
     them, add the notes to the dossiers. Returns (log rows, refused): `refused` holds
     what was typed on each refused row, {mig_key: {column: text}}, for the fresh sheet
     to show again."""
-    got = read_book(rm, INCIDENTS, ["mig_key"] + [f"{l}_decision" for l in LABELS]
+    got = read_book(rm, INCIDENTS, ["mig_key"] + [f"{l}_decision" for l in LABELS
+                                                  if l not in LATER_LABELS]
                     + list(FACTS) + NOTES)
     if got is None:
         return 0, {}

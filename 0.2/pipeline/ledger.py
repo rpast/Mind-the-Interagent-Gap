@@ -56,14 +56,15 @@ OWNERS = {
                   "interaction_kind", "systems"]
                  + [f"{label}_{part}" for label in ("incident_scope", "failure_mode",
                                                     "instances", "evidence_type",
-                                                    "risk_factors")
+                                                    "risk_factors", "harm_domain",
+                                                    "intent")
                     for part in ("proposed", "why", "decision", "final")]
                  + ["instances_presumed", "verification", "last_verified"],
     # where every record ended, and why (run.py ledger_outcome, at index)
     "outcome": ["in_index", "stage", "reason"],
 }
 INCIDENT_LABELS = ["incident_scope", "failure_mode", "instances", "evidence_type",
-                   "risk_factors"]
+                   "risk_factors", "harm_domain", "intent"]
 INCIDENT_COLUMNS = [c for c in OWNERS["incidents"]
                     if c not in ("mig_key", "incident_key", "canonical")]
 COLUMNS = [c for cols in OWNERS.values() for c in cols]
