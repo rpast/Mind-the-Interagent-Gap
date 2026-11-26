@@ -1979,8 +1979,9 @@ def stage_review():
     """The review step (decide.py), in order: read sheet 1 (scope, duplicate_of), make
     the dossiers of the records decided in and new, join the duplicates to their
     incident; place the incidents in the ledger; read sheet 2 (the incidents' labels and
-    facts); write every dossier's frontmatter from the ledger; propose duplicates; write
-    both sheets again; say what is left. Without openpyxl the sheets are skipped."""
+    facts); write every dossier's frontmatter from the ledger; propose duplicates; set
+    every record's stage, reason and in_index again; write both sheets again; say what
+    is left. Without openpyxl the sheets are skipped."""
     decide.ensure_logs(THIS)
     records = latest_records()
     new_keys = assign_mig_keys(set(read_verdicts()) | {p for p in records if p[0] == MANUAL})
@@ -2012,6 +2013,10 @@ def stage_review():
     if rendered:
         info(f"  ok    wrote the labels and facts of {rendered} dossier(s) from the ledger")
     stage_dedupe()
+    # the decisions just read move records between stages: the report and the map read
+    # stage and in_index, so they are set again here, not only at index
+    if LEDGER.exists():
+        ledger_outcome()
     if openpyxl is not None:
         if "records" not in unreadable:
             decide.write_records_sheet(THIS, records)
