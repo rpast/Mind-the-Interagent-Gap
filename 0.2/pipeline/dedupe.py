@@ -15,6 +15,7 @@ Thresholds are set on the incidents the curator merged by hand (`measure`).
 """
 from __future__ import annotations
 
+import calendar
 import math
 import re
 from collections import Counter
@@ -69,17 +70,30 @@ class Index:
         return sum(x * vb.get(t, 0.0) for t, x in va.items())
 
 
+def date_span(s):
+    """(first day, last day) a date can mean: one day, or every day of its month. A
+    bare year says too little to call two events close, so it gives None, as does a
+    date that cannot be read. A time after the day is ignored."""
+    m = re.fullmatch(r"(\d{4})-(\d{1,2})(?:-(\d{1,2}))?", str(s or "")[:10].strip())
+    if not m:
+        return None
+    try:
+        y, mo = int(m.group(1)), int(m.group(2))
+        if m.group(3):
+            d = date(y, mo, int(m.group(3)))
+            return d, d
+        return date(y, mo, 1), date(y, mo, calendar.monthrange(y, mo)[1])
+    except ValueError:
+        return None
+
+
 def days_apart(a: str, b: str):
-    def parse(s):
-        s = str(s or "")
-        parts = s.split("-")
-        try:
-            return date(int(parts[0]), int(parts[1]) if len(parts) > 1 else 7,
-                        int(parts[2]) if len(parts) > 2 else 1)
-        except (ValueError, IndexError):
-            return None
-    x, y = parse(a), parse(b)
-    return abs((x - y).days) if x and y else None
+    """Days between the two dates; for a month, the nearest day of it. None when
+    either says too little."""
+    x, y = date_span(a), date_span(b)
+    if not x or not y:
+        return None
+    return max(0, (max(x[0], y[0]) - min(x[1], y[1])).days)
 
 
 def norm_url(u: str) -> str:
