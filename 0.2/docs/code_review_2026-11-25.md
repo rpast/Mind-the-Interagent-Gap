@@ -257,7 +257,7 @@ All findings below were reproduced by running code, unless marked otherwise. I r
 **D15 (minor) `run.py:3686-3692`: title and frontmatter extraction**
 - The title regex `^#\s+(.+)$` also matches a `# comment` line inside a fenced block when the doc has no H1 before it.
 - The frontmatter regex uses `\n`, so a CRLF file is not recognised.
-- `.strip("`")` on the title leaves an unbalanced backtick for titles like `` `run.py` x ``.
+- `` .strip("`") `` on the title leaves an unbalanced backtick for titles like `` `run.py` x ``.
 - Confidence: confirmed by reading. No real doc currently hits it.
 - Fix: search for the title after masking fences, and use `\r?\n` in the frontmatter regex.
 

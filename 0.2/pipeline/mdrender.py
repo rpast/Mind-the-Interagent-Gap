@@ -261,9 +261,11 @@ class Renderer:
             keep.append(fragment)
             return f"\x00{len(keep) - 1}\x00"
 
-        # code spans first: nothing inside them is markup
-        text = re.sub(r"(`+)(.+?)\1", lambda m: hold(
-            f"<code>{html.escape(m.group(2).strip())}</code>"), text)
+        # code spans first: nothing inside them is markup. A span may run over the lines
+        # of one paragraph; a line break inside it is shown as a space
+        text = re.sub(r"(?<!`)(`+)(?!`)(.+?)(?<!`)\1(?!`)", lambda m: hold(
+            f"<code>{html.escape(m.group(2).replace(chr(10), ' ').strip())}</code>"),
+            text, flags=re.S)
         # a backslash escape: the character is shown as written, never read as markup
         text = re.sub(r"\\([\\*_\[\]()#+\-.!|~{}<>])", lambda m: hold(html.escape(m.group(1))),
                       text)
