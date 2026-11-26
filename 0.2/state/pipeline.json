@@ -1,6 +1,6 @@
 {
   "generated": "2026-11-26",
-  "generated_at": "2026-11-26T09:51",
+  "generated_at": "2026-11-26T21:50",
   "incidents": [
     {
       "canonical_source": "aiid",
@@ -217,11 +217,11 @@
       "date_precision": "month",
       "evidence_type": "synthetic",
       "external_label_count": "0",
-      "failure_mode": "FM1",
+      "failure_mode": "",
       "first_seen": "2026-10-26",
-      "instances": "I34",
+      "instances": "I34;I12",
       "instances_presumed": "",
-      "last_verified": "2026-10-26",
+      "last_verified": "2026-11-26",
       "mig_key": "MIG-0001",
       "multi_agent": "True",
       "multi_agent_label_source": "ours",
@@ -1808,10 +1808,10 @@
       }
     ],
     "dossier_failure_modes": {
-      "FM1": 7,
+      "FM1": 6,
       "FM2": 2,
       "FM3": 3,
-      "none": 33
+      "none": 34
     },
     "dossier_scope": {
       "in": 45,
@@ -3182,7 +3182,7 @@
         "yes"
       ],
       "recent_from": "2024-01-01",
-      "where": "0.2/pipeline/run.py:1308"
+      "where": "0.2/pipeline/run.py:1374"
     },
     "queue": 1101,
     "queue_basis": {

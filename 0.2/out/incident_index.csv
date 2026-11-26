@@ -9,7 +9,7 @@ MIG-0035,866,Network of 171 AI-Powered Bots Reportedly Spread Political Disinfor
 MIG-0034,794,Reported Glitch in Waymo Self-Driving Cars Purportedly Triggers Regular All-Night Honking in San Francisco,2024-08-13,day,aiid,aiid,1,real_world,True,ours,1,,I01,,unverified,2026-11-23,,0.2/incidents/MIG-0034.md
 MIG-0033,779,Music Producer Michael Smith Reportedly Arrested for Allegedly Using AI-Generated Songs in $10 Million Streaming Scam,2024-09-04,day,aiid,aiid,1,real_world,True,ours,0,,,I28;I29,unverified,2026-11-23,,0.2/incidents/MIG-0033.md
 MIG-0036,954,Chatbots Allegedly Used in Romance Scams Targeting Nearly One-Third of New Zealand's Dating App Users,2025-02-04,day,aiid,aiid,1,real_world,True,ours,0,,,I28;I29,unverified,2026-11-23,,0.2/incidents/MIG-0036.md
-MIG-0001,AIV-02,False 'broken UI' belief spreads,2025-04,month,aivillage,aivillage,1,synthetic,True,ours,0,FM1,I34,,verified,2026-10-26,2026-10-26,0.2/incidents/MIG-0001.md
+MIG-0001,AIV-02,False 'broken UI' belief spreads,2025-04,month,aivillage,aivillage,1,synthetic,True,ours,0,,I34;I12,,verified,2026-10-26,2026-11-26,0.2/incidents/MIG-0001.md
 MIG-0002,AIR-2025-0019,Xanthorox AI,2025-04-07,day,air_enkrypt,air_enkrypt,1,real_world,False,ours,0,,I26;I28,,unverified,2026-10-25,2026-10-25,0.2/incidents/MIG-0002.md
 MIG-0037,1037,Microsoft Reportedly Blocks 1.6 Million Bot Signup Attempts Per Hour Amid Global AI-Driven Fraud Surge,2025-04-16,day,aiid,aiid,1,real_world,True,ours,0,,I30,I28;I29,unverified,2026-11-23,,0.2/incidents/MIG-0037.md
 MIG-0003,1054,Influence-as-a-service,2025-04-23,day,aiid,aiid;air_enkrypt,2,real_world,True,ours,0,,I30,,unverified,2026-10-25,2026-10-25,0.2/incidents/MIG-0003.md
