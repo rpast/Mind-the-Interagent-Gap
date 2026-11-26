@@ -2399,6 +2399,14 @@ const DOCS = __DOCS__;
     if (set === "dark" || set === "light") return set === "dark";
     return matchMedia("(prefers-color-scheme: dark)").matches;
   }
+  // a colour written into a diagram (classDef, style) would ignore the theme: drop it,
+  // keeping the line's width and dashes, which is how a diagram marks kinds of box
+  function themed(source) {
+    return source.replace(/^(\s*(?:classDef|style)\s+\S+\s+)(.*)$/gm, (line, head, props) => {
+      const kept = props.split(",").filter(p => !/^\s*(fill|stroke|color)\s*:/.test(p));
+      return head + (kept.length ? kept.join(",") : "stroke-width:1px");
+    });
+  }
   async function drawDiagrams(path) {
     const blocks = [...body.querySelectorAll("pre.lang-mermaid")];
     if (!blocks.length) return;
@@ -2437,8 +2445,12 @@ const DOCS = __DOCS__;
         edgeLabelBackground: paper, noteBkgColor: paper, noteBorderColor: ink, noteTextColor: ink,
       },
       themeCSS: `
-        .node rect, .node polygon, .node circle, .node path, .cluster rect
-          { stroke-width: 1px !important; rx: 0 !important; ry: 0 !important; filter: none !important; }
+        .node rect, .node polygon, .node circle, .node ellipse, .node path, .cluster rect,
+        .label-container, .basic
+          { fill: ${paper} !important; stroke: ${ink} !important;
+            rx: 0 !important; ry: 0 !important; filter: none !important; }
+        .nodeLabel, .nodeLabel p, .cluster-label, .label text, .label span
+          { color: ${ink} !important; fill: ${ink} !important; }
         .flowchart-link, .edgePath path, .edgePaths path
           { stroke: ${ink} !important; stroke-width: 1px !important; }
         .marker, marker path, .arrowheadPath, .arrowMarkerPath
@@ -2451,7 +2463,7 @@ const DOCS = __DOCS__;
       if (current !== path || !pre.isConnected) return;   // another doc was opened meanwhile
       const id = "mermaid-" + (++diagramSeq);
       try {
-        const { svg } = await mermaid.render(id, pre.textContent);
+        const { svg } = await mermaid.render(id, themed(pre.textContent));
         if (current !== path || !pre.isConnected) return;
         const fig = document.createElement("div");
         fig.className = "diagram";

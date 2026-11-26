@@ -319,17 +319,17 @@ flowchart TD
   C2 --> PROM["Promote and write up<br/>incidents/ID.md"]
   PROM --> CHK{"Check<br/>must exit 0"}
   CHK --> IDX["Index and pages<br/>out/incident_index.csv"]
-  classDef script fill:#e8eef7,stroke:#4a6fa5
-  classDef model fill:#fdf1dc,stroke:#c08a2b
-  classDef rule fill:#e6f4ea,stroke:#3c8d5a
-  classDef person fill:#f6e3ea,stroke:#a3445f
+  classDef script stroke-width:1px
+  classDef model stroke-width:1px,stroke-dasharray:5 3
+  classDef rule stroke-width:3px
+  classDef person stroke-width:1px,stroke-dasharray:1 3
   class FETCH,NORM,PRE,RDY,DUE,CHK,IDX script
   class READ,C1,C2 model
   class DER rule
   class REG,MAN,REV,PROM person
 ```
 
-Blue: script. Amber: model. Green: fixed rule. Pink: person.
+Solid line: script. Dashed: model. Thick: fixed rule. Dotted: person.
 
 | step | done by | reads | writes | command |
 |---|---|---|---|---|
