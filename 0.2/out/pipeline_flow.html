@@ -19191,8 +19191,35 @@ const DOCS = [{"path":"README.md","group":"Start here","title":"Mind the Interag
       });
       return;
     }
-    mermaid.initialize({ startOnLoad: false, securityLevel: "strict",
-                         theme: darkTheme() ? "dark" : "default" });
+    // drawn in the page's own two bits: ink on paper, 1px lines, square corners, the
+    // page's font at the size of code in the docs, and at natural size, never scaled up
+    const css = getComputedStyle(document.documentElement);
+    const ink = css.getPropertyValue("--ink").trim() || "#000";
+    const paper = css.getPropertyValue("--paper").trim() || "#fff";
+    const font = 'Geneva, "Lucida Grande", Verdana, "DejaVu Sans", sans-serif';
+    mermaid.initialize({
+      startOnLoad: false, securityLevel: "strict", theme: "base",
+      darkMode: darkTheme(),
+      fontFamily: font,
+      flowchart: { useMaxWidth: false, curve: "linear", nodeSpacing: 22, rankSpacing: 26,
+                   padding: 6, diagramPadding: 4 },
+      themeVariables: {
+        fontFamily: font, fontSize: "11px",
+        background: paper, primaryColor: paper, secondaryColor: paper, tertiaryColor: paper,
+        mainBkg: paper, nodeBorder: ink, clusterBkg: paper, clusterBorder: ink,
+        primaryBorderColor: ink, secondaryBorderColor: ink, tertiaryBorderColor: ink,
+        primaryTextColor: ink, secondaryTextColor: ink, tertiaryTextColor: ink,
+        textColor: ink, titleColor: ink, lineColor: ink, defaultLinkColor: ink,
+        edgeLabelBackground: paper, noteBkgColor: paper, noteBorderColor: ink, noteTextColor: ink,
+      },
+      themeCSS: `
+        .node rect, .node polygon, .node circle, .node path, .cluster rect
+          { stroke-width: 1px !important; rx: 0 !important; ry: 0 !important; filter: none !important; }
+        .flowchart-link, .edgePath path { stroke-width: 1px !important; }
+        .edgeLabel, .edgeLabel p, .edgeLabel rect { background-color: ${paper} !important; fill: ${paper} !important; color: ${ink} !important; }
+        .label, .nodeLabel, .edgeLabel { font-size: 11px !important; line-height: 1.3 !important; }
+        * { -webkit-font-smoothing: none; }`,
+    });
     for (const pre of blocks) {
       if (current !== path || !pre.isConnected) return;   // another doc was opened meanwhile
       const id = "mermaid-" + (++diagramSeq);
