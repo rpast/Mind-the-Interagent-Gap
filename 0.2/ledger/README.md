@@ -43,7 +43,7 @@ phases.
 | | `rules_multi_agent`, `rules_evidence_type`, `rules_failure_mode`, `rules_instances_presumed` | the labels the rules derive |
 | | `scope_proposed`, `scope_why` | the scope the rules propose (`in`, `out`, `unclear`) and why |
 
-| dedupe (`review`, `dedupe`) | `duplicate_of_proposed` | for a record that could be decided in and is in no incident yet: the existing incident it most likely reports, or `new` (`pipeline/dedupe.py`) |
+| dedupe (`review`, `dedupe`) | `duplicate_of_proposed` | for every record sheet 1 can show (judged by the rules, or added by hand; one the rules put out too, since a person may decide it in) that is in no incident yet: the existing incident it most likely reports, or `new` (`pipeline/dedupe.py`) |
 | | `duplicate_of_why` | the evidence: same url, or how close the text is and how far apart the dates |
 | decisions (`review`) | `scope_decision`, `_final`, `_decided_on` | a person's newest scope decision on sheet 1: `decision` as written (`ok` or a value), `final` the value |
 | | `duplicate_of_decision`, `_final`, `_decided_on` | for a record decided in: `new`, or the incident it already is |

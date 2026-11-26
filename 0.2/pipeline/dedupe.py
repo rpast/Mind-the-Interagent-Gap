@@ -117,7 +117,7 @@ def propose(key: str, rec: dict, incidents: dict, records: dict, index: Index):
     url = norm_url(rec.get("url"))
     best = ("new", "no existing incident is close", 0.0)
     for inc, members in incidents.items():
-        members = [m for m in members if m != key]
+        members = [m for m in members if m != key and m in records]
         if not members:
             continue
         if url and any(norm_url(records[m].get("url")) == url for m in members):

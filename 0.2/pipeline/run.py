@@ -854,9 +854,11 @@ def dedupe_inputs(rows=None):
 
 
 def stage_dedupe(measure=False):
-    """Propose duplicate_of for every record that could be decided in and is not yet
-    part of an incident: an existing incident's key, or `new`. With `measure`, report
-    how the rules do on the incidents the curator merged instead."""
+    """Propose duplicate_of for every record sheet 1 can show (the rules have judged it,
+    or it was added by hand) and that is not yet part of an incident: an existing
+    incident's key, or `new`. Records the rules put out are included on purpose: a
+    person may decide one in, and then answers duplicate_of on the same row. With
+    `measure`, report how the rules do on the incidents the curator merged instead."""
     dedupe, rows, recs, incidents = dedupe_inputs()
     index = dedupe.Index(recs)
     if measure:
@@ -871,9 +873,12 @@ def stage_dedupe(measure=False):
         for k, got, why in alarms:
             info(f"    alarm  {k} -> {got}: {why}")
         return {"hits": len(hits), "misses": len(misses), "alarms": len(alarms)}
-    updates = {}
+    updates, gone = {}, 0
     for k, r in rows.items():
         if r["incident_key"] or not (r["rules_status"] or r["source_id"] == MANUAL):
+            continue
+        if k not in recs:            # its record is gone from records/; check reports it
+            gone += 1
             continue
         got, why, _ = dedupe.propose(k, recs[k], incidents, recs, index)
         updates[k] = {"duplicate_of_proposed": got, "duplicate_of_why": why}
@@ -881,6 +886,8 @@ def stage_dedupe(measure=False):
     dup = sum(1 for u in updates.values() if u["duplicate_of_proposed"] != "new")
     info(f"  ok    dedupe: {len(updates)} record(s), {dup} proposed as a duplicate of an "
          f"existing incident -> {LEDGER.relative_to(ROOT)}")
+    if gone:
+        info(f"  warn  dedupe: {gone} ledger row(s) whose record is not loaded, left out")
     return {"records": len(updates), "duplicates": dup}
 
 
