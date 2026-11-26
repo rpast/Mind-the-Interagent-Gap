@@ -2188,6 +2188,7 @@ STAGES = [
     "2 Reading: not yet judged",
     "3 Rules: out, not decided by a person",
     "3 Rules: unsettled, not decided by a person",
+    "3 Rules: in, awaiting a person",
     "4 Person: decided out",
     "4 Person: decided unclear",
     "5 Person: decided in, no dossier",
@@ -2199,7 +2200,14 @@ STAGES = [
 
 
 def rules_reason(v, g):
-    """Why the rules leave a record out or unsettled, from the verdict and the facts."""
+    """Why the rules leave a record out, unsettled or proposed in, from the verdict and
+    the facts."""
+    if rules_say(v) == "in":
+        how = ("the curator added it" if v.get("gate1") == "curator"
+               else "by the attack presumption" if v.get("by_presumption")
+               else "the facts show interacting AI agents")
+        return (f"The rules propose in ({how}); only a person's decision puts a record "
+                f"in scope.")
     labels = rules.labels_of(v)
     n = rules.agent_count(g) if g else None
     cf = labels.get("counterfactual_resolved")
@@ -2278,8 +2286,9 @@ def ledger_outcome():
                 "Decided in; new incident or an existing one is not decided yet.")
         else:
             v = verdicts.get(pair)
-            stage = ("3 Rules: out, not decided by a person" if v and rules_say(v) == "out"
-                     else "3 Rules: unsettled, not decided by a person")
+            stage = {"out": "3 Rules: out, not decided by a person",
+                     "in": "3 Rules: in, awaiting a person"}.get(
+                rules_say(v) if v else None, "3 Rules: unsettled, not decided by a person")
             why = rules_reason(v, gates.get(pair, {})) if v else "No verdict."
         updates[key] = {"in_index": False, "stage": stage, "reason": why}
     ledger.write(LEDGER, "outcome", updates)
