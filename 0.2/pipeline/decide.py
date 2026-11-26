@@ -611,10 +611,10 @@ def read_records_sheet(rm, records):
                 dmeta, dbody = rm.read_dossier(dpath)
                 said = record_decisions(rm).get(key, {}).get("scope", {})
                 why = (c.get("reason") or said.get("reason") or "").strip()
-                dmeta["multi_agent_basis"] = (
+                dmeta["multi_agent_basis"] = sentence(
                     f"Scope decided `in` by a person on sheet 1 on "
                     f"{said.get('decided_on') or rm.TODAY}"
-                    + (f": {why}" if why else "; no reason given") + ".")
+                    + (f": {why}" if why else "; no reason given"))
                 rm.write_dossier_body(dpath, dmeta, dbody)
                 fresh[doc_id] = new_incident(rm, pair, lr,
                                              rm.proposal_rows("assign_instances").get(pair),
@@ -627,6 +627,12 @@ def read_records_sheet(rm, records):
         logged += new_rows
         rm.info(f"  ok    {mig}: " + ", ".join(f"{x['label']} {x['final']}" for x in new_rows))
     return len(logged), fresh
+
+
+def sentence(text):
+    """The text ending in exactly one full stop (or its own ? or !); "" stays ""."""
+    text = (text or "").strip().rstrip(".").rstrip()
+    return text if not text or text[-1] in "?!" else text + "."
 
 
 def join_incident(rm, inc, pair, rec):
@@ -816,8 +822,8 @@ def read_incidents_sheet(rm):
         new_meta = frontmatter_from(rm, meta, new)
         if notes.get("reason"):
             new_meta["multi_agent_basis"] = (
-                f"{(meta.get('multi_agent_basis') or '').strip()} Scope reason given by a "
-                f"person on sheet 2 on {rm.TODAY}: {notes['reason']}").strip()
+                f"{sentence(meta.get('multi_agent_basis') or '')} Scope reason given by a "
+                f"person on sheet 2 on {rm.TODAY}: {sentence(notes['reason'])}").strip()
         new_body = body
         if notes.get("verification_note"):
             new_body = rm.add_to_section(body, "Verification notes",
