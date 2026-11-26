@@ -655,10 +655,19 @@ def ledger_load(backfill=False):
     migration only) sets a missing one from the record's fetch date instead of today."""
     old = ledger.read(LEDGER)
     updates = {}
-    for (sid, rid), rec in latest_records().items():
+    # the first fetch of a record, over all its versions, for the backfill
+    first_fetch = {}
+    if backfill:
+        for path in sorted(RECORDS.glob("*.jsonl")):
+            for row in read_jsonl(path):
+                at, pair = row.get("fetched_at", ""), row_pair(row)
+                if at and (pair not in first_fetch or at < first_fetch[pair]):
+                    first_fetch[pair] = at
+    records = latest_records()
+    for (sid, rid), rec in records.items():
         key = record_key(sid, rid)
         first = (old.get(key) or {}).get("loaded_on") \
-            or (rec.get("fetched_at", "") if backfill else TODAY)
+            or (first_fetch.get((sid, rid), "") if backfill else TODAY)
         updates[key] = {
             "record_key": key, "source_id": sid, "source_key": source_key(sid, rid),
             "title": rec.get("title", ""), "date": rec.get("date", ""),
@@ -668,9 +677,14 @@ def ledger_load(backfill=False):
             "external_ma_label": [f"{l.get('namespace') or l.get('source')}={l.get('value')}"
                                   for l in rec.get("external_labels") or []
                                   if l.get("field") == MA_FIELD]}
+    # a row whose record is gone from records/ keeps the day it was first loaded, so
+    # the record keeps it if it comes back (check reports the row meanwhile)
+    for key, r in old.items():
+        if key not in updates and r["loaded_on"]:
+            updates[key] = {"record_key": key, "loaded_on": r["loaded_on"]}
     ledger.write(LEDGER, "load", updates)
-    info(f"  ok    ledger: {len(updates)} records -> {LEDGER.relative_to(ROOT)}")
-    return len(updates)
+    info(f"  ok    ledger: {len(records)} records -> {LEDGER.relative_to(ROOT)}")
+    return len(records)
 
 
 def prefilter_columns(q):
