@@ -65,8 +65,17 @@ Incident Database, is the only `baseline` source; no discovery source has a work
   `"<source_id>:<source_record_id>"`, the one string every later file uses. `raw_ref` points
   back to the raw row it came from. `content_hash` covers the substance only, so a re-fetch
   adds a new version **only if the content changed**.
-- **Who:** script. It also attaches the MIT *Navigator*'s hand-copied multi-agent list from
-  `0.2/registry/labels/navigator_multiagent.tsv`.
+- **Who:** script. It attaches to each record every external label already on file for it,
+  each kept as its own entry, never merged with another or with ours:
+  - AIID's own taxonomy classifications, fetched with the incidents
+    (`classifications.jsonl`): CSETv1's `Multiple AI Interaction` field, once per
+    namespace, so the consensus (`CSETv1`) and each annotator (`CSETv1_Annotator-1` to
+    `-3`) stay separate. The MIT taxonomy's `Risk Subdomain` goes into `meta`, not into
+    the labels.
+  - The MIT *Navigator*'s multi-agent list, copied by hand into
+    `0.2/registry/labels/navigator_multiagent.tsv` (28 AIID incidents).
+
+  A label marks a candidate for the prefilter; it never puts a record in scope by itself.
 - **Writes:** `0.2/records/aiid.jsonl` (append-only; 1,817 AIID rows, 1,844 across four
   sources on 2026-11-16).
 - **1668:**
@@ -179,6 +188,10 @@ characters), and the facts the gates need are usually missing from them.
 
 - **What:** `derive.py` applies the gates (next section) to the newest call-1 row of every
   record. Each record comes out `in_scope`, `out_of_scope` or `review`.
+- **This is a proposal, not the decision.** The rules never put a record in scope or take
+  it out: a person decides scope on sheet 1 (step 10). `in_scope` only means the rules
+  propose in, and the record is asked about first; `out_of_scope` records are listed too,
+  so a person can decide one in.
 - **Who:** fixed rule. **Command:** `python 0.2/pipeline/run.py derive` (an `update` runs it
   too). **Writes:** the ledger's derive columns, rewritten on every run, so a rule change
   reaches every record at once.
