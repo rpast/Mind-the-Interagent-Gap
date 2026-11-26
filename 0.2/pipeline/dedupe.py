@@ -112,16 +112,21 @@ def propose(key: str, rec: dict, incidents: dict, records: dict, index: Index):
             continue
         if url and any(norm_url(records[m].get("url")) == url for m in members):
             return inc, f"same url as {inc}", 1.0
+        # the text evidence is the closest member; the date evidence is the nearest date
+        # among the members whose text is close enough to count with a date
         score, near, via = 0.0, None, None
         for m in members:
             s = index.cosine(key, m)
             if s > score:
                 score, via = s, m
-                near = days_apart(rec.get("date"), records[m].get("date"))
+            if s >= WITH_DATE:
+                gap = days_apart(rec.get("date"), records[m].get("date"))
+                if gap is not None and (near is None or gap < near):
+                    near = gap
         close = near is not None and near <= NEAR_DAYS
         if score >= STRONG or (score >= WITH_DATE and close):
             if score > best[2]:
-                when = f", dates {near} days apart" if near is not None else ""
+                when = f", nearest date {near} days apart" if near is not None else ""
                 best = (inc, f"text close to {inc} (cosine {score:.2f} with {via}{when})",
                         score)
     return best
