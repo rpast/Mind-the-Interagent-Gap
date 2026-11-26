@@ -135,6 +135,8 @@ EVIDENCE_TYPES = ["real_world", "synthetic", "lab", "theoretical"]
 INTERACTION_KINDS = ["communication", "one-acting-on-another", "orchestration",
                      "shared-environment", "none", "unclear"]
 VERIFICATION = ["verified", "partially_verified", "unverified"]
+# actor_count may be a lower bound, `n+` (at least n agents), when the source gives none
+ACTOR_AT_LEAST = re.compile(r"^[1-9]\d*\+$")
 DATE_PRECISION = ["day", "month", "year"]
 
 SECTIONS = ["Context", "What happened", "Mechanism", "Agents and interaction",
@@ -2204,10 +2206,13 @@ def parse_edit(field, text, choices):
     elif field == "actor_count":
         if text.isdigit():
             value = int(text)
+        elif ACTOR_AT_LEAST.match(text):
+            value = text        # n+: at least n agents, when the source gives no count
         elif text.lower() == "unclear":
             value = "unclear"
         else:
-            raise ValueError(f"actor_count {text!r} is not a whole number or unclear")
+            raise ValueError(f"actor_count {text!r} is not a whole number, a lower bound "
+                             f"(100+) or unclear")
     else:
         if not text and field == "title":
             raise ValueError("title is empty")
@@ -3625,9 +3630,9 @@ def check_dossier(path, meta, body, env):
         problems.append(f"{rel}: interaction_kind "
                         f"{meta.get('interaction_kind')!r} not in {INTERACTION_KINDS}")
     ac = str(meta.get("actor_count", ""))
-    if not (ac.isdigit() or ac == "unclear"):
+    if not (ac.isdigit() or ACTOR_AT_LEAST.match(ac) or ac == "unclear"):
         problems.append(f"{rel}: actor_count {meta.get('actor_count')!r} is not a whole "
-                        f"number or unclear")
+                        f"number, a lower bound (100+) or unclear")
     if meta.get("verification") not in VERIFICATION:
         problems.append(f"{rel}: verification {meta.get('verification')!r} "
                         f"not in {VERIFICATION}")

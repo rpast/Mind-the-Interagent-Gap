@@ -40,8 +40,12 @@ LABELS = ["incident_scope", "failure_mode", "instances", "evidence_type"]
 # Facts a person may change on sheet 2, as run.parse_edit knows them (dossier field name).
 FACTS = {"incident_title": "title", "occurrence_date": "occurrence_date",
          "actor_count": "actor_count", "interaction_kind": "interaction_kind",
-         "systems": "systems", "instances_presumed": "instances_presumed",
-         "verification": "verification", "last_verified": "last_verified"}
+         "systems": "systems", "verification": "verification",
+         "last_verified": "last_verified"}
+# Shown on sheet 2 for reading, never changed there: the presumed instances are set by
+# rule from multiplicity_role (derive.py) and replaced only when a source settles the
+# mechanism (definitions.md, The presumed instances).
+SHOWN = ["instances_presumed"]
 NOTES = ["reason", "verification_note"]
 
 
@@ -103,7 +107,7 @@ def check_logs(rm, problems):
             else:
                 if r["mig_key"] not in incidents:
                     problems.append(f"{where}: {r['mig_key']!r} is no incident")
-                if r["label"] not in LABELS + list(FACTS) + NOTES:
+                if r["label"] not in LABELS + list(FACTS) + NOTES + SHOWN:
                     problems.append(f"{where}: label {r['label']!r} is not one sheet 2 sets")
                 # the value logged must be one sheet 2 would have accepted
                 try:
@@ -764,8 +768,12 @@ INCIDENT_HELP = [
     "evidence_type: real_world, synthetic, lab, theoretical.",
     "failure_mode_proposed_names and instances_proposed_names repeat the proposal with "
     "each id's name, for reading only; write ids, not names, in the decision.",
-    "The facts (title, date, actor_count, interaction_kind, systems, instances_presumed, "
-    "verification, last_verified) show their current value: change a cell to change it.",
+    "The facts (title, date, actor_count, interaction_kind, systems, verification, "
+    "last_verified) show their current value: change a cell to change it. actor_count: a "
+    "whole number, a lower bound such as 100+ (at least 100 agents) when the source gives "
+    "no count, or unclear.",
+    "instances_presumed is for reading only: the rules set it (I28 and I29 for a fleet "
+    "attack whose mechanism the source does not state) and it is not changed here.",
     "reason goes into the incident's scope basis; verification_note is added to "
     "## Verification notes with the date. Raising verification sets last_verified to "
     "today unless you set it.",
@@ -790,7 +798,7 @@ def sheet2_columns():
         if label in NAMED:
             cols.append(f"{label}_proposed_names")
         cols += [f"{label}_why", f"{label}_decision"]
-    return cols + list(FACTS) + NOTES
+    return cols + list(FACTS) + SHOWN + NOTES
 
 
 def taxonomy_names(rm):
@@ -825,7 +833,7 @@ def incident_rows(rm):
                 row[f"{label}_proposed_names"] = with_names(r[f"{label}_proposed"], names)
             row[f"{label}_why"] = r[f"{label}_why"]
             row[f"{label}_decision"] = r[f"{label}_final"] if r[f"{label}_decision"] else ""
-        for col in FACTS:
+        for col in list(FACTS) + SHOWN:
             row[col] = r[col]
         out.append(row)
     return out
@@ -890,6 +898,10 @@ def read_incidents_sheet(rm):
     choices = rm.edit_choices()
     env = None
     logged, updates, seen, refused, dossiers = [], {}, set(), {}, []
+    # a note is written once: the same text again (a sheet saved before the last run
+    # still holds it) is not added a second time
+    noted = {k: r["final"] for k, r in newest(read_log(rm, "incident")).items()
+             if k[1] in NOTES}
 
     def refuse(inc, c):
         refused[inc] = {k: v for k, v in c.items() if v}
@@ -967,6 +979,9 @@ def read_incidents_sheet(rm):
             refuse(inc, c)
             continue
         notes = {k: c.get(k, "") for k in NOTES if c.get(k, "")}
+        for k in [k for k, v in notes.items() if v.strip() == noted.get((inc, k), "").strip()]:
+            rm.info(f"  note  {where}: {k} is the one already written; not added again")
+            del notes[k]
         if not entries and not notes:
             continue
         path = rm.dossier_path(inc)
