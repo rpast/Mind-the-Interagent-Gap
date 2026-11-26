@@ -64,7 +64,7 @@ class Renderer:
                 out.append(f'<h{level} id="{self.slug(text)}">{self.inline(text)}</h{level}>')
                 i += 1
                 continue
-            if HR.match(line) and not ITEM.match(line):
+            if HR.match(line):              # before lists: `* * *` is a rule, not an item
                 out.append("<hr>")
                 i += 1
                 continue
@@ -169,7 +169,8 @@ class Renderer:
         items, loose = [], False
         while i < len(lines):
             m = ITEM.match(lines[i])
-            if not m or len(m.group(1)) != base or m.group(2)[0].isdigit() != ordered:
+            if not m or len(m.group(1)) != base or m.group(2)[0].isdigit() != ordered \
+                    or HR.match(lines[i]):
                 break
             content_col = base + len(m.group(2)) + len(m.group(3) or " ")
             body = [m.group(4)]
