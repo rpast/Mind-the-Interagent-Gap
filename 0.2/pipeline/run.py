@@ -1304,6 +1304,19 @@ def stage_prefilter():
     if not records:
         info("  skip  prefilter: no records; run normalise first")
         return []
+    rows = prefilter_rows(records)
+    ledger.write(LEDGER, "prefilter", {r["record_key"]: prefilter_columns(r) for r in rows})
+    info(f"  ok    prefilter: {len(rows)} candidates of {len(records)} records "
+         f"-> {LEDGER.relative_to(ROOT)}")
+    for basis, n in sorted(basis_counts(rows).items()):
+        info(f"          {basis}: {n}")
+    for flag, n in sorted(flag_counts(rows).items()):
+        info(f"          flagged {flag}: {n}")
+    return rows
+
+
+def prefilter_rows(records):
+    """The queue rows the prefilter makes of these records, written nowhere."""
     known = dossier_source_refs()
     frozen = read_frozen()
     rows = []
@@ -1343,13 +1356,6 @@ def stage_prefilter():
             "keyword_terms": ";".join(terms),
             "url": rec.get("url", ""),
         })
-    ledger.write(LEDGER, "prefilter", {r["record_key"]: prefilter_columns(r) for r in rows})
-    info(f"  ok    prefilter: {len(rows)} candidates of {len(records)} records "
-         f"-> {LEDGER.relative_to(ROOT)}")
-    for basis, n in sorted(basis_counts(rows).items()):
-        info(f"          {basis}: {n}")
-    for flag, n in sorted(flag_counts(rows).items()):
-        info(f"          flagged {flag}: {n}")
     return rows
 
 
@@ -2224,9 +2230,10 @@ def rules_reason(v, g):
     return f"The rules could not settle scope ({', '.join(v.get('review_why') or []) or 'not settled'})."
 
 
-def ledger_outcome():
+def ledger_outcome(write=True):
     """Every record's stage, reason and in_index, from the ledger's other columns. One
-    function, one place (0.2/docs/plan.md, 3.9)."""
+    function, one place (0.2/docs/plan.md, 3.9). With write=False the ledger is left as
+    it is (check compares)."""
     rows = ledger.read(LEDGER)
     canon = decide.canonical_rows(THIS)
     verdicts = read_verdicts()
@@ -2291,7 +2298,8 @@ def ledger_outcome():
                 rules_say(v) if v else None, "3 Rules: unsettled, not decided by a person")
             why = rules_reason(v, gates.get(pair, {})) if v else "No verdict."
         updates[key] = {"in_index": False, "stage": stage, "reason": why}
-    ledger.write(LEDGER, "outcome", updates)
+    if write:
+        ledger.write(LEDGER, "outcome", updates)
     return updates
 
 
@@ -3370,6 +3378,18 @@ def stage_check():
     return 0
 
 
+def ledger_lags(owner, want, rows):
+    """The records whose `owner` columns differ from `want` (record_key -> {column:
+    value}, as the step would write them); a row `want` leaves out should be blank."""
+    cols = [c for c in ledger.OWNERS[owner] if c != ledger.KEY]
+    differ = []
+    for k, r in rows.items():
+        w = want.get(k)
+        if any(r[c] != (ledger.cell(w.get(c)) if w is not None else "") for c in cols):
+            differ.append(k)
+    return sorted(differ, key=natural)
+
+
 def check_ledger(records, problems, warnings):
     """One row per loaded record, matching it; the column lists in step with run.py's;
     each owner's columns in step with what that step would write now. A step whose
@@ -3410,15 +3430,39 @@ def check_ledger(records, problems, warnings):
                         f"({len(derived - have)} without, {len(have - derived)} stale); "
                         f"run derive")
     else:
+        # the rules' labels too, not only the status: a new rules version may change a
+        # label and keep the status
+        ruled = ["rules_version", "rules_status", "rules_multi_agent", "rules_evidence_type",
+                 "rules_failure_mode"]
+        differ = []
         for pair, gate in gates.items():
-            v = rules.derive(gate, manual=(pair[0] == MANUAL))
-            if v["status"] != rows[record_key(*pair)]["rules_status"]:
-                warnings.append(f"{rel}: {record_key(*pair)} status differs from the "
-                                f"rules {rules.RULES_VERSION}; run derive")
-                break
-    read = {record_key(*p) for p in load_context()} & set(rows)
-    if read != {k for k, r in rows.items() if r["read_depth"]}:
-        warnings.append(f"{rel}: reading columns lag the context rows; run readiness")
+            want = derive_columns(gate, rules.derive(gate, manual=(pair[0] == MANUAL)))
+            row = rows[record_key(*pair)]
+            if any(ledger.cell(want[c]) != row[c] for c in ruled):
+                differ.append(record_key(*pair))
+        if differ:
+            warnings.append(f"{rel}: the rules' labels of {len(differ)} record(s) differ "
+                            f"from the rules {rules.RULES_VERSION}, e.g. "
+                            f"{sorted(differ, key=natural)[0]}; run derive")
+    # each step's columns, against what that step would write now
+    context = load_context()
+    lag = {
+        "prefilter": ("prefilter", {r["record_key"]: prefilter_columns(r)
+                                    for r in prefilter_rows(records)}),
+        "readiness": ("readiness", {record_key(*p): reading_columns(p, c)
+                                    for p, c in context.items() if record_key(*p) in rows}),
+        "outcome": ("index", ledger_outcome(write=False)),
+    }
+    for owner, (step, want) in lag.items():
+        # a record review placed in an incident has left the queue; its prefilter
+        # columns wait for the next update, and that is not a lag worth a warning
+        among = {k: r for k, r in rows.items()
+                 if owner != "prefilter" or not r["incident_key"]}
+        differ = ledger_lags(owner, want, among)
+        if differ:
+            warnings.append(f"{rel}: the {owner} columns of {len(differ)} record(s) differ "
+                            f"from what {step} would write now, e.g. {differ[0]}; "
+                            f"run {step}")
     # The incidents: the ledger is the source of their labels and facts, the dossier's
     # frontmatter a copy written by review. A copy that differs was edited by hand.
     canon = decide.canonical_rows(THIS)
