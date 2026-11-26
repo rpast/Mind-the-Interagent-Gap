@@ -283,11 +283,17 @@ class Renderer:
                       text, flags=s)
         text = re.sub(r"~~(?=\S)(.+?)(?<=\S)~~", r"<del>\1</del>", text, flags=s)
         text = re.sub(r" {2,}\n", "<br>\n", text)
-        while "\x00" in text:
+        # a held fragment may hold another placeholder; the input has no NUL (render
+        # strips it), so every NUL here is one of ours and the loop ends
+        for _ in range(len(keep) + 1):
+            if "\x00" not in text:
+                break
             text = re.sub(r"\x00(\d+)\x00", lambda m: keep[int(m.group(1))], text)
         return text
 
 
 def render(text: str, link=None) -> str:
+    # NUL marks a held fragment inside `inline`, so none may come from the text
+    text = text.replace("\x00", "�")
     text = text.replace("\r\n", "\n").replace("\t", "    ")
     return Renderer(link).blocks(text.split("\n"))
