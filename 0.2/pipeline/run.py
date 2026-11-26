@@ -2211,6 +2211,7 @@ def ledger_outcome():
     gates = proposal_rows("extract_gate")
     frozen = read_frozen()
     records = latest_records()
+    context = load_context()
     updates = {}
     for key, r in rows.items():
         pair = split_key(key)
@@ -2240,13 +2241,17 @@ def ledger_outcome():
                 stage, why = "1 Prefilter: no rule queues it", (
                     "No prefilter rule queues it (not a recent AIID record, not on the "
                     "frozen list, not added by hand).")
-        elif r["agent_count"] in ("one", "none") and not r["rules_status"]:
+        elif not r["rules_status"] and out_of_scope(
+                verdict := readiness(context.get(pair), flagged=is_flagged(r["flags"]))):
+            # the readiness rule, as the map applies it: a flagged record is never
+            # dismissed on its record text alone (the flag rule)
             stage, why = "2 Reading: one agent or none", (
                 ("No AI agent acts in the event." if r["agent_count"] == "none"
                  else "Only one AI agent acts in the event.")
                 + f" A multi-agent incident needs two or more ({r['read_depth']} reading).")
         elif not r["rules_status"] and pair[0] != MANUAL:
-            stage, why = "2 Reading: not yet judged", "Queued, but its reading is not complete."
+            stage, why = "2 Reading: not yet judged", (
+                f"Queued, but its reading is not complete: {verdict['scope']['why']}.")
         elif r["scope_final"] == "out":
             stage, why = "4 Person: decided out", "A person decided it is not a multi-agent incident."
         elif r["scope_final"] == "unclear":
@@ -3075,6 +3080,8 @@ def map_flow(reg, records, queue, context, index_rows):
     stages = ledger_stages()
     if stages:
         check("ledger: every loaded record has one stage", len(allkeys), sum(stages.values()))
+        check("ledger: one agent or none = out of scope on the map",
+              stages.get("2 Reading: one agent or none", 0), len(oos_record) + len(oos_source))
         check("ledger: incidents in the index = incidents in scope on the map", len(d_in),
               len({r["incident_key"] for r in ledger.read(LEDGER).values()
                    if r["in_index"] == "true"}))
