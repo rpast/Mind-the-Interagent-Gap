@@ -42,6 +42,12 @@ def main():
                  {q["record_key"]: run.prefilter_columns(q) for q in old_queue})
     gates = run.proposal_rows("extract_gate")
     refs = run.proposal_files("extract_gate")
+    # a verdict with no gate proposal would get blank gate columns and is_attack false,
+    # which the verdict comparison below cannot see: refuse before writing them
+    orphan = [run.record_key(*p) for p in old_verdicts if p not in gates]
+    if orphan:
+        sys.exit(f"{len(orphan)} verdict(s) have no extract_gate proposal, e.g. "
+                 f"{orphan[0]}; nothing of the derive columns is written")
     ledger.write(run.LEDGER, "derive",
                  {run.record_key(*pair): run.derive_columns(gates.get(pair, {}), v,
                                                             refs.get(pair, ""))
