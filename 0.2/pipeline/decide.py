@@ -630,12 +630,19 @@ def read_records_sheet(rm, records):
 
 
 def join_incident(rm, inc, pair, rec):
-    """Add a record to an incident's dossier as a further source."""
+    """Add a record to an incident's dossier as a further source. An AIID record joining
+    an incident no AIID record attests becomes its canonical record (check's rule): the
+    incident keeps its MIG key, and place_incidents moves its values to the new row."""
     path = rm.dossier_path(inc)
     meta, body = rm.read_dossier(path)
     meta["sources"] = list(meta.get("sources") or []) + [
         {"source_id": pair[0], "record_id": pair[1], "url": rec.get("url", ""),
          "first_seen": rm.TODAY}]
+    if pair[0] == rm.MA_SOURCE and meta.get("canonical_source") != rm.MA_SOURCE:
+        rm.info(f"  note  {inc}: {rm.record_key(*pair)} is its first AIID record, so it is "
+                f"now the canonical source (was {meta.get('canonical_source')!r})")
+        meta["canonical_source"] = pair[0]
+        meta["source_key"] = rm.source_key(*pair)
     body = rm.add_to_section(body, "Sources", f"- {pair[0]}: {rec.get('url', '')}") or body
     rm.write_dossier_body(path, meta, body)
     rm.info(f"  ok    {rm.record_key(*pair)} joins {inc} as a further source")
