@@ -2286,7 +2286,21 @@ def ledger_outcome(write=True):
             updates[key] = {"in_index": scope == "in", "stage": stage, "reason": why}
             continue
         rec = records.get(pair, {})
-        if r["queued"] != "true":
+        # a person's decision comes first: it holds wherever the prefilter or the
+        # reading would now leave the record
+        person = {
+            "out": ("4 Person: decided out",
+                    "A person decided it is not a multi-agent incident."),
+            "unclear": ("4 Person: decided unclear",
+                        "A person decided the source was read and does not say."),
+            "in": (("5 Person: decided in, no dossier", "Decided in, then given no dossier.")
+                   if r["dossier_final"] == "no" else
+                   ("5 Person: decided in, awaiting duplicate_of",
+                    "Decided in; new incident or an existing one is not decided yet.")),
+        }.get(r["scope_final"])
+        if person:
+            stage, why = person
+        elif r["queued"] != "true":
             if pair[0] == MA_SOURCE and r["date"] >= RECENT_FROM and outside_says_no(rec):
                 stage, why = "1 Prefilter: outside rater said no", (
                     "An outside rater answered the multi-agent question no, and none said "
@@ -2310,16 +2324,6 @@ def ledger_outcome(write=True):
         elif not r["rules_status"] and pair[0] != MANUAL:
             stage, why = "2 Reading: not yet judged", (
                 f"Queued, but its reading is not complete: {verdict['scope']['why']}.")
-        elif r["scope_final"] == "out":
-            stage, why = "4 Person: decided out", "A person decided it is not a multi-agent incident."
-        elif r["scope_final"] == "unclear":
-            stage, why = "4 Person: decided unclear", ("A person decided the source was read "
-                                                      "and does not say.")
-        elif r["scope_final"] == "in" and r["dossier_final"] == "no":
-            stage, why = "5 Person: decided in, no dossier", "Decided in, then given no dossier."
-        elif r["scope_final"] == "in":
-            stage, why = "5 Person: decided in, awaiting duplicate_of", (
-                "Decided in; new incident or an existing one is not decided yet.")
         else:
             v = verdicts.get(pair)
             stage = {"out": "3 Rules: out, not decided by a person",
