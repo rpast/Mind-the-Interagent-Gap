@@ -94,12 +94,13 @@ class Renderer:
                     code.pop()
                 out.append(f"<pre><code>{html.escape(chr(10).join(code))}</code></pre>")
                 continue
-            para = [line.strip()]
+            # trailing spaces are kept: two or more before a line end are a hard break
+            para = [line.lstrip()]
             i += 1
             while i < len(lines) and not is_blank(lines[i]) and not self.starts_block(lines, i):
-                para.append(lines[i].strip())
+                para.append(lines[i].lstrip())
                 i += 1
-            out.append(f"<p>{self.inline(chr(10).join(para))}</p>")
+            out.append(f"<p>{self.inline(chr(10).join(para).rstrip())}</p>")
         return "\n".join(out)
 
     def fence(self, lines, i, m, out):
