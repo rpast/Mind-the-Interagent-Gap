@@ -342,7 +342,12 @@ def render(rm):
 
 # ------------------------------------------------------------------- sheets
 
-def book(rm, title, columns, rows, editable, choices, help_lines, snap_cols, path):
+def book(rm, title, columns, rows, editable, choices, help_lines, snap_cols, path,
+         typed=None):
+    """Write a review sheet. `typed` ({mig_key: {column: text}}): what a person typed on
+    a row that was refused, shown again in the editable cells; the hidden snapshot keeps
+    the ledger's values, so the next read sees it as typed and tries it again."""
+    typed = typed or {}
     from openpyxl.styles import Alignment, Font, PatternFill
     from openpyxl.utils import get_column_letter
     from openpyxl.worksheet.datavalidation import DataValidation
@@ -361,7 +366,9 @@ def book(rm, title, columns, rows, editable, choices, help_lines, snap_cols, pat
             40 if name.endswith(("_why", "_quote", "reason", "_note")) or name == "title"
             else 30 if name.endswith("_reading") else 13)
     for row in rows:
-        ws.append([rm.clean(row.get(c, "")) for c in columns])
+        shown = {**row, **{c: v for c, v in typed.get(row.get("mig_key"), {}).items()
+                           if c in editable}}
+        ws.append([rm.clean(shown.get(c, "")) for c in columns])
     if not rows:
         ws.append([rm.NOTHING_LEFT] + [""] * (len(columns) - 1))
     last = max(len(rows) + 1, 2)
@@ -696,7 +703,8 @@ INCIDENT_HELP = [
     "ask lists the labels with no decision yet.",
     "A row that would break a dossier rule (run.py check) is not written. An ok to a "
     "proposal that changed after the sheet was written is refused. An edit to a value "
-    "that changed after the sheet was written is refused.",
+    "or a decision that changed after the sheet was written is refused. A refused row "
+    "keeps what you typed on the fresh sheet, so you can correct it.",
     "Save the file, then run `python 0.2/pipeline/run.py review` or press Continue on "
     "the page.",
 ]
@@ -728,7 +736,7 @@ def incident_rows(rm):
     return out
 
 
-def write_incidents_sheet(rm):
+def write_incidents_sheet(rm, typed=None):
     rows = incident_rows(rm)
     fms = [r["risk_id"] for r in rm.read_csv(rm.TAXONOMY / "risks.csv")
            if r["risk_id"].startswith("FM")]
@@ -740,7 +748,7 @@ def write_incidents_sheet(rm):
           "failure_mode_decision": ["ok", *fms, "none"],
           "evidence_type_decision": ["ok", *rm.EVIDENCE_TYPES],
           "interaction_kind": rm.INTERACTION_KINDS, "verification": rm.VERIFICATION},
-         INCIDENT_HELP, snap_cols, rm.REVIEW / INCIDENTS["file"])
+         INCIDENT_HELP, snap_cols, rm.REVIEW / INCIDENTS["file"], typed)
     return rows
 
 
@@ -771,11 +779,13 @@ def label_value(rm, label, text, insts, fms):
 
 def read_incidents_sheet(rm):
     """Read sheet 2: write the decided labels and changed facts into the ledger, log
-    them, add the notes to the dossiers. Returns the number of log rows."""
+    them, add the notes to the dossiers. Returns (log rows, refused): `refused` holds
+    what was typed on each refused row, {mig_key: {column: text}}, for the fresh sheet
+    to show again."""
     got = read_book(rm, INCIDENTS, ["mig_key"] + [f"{l}_decision" for l in LABELS]
                     + list(FACTS) + NOTES)
     if got is None:
-        return 0
+        return 0, {}
     generated, rows, snapshot = got
     insts = {r["instance_id"] for r in rm.read_csv(rm.TAXONOMY / "instances.csv")}
     fms = [r["risk_id"] for r in rm.read_csv(rm.TAXONOMY / "risks.csv")
@@ -784,12 +794,21 @@ def read_incidents_sheet(rm):
     ledger_all = ledger.read(rm.LEDGER)
     choices = rm.edit_choices()
     env = None
-    logged, updates, seen = [], {}, set()
+    logged, updates, seen, refused = [], {}, set(), {}
+
+    def refuse(inc, c):
+        refused[inc] = {k: v for k, v in c.items() if v}
+
     for r in rows:
         inc, c = r["id"], r["cells"]
         where = f"{INCIDENTS['file']} row {r['row']} {inc}"
         snap, now = snapshot.get(inc), current.get(inc)
         if snap is None or now is None or inc in seen:
+            if any(c.values()):
+                why = ("on the sheet twice" if inc in seen else
+                       "not an incident this sheet was written for" if snap is None else
+                       "no longer an incident in the ledger")
+                rm.info(f"  warn  {where}: {why}; not read")
             continue
         seen.add(inc)
         new, entries, bad = dict(now), [], []
@@ -848,7 +867,9 @@ def read_incidents_sheet(rm):
             entries.append({"label": "last_verified", "proposed": now["last_verified"],
                             "decision": rm.TODAY, "final": rm.TODAY})
         if bad:
-            rm.info(f"  warn  {where}: {'; '.join(bad)}. Nothing in this row is written.")
+            rm.info(f"  warn  {where}: {'; '.join(bad)}. Nothing in this row is written; "
+                    f"what you typed is kept on the fresh sheet.")
+            refuse(inc, c)
             continue
         notes = {k: c.get(k, "") for k in NOTES if c.get(k, "")}
         if not entries and not notes:
@@ -866,6 +887,7 @@ def read_incidents_sheet(rm):
                                          f"Curator, {rm.TODAY}: {notes['verification_note']}")
             if new_body is None:
                 rm.info(f"  warn  {where}: no ## Verification notes section; not written")
+                refuse(inc, c)
                 continue
         env = env or rm.check_env()
         before, _ = rm.check_dossier(path, meta, body, env)
@@ -874,6 +896,7 @@ def read_incidents_sheet(rm):
         if fresh:
             rm.info(f"  warn  {where}: not written, it would break a dossier rule: "
                     + " | ".join(p.split(": ", 1)[-1] for p in fresh))
+            refuse(inc, c)
             continue
         rm.write_dossier_body(path, new_meta, new_body)
         updates[inc] = new
@@ -891,4 +914,4 @@ def read_incidents_sheet(rm):
                             for col in ledger.INCIDENT_COLUMNS}
         ledger.write(rm.LEDGER, "incidents", out, keep_absent=True)
     append_log(rm, "incident", logged)
-    return len(logged)
+    return len(logged), refused

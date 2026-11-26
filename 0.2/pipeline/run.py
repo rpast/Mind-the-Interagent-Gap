@@ -2041,6 +2041,7 @@ def stage_review():
              f"({min(new_keys.values())} to {max(new_keys.values())}) in "
              f"{MIG_KEYS.relative_to(ROOT)}")
     decided, fresh, unreadable = {"records": 0, "incidents": 0}, {}, set()
+    typed = {}       # what was typed on refused sheet-2 rows, shown again
     sheets = {"records": decide.RECORDS, "incidents": decide.INCIDENTS}
     if openpyxl is None:
         info(f"  warn  {OPENPYXL_HINT}. The review sheets are skipped; the run goes on.")
@@ -2055,7 +2056,7 @@ def stage_review():
     decide.write_decision_columns(THIS)
     if openpyxl is not None:
         try:
-            decided["incidents"] = decide.read_incidents_sheet(THIS)
+            decided["incidents"], typed = decide.read_incidents_sheet(THIS)
         except ValueError as e:
             unreadable.add("incidents")
             info(f"  FAIL  {decide.INCIDENTS['file']} cannot be read ({e}). It is left as "
@@ -2072,7 +2073,7 @@ def stage_review():
         if "records" not in unreadable:
             decide.write_records_sheet(THIS, records)
         if "incidents" not in unreadable:
-            decide.write_incidents_sheet(THIS)
+            decide.write_incidents_sheet(THIS, typed)
     state = decide.records_state(THIS, records)
     open_labels = sum(1 for r in decide.canonical_rows(THIS).values()
                       if any(not r[f"{l}_decision"] for l in decide.LABELS))
