@@ -1,4 +1,4 @@
 intent,name,definition,provenance
-intentional,Intentional,The harm is an expected outcome of pursuing a goal: someone (a person or an AI) meant it to happen. Misuse is intentional harm caused by a person.,mit_repository
-unintentional,Unintentional,The harm is an unexpected outcome of pursuing a goal: nobody meant it to happen.,mit_repository
-other,Other,The source does not make clear whether the harm was meant.,mit_repository
+intentional,Intentional,Due to an expected outcome from pursuing a goal,airisk_mit_edu
+unintentional,Unintentional,Due to an unexpected outcome from pursuing a goal,airisk_mit_edu
+other,Other,Without clearly specifying the intentionality,airisk_mit_edu

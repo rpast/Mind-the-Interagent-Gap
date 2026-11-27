@@ -127,44 +127,44 @@ Named patterns, assigned independently of the failure mode: neither is derived f
 
 ## Harm domains
 
-The label `harm_domain` on sheet 2: what kind of harm the incident is. The subdomains of the MIT AI Risk Repository's domain taxonomy (airisk.mit.edu). Proposed from the MIT classification AIID carries, when the incident has one. Descriptive only: it changes neither scope nor the failure mode. `provenance` `aiid_mit`: the name as AIID's MIT classification gives it; `mit_repository`: a subdomain no AIID record carries, named from the repository.
+The label `harm_domain` on sheet 2: what kind of harm the incident is. The subdomains of the MIT AI Risk Repository's domain taxonomy (airisk.mit.edu). Proposed from the MIT classification AIID carries, when the incident has one. Descriptive only: it changes neither scope nor the failure mode. `provenance` `airisk_mit_edu`: the name verbatim from https://airisk.mit.edu/risks, checked on 2026-11-27 (AIID's copy words some names differently; the ids are the same).
 
 | id | name | domain | provenance |
 |---|---|---|---|
-| 1.1 | Unfair discrimination and misrepresentation | 1 Discrimination and Toxicity | aiid_mit |
-| 1.2 | Exposure to toxic content | 1 Discrimination and Toxicity | aiid_mit |
-| 1.3 | Unequal performance across groups | 1 Discrimination and Toxicity | aiid_mit |
-| 2.1 | Compromise of privacy by obtaining, leaking or correctly inferring sensitive information | 2 Privacy & Security | aiid_mit |
-| 2.2 | AI system security vulnerabilities and attacks | 2 Privacy & Security | aiid_mit |
-| 3.1 | False or misleading information | 3 Misinformation | aiid_mit |
-| 3.2 | Pollution of information ecosystem and loss of consensus reality | 3 Misinformation | aiid_mit |
-| 4.1 | Disinformation, surveillance, and influence at scale | 4 Malicious Actors & Misuse | aiid_mit |
-| 4.2 | Cyberattacks, weapon development or use, and mass harm | 4 Malicious Actors & Misuse | aiid_mit |
-| 4.3 | Fraud, scams, and targeted manipulation | 4 Malicious Actors & Misuse | aiid_mit |
-| 5.1 | Overreliance and unsafe use | 5 Human-Computer Interaction | aiid_mit |
-| 5.2 | Loss of human agency and autonomy | 5 Human-Computer Interaction | aiid_mit |
-| 6.1 | Power centralization and unfair distribution of benefits | 6 Socioeconomic & Environmental Harms | aiid_mit |
-| 6.2 | Increased inequality and decline in employment quality | 6 Socioeconomic & Environmental Harms | aiid_mit |
-| 6.3 | Economic and cultural devaluation of human effort | 6 Socioeconomic & Environmental Harms | aiid_mit |
-| 6.4 | Competitive dynamics | 6 Socioeconomic & Environmental Harms | aiid_mit |
-| 6.5 | Governance failure | 6 Socioeconomic & Environmental Harms | aiid_mit |
-| 6.6 | Environmental harm | 6 Socioeconomic & Environmental Harms | aiid_mit |
-| 7.1 | AI pursuing its own goals in conflict with human goals or values | 7 AI system safety, failures, and limitations | aiid_mit |
-| 7.2 | AI possessing dangerous capabilities | 7 AI system safety, failures, and limitations | mit_repository |
-| 7.3 | Lack of capability or robustness | 7 AI system safety, failures, and limitations | aiid_mit |
-| 7.4 | Lack of transparency or interpretability | 7 AI system safety, failures, and limitations | aiid_mit |
-| 7.5 | AI welfare and rights | 7 AI system safety, failures, and limitations | mit_repository |
-| 7.6 | Multi-agent risks | 7 AI system safety, failures, and limitations | mit_repository |
+| 1.1 | Unfair discrimination and misrepresentation | 1 Discrimination & Toxicity | airisk_mit_edu |
+| 1.2 | Exposure to toxic content | 1 Discrimination & Toxicity | airisk_mit_edu |
+| 1.3 | Unequal performance across groups | 1 Discrimination & Toxicity | airisk_mit_edu |
+| 2.1 | Compromise of privacy by obtaining, leaking or correctly inferring sensitive information | 2 Privacy & Security | airisk_mit_edu |
+| 2.2 | AI system security vulnerabilities and attacks | 2 Privacy & Security | airisk_mit_edu |
+| 3.1 | False or misleading information | 3 Misinformation | airisk_mit_edu |
+| 3.2 | Pollution of information ecosystem and loss of consensus reality | 3 Misinformation | airisk_mit_edu |
+| 4.1 | Disinformation, surveillance, and influence at scale | 4 Malicious Actors | airisk_mit_edu |
+| 4.2 | Cyberattacks, weapons development or use and mass harm | 4 Malicious Actors | airisk_mit_edu |
+| 4.3 | Fraud, scams, and targeted manipulation | 4 Malicious Actors | airisk_mit_edu |
+| 5.1 | Overreliance and unsafe use | 5 Human-Computer Interaction | airisk_mit_edu |
+| 5.2 | Loss of human agency and autonomy | 5 Human-Computer Interaction | airisk_mit_edu |
+| 6.1 | Power centralization and unfair distribution of benefits | 6 Socioeconomic & Environmental | airisk_mit_edu |
+| 6.2 | Increased inequality and decline in employment quality | 6 Socioeconomic & Environmental | airisk_mit_edu |
+| 6.3 | Economic and cultural devaluation of human effort | 6 Socioeconomic & Environmental | airisk_mit_edu |
+| 6.4 | Competitive dynamics | 6 Socioeconomic & Environmental | airisk_mit_edu |
+| 6.5 | Governance failure | 6 Socioeconomic & Environmental | airisk_mit_edu |
+| 6.6 | Environmental harm | 6 Socioeconomic & Environmental | airisk_mit_edu |
+| 7.1 | AI pursuing its own goals in conflict with human goals or values | 7 AI System Safety, Failures, & Limitations | airisk_mit_edu |
+| 7.2 | AI possessing dangerous capabilities | 7 AI System Safety, Failures, & Limitations | airisk_mit_edu |
+| 7.3 | Lack of capability or robustness | 7 AI System Safety, Failures, & Limitations | airisk_mit_edu |
+| 7.4 | Lack of transparency or interpretability | 7 AI System Safety, Failures, & Limitations | airisk_mit_edu |
+| 7.5 | AI welfare and rights | 7 AI System Safety, Failures, & Limitations | airisk_mit_edu |
+| 7.6 | Multi-agent risks | 7 AI System Safety, Failures, & Limitations | airisk_mit_edu |
 
 ## Intent
 
-The label `intent` on sheet 2, from the MIT AI Risk Repository's causal taxonomy. Proposed from AIID's MIT classification. It does not enter Gate 1 ([definitions.md](definitions.md#intent-does-not-enter-gate-1)).
+The label `intent` on sheet 2, from the MIT AI Risk Repository's causal taxonomy. Definitions verbatim from https://airisk.mit.edu/risks, checked on 2026-11-27. Proposed from AIID's MIT classification. It does not enter Gate 1 ([definitions.md](definitions.md#intent-does-not-enter-gate-1)).
 
 | id | name | definition |
 |---|---|---|
-| intentional | Intentional | The harm is an expected outcome of pursuing a goal: someone (a person or an AI) meant it to happen. Misuse is intentional harm caused by a person. |
-| unintentional | Unintentional | The harm is an unexpected outcome of pursuing a goal: nobody meant it to happen. |
-| other | Other | The source does not make clear whether the harm was meant. |
+| intentional | Intentional | Due to an expected outcome from pursuing a goal |
+| unintentional | Unintentional | Due to an unexpected outcome from pursuing a goal |
+| other | Other | Without clearly specifying the intentionality |
 
 ## Interaction kinds
 

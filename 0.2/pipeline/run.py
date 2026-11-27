@@ -4035,8 +4035,8 @@ def taxonomy_doc():
         "subdomains of the MIT AI Risk Repository's domain taxonomy (airisk.mit.edu). "
         "Proposed from the MIT classification AIID carries, when the incident has one. "
         "Descriptive only: it changes neither scope nor the failure mode. `provenance` "
-        "`aiid_mit`: the name as AIID's MIT classification gives it; `mit_repository`: a "
-        "subdomain no AIID record carries, named from the repository.",
+        "`airisk_mit_edu`: the name verbatim from https://airisk.mit.edu/risks, checked on "
+        "2026-11-27 (AIID's copy words some names differently; the ids are the same).",
         "",
         md_table(["id", "name", "domain", "provenance"],
                  [[r["harm_domain"], r["name"], f"{r['domain']} {r['domain_name']}",
@@ -4045,6 +4045,7 @@ def taxonomy_doc():
         "## Intent",
         "",
         "The label `intent` on sheet 2, from the MIT AI Risk Repository's causal taxonomy. "
+        "Definitions verbatim from https://airisk.mit.edu/risks, checked on 2026-11-27. "
         "Proposed from AIID's MIT classification. It does not enter Gate 1 "
         "([definitions.md](definitions.md#intent-does-not-enter-gate-1)).",
         "",
