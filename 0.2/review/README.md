@@ -83,7 +83,9 @@ synthetic, lab, theoretical): the proposal, its reason, and your decision. A lab
 decided before shows its value in the decision column; change it to change the label.
 Column `ask` lists the labels with no decision yet. `failure_mode_proposed_names` and
 `instances_proposed_names` repeat the proposal with each id's name (`I28 Swarm Attacks`),
-for reading only; the decision takes ids.
+for reading only; their decision takes ids. `harm_domain` is chosen by name: its decision
+cell lists every subdomain with its id (`4.2 Cyberattacks, weapon development or use, and
+mass harm`), takes the id, the name or both, and shows a decided value with its name.
 
 Then the facts, filled with their current value: `incident_title`, `occurrence_date`,
 `actor_count`, `interaction_kind`, `systems`, `verification`, `last_verified`. Change a

@@ -398,10 +398,13 @@ def book(rm, title, columns, rows, editable, choices, help_lines, snap_cols, pat
                 c.style = "Hyperlink"
     ws.freeze_panes = "B2"
     ws.auto_filter.ref = f"A1:{get_column_letter(len(columns))}{last}"
-    for col, allowed in choices.items():
-        listed = ",".join(allowed)
-        dv = DataValidation(type="list", formula1=f'"{listed}"', allow_blank=True,
-                            showErrorMessage=False)
+    lists = wb.create_sheet(LISTS)
+    for n, (col, allowed) in enumerate(choices.items(), 1):
+        for i, value in enumerate(allowed, 1):
+            lists.cell(i, n, value)
+        at = get_column_letter(n)
+        dv = DataValidation(type="list", formula1=f"'{LISTS}'!${at}$1:${at}${len(allowed)}",
+                            allow_blank=True, showErrorMessage=False)
         ws.add_data_validation(dv)
         letter = get_column_letter(columns.index(col) + 1)
         dv.add(f"{letter}2:{letter}{last}")
@@ -415,6 +418,7 @@ def book(rm, title, columns, rows, editable, choices, help_lines, snap_cols, pat
     for row in rows:
         snap.append([row["mig_key"]] + [rm.clean(row.get(c, "")) for c in snap_cols])
     snap.sheet_state = "hidden"
+    lists.sheet_state = "hidden"
     meta = wb.create_sheet(rm.META_SHEET)
     meta.append(["generated_on", rm.TODAY])
     meta.sheet_state = "hidden"
@@ -824,14 +828,14 @@ INCIDENT_HELP = [
     "incident_scope: in, out or unclear. failure_mode: FM1, FM2, FM3, or none. "
     "instances: ids separated by ';' (0.2/taxonomy/instances.csv), or none. "
     "evidence_type: real_world, synthetic, lab, theoretical.",
-    "harm_domain: what kind of harm, an MIT AI Risk Repository subdomain id such as 4.2 "
-    "(cyberattacks) or 4.3 (fraud, scams, targeted manipulation); intent: intentional, "
+    "harm_domain: what kind of harm, an MIT AI Risk Repository subdomain: pick it from "
+    "the list in the cell (4.2 Cyberattacks, ...), or write its id or its name; intent: intentional, "
     "unintentional or other (MIT's causal taxonomy; misuse is intentional). Both are "
     "proposed from AIID's MIT classification when the incident has one; neither changes "
     "scope or the failure mode. All ids: 0.2/docs/taxonomy.md.",
     "failure_mode_proposed_names, instances_proposed_names and harm_domain_proposed_names "
-    "repeat the proposal with each id's name, for reading only; write ids, not names, in "
-    "the decision.",
+    "repeat the proposal with each id's name, for reading only. In the decision write "
+    "ids for failure_mode and instances; harm_domain takes the id, the name or both.",
     "The facts (title, date, actor_count, interaction_kind, systems, verification, "
     "last_verified) show their current value: change a cell to change it. actor_count: a "
     "whole number, a lower bound such as 100+ (at least 100 agents) when the source gives "
@@ -853,6 +857,10 @@ INCIDENT_HELP = [
 
 # the labels whose values are ids: the sheet shows each proposed id with its name too
 NAMED = ("failure_mode", "instances", "harm_domain")
+# the labels whose decision cell shows its id with its name (4.2 Cyberattacks, ...), and
+# takes the id, the name or both
+NAMED_DECISION = ("harm_domain",)
+LISTS = "_lists"        # hidden sheet: the dropdowns' values
 
 
 def sheet2_columns():
@@ -881,6 +889,27 @@ def with_names(value, names):
     return "; ".join(f"{i} {names[i]}" if i in names else i for i in ids)
 
 
+def shown_decision(label, r, names):
+    """What the decision cell shows: blank when undecided, else the value, with its name
+    for a label in NAMED_DECISION."""
+    if not r[f"{label}_decision"]:
+        return ""
+    v = r[f"{label}_final"]
+    return with_names(v, names) if label in NAMED_DECISION else v
+
+
+def harm_domain_id(rm, text):
+    """'4.2', '4.2 Cyberattacks, ...' or the name alone -> '4.2'; None when none fits."""
+    t = " ".join(text.split())
+    ids = rm.harm_domains()
+    first = t.split(" ", 1)[0] if t else ""
+    if first in ids:
+        return first
+    by_name = {r["name"].lower(): r["harm_domain"]
+               for r in rm.read_csv(rm.TAXONOMY / "harm_domains.csv")}
+    return by_name.get(t.lower())
+
+
 def incident_rows(rm):
     out = []
     srcs = {}
@@ -898,7 +927,7 @@ def incident_rows(rm):
             if label in NAMED:
                 row[f"{label}_proposed_names"] = with_names(r[f"{label}_proposed"], names)
             row[f"{label}_why"] = r[f"{label}_why"]
-            row[f"{label}_decision"] = r[f"{label}_final"] if r[f"{label}_decision"] else ""
+            row[f"{label}_decision"] = shown_decision(label, r, names)
         for col in list(FACTS) + SHOWN:
             row[col] = r[col]
         out.append(row)
@@ -907,6 +936,7 @@ def incident_rows(rm):
 
 def write_incidents_sheet(rm, typed=None):
     rows = incident_rows(rm)
+    names = taxonomy_names(rm)
     fms = [r["risk_id"] for r in rm.read_csv(rm.TAXONOMY / "risks.csv")
            if r["risk_id"].startswith("FM")]
     snap_cols = [f"{l}_proposed" for l in LABELS] + [f"{l}_decision" for l in LABELS] \
@@ -916,7 +946,7 @@ def write_incidents_sheet(rm, typed=None):
          {"incident_scope_decision": ["ok", *SCOPES],
           "failure_mode_decision": ["ok", *fms, "none"],
           "evidence_type_decision": ["ok", *rm.EVIDENCE_TYPES],
-          "harm_domain_decision": ["ok", *rm.harm_domains()],
+          "harm_domain_decision": ["ok", *(with_names(h, names) for h in rm.harm_domains())],
           "intent_decision": ["ok", *rm.intents()],
           "interaction_kind": rm.INTERACTION_KINDS, "verification": rm.VERIFICATION},
          INCIDENT_HELP, snap_cols, rm.REVIEW / INCIDENTS["file"], typed)
@@ -944,10 +974,11 @@ def label_value(rm, label, text, insts, fms):
             raise ValueError(f"instances {t!r}: not instance ids ({', '.join(bad) or 'empty'})")
         return "; ".join(ids)
     if label == "harm_domain":
-        if t not in rm.harm_domains():
-            raise ValueError(f"harm_domain {t!r} is not ok or an id in taxonomy/harm_domains.csv "
-                             f"(such as 4.2)")
-        return t
+        got = harm_domain_id(rm, t)
+        if got is None:
+            raise ValueError(f"harm_domain {t!r} is not ok, or an id or name in "
+                             f"taxonomy/harm_domains.csv (such as 4.2 or 4.2 Cyberattacks, ...)")
+        return got
     if label == "intent":
         if t.lower() not in rm.intents():
             raise ValueError(f"intent {t!r} is not ok or one of {', '.join(rm.intents())}")
@@ -972,6 +1003,7 @@ def read_incidents_sheet(rm):
     fms = [r["risk_id"] for r in rm.read_csv(rm.TAXONOMY / "risks.csv")
            if r["risk_id"].startswith("FM")]
     current = canonical_rows(rm)
+    names = taxonomy_names(rm)
     ledger_all = ledger.read(rm.LEDGER)
     choices = rm.edit_choices()
     env = None
@@ -1007,7 +1039,7 @@ def read_incidents_sheet(rm):
                 continue
             # as for the facts: a decision made since this sheet was written is not
             # overwritten from a stale copy
-            shown_now = now[f"{label}_final"] if now[f"{label}_decision"] else ""
+            shown_now = shown_decision(label, now, names)
             if shown_now != snap.get(f"{label}_decision", ""):
                 bad.append(f"{label} was decided again after the sheet was written")
                 continue
