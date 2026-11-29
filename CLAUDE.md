@@ -52,7 +52,7 @@ Project-level files stay at the root: `resources/` (source documents),
   generated, gitignored) and their logs (`record_decisions_log.csv`,
   `incident_decisions_log.csv`; data, committed, append-only, written only by
   `run.py review` when it reads a filled sheet). Every label has a proposal and a
-  decision: `ok` agrees, any other value replaces it, blank is never agreement. See
+  decision: the proposed value agrees, any other replaces it, blank is never agreement. See
   `0.2/review/README.md`.
 - `0.2/incidents/<ID>.md` is the incident's dossier: one per incident. Its prose (the
   sections, `multi_agent_basis`, `sources`) is written by hand, or by Claude when the
@@ -82,13 +82,13 @@ with `.venv/bin/python` instead of `python`.
    (`0.2/pipeline/derive.py`) into the ledger, and assigns instances to the
    records `python 0.2/pipeline/run.py instances-due` lists.
 3. Decide records on `0.2/review/1_records.xlsx` (`python 0.2/pipeline/run.py review`
-   writes it): `scope_decision` (ok, in, out, unclear) and, for every record decided in,
-   `duplicate_of_decision` (ok, `new`, or the MIG key of the incident it already is; the
+   writes it): `scope_decision` (in, out, unclear) and, for every record decided in,
+   `duplicate_of_decision` (`new`, or the MIG key of the incident it already is; the
    pipeline proposes one from `pipeline/dedupe.py`, and `OPEN.md` lists known overlaps).
    Run `review`: `in` + `new` makes the dossier, with its labels proposed from the
    record; `in` + a MIG key adds the record to that incident's sources.
 4. Write each new dossier's prose by hand, or ask Claude to (see Rules). Decide each
-   incident's labels and facts on `0.2/review/2_incidents.xlsx` (ok or your value) and
+   incident's labels and facts on `0.2/review/2_incidents.xlsx` (the proposed value or yours) and
    run `review`: they go into the ledger and the incident log, and the dossier's
    frontmatter is written from the ledger.
 5. `python 0.2/pipeline/run.py check` — must exit 0.

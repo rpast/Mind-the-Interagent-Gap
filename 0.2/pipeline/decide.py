@@ -6,9 +6,9 @@ Sheet 2, 2_incidents.xlsx: one row per incident. Labels `incident_scope`, `failu
 `instances`, `evidence_type`; then the incident's facts and its verification.
 
 Every label has a proposal, a reason and a decision. In a decision cell a person writes
-`ok` (agree with the proposal) or their own value; blank is never agreement. A log row
-stores the concrete value agreed to. An `ok` given to a proposal that changed after the
-sheet was written is refused.
+a value: the proposed one to agree, or another; blank is never agreement. `ok` is still
+read as the proposed value (no list offers it). A log row stores the concrete value. An
+`ok` given to a proposal that changed after the sheet was written is refused.
 
 Two logs, append-only, one row per label decision:
   review/record_decisions_log.csv    mig_key is the record's key
@@ -36,20 +36,20 @@ RECORDS = {"file": "1_records.xlsx", "title": "Decide records"}
 INCIDENTS = {"file": "2_incidents.xlsx", "title": "Decide incidents"}
 SNAPSHOT = "_snapshot"
 SCOPES = ("in", "out", "unclear")
-LABELS = ["incident_scope", "failure_mode", "instances", "evidence_type", "harm_domain",
-          "intent"]
+LABELS = ["incident_scope", "failure_mode", "instances", "evidence_type", "attack_kind",
+          "actor_count", "interaction_kind"]
 # labels added after sheets were in use: a sheet written before them lacks their columns,
 # and is read without them
-LATER_LABELS = ("harm_domain", "intent")
+LATER_LABELS = ("attack_kind", "actor_count", "interaction_kind")
+# labels sheet 2 no longer shows (2026-11-27): their older log rows stay valid
+RETIRED_LABELS = ("harm_domain", "intent")
 # Facts a person may change on sheet 2, as run.parse_edit knows them (dossier field name).
-FACTS = {"incident_title": "title", "occurrence_date": "occurrence_date",
-         "actor_count": "actor_count", "interaction_kind": "interaction_kind",
-         "systems": "systems", "verification": "verification",
-         "last_verified": "last_verified"}
-# Shown on sheet 2 for reading, never changed there: the presumed instances are set by
-# rule from multiplicity_role (derive.py) and replaced only when a source settles the
-# mechanism (definitions.md, The presumed instances).
-SHOWN = ["instances_presumed"]
+FACTS = {"verification": "verification", "last_verified": "last_verified"}
+# Shown on sheet 2 for reading, never changed there. Title, date and systems come from
+# the record; the presumed instances are set by rule from multiplicity_role (derive.py)
+# and replaced only when a source settles the mechanism (definitions.md, The presumed
+# instances).
+SHOWN = ["incident_title", "occurrence_date", "systems", "instances_presumed"]
 NOTES = ["reason", "verification_note"]
 
 
@@ -80,7 +80,8 @@ def check_logs(rm, problems):
     """Both logs: header, labels, keys, values, dates."""
     _, by_key = rm.mig_index()
     incidents = {p.stem for p in rm.all_dossiers()}
-    vocab = ({r["instance_id"] for r in rm.read_csv(rm.TAXONOMY / "instances.csv")},
+    vocab = ({r["instance_id"] for r in rm.read_csv(rm.TAXONOMY / "instances.csv")}
+             | set(rm.retired_instances()),
              [r["risk_id"] for r in rm.read_csv(rm.TAXONOMY / "risks.csv")
               if r["risk_id"].startswith("FM")])
     choices = rm.edit_choices()
@@ -111,11 +112,14 @@ def check_logs(rm, problems):
             else:
                 if r["mig_key"] not in incidents:
                     problems.append(f"{where}: {r['mig_key']!r} is no incident")
+                if r["label"] in RETIRED_LABELS:
+                    continue
                 if r["label"] not in LABELS + list(FACTS) + NOTES + SHOWN:
                     problems.append(f"{where}: label {r['label']!r} is not one sheet 2 sets")
                 # the value logged must be one sheet 2 would have accepted
                 try:
-                    if r["label"] in LABELS:
+                    if r["label"] in LABELS and not (r["decision"] == r["final"] == ""
+                                                     and r["reason"].startswith("opened again")):
                         label_value(rm, r["label"], r["final"], *vocab)
                     elif r["label"] in FACTS:
                         rm.parse_edit(FACTS[r["label"]], r["final"], choices)
@@ -200,14 +204,25 @@ def pipeline_proposals(rm, row, inst_prop):
     if inst_prop:
         ids, why = rm.adoptable_instances(inst_prop)
         out["instances"] = ("; ".join(ids) or "none", f"assign_instances: {why or 'none adoptable'}")
+    # harm_domain and intent: AIID's MIT classification when the incident has one, else
+    # the classify_harm prompt's proposal. Not on a sheet: the input to attack_kind's.
+    harm = rm.harm_proposals(row)
+    out.update({label: harm[label] for label in ("harm_domain", "intent") if label in harm})
     out.update(rm.mit_proposals(row))
+    attack = rm.attack_kind_rule(row, out.get("harm_domain", ("", ""))[0],
+                                 out.get("intent", ("", ""))[0])
+    if attack[0]:
+        out["attack_kind"] = attack
+    out.update(rm.describe_proposals(row))
     return out
 
 
 def pipeline_made(why):
     return not why or why.startswith(("rules ", "assign_instances", "not settled",
                                       "settled by the rules",
-                                      "AIID MIT classification"))   # run.MIT_WHY
+                                      "AIID MIT classification",    # run.MIT_WHY
+                                      "classify_harm", "describe_incident",
+                                      "extract_gate", "attack_kind rule"))
 
 
 def new_incident(rm, pair, row, inst_prop, rec):
@@ -215,9 +230,6 @@ def new_incident(rm, pair, row, inst_prop, rec):
     ok, precision = rm.parse_iso(rec.get("date") or "")
     out = {"incident_title": rec.get("title", ""), "occurrence_date": rec.get("date", ""),
            "occurrence_date_precision": precision or "year",
-           "actor_count": row.get("n_ai_agents") or "unclear",
-           "interaction_kind": row.get("interaction_kind")
-           if row.get("interaction_kind") in rm.INTERACTION_KINDS else "unclear",
            "systems": row.get("agent_names", ""),
            "instances_presumed": row.get("rules_instances_presumed", ""),
            "verification": "unverified", "last_verified": ""}
@@ -239,7 +251,9 @@ def place_incidents(rm, fresh=None):
     inst = rm.proposal_rows("assign_instances")
     held = {r["incident_key"]: {c: r[c] for c in ledger.INCIDENT_COLUMNS}
             for r in rows.values() if r["canonical"] == "true" and r["incident_key"]}
-    updates = {}
+    retired = rm.retired_instances()
+    logged = newest(read_log(rm, "incident"))
+    updates, reopened = {}, []
     for key in rows:
         mig = rm.mig_key_of(rm.split_key(key), index)
         if mig:
@@ -269,10 +283,53 @@ def place_incidents(rm, fresh=None):
         for label, (p, why) in pipeline_proposals(rm, rows.get(ck, {}), inst.get(canon)).items():
             if pipeline_made(values.get(f"{label}_why", "")) or not values.get(f"{label}_proposed"):
                 values[f"{label}_proposed"], values[f"{label}_why"] = p, why
+        reopened += drop_retired(rm, inc, values, retired)
+        restore_decisions(inc, values, logged)
         updates[ck].update(values)
         n += 1
     ledger.write(rm.LEDGER, "incidents", updates)
+    append_log(rm, "incident", reopened)
     return n
+
+
+def restore_decisions(inc, values, logged):
+    """A label the ledger holds no decision for, whose newest incident-log row is a
+    person's decision, takes that decision back. This is how a decision made before the
+    label had its own columns (actor_count and interaction_kind, until 2026-11-27) reaches
+    them; a decision opened again is logged blank, so it is not restored."""
+    for label in LABELS:
+        r = logged.get((inc, label))
+        if r and r["decision"] and not values.get(f"{label}_decision"):
+            values[f"{label}_decision"], values[f"{label}_final"] = r["decision"], r["final"]
+
+
+def drop_retired(rm, inc, values, retired):
+    """Take the retired instance ids (taxonomy/instances_retired.csv) out of an
+    incident's instances. A proposal loses them. A decision that holds one is opened
+    again: it becomes the proposal, without the retired ids, and the label waits for a
+    person on sheet 2. Returns the log rows for the decisions opened."""
+    def without(value):
+        ids = ledger.as_list(value) if value not in ("", "none") else []
+        kept = [i for i in ids if i not in retired]
+        return ("; ".join(kept) or "none") if ids else value, [i for i in ids if i in retired]
+
+    if values.get("instances_decision"):
+        kept, gone = without(values.get("instances_final", ""))
+        if not gone:
+            return []
+        why = (f"your decision {values['instances_final']} without "
+               f"{', '.join(f'{i}, retired on {retired[i]}' for i in gone)}")
+        values.update(instances_proposed=kept, instances_why=why,
+                      instances_decision="", instances_final="")
+        rm.info(f"  note  {inc}: instances decided again on sheet 2: "
+                f"{', '.join(gone)} is retired from the taxonomy")
+        return [{"mig_key": inc, "label": "instances", "proposed": kept, "decision": "",
+                 "final": "", "reason": f"opened again: {', '.join(gone)} retired from "
+                 f"taxonomy/instances.csv", "decided_on": rm.TODAY}]
+    kept, gone = without(values.get("instances_proposed", ""))
+    if gone:
+        values["instances_proposed"] = kept
+    return []
 
 
 def frontmatter_from(rm, meta, row):
@@ -294,14 +351,15 @@ def frontmatter_from(rm, meta, row):
     inst = effective(row, "instances")
     new["instances"] = [] if inst in ("", "none") else ledger.as_list(inst)
     new["evidence_type"] = effective(row, "evidence_type")
-    new["harm_domain"] = effective(row, "harm_domain")
-    new["intent"] = effective(row, "intent")
+    new["attack_kind"] = effective(row, "attack_kind")
+    for gone in RETIRED_LABELS:      # no longer a dossier field
+        new.pop(gone, None)
     new["title"] = row.get("incident_title") or meta.get("title", "")
     new["occurrence_date"] = row.get("occurrence_date", "")
     new["occurrence_date_precision"] = row.get("occurrence_date_precision", "")
-    ac = row.get("actor_count", "")
+    ac = effective(row, "actor_count")
     new["actor_count"] = int(ac) if ac.isdigit() else (ac or "unclear")
-    new["interaction_kind"] = row.get("interaction_kind", "") or "unclear"
+    new["interaction_kind"] = effective(row, "interaction_kind") or "unclear"
     # A system name may hold a ';' (six PoC dossiers do). The ledger escapes it now
     # (ledger.cell); a cell written before, unescaped, that still says what the
     # dossier's list says keeps the list as it is, not split on the ';'.
@@ -319,7 +377,7 @@ def frontmatter_from(rm, meta, row):
 RENDERED = ["title", "occurrence_date", "occurrence_date_precision", "actor_count",
             "interaction_kind", "systems", "evidence_type", "multi_agent",
             "multi_agent_label_source", "failure_mode", "failure_mode_source", "instances",
-            "instances_presumed", "verification", "last_verified", "harm_domain", "intent"]
+            "instances_presumed", "verification", "last_verified", "attack_kind"]
 
 
 def norm(v):
@@ -331,7 +389,8 @@ def norm(v):
 def drift(rm, meta, row):
     """The rendered fields where a dossier's frontmatter differs from its ledger row."""
     want = frontmatter_from(rm, meta, row)
-    return [f for f in RENDERED if norm(meta.get(f)) != norm(want.get(f))]
+    return [f for f in RENDERED if norm(meta.get(f)) != norm(want.get(f))] \
+        + [f for f in RETIRED_LABELS if f in meta]
 
 
 def canonical_rows(rm):
@@ -472,14 +531,14 @@ RECORDS_HELP = [
     "Decide records: is each record a multi-agent incident, and is it one the index "
     "already holds?",
     "Each label has a proposal (`*_proposed`), the reason for it (`*_why`) and your "
-    "decision (`*_decision`, yellow). Write `ok` to agree with the proposal, or your own "
-    "value. A blank decision is not agreement: the row comes back next time.",
-    "scope_decision: in, out or unclear (or ok). in: two or more AI agents, and the harm "
+    "decision (`*_decision`, yellow). Pick the proposed value to agree with it, or "
+    "another. A blank decision is not agreement: the row comes back next time.",
+    "scope_decision: in, out or unclear. in: two or more AI agents, and the harm "
     "came from them acting on each other. out: one agent, or many doing what one could. "
     "unclear: the source was read and does not say.",
     "duplicate_of_decision, needed for every record you decide in: new (a new incident, "
     "a dossier is made) or the MIG key of the incident it already is (the record joins "
-    "that dossier), or ok to take the proposal.",
+    "that dossier); write the proposed one to agree with it.",
     "reason is optional; a line is worth writing. It goes into the log; on an incident's "
     "row (ask incident) it is added to the dossier's scope basis, with or without a new "
     "scope decision.",
@@ -492,9 +551,7 @@ RECORDS_HELP = [
     "keeps the old one); incident = the record of an incident decided out or unclear, "
     "which is not on sheet 2: its scope shows, change scope_decision to in to put the "
     "incident back on sheet 2 (duplicate_of is not asked: it already is that incident).",
-    "An ok to a proposal that changed after this sheet was written is refused; the row "
-    "comes back with the new proposal.",
-    "Right of the yellow columns: everything the pipeline extracted for the record "
+        "Right of the yellow columns: everything the pipeline extracted for the record "
     "(the model's answers with quotes, the rules' steps, the reading of the source).",
     "Save the file, then run `python 0.2/pipeline/run.py review` or press Continue on "
     "the page.",
@@ -584,7 +641,7 @@ def write_records_sheet(rm, records):
     state = records_state(rm, records)
     rows = records_rows(rm, state, records)
     book(rm, RECORDS["title"], records_columns(rm), rows, RECORDS_EDIT,
-         {"scope_decision": ["ok", *SCOPES]}, RECORDS_HELP, RECORDS_SNAP,
+         {"scope_decision": SCOPES}, RECORDS_HELP, RECORDS_SNAP,
          rm.REVIEW / RECORDS["file"])
     return state
 
@@ -600,7 +657,7 @@ def resolve(cell, proposed_now, proposed_then, allowed=None):
             raise ValueError("ok, but nothing is proposed")
         return proposed_now, "ok"
     if allowed is not None and text.lower() not in allowed:
-        raise ValueError(f"{text!r} is not ok or one of {', '.join(allowed)}")
+        raise ValueError(f"{text!r} is not one of {', '.join(allowed)}")
     return (text.lower() if allowed is not None else text), text
 
 
@@ -821,33 +878,32 @@ INCIDENT_HELP = [
     "Only incidents that are in scope, or not yet decided, are listed. Decide one out or "
     "unclear and it leaves this sheet on the next run: its record shows on sheet 1 (ask "
     "= incident), where its scope can be changed back to in.",
-    "For each label - incident_scope, failure_mode, instances, evidence_type - the "
-    "proposal, its reason, and your decision (yellow). Write `ok` to agree with the "
-    "proposal, or your own value. A decision you made before shows as its value; change "
+    "For each label - incident_scope, failure_mode, instances, evidence_type, "
+    "attack_kind, actor_count, interaction_kind - the "
+    "proposal, its reason, and your decision (yellow). Pick or write the proposed value "
+    "to agree with it, or another. A decision you made before shows as its value; change "
     "it to change the label. A blank decision is not agreement.",
     "incident_scope: in, out or unclear. failure_mode: FM1, FM2, FM3, or none. "
     "instances: ids separated by ';' (0.2/taxonomy/instances.csv), or none. "
     "evidence_type: real_world, synthetic, lab, theoretical.",
-    "harm_domain: what kind of harm, an MIT AI Risk Repository subdomain: pick it from "
-    "the list in the cell (4.2 Cyberattacks, ...), or write its id or its name; intent: intentional, "
-    "unintentional or other (MIT's causal taxonomy; misuse is intentional). Both are "
-    "proposed from AIID's MIT classification when the incident has one; neither changes "
-    "scope or the failure mode. All ids: 0.2/docs/taxonomy.md.",
-    "failure_mode_proposed_names, instances_proposed_names and harm_domain_proposed_names "
-    "repeat the proposal with each id's name, for reading only. In the decision write "
-    "ids for failure_mode and instances; harm_domain takes the id, the name or both.",
-    "The facts (title, date, actor_count, interaction_kind, systems, verification, "
-    "last_verified) show their current value: change a cell to change it. actor_count: a "
+    "attack_kind: cyberattack, social_engineering, none (no adversary) or unclear; "
+    "proposed by rule from the kind of harm (AIID's MIT classification, or the "
+    "classify_harm prompt) and whether the record is a security record. actor_count: a "
     "whole number, a lower bound such as 100+ (at least 100 agents) when the source gives "
-    "no count, or unclear.",
+    "no count, or unclear. interaction_kind: communication, one-acting-on-another, "
+    "orchestration, shared-environment, none or unclear. Both proposed by the "
+    "describe_incident prompt, else from extract_gate. All values: 0.2/docs/taxonomy.md.",
+    "failure_mode_proposed_names and instances_proposed_names repeat the proposal with "
+    "each id's name, for reading only; the decision takes ids.",
+    "incident_title, occurrence_date and systems are for reading only. verification and "
+    "last_verified show their current value: change a cell to change it.",
     "instances_presumed is for reading only: the rules set it (I28 and I29 for a fleet "
     "attack whose mechanism the source does not state) and it is not changed here.",
     "reason goes into the incident's scope basis; verification_note is added to "
     "## Verification notes with the date. Raising verification sets last_verified to "
     "today unless you set it.",
     "ask lists the labels with no decision yet.",
-    "A row that would break a dossier rule (run.py check) is not written. An ok to a "
-    "proposal that changed after the sheet was written is refused. An edit to a value "
+    "A row that would break a dossier rule (run.py check) is not written. An edit to a value "
     "or a decision that changed after the sheet was written is refused. A refused row "
     "keeps what you typed on the fresh sheet, so you can correct it.",
     "Save the file, then run `python 0.2/pipeline/run.py review` or press Continue on "
@@ -856,10 +912,10 @@ INCIDENT_HELP = [
 
 
 # the labels whose values are ids: the sheet shows each proposed id with its name too
-NAMED = ("failure_mode", "instances", "harm_domain")
+NAMED = ("failure_mode", "instances")
 # the labels whose decision cell shows its id with its name (4.2 Cyberattacks, ...), and
 # takes the id, the name or both
-NAMED_DECISION = ("harm_domain",)
+NAMED_DECISION = ()
 LISTS = "_lists"        # hidden sheet: the dropdowns' values
 
 
@@ -943,12 +999,12 @@ def write_incidents_sheet(rm, typed=None):
         + list(FACTS)
     book(rm, INCIDENTS["title"], sheet2_columns(), rows,
          [f"{l}_decision" for l in LABELS] + list(FACTS) + NOTES,
-         {"incident_scope_decision": ["ok", *SCOPES],
-          "failure_mode_decision": ["ok", *fms, "none"],
-          "evidence_type_decision": ["ok", *rm.EVIDENCE_TYPES],
-          "harm_domain_decision": ["ok", *(with_names(h, names) for h in rm.harm_domains())],
-          "intent_decision": ["ok", *rm.intents()],
-          "interaction_kind": rm.INTERACTION_KINDS, "verification": rm.VERIFICATION},
+         {"incident_scope_decision": list(SCOPES),
+          "failure_mode_decision": [*fms, "none"],
+          "evidence_type_decision": list(rm.EVIDENCE_TYPES),
+          "attack_kind_decision": list(rm.ATTACK_KINDS),
+          "interaction_kind_decision": list(rm.INTERACTION_KINDS),
+          "verification": rm.VERIFICATION},
          INCIDENT_HELP, snap_cols, rm.REVIEW / INCIDENTS["file"], typed)
     return rows
 
@@ -957,13 +1013,13 @@ def label_value(rm, label, text, insts, fms):
     t = text.strip()
     if label == "incident_scope":
         if t.lower() not in SCOPES:
-            raise ValueError(f"incident_scope {t!r} is not ok, in, out or unclear")
+            raise ValueError(f"incident_scope {t!r} is not in, out or unclear")
         return t.lower()
     if label == "failure_mode":
         if t.lower() == "none":
             return "none"
         if t.upper() not in fms:
-            raise ValueError(f"failure_mode {t!r} is not ok, none or one of {', '.join(fms)}")
+            raise ValueError(f"failure_mode {t!r} is not none or one of {', '.join(fms)}")
         return t.upper()
     if label == "instances":
         if t.lower() == "none":
@@ -976,15 +1032,27 @@ def label_value(rm, label, text, insts, fms):
     if label == "harm_domain":
         got = harm_domain_id(rm, t)
         if got is None:
-            raise ValueError(f"harm_domain {t!r} is not ok, or an id or name in "
+            raise ValueError(f"harm_domain {t!r} is not an id or name in "
                              f"taxonomy/harm_domains.csv (such as 4.2 or 4.2 Cyberattacks, ...)")
         return got
     if label == "intent":
         if t.lower() not in rm.intents():
-            raise ValueError(f"intent {t!r} is not ok or one of {', '.join(rm.intents())}")
+            raise ValueError(f"intent {t!r} is not one of {', '.join(rm.intents())}")
         return t.lower()
+    if label == "attack_kind":
+        if t.lower() not in rm.ATTACK_KINDS:
+            raise ValueError(f"attack_kind {t!r} is not one of "
+                             f"{', '.join(rm.ATTACK_KINDS)}")
+        return t.lower()
+    if label == "interaction_kind":
+        if t.lower() not in rm.INTERACTION_KINDS:
+            raise ValueError(f"interaction_kind {t!r} is not one of "
+                             f"{', '.join(rm.INTERACTION_KINDS)}")
+        return t.lower()
+    if label == "actor_count":
+        return rm.parse_edit("actor_count", t, rm.edit_choices())[1]
     if t not in rm.EVIDENCE_TYPES:
-        raise ValueError(f"evidence_type {t!r} is not ok or one of {', '.join(rm.EVIDENCE_TYPES)}")
+        raise ValueError(f"evidence_type {t!r} is not one of {', '.join(rm.EVIDENCE_TYPES)}")
     return t
 
 

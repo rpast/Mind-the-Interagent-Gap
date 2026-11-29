@@ -142,8 +142,9 @@ mode: the records a person has put in scope — a scope decision `in` on sheet 1
 An instance proposal for a record a person put in scope is a proposal like any other. It
 does not touch the dossier; a person copies what passes into it.
 
-1. Load `0.2/taxonomy/instances.csv` in full — all 36 rows with their definitions — into the
-   prompt context.
+1. Load `0.2/taxonomy/instances.csv` in full — every row with its definition — into the
+   prompt context. `0.2/taxonomy/instances_retired.csv` lists ids taken out of it; never
+   assign one.
 2. Apply `0.2/prompts/assign_instances.v2.md`.
 3. Append to `0.2/proposals/assign_instances.<YYYY-MM-DD>.jsonl`, each row with
    `record_key`, `prompt_id`, `prompt_version`, `model` and `run_date`.
@@ -156,6 +157,33 @@ does not touch the dossier; a person copies what passes into it.
 Instances are descriptive. **Do not derive a failure mode or a risk factor from
 `instances.risk_id`, and do not cross-check the instances against the failure mode.** The
 two are assigned independently and are allowed to disagree.
+
+## Call 3 — harm domain and intent
+
+Only for incidents, after a person has decided scope. `python 0.2/pipeline/run.py harm-due`
+lists the incidents on sheet 2 (in scope or not yet decided) whose canonical record has no
+AIID MIT classification and no `classify_harm` proposal. AIID's MIT classification, where
+there is one, is the proposal; call 3 does not run on those.
+
+1. For each listed record, read the record from `0.2/records/<source_id>.jsonl` and its
+   context row from `0.2/context/<source_id>.jsonl`.
+2. Load `0.2/taxonomy/harm_domains.csv` and `0.2/taxonomy/intents.csv` in full into the
+   prompt context, and apply `0.2/prompts/classify_harm.v1.md`.
+3. Append to `0.2/proposals/classify_harm.<YYYY-MM-DD>.jsonl`, each row with `record_key`,
+   `prompt_id`, `prompt_version`, `model` and `run_date`.
+
+Harm domain and intent are not on any sheet: they are the input to the rule that
+proposes `attack_kind` (cyberattack, social_engineering, none, unclear), which a person
+decides on sheet 2.
+
+## Call 4 — actor count and interaction kind
+
+For every incident on sheet 2 with no `describe_incident` proposal: read its canonical
+record and context row as in call 3, load `0.2/taxonomy/interaction_kinds.csv`, apply
+`0.2/prompts/describe_incident.v1.md`, and append to
+`0.2/proposals/describe_incident.<YYYY-MM-DD>.jsonl` with the same five fields. The next
+`run.py review` puts `actor_count` and `interaction_kind` on sheet 2 as proposals; an
+incident with none falls back to extract_gate's `n_ai_agents` and `interaction_kind`.
 
 ## Reporting back
 
@@ -177,8 +205,8 @@ When the run finishes, report:
 - the strongest few candidates, with the quote that carried them
 
 Then say what to do next, which is normally: fill in `0.2/review/1_records.xlsx`
-(`run.py derive` has just written it): `scope_decision` (ok, in, out or unclear) and, for
-every record decided in, `duplicate_of_decision` (ok, new, or the MIG key of the incident it
+(`run.py derive` has just written it): `scope_decision` (in, out or unclear) and, for
+every record decided in, `duplicate_of_decision` (new, or the MIG key of the incident it
 already is); then run `python 0.2/pipeline/run.py review`. Do not decide scope yourself,
 and never fill in either sheet.
 

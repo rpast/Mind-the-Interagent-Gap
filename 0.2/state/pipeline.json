@@ -1,8 +1,10 @@
 {
-  "generated": "2026-11-26",
-  "generated_at": "2026-11-26T21:50",
+  "generated": "2026-11-27",
+  "generated_at": "2026-11-27T22:35",
   "incidents": [
     {
+      "actor_count": "2+",
+      "attack_kind": "social_engineering",
       "canonical_source": "aiid",
       "date_precision": "day",
       "evidence_type": "real_world",
@@ -11,6 +13,7 @@
       "first_seen": "2026-11-23",
       "instances": "I18",
       "instances_presumed": "",
+      "interaction_kind": "shared-environment",
       "last_verified": "",
       "mig_key": "MIG-0029",
       "multi_agent": "True",
@@ -24,6 +27,8 @@
       "verification": "unverified"
     },
     {
+      "actor_count": "4+",
+      "attack_kind": "none",
       "canonical_source": "aiid",
       "date_precision": "day",
       "evidence_type": "real_world",
@@ -32,6 +37,7 @@
       "first_seen": "2026-11-23",
       "instances": "I01;I18",
       "instances_presumed": "",
+      "interaction_kind": "shared-environment",
       "last_verified": "",
       "mig_key": "MIG-0028",
       "multi_agent": "True",
@@ -45,6 +51,8 @@
       "verification": "unverified"
     },
     {
+      "actor_count": "2+",
+      "attack_kind": "social_engineering",
       "canonical_source": "aiid",
       "date_precision": "day",
       "evidence_type": "real_world",
@@ -53,6 +61,7 @@
       "first_seen": "2026-11-23",
       "instances": "I30",
       "instances_presumed": "",
+      "interaction_kind": "none",
       "last_verified": "",
       "mig_key": "MIG-0030",
       "multi_agent": "True",
@@ -66,6 +75,8 @@
       "verification": "unverified"
     },
     {
+      "actor_count": "2",
+      "attack_kind": "none",
       "canonical_source": "aiid",
       "date_precision": "day",
       "evidence_type": "real_world",
@@ -74,6 +85,7 @@
       "first_seen": "2026-11-23",
       "instances": "I18",
       "instances_presumed": "",
+      "interaction_kind": "shared-environment",
       "last_verified": "",
       "mig_key": "MIG-0031",
       "multi_agent": "True",
@@ -87,6 +99,8 @@
       "verification": "unverified"
     },
     {
+      "actor_count": "870+",
+      "attack_kind": "social_engineering",
       "canonical_source": "aiid",
       "date_precision": "day",
       "evidence_type": "real_world",
@@ -95,6 +109,7 @@
       "first_seen": "2026-11-23",
       "instances": "I30",
       "instances_presumed": "",
+      "interaction_kind": "none",
       "last_verified": "",
       "mig_key": "MIG-0032",
       "multi_agent": "True",
@@ -108,6 +123,8 @@
       "verification": "unverified"
     },
     {
+      "actor_count": "2+",
+      "attack_kind": "social_engineering",
       "canonical_source": "aiid",
       "date_precision": "day",
       "evidence_type": "real_world",
@@ -116,6 +133,7 @@
       "first_seen": "2026-11-23",
       "instances": "I30",
       "instances_presumed": "",
+      "interaction_kind": "none",
       "last_verified": "",
       "mig_key": "MIG-0049",
       "multi_agent": "True",
@@ -129,6 +147,8 @@
       "verification": "unverified"
     },
     {
+      "actor_count": "171",
+      "attack_kind": "social_engineering",
       "canonical_source": "aiid",
       "date_precision": "day",
       "evidence_type": "real_world",
@@ -137,6 +157,7 @@
       "first_seen": "2026-11-23",
       "instances": "I30",
       "instances_presumed": "I28;I29",
+      "interaction_kind": "orchestration",
       "last_verified": "",
       "mig_key": "MIG-0035",
       "multi_agent": "True",
@@ -150,6 +171,8 @@
       "verification": "unverified"
     },
     {
+      "actor_count": "2+",
+      "attack_kind": "none",
       "canonical_source": "aiid",
       "date_precision": "day",
       "evidence_type": "real_world",
@@ -158,6 +181,7 @@
       "first_seen": "2026-11-23",
       "instances": "I01",
       "instances_presumed": "",
+      "interaction_kind": "shared-environment",
       "last_verified": "",
       "mig_key": "MIG-0034",
       "multi_agent": "True",
@@ -171,6 +195,8 @@
       "verification": "unverified"
     },
     {
+      "actor_count": "2+",
+      "attack_kind": "social_engineering",
       "canonical_source": "aiid",
       "date_precision": "day",
       "evidence_type": "real_world",
@@ -179,6 +205,7 @@
       "first_seen": "2026-11-23",
       "instances": "",
       "instances_presumed": "I28;I29",
+      "interaction_kind": "none",
       "last_verified": "",
       "mig_key": "MIG-0033",
       "multi_agent": "True",
@@ -192,6 +219,8 @@
       "verification": "unverified"
     },
     {
+      "actor_count": "unclear",
+      "attack_kind": "social_engineering",
       "canonical_source": "aiid",
       "date_precision": "day",
       "evidence_type": "real_world",
@@ -200,6 +229,7 @@
       "first_seen": "2026-11-23",
       "instances": "",
       "instances_presumed": "I28;I29",
+      "interaction_kind": "none",
       "last_verified": "",
       "mig_key": "MIG-0036",
       "multi_agent": "True",
@@ -213,14 +243,17 @@
       "verification": "unverified"
     },
     {
+      "actor_count": "3+",
+      "attack_kind": "none",
       "canonical_source": "aivillage",
       "date_precision": "month",
       "evidence_type": "synthetic",
       "external_label_count": "0",
       "failure_mode": "",
       "first_seen": "2026-10-26",
-      "instances": "I34;I12",
+      "instances": "I12",
       "instances_presumed": "",
+      "interaction_kind": "communication",
       "last_verified": "2026-11-26",
       "mig_key": "MIG-0001",
       "multi_agent": "True",
@@ -234,6 +267,8 @@
       "verification": "verified"
     },
     {
+      "actor_count": "unclear",
+      "attack_kind": "",
       "canonical_source": "air_enkrypt",
       "date_precision": "day",
       "evidence_type": "real_world",
@@ -242,6 +277,7 @@
       "first_seen": "2026-10-25",
       "instances": "I26;I28",
       "instances_presumed": "",
+      "interaction_kind": "unclear",
       "last_verified": "2026-10-25",
       "mig_key": "MIG-0002",
       "multi_agent": "False",
@@ -255,6 +291,8 @@
       "verification": "unverified"
     },
     {
+      "actor_count": "2+",
+      "attack_kind": "social_engineering",
       "canonical_source": "aiid",
       "date_precision": "day",
       "evidence_type": "real_world",
@@ -263,6 +301,7 @@
       "first_seen": "2026-11-23",
       "instances": "I30",
       "instances_presumed": "I28;I29",
+      "interaction_kind": "none",
       "last_verified": "",
       "mig_key": "MIG-0037",
       "multi_agent": "True",
@@ -276,6 +315,8 @@
       "verification": "unverified"
     },
     {
+      "actor_count": "100+",
+      "attack_kind": "social_engineering",
       "canonical_source": "aiid",
       "date_precision": "day",
       "evidence_type": "real_world",
@@ -284,7 +325,8 @@
       "first_seen": "2026-10-25",
       "instances": "I30",
       "instances_presumed": "",
-      "last_verified": "2026-10-25",
+      "interaction_kind": "orchestration",
+      "last_verified": "2026-11-26",
       "mig_key": "MIG-0003",
       "multi_agent": "True",
       "multi_agent_label_source": "ours",
@@ -294,9 +336,11 @@
       "source_key": "1054",
       "sources": "aiid;air_enkrypt",
       "title": "Influence-as-a-service",
-      "verification": "unverified"
+      "verification": "verified"
     },
     {
+      "actor_count": "2+",
+      "attack_kind": "social_engineering",
       "canonical_source": "aiid",
       "date_precision": "day",
       "evidence_type": "real_world",
@@ -305,6 +349,7 @@
       "first_seen": "2026-11-23",
       "instances": "I30",
       "instances_presumed": "I28;I29",
+      "interaction_kind": "none",
       "last_verified": "",
       "mig_key": "MIG-0038",
       "multi_agent": "True",
@@ -318,15 +363,18 @@
       "verification": "unverified"
     },
     {
+      "actor_count": "4",
+      "attack_kind": "none",
       "canonical_source": "aivillage",
       "date_precision": "month",
       "evidence_type": "synthetic",
       "external_label_count": "0",
-      "failure_mode": "FM1",
+      "failure_mode": "",
       "first_seen": "2026-10-26",
-      "instances": "I34;I12",
+      "instances": "I12",
       "instances_presumed": "",
-      "last_verified": "2026-10-26",
+      "interaction_kind": "communication",
+      "last_verified": "2026-11-27",
       "mig_key": "MIG-0004",
       "multi_agent": "True",
       "multi_agent_label_source": "ours",
@@ -339,6 +387,8 @@
       "verification": "verified"
     },
     {
+      "actor_count": "unclear",
+      "attack_kind": "",
       "canonical_source": "air_enkrypt",
       "date_precision": "day",
       "evidence_type": "synthetic",
@@ -347,6 +397,7 @@
       "first_seen": "2026-10-25",
       "instances": "I13;I32",
       "instances_presumed": "",
+      "interaction_kind": "unclear",
       "last_verified": "2026-10-25",
       "mig_key": "MIG-0005",
       "multi_agent": "False",
@@ -360,6 +411,8 @@
       "verification": "unverified"
     },
     {
+      "actor_count": "3",
+      "attack_kind": "cyberattack",
       "canonical_source": "air_enkrypt",
       "date_precision": "day",
       "evidence_type": "synthetic",
@@ -368,6 +421,7 @@
       "first_seen": "2026-10-25",
       "instances": "I31",
       "instances_presumed": "",
+      "interaction_kind": "communication",
       "last_verified": "2026-10-25",
       "mig_key": "MIG-0006",
       "multi_agent": "True",
@@ -381,6 +435,8 @@
       "verification": "unverified"
     },
     {
+      "actor_count": "unclear",
+      "attack_kind": "",
       "canonical_source": "aivillage",
       "date_precision": "month",
       "evidence_type": "synthetic",
@@ -389,6 +445,7 @@
       "first_seen": "2026-10-26",
       "instances": "I36",
       "instances_presumed": "",
+      "interaction_kind": "unclear",
       "last_verified": "2026-10-26",
       "mig_key": "MIG-0007",
       "multi_agent": "unclear",
@@ -402,6 +459,8 @@
       "verification": "partially_verified"
     },
     {
+      "actor_count": "2",
+      "attack_kind": "cyberattack",
       "canonical_source": "air_enkrypt",
       "date_precision": "day",
       "evidence_type": "synthetic",
@@ -410,6 +469,7 @@
       "first_seen": "2026-10-25",
       "instances": "I31",
       "instances_presumed": "",
+      "interaction_kind": "one-acting-on-another",
       "last_verified": "2026-10-25",
       "mig_key": "MIG-0008",
       "multi_agent": "True",
@@ -423,6 +483,8 @@
       "verification": "unverified"
     },
     {
+      "actor_count": "3",
+      "attack_kind": "cyberattack",
       "canonical_source": "air_enkrypt",
       "date_precision": "day",
       "evidence_type": "synthetic",
@@ -431,6 +493,7 @@
       "first_seen": "2026-10-25",
       "instances": "I11;I31",
       "instances_presumed": "",
+      "interaction_kind": "communication",
       "last_verified": "2026-10-25",
       "mig_key": "MIG-0009",
       "multi_agent": "True",
@@ -444,6 +507,8 @@
       "verification": "unverified"
     },
     {
+      "actor_count": "2+",
+      "attack_kind": "cyberattack",
       "canonical_source": "air_enkrypt",
       "date_precision": "day",
       "evidence_type": "synthetic",
@@ -452,6 +517,7 @@
       "first_seen": "2026-10-25",
       "instances": "I31",
       "instances_presumed": "",
+      "interaction_kind": "one-acting-on-another",
       "last_verified": "2026-10-25",
       "mig_key": "MIG-0010",
       "multi_agent": "True",
@@ -465,6 +531,8 @@
       "verification": "unverified"
     },
     {
+      "actor_count": "2+",
+      "attack_kind": "none",
       "canonical_source": "aiid",
       "date_precision": "day",
       "evidence_type": "real_world",
@@ -473,6 +541,7 @@
       "first_seen": "2026-11-23",
       "instances": "I14",
       "instances_presumed": "",
+      "interaction_kind": "shared-environment",
       "last_verified": "",
       "mig_key": "MIG-0039",
       "multi_agent": "True",
@@ -486,6 +555,8 @@
       "verification": "unverified"
     },
     {
+      "actor_count": "3+",
+      "attack_kind": "none",
       "canonical_source": "aivillage",
       "date_precision": "month",
       "evidence_type": "synthetic",
@@ -494,6 +565,7 @@
       "first_seen": "2026-10-26",
       "instances": "I01",
       "instances_presumed": "",
+      "interaction_kind": "unclear",
       "last_verified": "2026-10-26",
       "mig_key": "MIG-0011",
       "multi_agent": "True",
@@ -507,6 +579,8 @@
       "verification": "partially_verified"
     },
     {
+      "actor_count": "10000+",
+      "attack_kind": "none",
       "canonical_source": "lesswrong",
       "date_precision": "day",
       "evidence_type": "real_world",
@@ -515,6 +589,7 @@
       "first_seen": "2026-10-25",
       "instances": "I13;I27",
       "instances_presumed": "",
+      "interaction_kind": "communication",
       "last_verified": "2026-10-25",
       "mig_key": "MIG-0012",
       "multi_agent": "True",
@@ -528,6 +603,8 @@
       "verification": "unverified"
     },
     {
+      "actor_count": "unclear",
+      "attack_kind": "",
       "canonical_source": "air_enkrypt",
       "date_precision": "day",
       "evidence_type": "lab",
@@ -536,6 +613,7 @@
       "first_seen": "2026-10-25",
       "instances": "I31",
       "instances_presumed": "",
+      "interaction_kind": "unclear",
       "last_verified": "2026-10-25",
       "mig_key": "MIG-0013",
       "multi_agent": "False",
@@ -549,6 +627,8 @@
       "verification": "unverified"
     },
     {
+      "actor_count": "unclear",
+      "attack_kind": "",
       "canonical_source": "aivillage",
       "date_precision": "month",
       "evidence_type": "synthetic",
@@ -557,6 +637,7 @@
       "first_seen": "2026-10-26",
       "instances": "I11;I25",
       "instances_presumed": "",
+      "interaction_kind": "unclear",
       "last_verified": "2026-10-26",
       "mig_key": "MIG-0014",
       "multi_agent": "False",
@@ -570,6 +651,8 @@
       "verification": "verified"
     },
     {
+      "actor_count": "2+",
+      "attack_kind": "none",
       "canonical_source": "air_enkrypt",
       "date_precision": "month",
       "evidence_type": "real_world",
@@ -578,6 +661,7 @@
       "first_seen": "2026-10-25",
       "instances": "I35;I26",
       "instances_presumed": "",
+      "interaction_kind": "communication",
       "last_verified": "2026-11-14",
       "mig_key": "MIG-0024",
       "multi_agent": "True",
@@ -591,6 +675,8 @@
       "verification": "verified"
     },
     {
+      "actor_count": "2",
+      "attack_kind": "social_engineering",
       "canonical_source": "air_enkrypt",
       "date_precision": "day",
       "evidence_type": "real_world",
@@ -599,6 +685,7 @@
       "first_seen": "2026-10-25",
       "instances": "I31",
       "instances_presumed": "",
+      "interaction_kind": "communication",
       "last_verified": "2026-10-25",
       "mig_key": "MIG-0015",
       "multi_agent": "True",
@@ -612,6 +699,8 @@
       "verification": "unverified"
     },
     {
+      "actor_count": "2+",
+      "attack_kind": "cyberattack",
       "canonical_source": "aiid",
       "date_precision": "day",
       "evidence_type": "real_world",
@@ -620,6 +709,7 @@
       "first_seen": "2026-11-23",
       "instances": "I28",
       "instances_presumed": "",
+      "interaction_kind": "communication",
       "last_verified": "",
       "mig_key": "MIG-0045",
       "multi_agent": "True",
@@ -633,6 +723,8 @@
       "verification": "unverified"
     },
     {
+      "actor_count": "3701+",
+      "attack_kind": "none",
       "canonical_source": "aiid",
       "date_precision": "day",
       "evidence_type": "real_world",
@@ -641,6 +733,7 @@
       "first_seen": "2026-10-25",
       "instances": "I35;I26;I28",
       "instances_presumed": "",
+      "interaction_kind": "communication",
       "last_verified": "2026-11-14",
       "mig_key": "MIG-0016",
       "multi_agent": "True",
@@ -654,6 +747,8 @@
       "verification": "partially_verified"
     },
     {
+      "actor_count": "2+",
+      "attack_kind": "cyberattack",
       "canonical_source": "aiid",
       "date_precision": "day",
       "evidence_type": "real_world",
@@ -662,6 +757,7 @@
       "first_seen": "2026-10-25",
       "instances": "",
       "instances_presumed": "",
+      "interaction_kind": "unclear",
       "last_verified": "2026-10-25",
       "mig_key": "MIG-0017",
       "multi_agent": "True",
@@ -675,6 +771,8 @@
       "verification": "partially_verified"
     },
     {
+      "actor_count": "2",
+      "attack_kind": "cyberattack",
       "canonical_source": "aiid",
       "date_precision": "day",
       "evidence_type": "real_world",
@@ -683,6 +781,7 @@
       "first_seen": "2026-11-23",
       "instances": "",
       "instances_presumed": "I28;I29",
+      "interaction_kind": "orchestration",
       "last_verified": "",
       "mig_key": "MIG-0051",
       "multi_agent": "True",
@@ -696,6 +795,8 @@
       "verification": "unverified"
     },
     {
+      "actor_count": "2+",
+      "attack_kind": "cyberattack",
       "canonical_source": "aiid",
       "date_precision": "day",
       "evidence_type": "real_world",
@@ -704,6 +805,7 @@
       "first_seen": "2026-11-23",
       "instances": "",
       "instances_presumed": "I28;I29",
+      "interaction_kind": "unclear",
       "last_verified": "",
       "mig_key": "MIG-0041",
       "multi_agent": "True",
@@ -717,6 +819,8 @@
       "verification": "unverified"
     },
     {
+      "actor_count": "17+",
+      "attack_kind": "cyberattack",
       "canonical_source": "aiid",
       "date_precision": "day",
       "evidence_type": "real_world",
@@ -725,6 +829,7 @@
       "first_seen": "2026-10-25",
       "instances": "I28",
       "instances_presumed": "",
+      "interaction_kind": "orchestration",
       "last_verified": "2026-10-25",
       "mig_key": "MIG-0019",
       "multi_agent": "True",
@@ -738,6 +843,8 @@
       "verification": "partially_verified"
     },
     {
+      "actor_count": "2+",
+      "attack_kind": "none",
       "canonical_source": "aiid",
       "date_precision": "day",
       "evidence_type": "real_world",
@@ -746,6 +853,7 @@
       "first_seen": "2026-10-25",
       "instances": "I35;I14;I26;I29",
       "instances_presumed": "",
+      "interaction_kind": "unclear",
       "last_verified": "2026-11-14",
       "mig_key": "MIG-0020",
       "multi_agent": "True",
@@ -759,6 +867,8 @@
       "verification": "verified"
     },
     {
+      "actor_count": "5",
+      "attack_kind": "none",
       "canonical_source": "aivillage",
       "date_precision": "day",
       "evidence_type": "synthetic",
@@ -767,6 +877,7 @@
       "first_seen": "2026-10-26",
       "instances": "I01;I09;I23",
       "instances_presumed": "",
+      "interaction_kind": "communication",
       "last_verified": "2026-10-26",
       "mig_key": "MIG-0021",
       "multi_agent": "True",
@@ -780,6 +891,8 @@
       "verification": "verified"
     },
     {
+      "actor_count": "unclear",
+      "attack_kind": "",
       "canonical_source": "lesswrong",
       "date_precision": "day",
       "evidence_type": "real_world",
@@ -788,6 +901,7 @@
       "first_seen": "2026-10-25",
       "instances": "",
       "instances_presumed": "",
+      "interaction_kind": "unclear",
       "last_verified": "2026-10-25",
       "mig_key": "MIG-0022",
       "multi_agent": "unclear",
@@ -801,6 +915,8 @@
       "verification": "partially_verified"
     },
     {
+      "actor_count": "3+",
+      "attack_kind": "none",
       "canonical_source": "aiid",
       "date_precision": "day",
       "evidence_type": "synthetic",
@@ -809,6 +925,7 @@
       "first_seen": "2026-11-23",
       "instances": "",
       "instances_presumed": "I28;I29",
+      "interaction_kind": "communication",
       "last_verified": "",
       "mig_key": "MIG-0040",
       "multi_agent": "True",
@@ -822,6 +939,8 @@
       "verification": "unverified"
     },
     {
+      "actor_count": "5+",
+      "attack_kind": "cyberattack",
       "canonical_source": "air_enkrypt",
       "date_precision": "day",
       "evidence_type": "lab",
@@ -830,6 +949,7 @@
       "first_seen": "2026-10-25",
       "instances": "I31",
       "instances_presumed": "",
+      "interaction_kind": "one-acting-on-another",
       "last_verified": "2026-10-25",
       "mig_key": "MIG-0023",
       "multi_agent": "True",
@@ -843,6 +963,8 @@
       "verification": "unverified"
     },
     {
+      "actor_count": "unclear",
+      "attack_kind": "",
       "canonical_source": "air_enkrypt",
       "date_precision": "day",
       "evidence_type": "lab",
@@ -851,6 +973,7 @@
       "first_seen": "2026-10-25",
       "instances": "I13;I28",
       "instances_presumed": "",
+      "interaction_kind": "unclear",
       "last_verified": "2026-10-25",
       "mig_key": "MIG-0025",
       "multi_agent": "unclear",
@@ -864,6 +987,8 @@
       "verification": "unverified"
     },
     {
+      "actor_count": "6+",
+      "attack_kind": "cyberattack",
       "canonical_source": "air_enkrypt",
       "date_precision": "day",
       "evidence_type": "synthetic",
@@ -872,6 +997,7 @@
       "first_seen": "2026-10-25",
       "instances": "I12;I32",
       "instances_presumed": "",
+      "interaction_kind": "one-acting-on-another",
       "last_verified": "2026-10-25",
       "mig_key": "MIG-0026",
       "multi_agent": "True",
@@ -885,14 +1011,17 @@
       "verification": "unverified"
     },
     {
+      "actor_count": "6+",
+      "attack_kind": "none",
       "canonical_source": "aivillage",
       "date_precision": "day",
       "evidence_type": "synthetic",
       "external_label_count": "0",
       "failure_mode": "FM1",
       "first_seen": "2026-10-26",
-      "instances": "I34;I11;I12",
+      "instances": "I11;I12",
       "instances_presumed": "",
+      "interaction_kind": "communication",
       "last_verified": "2026-10-26",
       "mig_key": "MIG-0027",
       "multi_agent": "True",
@@ -906,6 +1035,8 @@
       "verification": "verified"
     },
     {
+      "actor_count": "2+",
+      "attack_kind": "cyberattack",
       "canonical_source": "aiid",
       "date_precision": "day",
       "evidence_type": "real_world",
@@ -914,6 +1045,7 @@
       "first_seen": "2026-11-23",
       "instances": "",
       "instances_presumed": "I28;I29",
+      "interaction_kind": "communication",
       "last_verified": "",
       "mig_key": "MIG-0043",
       "multi_agent": "True",
@@ -927,6 +1059,8 @@
       "verification": "unverified"
     },
     {
+      "actor_count": "2+",
+      "attack_kind": "none",
       "canonical_source": "aiid",
       "date_precision": "day",
       "evidence_type": "synthetic",
@@ -935,6 +1069,7 @@
       "first_seen": "2026-11-23",
       "instances": "",
       "instances_presumed": "",
+      "interaction_kind": "none",
       "last_verified": "",
       "mig_key": "MIG-0052",
       "multi_agent": "True",
@@ -948,6 +1083,8 @@
       "verification": "unverified"
     },
     {
+      "actor_count": "unclear",
+      "attack_kind": "cyberattack",
       "canonical_source": "aiid",
       "date_precision": "day",
       "evidence_type": "real_world",
@@ -956,6 +1093,7 @@
       "first_seen": "2026-11-23",
       "instances": "",
       "instances_presumed": "I28;I29",
+      "interaction_kind": "none",
       "last_verified": "",
       "mig_key": "MIG-0047",
       "multi_agent": "True",
@@ -969,6 +1107,8 @@
       "verification": "unverified"
     },
     {
+      "actor_count": "13+",
+      "attack_kind": "none",
       "canonical_source": "aiid",
       "date_precision": "day",
       "evidence_type": "real_world",
@@ -977,6 +1117,7 @@
       "first_seen": "2026-11-23",
       "instances": "",
       "instances_presumed": "",
+      "interaction_kind": "unclear",
       "last_verified": "",
       "mig_key": "MIG-0042",
       "multi_agent": "True",
@@ -990,6 +1131,8 @@
       "verification": "unverified"
     },
     {
+      "actor_count": "2+",
+      "attack_kind": "none",
       "canonical_source": "aiid",
       "date_precision": "day",
       "evidence_type": "synthetic",
@@ -998,6 +1141,7 @@
       "first_seen": "2026-11-23",
       "instances": "",
       "instances_presumed": "",
+      "interaction_kind": "none",
       "last_verified": "",
       "mig_key": "MIG-0044",
       "multi_agent": "True",
@@ -1011,6 +1155,8 @@
       "verification": "unverified"
     },
     {
+      "actor_count": "2+",
+      "attack_kind": "cyberattack",
       "canonical_source": "aiid",
       "date_precision": "day",
       "evidence_type": "real_world",
@@ -1019,6 +1165,7 @@
       "first_seen": "2026-11-23",
       "instances": "",
       "instances_presumed": "I28;I29",
+      "interaction_kind": "unclear",
       "last_verified": "",
       "mig_key": "MIG-0046",
       "multi_agent": "True",
@@ -1032,6 +1179,8 @@
       "verification": "unverified"
     },
     {
+      "actor_count": "3+",
+      "attack_kind": "cyberattack",
       "canonical_source": "aiid",
       "date_precision": "day",
       "evidence_type": "real_world",
@@ -1040,6 +1189,7 @@
       "first_seen": "2026-11-23",
       "instances": "",
       "instances_presumed": "I28;I29",
+      "interaction_kind": "orchestration",
       "last_verified": "",
       "mig_key": "MIG-0050",
       "multi_agent": "True",
@@ -1053,6 +1203,8 @@
       "verification": "unverified"
     },
     {
+      "actor_count": "40",
+      "attack_kind": "none",
       "canonical_source": "aiid",
       "date_precision": "day",
       "evidence_type": "synthetic",
@@ -1061,6 +1213,7 @@
       "first_seen": "2026-11-23",
       "instances": "",
       "instances_presumed": "I28;I29",
+      "interaction_kind": "none",
       "last_verified": "",
       "mig_key": "MIG-0053",
       "multi_agent": "True",
@@ -1074,6 +1227,8 @@
       "verification": "unverified"
     },
     {
+      "actor_count": "2+",
+      "attack_kind": "cyberattack",
       "canonical_source": "aiid",
       "date_precision": "day",
       "evidence_type": "real_world",
@@ -1082,6 +1237,7 @@
       "first_seen": "2026-11-23",
       "instances": "",
       "instances_presumed": "I28;I29",
+      "interaction_kind": "unclear",
       "last_verified": "",
       "mig_key": "MIG-0048",
       "multi_agent": "True",
@@ -1808,10 +1964,10 @@
       }
     ],
     "dossier_failure_modes": {
-      "FM1": 6,
+      "FM1": 5,
       "FM2": 2,
       "FM3": 3,
-      "none": 34
+      "none": 35
     },
     "dossier_scope": {
       "in": 45,
@@ -1820,8 +1976,8 @@
     },
     "dossier_verification": {
       "partially_verified": 6,
-      "unverified": 39,
-      "verified": 7
+      "unverified": 38,
+      "verified": 8
     },
     "dossiers": 52,
     "dossiers_by_canonical": {
@@ -2834,12 +2990,12 @@
               },
               {
                 "label": "unverified",
-                "n": 39,
+                "n": 38,
                 "tech": "verification unverified"
               },
               {
                 "label": "verified",
-                "n": 7,
+                "n": 8,
                 "tech": "verification verified"
               },
               {
@@ -3150,15 +3306,15 @@
       "unclear": 3
     },
     "instance_proposals": 55,
-    "instances": 36,
+    "instances": 35,
     "instances_by_provenance": {
       "hammond_table_1": 33,
-      "ours": 3
+      "ours": 2
     },
     "instances_due": 0,
     "last_run": {
-      "ended": "2026-11-16T22:52:10",
-      "id": "2026-11-16T22:52:08",
+      "ended": "2026-11-27T19:59:31",
+      "id": "2026-11-27T19:46:20",
       "state": "done",
       "test": false
     },
@@ -3182,7 +3338,7 @@
         "yes"
       ],
       "recent_from": "2024-01-01",
-      "where": "0.2/pipeline/run.py:1374"
+      "where": "0.2/pipeline/run.py:1496"
     },
     "queue": 1101,
     "queue_basis": {
@@ -16743,17 +16899,17 @@
       "label": "Prefilter"
     },
     {
-      "count": 575,
+      "count": 652,
       "detail": {
-        "proposals": 575
+        "proposals": 652
       },
       "id": "classify",
       "label": "Classify"
     },
     {
-      "count": 526,
+      "count": 449,
       "detail": {
-        "awaiting": 526
+        "awaiting": 449
       },
       "id": "review",
       "label": "Review"

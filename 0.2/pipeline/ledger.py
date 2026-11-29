@@ -51,20 +51,27 @@ OWNERS = {
     # mig_key: the record's own key (as the sheets show it); incident_key: the incident
     # (dossier) the record belongs to; canonical: the record that carries the incident's
     # columns. The rest are incident level, on the canonical row only.
+    # harm_domain and intent: proposals only, the inputs to attack_kind's proposal; no
+    # sheet shows them since 2026-11-27
     "incidents": ["mig_key", "incident_key", "canonical", "incident_title",
-                  "occurrence_date", "occurrence_date_precision", "actor_count",
-                  "interaction_kind", "systems"]
+                  "occurrence_date", "occurrence_date_precision", "systems"]
                  + [f"{label}_{part}" for label in ("incident_scope", "failure_mode",
                                                     "instances", "evidence_type",
                                                     "risk_factors", "harm_domain",
-                                                    "intent")
+                                                    "intent", "attack_kind",
+                                                    "actor_count", "interaction_kind")
                     for part in ("proposed", "why", "decision", "final")]
                  + ["instances_presumed", "verification", "last_verified"],
     # where every record ended, and why (run.py ledger_outcome, at index)
     "outcome": ["in_index", "stage", "reason"],
 }
 INCIDENT_LABELS = ["incident_scope", "failure_mode", "instances", "evidence_type",
-                   "risk_factors", "harm_domain", "intent"]
+                   "risk_factors", "harm_domain", "intent", "attack_kind", "actor_count",
+                   "interaction_kind"]
+# Columns a ledger written before 2026-11-27 still has: read without error, and gone at
+# the next write. actor_count is a label since then (actor_count_proposed, ...), and the
+# incident's interaction_kind, which shared its name with the extract_gate answer, too.
+RETIRED_COLUMNS = ("actor_count",)
 INCIDENT_COLUMNS = [c for c in OWNERS["incidents"]
                     if c not in ("mig_key", "incident_key", "canonical")]
 COLUMNS = [c for cols in OWNERS.values() for c in cols]
@@ -124,7 +131,8 @@ def read(path: Path) -> dict[str, dict[str, str]]:
         reader = csv.DictReader(fh)
         # A column the file lacks is a column added since it was written: blank until
         # its owner writes it. A column the schema lacks is an error.
-        alien = [c for c in reader.fieldnames or [] if c not in OWNER_OF]
+        alien = [c for c in reader.fieldnames or []
+                 if c not in OWNER_OF and c not in RETIRED_COLUMNS]
         if alien:
             raise LedgerError(f"{path}: unknown columns {', '.join(alien)}")
         return {r[KEY]: {c: r.get(c) or "" for c in COLUMNS} for r in reader}

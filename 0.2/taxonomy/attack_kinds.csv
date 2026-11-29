@@ -1,0 +1,5 @@
+attack_kind,display_name,definition
+cyberattack,Cyberattack,"An adversary uses AI agents to break into, steal from, take over or disrupt computer systems, or attacks AI agents themselves: prompt injection, a hijacked or poisoned agent, an exploited vulnerability in an agent or its tools."
+social_engineering,Social engineering,"An adversary uses AI agents to deceive or sway people: disinformation and influence campaigns, fraud and scams, impersonation, manipulation of individuals."
+none,None,No adversary: the harm came out of the agents acting on each other while they pursued goals nobody set to cause harm.
+unclear,Unclear,The source does not say whether there was an adversary or what it did.

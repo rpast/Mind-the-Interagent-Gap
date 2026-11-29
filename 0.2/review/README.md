@@ -12,7 +12,7 @@ code is `../pipeline/decide.py`.
 
 Both logs have the same columns: `mig_key, label, proposed, decision, final, reason,
 decided_on, sheet_generated_on`. `proposed` is what the pipeline proposed, `decision` what
-the person wrote (`ok` or a value), `final` the value it settled on. They are append-only;
+the person wrote, `final` the value it settled on. They are append-only;
 the newest row per `mig_key` and label wins. The current values are also in the ledger
 (`../ledger/ledger.csv`): the record decisions in its `scope_*`, `duplicate_of_*` and
 `dossier_*` columns, the incident's in its incident columns.
@@ -28,13 +28,15 @@ Every label on both sheets has three columns:
 |---|---|
 | `<label>_proposed` | the pipeline's proposal |
 | `<label>_why` | why: the rule, the confidence, the evidence |
-| `<label>_decision` (yellow) | yours: `ok` to agree with the proposal, or your own value |
+| `<label>_decision` (yellow) | yours: the proposed value to agree with it, or another |
 
 - **Blank is never agreement.** A label you leave blank stays undecided.
-- For a list (instances), `ok` takes the whole proposed list; your own list replaces it.
+- No list offers `ok`: picking the proposed value is agreement. A typed `ok` is still read
+  as the proposed value.
+- For a list (instances), your list replaces the proposed one whole.
 - If the proposal changed after the sheet was written (a new prompt, a new reading), an
   `ok` is refused and the row comes back with the new proposal. The log keeps the value
-  you agreed to, not just `ok`.
+  you agreed to.
 
 ## Sheet 1: decide records
 
@@ -44,11 +46,11 @@ One row per record that has a verdict and is in no incident yet, with no decisio
 it still needs `duplicate_of`), `decided` (decided before; change it to decide again),
 `incident` (the record of an incident decided out or unclear; see sheet 2).
 
-- `scope_decision`: `ok`, `in`, `out` or `unclear`.
+- `scope_decision`: `in`, `out` or `unclear`.
   - in: two or more AI agents, and the harm came from them acting on each other;
   - out: one agent, or many doing what one could have done;
   - unclear: the source was read and does not say.
-- `duplicate_of_decision`, needed for every record decided in: `ok`, `new`, or the MIG
+- `duplicate_of_decision`, needed for every record decided in: `new`, or the MIG
   key of the incident the record already is. The proposal comes from
   `pipeline/dedupe.py` (same url, or close text and dates).
 - `reason`: optional, one line; it goes into the log. On an incident's row (`ask`
@@ -73,28 +75,41 @@ One row per incident that is in scope, or not yet decided: what the index holds.
 incident decided `out` or `unclear` leaves the sheet on the next run. Its dossier and MIG
 key stay, and its canonical record shows on sheet 1 with `ask` `incident` and the
 incident's scope in `scope_decision`; changing that to `in` puts the incident back on
-sheet 2 (the decision goes into the incident log). `harm_domain` (an MIT AI Risk
-Repository subdomain id, such as `4.2`) and `intent` (intentional, unintentional, other)
-describe what kind of harm it is; both are proposed from AIID's MIT classification when the
-incident has one, and neither changes scope or the failure mode (ids:
-`../docs/taxonomy.md`). For `incident_scope` (in, out, unclear), `failure_mode` (FM1, FM2,
-FM3, none), `instances` (ids separated by `;`, or none) and `evidence_type` (real_world,
-synthetic, lab, theoretical): the proposal, its reason, and your decision. A label you
-decided before shows its value in the decision column; change it to change the label.
-Column `ask` lists the labels with no decision yet. `failure_mode_proposed_names` and
-`instances_proposed_names` repeat the proposal with each id's name (`I28 Swarm Attacks`),
-for reading only; their decision takes ids. `harm_domain` is chosen by name: its decision
-cell lists every subdomain with its id (`4.2 Cyberattacks, weapon development or use, and
-mass harm`), takes the id, the name or both, and shows a decided value with its name.
+sheet 2 (the decision goes into the incident log).
 
-Then the facts, filled with their current value: `incident_title`, `occurrence_date`,
-`actor_count`, `interaction_kind`, `systems`, `verification`, `last_verified`. Change a
-cell to change the fact. `actor_count` is a whole number, a lower bound such as `100+`
-(at least 100 agents) when the source gives no count, or `unclear`. `instances_presumed`
-follows, for reading only: the rules set it, and it is not changed on the sheet. `reason`
-is added to the incident's scope basis; `verification_note` to `## Verification notes`,
-dated, once (the same note again is not added twice). Raising `verification` sets
-`last_verified` to today unless you set it.
+Seven labels, each with its proposal, the proposal's reason, and your decision:
+
+| label | values | proposed by |
+|---|---|---|
+| `incident_scope` | in, out, unclear | the rules (derive.py) |
+| `failure_mode` | FM1, FM2, FM3, none | the rules, from the Gate 2 tree |
+| `instances` | ids separated by `;`, or none | the `assign_instances` prompt |
+| `evidence_type` | real_world, synthetic, lab, theoretical | the rules |
+| `attack_kind` | cyberattack, social_engineering, none, unclear | a rule from the kind of harm (below) and extract_gate's security flag |
+| `actor_count` | a whole number, a lower bound such as `100+` (at least 100 agents), or unclear | the `describe_incident` prompt, else extract_gate |
+| `interaction_kind` | communication, one-acting-on-another, orchestration, shared-environment, none, unclear | the `describe_incident` prompt, else extract_gate |
+
+`attack_kind` sets cyberattacks and social engineering apart from incidents with no
+adversary. Its proposal rests on a harm domain and intent from the MIT AI Risk Repository:
+AIID's MIT classification when the incident has one, else the `classify_harm` prompt
+(`run.py harm-due` lists the incidents due). Neither is on the sheet or in the dossier
+since 2026-11-27: every incident here is multi-agent, so the MIT taxonomy does not set them
+apart on its own. All values: `../docs/taxonomy.md`.
+
+A label you decided before shows its value in the decision column; change it to change the
+label. Column `ask` lists the labels with no decision yet. `failure_mode_proposed_names`
+and `instances_proposed_names` repeat the proposal with each id's name (`I28 Swarm
+Attacks`), for reading only; their decision takes ids. An instance id retired from the
+taxonomy (`../taxonomy/instances_retired.csv`) leaves every proposal; a decision that held
+one is opened again, with that decision minus the retired id as its proposal, and the
+incident log says so.
+
+Then `verification` and `last_verified`, filled with their current value: change a cell to
+change it. Raising `verification` sets `last_verified` to today unless you set it.
+`incident_title`, `occurrence_date`, `systems` and `instances_presumed` follow, for reading
+only: the first three come from the record, and the rules set the presumed instances.
+`reason` is added to the incident's scope basis; `verification_note` to `## Verification
+notes`, dated, once (the same note again is not added twice).
 
 A row is not written when a value is not allowed, when a fact changed after the sheet was
 written, or when the result would break a dossier rule (`run.py check`).

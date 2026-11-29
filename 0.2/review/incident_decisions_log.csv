@@ -6,3 +6,17 @@ MIG-0001,interaction_kind,unclear,communication,communication,,2026-11-26,2026-1
 MIG-0001,last_verified,2026-10-26,2026-11-26,2026-11-26,,2026-11-26,2026-11-26
 MIG-0001,verification_note,,"I12 as error propagation happened between agents; FM1 means agents fail to align behaviour. Here they did align, just on something false.","I12 as error propagation happened between agents; FM1 means agents fail to align behaviour. Here they did align, just on something false.",,2026-11-26,2026-11-26
 MIG-0002,verification_note,,out of scope – it is a single system,out of scope – it is a single system,,2026-11-26,2026-11-26
+MIG-0003,actor_count,unclear,100+,100+,,2026-11-27,2026-11-26
+MIG-0003,interaction_kind,unclear,orchestration,orchestration,,2026-11-27,2026-11-26
+MIG-0003,verification,unverified,verified,verified,,2026-11-27,2026-11-26
+MIG-0003,last_verified,2026-10-25,2026-11-26,2026-11-26,,2026-11-27,2026-11-26
+MIG-0003,verification_note,,FM none – this is a misuse case;,FM none – this is a misuse case;,,2026-11-27,2026-11-26
+MIG-0004,failure_mode,none,None,none,,2026-11-27,2026-11-26
+MIG-0004,instances,I34; I12,I34; I12,I34; I12,,2026-11-27,2026-11-26
+MIG-0004,evidence_type,synthetic,synthetic,synthetic,,2026-11-27,2026-11-26
+MIG-0004,last_verified,2026-10-26,2026-11-27,2026-11-27,,2026-11-27,2026-11-26
+MIG-0001,instances,I12,,,opened again: I34 retired from taxonomy/instances.csv,2026-11-27,
+MIG-0004,instances,I12,,,opened again: I34 retired from taxonomy/instances.csv,2026-11-27,
+MIG-0004,intent,unintentional,unintentional,unintentional,,2026-11-27,2026-11-27
+MIG-0004,actor_count,unclear,4,4,,2026-11-27,2026-11-27
+MIG-0004,verification_note,,"shared false belief: agents aligned on a falsity; FM1 requires failure to align, so none.","shared false belief: agents aligned on a falsity; FM1 requires failure to align, so none.",,2026-11-27,2026-11-27
