@@ -54,7 +54,8 @@ OWNERS = {
     # harm_domain and intent: proposals only, the inputs to attack_kind's proposal; no
     # sheet shows them since 2026-11-27
     "incidents": ["mig_key", "incident_key", "canonical", "incident_title",
-                  "occurrence_date", "occurrence_date_precision", "systems"]
+                  "occurrence_date", "occurrence_date_precision", "systems",
+                  "primary_url"]
                  + [f"{label}_{part}" for label in ("incident_scope", "failure_mode",
                                                     "instances", "evidence_type",
                                                     "risk_factors", "harm_domain",

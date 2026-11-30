@@ -2214,6 +2214,35 @@ def clean(value):
     return " " + text if text.startswith("=") else text
 
 
+def stage_sheets(which=("records", "incidents")):
+    """Write the review sheets again from the ledger, without reading them: nothing is
+    decided, logged or rendered. What a person typed and no review has read yet is kept
+    in its cells, so the next review reads it. A sheet open in a spreadsheet program is
+    left alone: saving it there would undo the rewrite."""
+    if openpyxl is None:
+        info(f"  FAIL  {OPENPYXL_HINT}")
+        return
+    plan = {"records": (decide.RECORDS, decide.RECORDS_EDIT),
+            "incidents": (decide.INCIDENTS, [f"{l}_decision" for l in decide.LABELS]
+                          + list(decide.FACTS) + decide.NOTES)}
+    for kind in which:
+        cfg, editable = plan[kind]
+        if decide.sheet_is_open(THIS, cfg):
+            info(f"  warn  {cfg['file']} is open; close it and run sheets again")
+            continue
+        try:
+            typed = decide.unread_edits(THIS, cfg, editable)
+        except ValueError as e:
+            info(f"  FAIL  {cfg['file']} cannot be read ({e}); not rewritten")
+            continue
+        if kind == "records":
+            decide.write_records_sheet(THIS, latest_records(), typed)
+        else:
+            decide.write_incidents_sheet(THIS, typed)
+        kept = f", keeping what you typed on {len(typed)} row(s)" if typed else ""
+        info(f"  ok    {cfg['file']} written again from the ledger{kept}")
+
+
 def stage_review():
     """The review step (decide.py), in order: read sheet 1 (scope, duplicate_of), make
     the dossiers of the records decided in and new, join the duplicates to their
@@ -2324,6 +2353,7 @@ EDIT_FIELDS = {
     "instances": "list", "instances_presumed": "list", "evidence_type": "choice",
     "verification": "choice", "last_verified": "date", "actor_count": "text",
     "interaction_kind": "choice", "occurrence_date": "date", "systems": "list",
+    "primary_url": "url",
 }
 PERSON_SETTABLE = list(EDIT_FIELDS) + ["multi_agent_basis"]
 
@@ -2381,6 +2411,10 @@ def parse_edit(field, text, choices):
         value = [p.strip() for p in text.split(";") if p.strip()]
         if field.startswith("instances"):
             value = [v.upper() for v in value]
+    elif kind == "url":
+        if text and (not text.startswith(("http://", "https://")) or " " in text):
+            raise ValueError(f"{field} {text!r} is not a web address (http:// or https://)")
+        value = text
     elif kind == "date":
         if not text and field == "last_verified":
             value = ""
@@ -5070,6 +5104,10 @@ def main():
                                   "decisions, make the dossiers a person said yes to, and "
                                   "write both sheets again")
 
+    sh = sub.add_parser("sheets", help="write the review sheets again from the ledger, "
+                        "without reading them; what you typed and no review read is kept")
+    sh.add_argument("--only", action="append", choices=["records", "incidents"],
+                    help="only this sheet (records is sheet 1, incidents sheet 2)")
     sub.add_parser("index")
     sub.add_parser("viz")
     sub.add_parser("report", help="build the published report from the last index; "
@@ -5115,6 +5153,8 @@ def main():
         stage_review()
     elif args.cmd == "review":
         stage_review()
+    elif args.cmd == "sheets":
+        stage_sheets(tuple(args.only) if args.only else ("records", "incidents"))
     elif args.cmd == "instances-due":
         stage_instances_due()
     elif args.cmd == "harm-due":

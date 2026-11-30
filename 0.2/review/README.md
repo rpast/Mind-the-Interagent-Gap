@@ -106,8 +106,12 @@ incident log says so.
 
 Then `verification` and `last_verified`, filled with their current value: change a cell to
 change it. Raising `verification` sets `last_verified` to today unless you set it.
-`incident_title`, `occurrence_date`, `systems` and `instances_presumed` follow, for reading
-only: the first three come from the record, and the rules set the presumed instances.
+`incident_title`, `occurrence_date`, `systems` and `instances_presumed` follow, the same way:
+the first three come from the record, the rules set the presumed instances (empty, or
+`I28; I29`) when the dossier is made; change a cell to change it. `primary_url`, blank
+until you fill it, is the primary source you checked the incident against; it goes into
+the dossier as `primary_url`. `url`, left of it, is the first record's address and is for
+reading: the records' own addresses stay in the dossier's `sources`.
 `reason` is added to the incident's scope basis; `verification_note` to `## Verification
 notes`, dated, once (the same note again is not added twice).
 
@@ -127,6 +131,11 @@ Save the files and close them. Then run `python 0.2/pipeline/run.py review`, or 
 Continue on the page `run.py serve` puts up (the Review step), or run `update` again. The
 run reads sheet 1 and acts on it, places the incidents in the ledger, reads sheet 2,
 writes the dossiers from the ledger, proposes duplicates, and writes both sheets again.
+
+To get fresh sheets without a review run (after a change to the pipeline, or to see the
+ledger as it is now): `python 0.2/pipeline/run.py sheets [--only records|incidents]`. It
+reads nothing and decides nothing; what you typed and no review has read yet stays in its
+cells for the next review. A sheet open in a spreadsheet program is left alone.
 
 Without openpyxl the step says `install openpyxl: pip install -r requirements.txt`, skips
 the sheets, and the rest of the run goes on.

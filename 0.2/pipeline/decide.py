@@ -44,12 +44,15 @@ LATER_LABELS = ("attack_kind", "actor_count", "interaction_kind")
 # labels sheet 2 no longer shows (2026-11-27): their older log rows stay valid
 RETIRED_LABELS = ("harm_domain", "intent")
 # Facts a person may change on sheet 2, as run.parse_edit knows them (dossier field name).
-FACTS = {"verification": "verification", "last_verified": "last_verified"}
-# Shown on sheet 2 for reading, never changed there. Title, date and systems come from
-# the record; the presumed instances are set by rule from multiplicity_role (derive.py)
-# and replaced only when a source settles the mechanism (definitions.md, The presumed
-# instances).
-SHOWN = ["incident_title", "occurrence_date", "systems", "instances_presumed"]
+FACTS = {"verification": "verification", "last_verified": "last_verified",
+         "incident_title": "title", "occurrence_date": "occurrence_date",
+         "systems": "systems", "instances_presumed": "instances_presumed",
+         "primary_url": "primary_url"}
+# Shown on sheet 2 for reading, never changed there. Empty since 2026-11-29: title, date,
+# systems and the presumed instances are facts a person may change (the rules set the
+# presumed instances when the dossier is made; a person replaces them when a source
+# settles the mechanism, definitions.md, The presumed instances).
+SHOWN = []
 NOTES = ["reason", "verification_note"]
 
 
@@ -230,7 +233,7 @@ def new_incident(rm, pair, row, inst_prop, rec):
     ok, precision = rm.parse_iso(rec.get("date") or "")
     out = {"incident_title": rec.get("title", ""), "occurrence_date": rec.get("date", ""),
            "occurrence_date_precision": precision or "year",
-           "systems": row.get("agent_names", ""),
+           "systems": row.get("agent_names", ""), "primary_url": "",
            "instances_presumed": row.get("rules_instances_presumed", ""),
            "verification": "unverified", "last_verified": ""}
     for label, (p, why) in pipeline_proposals(rm, row, inst_prop).items():
@@ -368,6 +371,11 @@ def frontmatter_from(rm, meta, row):
         if row.get("systems", "") == "; ".join(str(s) for s in systems) \
         else ledger.as_list(row.get("systems", ""))
     new["instances_presumed"] = ledger.as_list(row.get("instances_presumed", ""))
+    # the primary source a person found (sheet 2); the records' own urls stay in sources
+    if row.get("primary_url"):
+        new["primary_url"] = row["primary_url"]
+    else:
+        new.pop("primary_url", None)
     new["verification"] = row.get("verification", "") or "unverified"
     new["last_verified"] = row.get("last_verified", "")
     new.pop(rm.SET_BY_PERSON, None)
@@ -377,7 +385,7 @@ def frontmatter_from(rm, meta, row):
 RENDERED = ["title", "occurrence_date", "occurrence_date_precision", "actor_count",
             "interaction_kind", "systems", "evidence_type", "multi_agent",
             "multi_agent_label_source", "failure_mode", "failure_mode_source", "instances",
-            "instances_presumed", "verification", "last_verified", "attack_kind"]
+            "instances_presumed", "verification", "last_verified", "attack_kind", "primary_url"]
 
 
 def norm(v):
@@ -637,13 +645,45 @@ def records_columns(rm):
     return RECORDS_LEAD + tail
 
 
-def write_records_sheet(rm, records):
+def write_records_sheet(rm, records, typed=None):
     state = records_state(rm, records)
     rows = records_rows(rm, state, records)
     book(rm, RECORDS["title"], records_columns(rm), rows, RECORDS_EDIT,
          {"scope_decision": SCOPES}, RECORDS_HELP, RECORDS_SNAP,
-         rm.REVIEW / RECORDS["file"])
+         rm.REVIEW / RECORDS["file"], typed)
     return state
+
+
+def unread_edits(rm, cfg, editable):
+    """What a person typed on a sheet that no review has read yet: {mig_key: {column:
+    text}}, the editable cells that differ from the sheet's snapshot (a column the
+    snapshot lacks counts when it is filled, unless it is a fact the sheet showed for
+    reading only when it was written). {} when there is no sheet."""
+    got = read_book(rm, cfg, ["mig_key"])
+    if got is None:
+        return {}
+    _, rows, snapshot = got
+    out = {}
+    for r in rows:
+        snap, c = snapshot.get(r["id"], {}), r["cells"]
+        typed = {}
+        for col in editable:
+            text = c.get(col, "")
+            if col in snap:
+                if text != snap[col]:
+                    typed[col] = text
+            elif text and col not in FACTS:
+                typed[col] = text
+        if typed:
+            out[r["id"]] = typed
+    return out
+
+
+def sheet_is_open(rm, cfg):
+    """LibreOffice and Excel leave a lock file beside a workbook they hold open."""
+    path = rm.REVIEW / cfg["file"]
+    return any(p.exists() for p in (path.with_name(f".~lock.{path.name}#"),
+                                    path.with_name(f"~${path.name}")))
 
 
 def resolve(cell, proposed_now, proposed_then, allowed=None):
@@ -895,10 +935,15 @@ INCIDENT_HELP = [
     "describe_incident prompt, else from extract_gate. All values: 0.2/docs/taxonomy.md.",
     "failure_mode_proposed_names and instances_proposed_names repeat the proposal with "
     "each id's name, for reading only; the decision takes ids.",
-    "incident_title, occurrence_date and systems are for reading only. verification and "
-    "last_verified show their current value: change a cell to change it.",
-    "instances_presumed is for reading only: the rules set it (I28 and I29 for a fleet "
-    "attack whose mechanism the source does not state) and it is not changed here.",
+    "verification, last_verified, incident_title, occurrence_date, systems and "
+    "instances_presumed show their current value: change a cell to change it. systems "
+    "and instances_presumed are lists separated by ';'.",
+    "url is the first record's address, for reading. primary_url, blank until you fill "
+    "it: the primary source you checked the incident against (https://...). It goes into "
+    "the dossier as primary_url; the records' own addresses stay in its sources.",
+    "instances_presumed: the rules set it when the dossier is made (I28; I29 for a fleet "
+    "attack whose mechanism the source does not state). It is either empty or I28; I29; "
+    "empty it when a source settles the mechanism.",
     "reason goes into the incident's scope basis; verification_note is added to "
     "## Verification notes with the date. Raising verification sets last_verified to "
     "today unless you set it.",
@@ -1125,6 +1170,10 @@ def read_incidents_sheet(rm):
                             "decision": dec, "final": final})
             new[f"{label}_decision"], new[f"{label}_final"] = dec, final
         for col, field in FACTS.items():
+            # a sheet written while the column was for reading only (before 2026-11-29)
+            # has no snapshot of it: it was not edited there
+            if col not in snap:
+                continue
             text = c.get(col, "")
             if text == snap.get(col, ""):
                 continue
