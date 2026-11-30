@@ -153,8 +153,8 @@ record), `why_a_person`, `by_presumption`, `rules_version`, and the labels
 (`rules_multi_agent`, `rules_evidence_type`, `rules_failure_mode`,
 `rules_instances_presumed`). `labels_settled` is `false` for a review item: its labels hold
 only if a person confirms the facts, so nothing reads them as settled. They are never an
-authority: they become proposals, and a person decides scope on `0.2/review/1_records.xlsx`
-and the incident's labels on `0.2/review/2_incidents.xlsx`.
+authority: they become proposals, and a person decides scope on `0.2/review/1_records.csv`
+and the incident's labels on `0.2/review/2_incidents.csv`.
 
 **Rules applied in code afterwards.** `0.2/pipeline/derive.py` is the single authority. It
 is a pure function, `derive(gate_row)`, with a self-test (`python 0.2/pipeline/derive.py
@@ -318,10 +318,10 @@ meaningful only after a source pass reads the cited reports for those facts.
 
 It writes to `0.2/proposals/` only. It never edits a dossier, and it never decides scope:
 the rules' `in_scope` is a proposal. A person decides scope on the records sheet
-(`0.2/review/1_records.xlsx`); a record decided `in` with `duplicate_of` `new` (or
+(`0.2/review/1_records.csv`); a record decided `in` with `duplicate_of` `new` (or
 `python 0.2/pipeline/run.py promote <mig_key>`) gets a dossier with every narrative section
 marked pending, its labels proposed from the ledger, and a human writes the prose against
-the primary source and decides the labels on `0.2/review/2_incidents.xlsx`.
+the primary source and decides the labels on `0.2/review/2_incidents.csv`.
 
 `run.py check` enforces the boundary: a dossier with `multi_agent: true` whose
 `multi_agent_label_source` is anything other than `ours` fails the build.

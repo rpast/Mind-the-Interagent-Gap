@@ -46,9 +46,9 @@ Then the real steps run. Three things differ from a real run:
   later steps show the consequence. A stand-in puts in place only what the workspace
   allows: no reading for a record that is not queued, no proposal for a record that
   cannot be judged, no dossier that no record decision made.
-- **The review stand-in works the real sheets.** The run writes `0.2/review/1_records.xlsx`
-  in the workspace. On Continue the stand-in opens it with openpyxl and types the answers
-  of `standins/review/decisions.json` into it, finding each record's row by the MIG key
+- **The review stand-in works the real sheets.** The run writes `0.2/review/1_records.csv`
+  in the workspace. On Continue the stand-in opens it and types the answers of
+  `standins/review/decisions.json` into its `input_*` columns, finding each record's row by the MIG key
   the run gave that record: 9901 `in` and `new`, 9906 `out`, 9904 a wrong value, and
   with `--manual` the hand-added record `new` (it is in on the curator's word). The real
   `stage_review` reads it: it makes 9901's dossier (and the hand-added record's) with its labels
@@ -58,12 +58,11 @@ Then the real steps run. Three things differ from a real run:
   prose of each new dossier from the sample (the sections only; the frontmatter is the
   ledger's), finding the dossier by its record. MIG-0001's sample prose has no Response
   section, a deliberate fault: `check` fails, and Try again puts the corrected prose of
-  `standins/check/incidents/` in place. Then it decides MIG-0001 on `2_incidents.xlsx` in two rounds: round 1 types an
+  `standins/check/incidents/` in place. Then it decides MIG-0001 on `2_incidents.csv` in two rounds: round 1 types an
   evidence type that does not exist, which refuses the whole row; round 2 takes the
   proposed scope and failure mode with `ok`, sets its instances and evidence type,
   raises its verification and adds a note, which go into the ledger and
-  `0.2/review/incident_decisions_log.csv` and are written into the dossier. Without
-  openpyxl the stand-in says so and decides nothing.
+  `0.2/review/incident_decisions_log.csv` and are written into the dossier.
 
 Each waiting or failed prompt in a test run carries `test_note`, a sentence saying what the
 answer does in the test run.

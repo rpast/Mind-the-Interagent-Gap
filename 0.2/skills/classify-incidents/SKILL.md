@@ -204,9 +204,9 @@ When the run finishes, report:
 - how many records carry presumed instances, and how many had the pair replaced by a quote
 - the strongest few candidates, with the quote that carried them
 
-Then say what to do next, which is normally: fill in `0.2/review/1_records.xlsx`
-(`run.py derive` has just written it): `scope_decision` (in, out or unclear) and, for
-every record decided in, `duplicate_of_decision` (new, or the MIG key of the incident it
+Then say what to do next, which is normally: fill in `0.2/review/1_records.csv`
+(`run.py derive` has just written it): `input_scope_decision` (in, out or unclear) and, for
+every record decided in, `input_duplicate_of_decision` (new, or the MIG key of the incident it
 already is); then run `python 0.2/pipeline/run.py review`. Do not decide scope yourself,
 and never fill in either sheet.
 
@@ -218,8 +218,7 @@ Writing a dossier's prose is not part of this skill. If the curator asks Claude 
 it, that is a separate step under the Claude-written dossiers rule in `CLAUDE.md`; the
 labels and facts are never written by hand.
 
-When the commands below say `python`, use `.venv/bin/python` where system Python lacks
-openpyxl.
+When the commands below say `python`, use `.venv/bin/python` on the Raspberry Pi host.
 
 ## Rules
 

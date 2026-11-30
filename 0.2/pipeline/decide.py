@@ -1,9 +1,14 @@
 """The two review sheets and their logs (0.2/docs/plan.md, 3.5-3.7).
 
-Sheet 1, 1_records.xlsx: one row per record awaiting a person. Labels `scope` (in, out,
+Sheet 1, 1_records.csv: one row per record awaiting a person. Labels `scope` (in, out,
 unclear) and, for a record decided in, `duplicate_of` (new, or an existing MIG key).
-Sheet 2, 2_incidents.xlsx: one row per incident. Labels `incident_scope`, `failure_mode`,
+Sheet 2, 2_incidents.csv: one row per incident. Labels `incident_scope`, `failure_mode`,
 `instances`, `evidence_type`; then the incident's facts and its verification.
+
+The sheets are CSV files. A column a person fills in is named `input_<column>` in the
+file (input_scope_decision, input_verification, input_reason); every other column is for
+reading. Beside each sheet: `.<sheet>.snapshot.json`, what the sheet showed when it was
+written, and `<sheet>_help.txt`, how to fill it in.
 
 Every label has a proposal, a reason and a decision. In a decision cell a person writes
 a value: the proposed one to agree, or another; blank is never agreement. `ok` is still
@@ -23,6 +28,8 @@ own), so this module holds no paths of its own.
 from __future__ import annotations
 
 import csv
+import io
+import json
 import os
 import re
 from pathlib import Path
@@ -32,9 +39,11 @@ import ledger
 LOG_COLS = ["mig_key", "label", "proposed", "decision", "final", "reason",
             "decided_on", "sheet_generated_on"]
 LOGS = {"record": "record_decisions_log.csv", "incident": "incident_decisions_log.csv"}
-RECORDS = {"file": "1_records.xlsx", "title": "Decide records"}
-INCIDENTS = {"file": "2_incidents.xlsx", "title": "Decide incidents"}
-SNAPSHOT = "_snapshot"
+RECORDS = {"file": "1_records.csv", "title": "Decide records"}
+INCIDENTS = {"file": "2_incidents.csv", "title": "Decide incidents"}
+# the prefix of every column a person fills in: a CSV file has no colours, so the name
+# says it
+INPUT = "input_"
 SCOPES = ("in", "out", "unclear")
 LABELS = ["incident_scope", "failure_mode", "instances", "evidence_type", "attack_kind",
           "actor_count", "interaction_kind"]
@@ -421,110 +430,105 @@ def render(rm):
 
 # ------------------------------------------------------------------- sheets
 
+def sheet_file(column, editable):
+    """A column's name in the sheet file: `input_` before every column a person fills in,
+    so the header alone says which cells ask for input."""
+    return INPUT + column if column in editable else column
+
+
+def sheet_column(name):
+    """A header name -> the column it is: `input_scope_decision` -> `scope_decision`."""
+    name = name.strip()
+    return name[len(INPUT):] if name.startswith(INPUT) else name
+
+
+def companions(path):
+    """The files written beside a sheet: its snapshot (what the sheet showed when it was
+    written, so a review sees what a person changed) and its help."""
+    return {"snapshot": path.with_name(f".{path.stem}.snapshot.json"),
+            "help": path.with_name(f"{path.stem}_help.txt")}
+
+
 def book(rm, title, columns, rows, editable, choices, help_lines, snap_cols, path,
          typed=None):
-    """Write a review sheet. `typed` ({mig_key: {column: text}}): what a person typed on
-    a row that was refused, shown again in the editable cells; the hidden snapshot keeps
-    the ledger's values, so the next read sees it as typed and tries it again."""
+    """Write a review sheet: a CSV file, UTF-8 with a byte-order mark so a spreadsheet
+    program reads it as UTF-8, comma-separated. Every column a person fills in is named
+    `input_<column>`. Beside it: the snapshot (hidden, a dot file) and the help, with the
+    values each column takes. `typed` ({mig_key: {column: text}}): what a person typed on
+    a row that was refused, shown again in the input cells; the snapshot keeps the
+    ledger's values, so the next read sees it as typed and tries it again."""
     typed = typed or {}
-    from openpyxl.styles import Alignment, Font, PatternFill
-    from openpyxl.utils import get_column_letter
-    from openpyxl.worksheet.datavalidation import DataValidation
-    wb = rm.openpyxl.Workbook()
-    ws = wb.active
-    ws.title = title
-    ws.append(columns)
-    head, ask, ask_head = (PatternFill("solid", start_color=c)
-                           for c in ("D9E1F2", "FFF2CC", "FFD966"))
-    for i, name in enumerate(columns, 1):
-        c = ws.cell(1, i)
-        c.font = Font(bold=True)
-        c.fill = ask_head if name in editable else head
-        c.alignment = Alignment(vertical="top", wrap_text=True)
-        ws.column_dimensions[get_column_letter(i)].width = (
-            40 if name.endswith(("_why", "_quote", "reason", "_note", "_names", "_basis"))
-            or name == "title"
-            else 30 if name.endswith("_reading") else 13)
-    for row in rows:
-        shown = {**row, **{c: v for c, v in typed.get(row.get("mig_key"), {}).items()
-                           if c in editable}}
-        ws.append([rm.clean(shown.get(c, "")) for c in columns])
-    if not rows:
-        ws.append([rm.NOTHING_LEFT] + [""] * (len(columns) - 1))
-    last = max(len(rows) + 1, 2)
-    for r in range(2, last + 1):
-        for i, name in enumerate(columns, 1):
-            c = ws.cell(r, i)
-            c.alignment = Alignment(vertical="top", wrap_text=name.endswith(
-                ("_why", "_quote", "reason", "_note", "_names", "_basis")) or name == "title")
-            if name in editable:
-                c.fill = ask
-                c.number_format = "@"
-            if name == "url" and str(c.value).startswith(("http://", "https://")):
-                c.hyperlink = str(c.value)
-                c.style = "Hyperlink"
-    ws.freeze_panes = "B2"
-    ws.auto_filter.ref = f"A1:{get_column_letter(len(columns))}{last}"
-    lists = wb.create_sheet(LISTS)
-    for n, (col, allowed) in enumerate(choices.items(), 1):
-        for i, value in enumerate(allowed, 1):
-            lists.cell(i, n, value)
-        at = get_column_letter(n)
-        dv = DataValidation(type="list", formula1=f"'{LISTS}'!${at}$1:${at}${len(allowed)}",
-                            allow_blank=True, showErrorMessage=False)
-        ws.add_data_validation(dv)
-        letter = get_column_letter(columns.index(col) + 1)
-        dv.add(f"{letter}2:{letter}{last}")
-    hs = wb.create_sheet(rm.HELP_SHEET)
-    hs.column_dimensions["A"].width = 110
-    for i, line in enumerate(help_lines, 1):
-        hs.cell(i, 1, line).alignment = Alignment(wrap_text=True, vertical="top")
-    hs.cell(1, 1).font = Font(bold=True)
-    snap = wb.create_sheet(SNAPSHOT)
-    snap.append(["mig_key"] + snap_cols)
-    for row in rows:
-        snap.append([row["mig_key"]] + [rm.clean(row.get(c, "")) for c in snap_cols])
-    snap.sheet_state = "hidden"
-    lists.sheet_state = "hidden"
-    meta = wb.create_sheet(rm.META_SHEET)
-    meta.append(["generated_on", rm.TODAY])
-    meta.sheet_state = "hidden"
+    side = companions(path)
     rm.REVIEW.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_name(path.name + ".tmp")
-    wb.save(tmp)
-    os.replace(tmp, path)
+    tmp = {k: p.with_name(p.name + ".tmp") for k, p in {"sheet": path, **side}.items()}
+    with open(tmp["sheet"], "w", encoding="utf-8-sig", newline="") as f:
+        w = csv.writer(f)
+        w.writerow([sheet_file(c, editable) for c in columns])
+        for row in rows:
+            shown = {**row, **{c: v for c, v in typed.get(row.get("mig_key"), {}).items()
+                               if c in editable}}
+            w.writerow([rm.clean(shown.get(c, "")) for c in columns])
+        if not rows:
+            w.writerow([rm.NOTHING_LEFT] + [""] * (len(columns) - 1))
+    snap = {"sheet": title, "generated_on": rm.TODAY, "columns": snap_cols,
+            "rows": {row["mig_key"]: {c: rm.clean(row.get(c, "")) for c in snap_cols}
+                     for row in rows}}
+    tmp["snapshot"].write_text(json.dumps(snap, ensure_ascii=False, indent=1) + "\n",
+                               encoding="utf-8")
+    lines = [f"{title}: {path.name}", ""]
+    lines += [f"- {line}" for line in help_lines]
+    lines += ["", f"Columns that ask for your input (named {INPUT}...): "
+              + ", ".join(sheet_file(c, editable) for c in columns if c in editable) + "."]
+    if choices:
+        lines += ["", "Values each one takes:"]
+        lines += [f"- {sheet_file(col, editable)}: {', '.join(allowed)}"
+                  for col, allowed in choices.items()]
+    tmp["help"].write_text("\n".join(lines) + "\n", encoding="utf-8")
+    # the snapshot first: a sheet is never newer than the snapshot it is read against
+    os.replace(tmp["snapshot"], side["snapshot"])
+    os.replace(tmp["help"], side["help"])
+    os.replace(tmp["sheet"], path)
     return path
 
 
 def read_book(rm, cfg, needed):
-    """(generated_on, rows, snapshot) of a filled sheet, None when there is none."""
+    """(generated_on, rows, snapshot) of a filled sheet, None when there is none. The
+    sheet is read as a spreadsheet program may have saved it: with or without the
+    byte-order mark, and separated by commas or, as a Polish or German Excel saves CSV,
+    by semicolons. Each row's cells are keyed by column, `input_` taken off."""
     path = rm.REVIEW / cfg["file"]
     if not path.exists():
         return None
     try:
-        wb = rm.openpyxl.load_workbook(path, data_only=True)
-        ws, sw = wb[cfg["title"]], wb[SNAPSHOT]
-    except Exception as e:  # noqa: BLE001 - a corrupt or half-written file
-        raise ValueError(f"{type(e).__name__}: {e}") from None
-    head = {str(c.value).strip(): i for i, c in enumerate(ws[1]) if c.value is not None}
+        text = path.read_bytes().decode("utf-8-sig")
+    except UnicodeDecodeError:
+        raise ValueError("it is not UTF-8 text: save it as CSV in UTF-8 (Excel: CSV UTF-8; "
+                         "LibreOffice: character set Unicode UTF-8)") from None
+    snap_path = companions(path)["snapshot"]
+    try:
+        snap = json.loads(snap_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        raise ValueError(f"its snapshot {snap_path.name} is missing or unreadable, so what "
+                         f"you changed cannot be told from what it showed; delete the "
+                         f"sheet and run review to write it again") from None
+    first = text.split("\n", 1)[0]
+    delimiter = ";" if first.count(";") > first.count(",") else ","
+    table = list(csv.reader(io.StringIO(text, newline=""), delimiter=delimiter))
+    if not table:
+        raise ValueError("it is empty: the header row is gone")
+    head = {sheet_column(h): i for i, h in enumerate(table[0]) if h.strip()}
     for need in needed:
         if need not in head:
-            raise ValueError(f"the column {need!r} is gone from the header row")
-    generated = str(wb[rm.META_SHEET].cell(1, 2).value or "") \
-        if rm.META_SHEET in wb.sheetnames else ""
-    srows = list(sw.iter_rows(values_only=True))
-    snapshot = {}
-    if srows:
-        shead = [str(h) for h in srows[0]]
-        for r in srows[1:]:
-            if r and r[0]:
-                snapshot[str(r[0])] = {h: rm.cell_text(v) for h, v in zip(shead[1:], r[1:])}
+            raise ValueError(f"the column {need!r} ({INPUT}{need} if it asks for input) is "
+                             f"gone from the header row")
     rows = []
-    for n, r in enumerate(ws.iter_rows(min_row=2, values_only=True), 2):
+    for n, r in enumerate(table[1:], 2):
         cells = {name: rm.cell_text(r[i] if i < len(r) else None) for name, i in head.items()}
         if cells.get("mig_key") and cells["mig_key"] != rm.NOTHING_LEFT:
             rows.append({"row": n, "id": cells["mig_key"], "cells": cells})
-    return generated, rows, snapshot
+    snapshot = {k: {c: rm.cell_text(v) for c, v in r.items()}
+                for k, r in (snap.get("rows") or {}).items()}
+    return snap.get("generated_on", ""), rows, snapshot
 
 
 # ------------------------------------------------------------- sheet 1: records
@@ -535,21 +539,27 @@ RECORDS_LEAD = ["mig_key", "source_id", "source_key", "ask", "title", "date", "u
                 "reason", "scope_basis"]
 RECORDS_EDIT = ["scope_decision", "duplicate_of_decision", "reason"]
 RECORDS_SNAP = ["scope_proposed", "duplicate_of_proposed", "scope_decision", "ask"]
+SAVE_HELP = (
+    "Save it as CSV, UTF-8, keeping the header row as it is (comma- or semicolon-separated "
+    "both read). Close it, then run `python 0.2/pipeline/run.py review` or press Continue "
+    "on the page. Excel turns a date such as 2026-06 into its own format when it saves: "
+    "LibreOffice, or a text editor, keeps what you typed.")
 RECORDS_HELP = [
     "Decide records: is each record a multi-agent incident, and is it one the index "
     "already holds?",
-    "Each label has a proposal (`*_proposed`), the reason for it (`*_why`) and your "
-    "decision (`*_decision`, yellow). Pick the proposed value to agree with it, or "
+    "Fill in only the columns whose name starts with input_; every other column is for "
+    "reading. Each label has a proposal (`*_proposed`), the reason for it (`*_why`) and "
+    "your decision (`input_*_decision`). Write the proposed value to agree with it, or "
     "another. A blank decision is not agreement: the row comes back next time.",
-    "scope_decision: in, out or unclear. in: two or more AI agents, and the harm "
+    "input_scope_decision: in, out or unclear. in: two or more AI agents, and the harm "
     "came from them acting on each other. out: one agent, or many doing what one could. "
     "unclear: the source was read and does not say.",
-    "duplicate_of_decision, needed for every record you decide in: new (a new incident, "
-    "a dossier is made) or the MIG key of the incident it already is (the record joins "
-    "that dossier); write the proposed one to agree with it.",
-    "reason is optional; a line is worth writing. It goes into the log; on an incident's "
-    "row (ask incident) it is added to the dossier's scope basis, with or without a new "
-    "scope decision.",
+    "input_duplicate_of_decision, needed for every record you decide in: new (a new "
+    "incident, a dossier is made) or the MIG key of the incident it already is (the "
+    "record joins that dossier); write the proposed one to agree with it.",
+    "input_reason is optional; a line is worth writing. It goes into the log; on an "
+    "incident's row (ask incident) it is added to the dossier's scope basis, with or "
+    "without a new scope decision.",
     "scope_basis, for reading: why the scope is what it is now. For an incident, its "
     "dossier's multi_agent_basis; for a decided record, the reason logged with the "
     "decision.",
@@ -557,12 +567,12 @@ RECORDS_HELP = [
     "them; duplicate = you decided it in, it still needs duplicate_of; decided = decided "
     "before and in no incident: its decision shows, change it to decide again (the log "
     "keeps the old one); incident = the record of an incident decided out or unclear, "
-    "which is not on sheet 2: its scope shows, change scope_decision to in to put the "
-    "incident back on sheet 2 (duplicate_of is not asked: it already is that incident).",
-        "Right of the yellow columns: everything the pipeline extracted for the record "
-    "(the model's answers with quotes, the rules' steps, the reading of the source).",
-    "Save the file, then run `python 0.2/pipeline/run.py review` or press Continue on "
-    "the page.",
+    "which is not on sheet 2: its scope shows, change input_scope_decision to in to put "
+    "the incident back on sheet 2 (duplicate_of is not asked: it already is that "
+    "incident).",
+    "Right of input_reason: everything the pipeline extracted for the record (the "
+    "model's answers with quotes, the rules' steps, the reading of the source).",
+    SAVE_HELP,
 ]
 
 
@@ -918,9 +928,10 @@ INCIDENT_HELP = [
     "Only incidents that are in scope, or not yet decided, are listed. Decide one out or "
     "unclear and it leaves this sheet on the next run: its record shows on sheet 1 (ask "
     "= incident), where its scope can be changed back to in.",
-    "For each label - incident_scope, failure_mode, instances, evidence_type, "
-    "attack_kind, actor_count, interaction_kind - the "
-    "proposal, its reason, and your decision (yellow). Pick or write the proposed value "
+    "Fill in only the columns whose name starts with input_; every other column is for "
+    "reading. For each label - incident_scope, failure_mode, instances, evidence_type, "
+    "attack_kind, actor_count, interaction_kind - the proposal (`*_proposed`), its "
+    "reason (`*_why`), and your decision (`input_*_decision`). Write the proposed value "
     "to agree with it, or another. A decision you made before shows as its value; change "
     "it to change the label. A blank decision is not agreement.",
     "incident_scope: in, out or unclear. failure_mode: FM1, FM2, FM3, or none. "
@@ -935,24 +946,24 @@ INCIDENT_HELP = [
     "describe_incident prompt, else from extract_gate. All values: 0.2/docs/taxonomy.md.",
     "failure_mode_proposed_names and instances_proposed_names repeat the proposal with "
     "each id's name, for reading only; the decision takes ids.",
-    "verification, last_verified, incident_title, occurrence_date, systems and "
-    "instances_presumed show their current value: change a cell to change it. systems "
-    "and instances_presumed are lists separated by ';'.",
-    "url is the first record's address, for reading. primary_url, blank until you fill "
-    "it: the primary source you checked the incident against (https://...). It goes into "
-    "the dossier as primary_url; the records' own addresses stay in its sources.",
-    "instances_presumed: the rules set it when the dossier is made (I28; I29 for a fleet "
-    "attack whose mechanism the source does not state). It is either empty or I28; I29; "
-    "empty it when a source settles the mechanism.",
-    "reason goes into the incident's scope basis; verification_note is added to "
-    "## Verification notes with the date. Raising verification sets last_verified to "
+    "input_verification, input_last_verified, input_incident_title, "
+    "input_occurrence_date, input_systems and input_instances_presumed show their "
+    "current value: change a cell to change it. systems and instances_presumed are lists "
+    "separated by ';'.",
+    "url is the first record's address, for reading. input_primary_url, blank until you "
+    "fill it: the primary source you checked the incident against (https://...). It goes "
+    "into the dossier as primary_url; the records' own addresses stay in its sources.",
+    "input_instances_presumed: the rules set it when the dossier is made (I28; I29 for a "
+    "fleet attack whose mechanism the source does not state). It is either empty or I28; "
+    "I29; empty it when a source settles the mechanism.",
+    "input_reason goes into the incident's scope basis; input_verification_note is added "
+    "to ## Verification notes with the date. Raising verification sets last_verified to "
     "today unless you set it.",
     "ask lists the labels with no decision yet.",
     "A row that would break a dossier rule (run.py check) is not written. An edit to a value "
     "or a decision that changed after the sheet was written is refused. A refused row "
     "keeps what you typed on the fresh sheet, so you can correct it.",
-    "Save the file, then run `python 0.2/pipeline/run.py review` or press Continue on "
-    "the page.",
+    SAVE_HELP,
 ]
 
 
@@ -961,7 +972,6 @@ NAMED = ("failure_mode", "instances")
 # the labels whose decision cell shows its id with its name (4.2 Cyberattacks, ...), and
 # takes the id, the name or both
 NAMED_DECISION = ()
-LISTS = "_lists"        # hidden sheet: the dropdowns' values
 
 
 def sheet2_columns():

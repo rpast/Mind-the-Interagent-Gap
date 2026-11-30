@@ -67,7 +67,7 @@ is decided when `<label>_decision` is filled (`final` then holds its value); oth
 answer (no failure mode, no instances); blank means no value.
 
 **The ledger is the source of an incident's labels and facts.** They are changed only on
-sheet 2 (`../review/2_incidents.xlsx`); the dossier's frontmatter is a copy written from
+sheet 2 (`../review/2_incidents.csv`); the dossier's frontmatter is a copy written from
 the ledger after every `review`, and `check` fails where they differ. A new incident's
 labels are proposed from its record when sheet 1 makes it; the pipeline refreshes the
 proposals it made itself (rules, instance proposals) on every run, and never touches a

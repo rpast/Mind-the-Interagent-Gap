@@ -59,13 +59,13 @@ mid-2024.
 **Curator.** The person who keeps the index. A curator's hand write-up is a manual incident,
 in scope on their word; its read depth is `curator`.
 
-**Decide records.** The map's box, and the sheet behind it, `0.2/review/1_records.xlsx`,
+**Decide records.** The map's box, and the sheet behind it, `0.2/review/1_records.csv`,
 where a person decides each derived record's scope (`ok`, `in`, `out`, `unclear`) and, for
 `in`, its `duplicate_of`. The rules only propose (`scope_proposed`); a record is in scope only
 by a person's decision, which goes into the record decision log. `in` goes on to New or
 duplicate; `out` and `unclear` end there.
 
-**Decide incidents.** The sheet `0.2/review/2_incidents.xlsx`: each incident's labels
+**Decide incidents.** The sheet `0.2/review/2_incidents.csv`: each incident's labels
 (scope, failure mode, instances, evidence type) as proposal and decision, its facts and
 its verification. Decisions go into the ledger and the incident decision log.
 

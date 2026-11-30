@@ -20,6 +20,7 @@ viz - is the real code, running on the workspace. See 0.2/testenv/README.md.
 """
 from __future__ import annotations
 
+import csv
 import importlib.util
 import itertools
 import json
@@ -175,27 +176,31 @@ def standin_judge(rm, run):
 
 
 def fill_book(rm, cfg, answers):
-    """Type into a generated review sheet the way a person would: open the workbook the
+    """Type into a generated review sheet the way a person would: open the CSV file the
     run wrote, set the cells the answers name, save it. `answers` is a list of
-    {"record_key", "set": {column: text}}; the sheets show a record or an incident by
-    its MIG key. Returns the keys filled in."""
+    {"record_key", "set": {column: text}}, each column named as in the file
+    (input_scope_decision); the sheets show a record or an incident by its MIG key.
+    Returns the keys filled in."""
     path = rm.REVIEW / cfg["file"]
     if not path.exists():
         return []
-    wb = rm.openpyxl.load_workbook(path)
-    ws = wb[cfg["title"]]
-    head = {c.value: i for i, c in enumerate(ws[1], 1)}
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        table = list(csv.reader(f))
+    head = {name: i for i, name in enumerate(table[0])}
     by_pair, _ = rm.mig_index()
     by_mig = {by_pair.get(rm.split_key(a["record_key"])): a for a in answers}
     done = []
-    for r in range(2, ws.max_row + 1):
-        a = by_mig.get(str(ws.cell(r, head["mig_key"]).value))
+    for row in table[1:]:
+        a = by_mig.get(row[head["mig_key"]])
         if a is None:
             continue
         for col, value in a["set"].items():
-            ws.cell(r, head[col]).value = value
-        done.append(f"{a['record_key']} ({ws.cell(r, head['mig_key']).value})")
-    wb.save(path)
+            if col not in head:
+                raise KeyError(f"{cfg['file']} has no column {col!r}")
+            row[head[col]] = value
+        done.append(f"{a['record_key']} ({row[head['mig_key']]})")
+    with open(path, "w", encoding="utf-8-sig", newline="") as f:
+        csv.writer(f).writerows(table)
     return done
 
 
@@ -228,10 +233,6 @@ def standin_review(rm, run):
     """A person at the review step, with the real sheets: fill sheet 1 (scope and
     duplicate_of), let the run read it (which makes the dossiers), write the prose of
     each new dossier, then decide the incidents on sheet 2, one round per run."""
-    if rm.openpyxl is None:
-        rm.info(f"  test  {rm.OPENPYXL_HINT}: the sheets cannot be filled in, so no "
-                f"decision is made")
-        return
     answers = json.loads((STANDINS / "review" / "decisions.json").read_text(encoding="utf-8"))
     done = fill_book(rm, rm.decide.RECORDS, answers["records"])
     rm.info(f"  test  filled in {rm.decide.RECORDS['file']} for {len(done)} record(s), as a "

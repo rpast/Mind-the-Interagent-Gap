@@ -1,14 +1,32 @@
 # review
 
-Where a person decides. Two spreadsheets, two logs. Since 0.2 (`../docs/plan.md`, P5); the
+Where a person decides. Two sheets, two logs. Since 0.2 (`../docs/plan.md`, P5); the
 code is `../pipeline/decide.py`.
 
 | file | what | who writes it |
 |---|---|---|
-| `1_records.xlsx` | sheet 1: one row per record awaiting a person: its scope and, if in, whether it is an incident the index already holds | `run.py review`; a person fills it |
-| `2_incidents.xlsx` | sheet 2: one row per incident: its labels and facts | `run.py review`; a person fills it |
+| `1_records.csv` | sheet 1: one row per record awaiting a person: its scope and, if in, whether it is an incident the index already holds | `run.py review`; a person fills it |
+| `2_incidents.csv` | sheet 2: one row per incident: its labels and facts | `run.py review`; a person fills it |
+| `1_records_help.txt`, `2_incidents_help.txt` | how to fill each sheet in, and the values each input column takes | `run.py review`, with its sheet |
+| `.1_records.snapshot.json`, `.2_incidents.snapshot.json` | hidden: what each sheet showed when it was written, so review can tell what you changed | `run.py review`, with its sheet; never edit it |
 | `record_decisions_log.csv` | every decision made on sheet 1, one row per label | `run.py review`, when it reads sheet 1 |
 | `incident_decisions_log.csv` | every decision made on sheet 2, one row per label or fact | `run.py review`, when it reads sheet 2 |
+
+## The sheets are CSV files
+
+Since 2026-11-30 the sheets are CSV, not workbooks: UTF-8 with a byte-order mark,
+comma-separated, one header row. **A column you fill in is named `input_<column>`**
+(`input_scope_decision`, `input_verification`, `input_reason`); every other column is for
+reading. That prefix is the only mark: a CSV file has no colours and no dropdowns, so the
+values each input column takes are listed in the sheet's `_help.txt`.
+
+- Open it in LibreOffice, Excel or a text editor; keep the header row as it is.
+- Save it as CSV in UTF-8. A sheet saved with semicolons (as a Polish or German Excel
+  does) is read too. A sheet in another encoding is refused, and left as it is.
+- Excel turns a date such as `2026-06` into its own format when it saves; LibreOffice, or a
+  text editor, keeps what you typed. A date that is not ISO is refused on its row.
+- The snapshot beside the sheet must stay: without it review cannot tell what you changed,
+  and refuses the sheet. Delete both and run review to get them again.
 
 Both logs have the same columns: `mig_key, label, proposed, decision, final, reason,
 decided_on, sheet_generated_on`. `proposed` is what the pipeline proposed, `decision` what
@@ -28,11 +46,14 @@ Every label on both sheets has three columns:
 |---|---|
 | `<label>_proposed` | the pipeline's proposal |
 | `<label>_why` | why: the rule, the confidence, the evidence |
-| `<label>_decision` (yellow) | yours: the proposed value to agree with it, or another |
+| `input_<label>_decision` | yours: the proposed value to agree with it, or another |
+
+Below, a column is named without its `input_` prefix where the prose is about the value
+(`scope_decision`); in the file it is `input_scope_decision`.
 
 - **Blank is never agreement.** A label you leave blank stays undecided.
-- No list offers `ok`: picking the proposed value is agreement. A typed `ok` is still read
-  as the proposed value.
+- Writing the proposed value is agreement. A typed `ok` is still read as the proposed
+  value.
 - For a list (instances), your list replaces the proposed one whole.
 - If the proposal changed after the sheet was written (a new prompt, a new reading), an
   `ok` is refused and the row comes back with the new proposal. The log keeps the value
@@ -66,8 +87,8 @@ record; its scope decided, by you); `in` + a MIG key adds the record to that inc
 sources; `out` and `unclear` are logged and the record leaves the sheet. A row with a value
 that is not allowed, or `in` with no `duplicate_of`, is reported and comes back.
 
-Right of the yellow columns: everything extracted for the record (the model's answers
-with quotes, the rules' steps, the reading of the source).
+Right of `input_reason`: everything extracted for the record (the model's answers with
+quotes, the rules' steps, the reading of the source).
 
 ## Sheet 2: decide incidents
 
@@ -135,10 +156,8 @@ writes the dossiers from the ledger, proposes duplicates, and writes both sheets
 To get fresh sheets without a review run (after a change to the pipeline, or to see the
 ledger as it is now): `python 0.2/pipeline/run.py sheets [--only records|incidents]`. It
 reads nothing and decides nothing; what you typed and no review has read yet stays in its
-cells for the next review. A sheet open in a spreadsheet program is left alone.
-
-Without openpyxl the step says `install openpyxl: pip install -r requirements.txt`, skips
-the sheets, and the rest of the run goes on.
+cells for the next review. A sheet open in LibreOffice (it leaves a `.~lock` file
+beside it) is left alone.
 
 ## Before 0.2
 

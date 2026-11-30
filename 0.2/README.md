@@ -83,14 +83,15 @@ what was loaded, queued and read, the model's answers, the rules' labels, the pe
 decisions, the incident it belongs to, and where it stopped and why (`stage`, `reason`).
 Query it directly. See `ledger/README.md`.
 
-A person decides in two spreadsheets, each label proposed by the pipeline and decided with
-`ok` or a value of one's own: `review/1_records.xlsx` (is the record in scope, and if in, is
-it a new incident or one the index holds) and `review/2_incidents.xlsx` (each incident's
+A person decides in two CSV sheets, each label proposed by the pipeline and decided with
+`ok` or a value of one's own in the columns named `input_*`: `review/1_records.csv` (is the
+record in scope, and if in, is it a new incident or one the index holds) and
+`review/2_incidents.csv` (each incident's
 scope, failure mode, instances, evidence type, facts and verification). `run.py review`,
 which the update's Review step also runs, reads the filled sheets, logs the decisions in
 `review/record_decisions_log.csv` and `review/incident_decisions_log.csv`, makes or joins the
 dossiers, writes their labels from the ledger, and writes both sheets again. See
-`review/README.md`. The sheets need openpyxl (`pip install -r requirements.txt`).
+`review/README.md`.
 
 ## Layout
 

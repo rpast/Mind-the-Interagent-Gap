@@ -227,7 +227,7 @@ characters), and the facts the gates need are usually missing from them.
 - **What:** a person reads the proposals and the source, and decides, in two spreadsheets
   in `0.2/review/` (since 0.2; `0.2/review/README.md`). Every label on them has a proposal,
   its reason, and the person's decision: `ok` takes the proposal, a value replaces it, a
-  blank is never agreement. **Sheet 1**, `1_records.xlsx`, lists every derived record in
+  blank is never agreement. **Sheet 1**, `1_records.csv`, lists every derived record in
   no incident: the undecided ones to decide, the decided ones so a decision can be changed.
   The rules never put anything in scope, a person does. Column `ask` is `yes` when the
   rules propose in or the model's confidence is `low` (those rows come first), `check` for
@@ -258,7 +258,7 @@ characters), and the facts the gates need are usually missing from them.
   source, so one incident is never counted twice. A record that is `not_ready` is refused
   and comes back. `python 0.2/pipeline/run.py promote <mig_key>` still makes one dossier by
   hand, and refuses a `not_ready` record unless given `--force`.
-- **Then sheet 2**, `0.2/review/2_incidents.xlsx`: per incident, the scope, failure mode,
+- **Then sheet 2**, `0.2/review/2_incidents.csv`: per incident, the scope, failure mode,
   instances and evidence type as proposal and decision, the facts, and the verification
   with a note. The decisions go into the ledger and `0.2/review/incident_decisions_log.csv`,
   and the run writes the dossier's frontmatter from the ledger. A label edited in the
@@ -271,8 +271,8 @@ characters), and the facts the gates need are usually missing from them.
   dossiers, which were renamed from `MIG-` to `AIID-` ids. Later that day every dossier was
   keyed by its MIG key instead, and those five got their MIG keys back; the source's own
   key is in `source_key`. Since 0.2 linking is the `duplicate_of` decision.
-- **Who:** person, helped by the script. The sheets need openpyxl; without it the step says
-  how to install it, skips the sheets, and the run goes on.
+- **Who:** person, helped by the script. The sheets are CSV files; the columns a person
+  fills in are named `input_*`.
 
 ### 12. Check, then index
 
@@ -525,12 +525,12 @@ It is not a verdict for the index until a person has read the source.
    writes proposals for call 1, runs `run.py derive`, then call 2 for what is due. It asks
    before long runs and before fetching. It writes only to `context/` and `proposals/`; the `run.py derive` it runs also writes
 the ledger's derive columns and refreshes the review sheets in `review/`.
-3. **Review.** Open `0.2/review/1_records.xlsx` and fill `scope_decision` (ok, in, out,
-   unclear) for each record, checking it against the source, and for each `in` its
-   `duplicate_of_decision` (ok, new, or an incident's MIG key). Run `python
+3. **Review.** Open `0.2/review/1_records.csv` and fill `input_scope_decision` (ok, in,
+   out, unclear) for each record, checking it against the source, and for each `in` its
+   `input_duplicate_of_decision` (ok, new, or an incident's MIG key). Run `python
    0.2/pipeline/run.py review` (or press Continue on the page): the decisions are logged,
    `new` makes the dossier, a MIG key joins the record to that incident. Write the new
-   dossier's prose, then decide its labels on `0.2/review/2_incidents.xlsx` and run
+   dossier's prose, then decide its labels on `0.2/review/2_incidents.csv` and run
    `review` again. `0.2/review/README.md` has the details.
 4. **Check.** `python 0.2/pipeline/run.py check` must end `ok check: N dossiers, no
    problems` and exit 0. `warn` lines do not fail it; `FAIL` lines do.

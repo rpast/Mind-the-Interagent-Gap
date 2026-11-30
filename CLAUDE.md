@@ -47,9 +47,10 @@ Project-level files stay at the root: `resources/` (source documents),
   `0.2/records/manual.jsonl` holds the incidents added by hand.
 - `0.2/context/<source>.jsonl` is what each source says about the facts the gates need: a
   reading, with quotes and the depth read. Machine-written. See `0.2/docs/context_layer.md`.
-- `0.2/review/` holds the two sheets a person fills in (`1_records.xlsx`: scope and
-  duplicate_of per record; `2_incidents.xlsx`: each incident's labels and facts;
-  generated, gitignored) and their logs (`record_decisions_log.csv`,
+- `0.2/review/` holds the two sheets a person fills in, CSV files (`1_records.csv`: scope
+  and duplicate_of per record; `2_incidents.csv`: each incident's labels and facts;
+  generated, gitignored; every column a person fills in is named `input_<column>`, the
+  rest are for reading) and their logs (`record_decisions_log.csv`,
   `incident_decisions_log.csv`; data, committed, append-only, written only by
   `run.py review` when it reads a filled sheet). Every label has a proposal and a
   decision: the proposed value agrees, any other replaces it, blank is never agreement. See
@@ -71,8 +72,8 @@ Project-level files stay at the root: `resources/` (source documents),
 
 ## Workflow
 
-Where system Python lacks openpyxl (as on the Raspberry Pi host), run every command below
-with `.venv/bin/python` instead of `python`.
+On the Raspberry Pi host, run every command below with `.venv/bin/python` instead of
+`python`: system Python lacks the pipeline's packages.
 
 1. `python 0.2/pipeline/run.py update [--refetch] [--manual DIR] [--discover]`, or start the
    same run from the page `python 0.2/pipeline/run.py serve` puts on 127.0.0.1. Default: the
@@ -81,14 +82,14 @@ with `.venv/bin/python` instead of `python`.
    runs `python 0.2/pipeline/run.py derive`, which derives the labels by rule
    (`0.2/pipeline/derive.py`) into the ledger, and assigns instances to the
    records `python 0.2/pipeline/run.py instances-due` lists.
-3. Decide records on `0.2/review/1_records.xlsx` (`python 0.2/pipeline/run.py review`
-   writes it): `scope_decision` (in, out, unclear) and, for every record decided in,
-   `duplicate_of_decision` (`new`, or the MIG key of the incident it already is; the
+3. Decide records on `0.2/review/1_records.csv` (`python 0.2/pipeline/run.py review`
+   writes it): `input_scope_decision` (in, out, unclear) and, for every record decided in,
+   `input_duplicate_of_decision` (`new`, or the MIG key of the incident it already is; the
    pipeline proposes one from `pipeline/dedupe.py`, and `OPEN.md` lists known overlaps).
    Run `review`: `in` + `new` makes the dossier, with its labels proposed from the
    record; `in` + a MIG key adds the record to that incident's sources.
 4. Write each new dossier's prose by hand, or ask Claude to (see Rules). Decide each
-   incident's labels and facts on `0.2/review/2_incidents.xlsx` (the proposed value or yours) and
+   incident's labels and facts on `0.2/review/2_incidents.csv` (the proposed value or yours) and
    run `review`: they go into the ledger and the incident log, and the dossier's
    frontmatter is written from the ledger.
 5. `python 0.2/pipeline/run.py check` — must exit 0.

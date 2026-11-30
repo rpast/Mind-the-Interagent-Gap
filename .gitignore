@@ -50,6 +50,13 @@ mvp/review/*.xlsx
 mvp/review/*.xlsx.tmp
 0.2/review/*.xlsx
 0.2/review/*.xlsx.tmp
+# since 2026-11-30 the sheets are CSV files, each with a snapshot and a help file beside it
+0.2/review/1_records.csv
+0.2/review/2_incidents.csv
+0.2/review/*_help.txt
+0.2/review/.*.snapshot.json
+0.2/review/*.tmp
+0.2/review/.~lock.*
 # The ledger is data and is committed; its lock and half-written temp file are not
 0.2/ledger/ledger.lock
 0.2/ledger/ledger.csv.tmp

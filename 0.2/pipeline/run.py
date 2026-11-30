@@ -69,13 +69,6 @@ try:
 except ImportError:  # pragma: no cover
     sys.exit("this pipeline needs PyYAML: pip install -r requirements.txt")
 
-# The review sheets are spreadsheets. Without openpyxl the review step says so, skips
-# the sheets, and the rest of the run goes on.
-try:
-    import openpyxl
-except ImportError:  # pragma: no cover
-    openpyxl = None
-
 # The labelling rules live in one file beside this one, derive.py, and nowhere else.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import derive as rules  # noqa: E402
@@ -1970,9 +1963,6 @@ def promote_one(ref, records, context, made, force=False):
 # which gives the rest of the pipeline the record decisions in the shape it reads. The
 # rules never put anything in scope: a decision `in` is a person's.
 
-HELP_SHEET = "How to fill this in"
-META_SHEET = "_meta"
-OPENPYXL_HINT = "install openpyxl: pip install -r requirements.txt"
 NOTHING_LEFT = "(nothing is left on this sheet)"
 # Decisions logged since the current update run began (an update run resets it): the
 # review step can run more than once in a run, and says the total.
@@ -2209,7 +2199,8 @@ SCOPE_COLUMNS = (["mig_key", "source_id", "source_key", "ask", "title", "date", 
 
 
 def clean(value):
-    """Cell text: no control characters, and nothing that Excel would read as a formula."""
+    """Cell text: no control characters, and nothing that a spreadsheet program opening
+    the CSV sheet would read as a formula."""
     text = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", str(value if value is not None else ""))
     return " " + text if text.startswith("=") else text
 
@@ -2219,9 +2210,6 @@ def stage_sheets(which=("records", "incidents")):
     decided, logged or rendered. What a person typed and no review has read yet is kept
     in its cells, so the next review reads it. A sheet open in a spreadsheet program is
     left alone: saving it there would undo the rewrite."""
-    if openpyxl is None:
-        info(f"  FAIL  {OPENPYXL_HINT}")
-        return
     plan = {"records": (decide.RECORDS, decide.RECORDS_EDIT),
             "incidents": (decide.INCIDENTS, [f"{l}_decision" for l in decide.LABELS]
                           + list(decide.FACTS) + decide.NOTES)}
@@ -2249,7 +2237,7 @@ def stage_review():
     incident; place the incidents in the ledger; read sheet 2 (the incidents' labels and
     facts); write every dossier's frontmatter from the ledger; propose duplicates; set
     every record's stage, reason and in_index again; write both sheets again; say what
-    is left. Without openpyxl the sheets are skipped."""
+    is left."""
     decide.ensure_logs(THIS)
     records = latest_records()
     new_keys = assign_mig_keys(set(read_verdicts()) | {p for p in records if p[0] == MANUAL})
@@ -2260,24 +2248,20 @@ def stage_review():
     decided, fresh, unreadable = {"records": 0, "incidents": 0}, {}, set()
     typed = {}       # what was typed on refused sheet-2 rows, shown again
     sheets = {"records": decide.RECORDS, "incidents": decide.INCIDENTS}
-    if openpyxl is None:
-        info(f"  warn  {OPENPYXL_HINT}. The review sheets are skipped; the run goes on.")
-    else:
-        try:
-            decided["records"], fresh = decide.read_records_sheet(THIS, records)
-        except ValueError as e:
-            unreadable.add("records")
-            info(f"  FAIL  {decide.RECORDS['file']} cannot be read ({e}). It is left as it "
-                 f"is and not rewritten; fix or delete it.")
+    try:
+        decided["records"], fresh = decide.read_records_sheet(THIS, records)
+    except ValueError as e:
+        unreadable.add("records")
+        info(f"  FAIL  {decide.RECORDS['file']} cannot be read ({e}). It is left as it "
+             f"is and not rewritten; fix or delete it.")
     n = decide.place_incidents(THIS, fresh)
     decide.write_decision_columns(THIS)
-    if openpyxl is not None:
-        try:
-            decided["incidents"], typed = decide.read_incidents_sheet(THIS)
-        except ValueError as e:
-            unreadable.add("incidents")
-            info(f"  FAIL  {decide.INCIDENTS['file']} cannot be read ({e}). It is left as "
-                 f"it is and not rewritten; fix or delete it.")
+    try:
+        decided["incidents"], typed = decide.read_incidents_sheet(THIS)
+    except ValueError as e:
+        unreadable.add("incidents")
+        info(f"  FAIL  {decide.INCIDENTS['file']} cannot be read ({e}). It is left as "
+             f"it is and not rewritten; fix or delete it.")
     rendered = decide.render(THIS)
     if rendered:
         info(f"  ok    wrote the labels and facts of {rendered} dossier(s) from the ledger")
@@ -2286,11 +2270,10 @@ def stage_review():
     # stage and in_index, so they are set again here, not only at index
     if LEDGER.exists():
         ledger_outcome()
-    if openpyxl is not None:
-        if "records" not in unreadable:
-            decide.write_records_sheet(THIS, records)
-        if "incidents" not in unreadable:
-            decide.write_incidents_sheet(THIS, typed)
+    if "records" not in unreadable:
+        decide.write_records_sheet(THIS, records)
+    if "incidents" not in unreadable:
+        decide.write_incidents_sheet(THIS, typed)
     state = decide.records_state(THIS, records)
     # sheet 2 holds the incidents not decided out or unclear
     on_sheet2 = [r for r in decide.canonical_rows(THIS).values() if not decide.incident_left(r)]
@@ -2298,13 +2281,12 @@ def stage_review():
     n = len(on_sheet2)
     for kind, k in (("records", "scope"), ("incidents", "edit")):
         REVIEW_DECIDED[k] += decided[kind]
-    result = {"openpyxl": openpyxl is not None, "incidents_total": n}
+    result = {"incidents_total": n}
     for kind, left in (("records", len(state)), ("incidents", open_labels)):
         result[kind] = {"decided": decided[kind], "left": left,
                         "path": str((REVIEW / sheets[kind]["file"]).relative_to(ROOT))}
     result["records"]["asked"] = sum(1 for v in state.values() if v in ("yes", "duplicate"))
-    where = lambda kind: result[kind]["path"] if openpyxl is not None \
-        else "no sheet: openpyxl missing"
+    where = lambda kind: result[kind]["path"]
     info(f"  ok    records    decided this run {decided['records']:4d}   left "
          f"{len(state):4d} (asking you {result['records']['asked']})   {where('records')}")
     info(f"  ok    incidents  decided this run {decided['incidents']:4d}   with labels to "
@@ -2380,8 +2362,9 @@ def edit_text(field, value):
 
 
 def cell_text(value):
-    """What a cell holds, as text. Excel turns a typed date into a date and a typed year
-    into a number; both come back as the text they were typed as."""
+    """What a cell holds, as text, without the spaces around it. A CSV cell is text
+    already; a date or a number (the test run's stand-ins, an older workbook) comes back
+    as the text it was typed as."""
     if value is None:
         return ""
     if isinstance(value, datetime):
@@ -2771,14 +2754,14 @@ MAP_ARTIFACTS = {
                   ("Where its output will be saved", "proposals/"),
                   ("Records in scope still without one", "state/instances_due.jsonl")],
     "proposals": [("The suggestions", "proposals/")],
-    "scope": [("The sheet to fill in", "review/1_records.xlsx"),
+    "scope": [("The sheet to fill in", "review/1_records.csv"),
               ("The decisions so far", "review/record_decisions_log.csv"),
               ("How to fill it in", "review/README.md")],
-    "review": [("The sheet to fill in", "review/1_records.xlsx"),
+    "review": [("The sheet to fill in", "review/1_records.csv"),
                ("The decisions so far", "review/record_decisions_log.csv"),
                ("The incident files a person writes", "incidents/")],
     "dossiers": [("The incident files", "incidents/"),
-                 ("The sheet for their labels and facts", "review/2_incidents.xlsx"),
+                 ("The sheet for their labels and facts", "review/2_incidents.csv"),
                  ("Where the labels live", "ledger/ledger.csv")],
     "check": [("The program that runs the check", "pipeline/run.py")],
     "index": [("The finished table", "out/incident_index.csv")],
@@ -3258,12 +3241,12 @@ def map_flow(reg, records, queue, context, index_rows):
                         *[(STATUS_WORDS[s], split[s], f"status {s}") for s in rules.STATUSES])},
                     {"title": "The sheet", "rows": rows(
                         ("Rows on the sheet left to decide", len(rs["scope"]),
-                         "review/1_records.xlsx"),
+                         "review/1_records.csv"),
                         ("Of those, asking for your judgement", len(rs["scope_ask"]),
                          "ask = yes: the rules would put it in, or confidence is low"),
                         ("Decisions in the log, newest per record", len(
                             newest_by_key(read_log("scope"))), "review/record_decisions_log.csv"))}],
-         "files": ["review/1_records.xlsx", "review/record_decisions_log.csv",
+         "files": ["review/1_records.csv", "review/record_decisions_log.csv",
                    "ledger/ledger.csv"],
          "rule": "records with a derived label; decided = the newest scope row of "
                  "review/record_decisions_log.csv (a hand-added record counts as decided in); "
@@ -3280,8 +3263,8 @@ def map_flow(reg, records, queue, context, index_rows):
              ("No dossier: a person said no", len(promo_no),
               "label dossier, no (0.1's promote no)"),
              ("Awaiting duplicate_of, on the records sheet", len(review_left),
-              "review/1_records.xlsx"))}],
-         "files": ["review/1_records.xlsx", "review/record_decisions_log.csv", "incidents/"],
+              "review/1_records.csv"))}],
+         "files": ["review/1_records.csv", "review/record_decisions_log.csv", "incidents/"],
          "rule": "records a person decided in; duplicate_of new makes the dossier, a MIG key "
                  "joins the record to that incident; run.py review reads the sheet"},
         {"id": "dossiers", "n": len(d_keys), "in": len(in_dossiers),
@@ -3321,7 +3304,7 @@ def map_flow(reg, records, queue, context, index_rows):
                   ("Risk instances proposed", len(dos_has), "assign_instances proposal"),
                   ("The dossier already lists them", len(dos_listed), "dossier instances"),
                   ("None yet", len(dos_due), "neither"))}],
-         "files": ["incidents/", "review/2_incidents.xlsx", "ledger/ledger.csv"],
+         "files": ["incidents/", "review/2_incidents.csv", "ledger/ledger.csv"],
          "rule": "records listed in a dossier's sources, counted once per incident; their "
                  "labels and facts live in the ledger and are decided on sheet 2"},
         {"id": "check", "n": len(d_keys), "in": len(d_keys), "per": "incidents",
@@ -4870,8 +4853,7 @@ class UpdateRun:
                         if c.get("manual") is True and k not in attested
                         and record_key(*k) not in on_sheets)
         due = stage_instances_due()
-        sheets = res["openpyxl"]
-        scope_left = res["records"]["asked"] if sheets else 0
+        scope_left = res["records"]["asked"]
         self.count(step, "Decided on sheet 1 this run", REVIEW_DECIDED["scope"])
         self.count(step, "Records on sheet 1", res["records"]["left"])
         self.count(step, "Of those, asking for your judgement", res["records"]["asked"])
@@ -4893,9 +4875,9 @@ class UpdateRun:
             parts = []
             if scope_left:
                 parts.append(f"{scope_left} record(s) wait for a decision: fill "
-                             f"scope_decision (ok, in, out, unclear) and, for in, "
-                             f"duplicate_of_decision (ok, new, or a MIG key) in 0.2/review/"
-                             f"{decide.RECORDS['file']}")
+                             f"input_scope_decision (ok, in, out, unclear) and, for in, "
+                             f"input_duplicate_of_decision (ok, new, or a MIG key) in "
+                             f"0.2/review/{decide.RECORDS['file']}")
             if manual:
                 parts.append(f"{len(manual)} hand-added incident(s) have no dossier: "
                              f"`python 0.2/pipeline/run.py promote <mig_key>` makes it")
