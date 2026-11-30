@@ -135,6 +135,22 @@ the first three come from the record, the rules set the presumed instances (empt
 until you fill it, is the primary source you checked the incident against; it goes into
 the dossier as `primary_url`. `url`, left of it, is the first record's address and is for
 reading: the records' own addresses stay in the dossier's `sources`.
+
+Two facts record what the sources are worth, added 2026-11-30. Both are blank until you
+fill them, and go into the dossier, the index and the report:
+
+- `primary_source_kind`: what kind of source the incident rests on, the best one you
+  checked: `peer_reviewed`, `preprint`, `official_report`, `operator_report`,
+  `investigation`, `vendor_report`, `researcher_disclosure`, `press_release`, `news` or
+  `none` (`../taxonomy/source_kinds.csv`). It describes, it does not score: scoring is
+  parked.
+- `external_record_check`: whether the record the incident came from (AIID, the Agent
+  Incident Registry) agrees with the primary source: `matches`, `departs` or
+  `not_checked` (blank is `not_checked`). For `departs`, `external_record_departure` says
+  in one sentence what the record gets wrong; `check` fails on `departs` without it, and on
+  a departure under any other value. This is how the report shows what we found against
+  AIID (`../docs/aiid_background.md`, Record text found misleading).
+
 `reason` is added to the incident's scope basis; `verification_note` to `## Verification
 notes`, dated, once (the same note again is not added twice).
 

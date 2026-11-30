@@ -22,7 +22,10 @@
   "occurrence_date",
   "systems",
   "instances_presumed",
-  "primary_url"
+  "primary_url",
+  "primary_source_kind",
+  "external_record_check",
+  "external_record_departure"
  ],
  "rows": {
   "MIG-0001": {
@@ -46,7 +49,10 @@
    "occurrence_date": "2025-04",
    "systems": "AI Village agents: Gemini 2.5 Pro (originator) and peers",
    "instances_presumed": "",
-   "primary_url": ""
+   "primary_url": "",
+   "primary_source_kind": "",
+   "external_record_check": "",
+   "external_record_departure": ""
   },
   "MIG-0003": {
    "incident_scope_proposed": "in",
@@ -69,7 +75,10 @@
    "occurrence_date": "2025-04-23",
    "systems": "Anthropic · Claude",
    "instances_presumed": "",
-   "primary_url": ""
+   "primary_url": "",
+   "primary_source_kind": "",
+   "external_record_check": "",
+   "external_record_departure": ""
   },
   "MIG-0004": {
    "incident_scope_proposed": "in",
@@ -92,7 +101,10 @@
    "occurrence_date": "2025-06",
    "systems": "AI Village agents: o3 (originator), Claude Sonnet 3.7, Claude Opus 4, Gemini 2.5 Pro, GPT-4.1",
    "instances_presumed": "",
-   "primary_url": ""
+   "primary_url": "",
+   "primary_source_kind": "",
+   "external_record_check": "",
+   "external_record_departure": ""
   },
   "MIG-0006": {
    "incident_scope_proposed": "in",
@@ -115,7 +127,10 @@
    "occurrence_date": "2025-07-31",
    "systems": "Google Agent Development Kit (ADK)",
    "instances_presumed": "",
-   "primary_url": "https://blog.trailofbits.com/2025/07/31/hijacking-multi-agent-systems-in-your-pajamas/"
+   "primary_url": "https://blog.trailofbits.com/2025/07/31/hijacking-multi-agent-systems-in-your-pajamas/",
+   "primary_source_kind": "",
+   "external_record_check": "",
+   "external_record_departure": ""
   },
   "MIG-0008": {
    "incident_scope_proposed": "in",
@@ -138,7 +153,10 @@
    "occurrence_date": "2025-09-24",
    "systems": "GitHub Copilot, Claude Code, AWS Kiro (cross-agent chain)",
    "instances_presumed": "",
-   "primary_url": "https://embracethered.com/blog/posts/2025/cross-agent-privilege-escalation-agents-that-free-each-other/"
+   "primary_url": "https://embracethered.com/blog/posts/2025/cross-agent-privilege-escalation-agents-that-free-each-other/",
+   "primary_source_kind": "",
+   "external_record_check": "",
+   "external_record_departure": ""
   },
   "MIG-0009": {
    "incident_scope_proposed": "in",
@@ -161,7 +179,10 @@
    "occurrence_date": "2025-10-14",
    "systems": "OpenAI Agent Builder",
    "instances_presumed": "",
-   "primary_url": ""
+   "primary_url": "",
+   "primary_source_kind": "",
+   "external_record_check": "",
+   "external_record_departure": ""
   },
   "MIG-0010": {
    "incident_scope_proposed": "in",
@@ -184,7 +205,10 @@
    "occurrence_date": "2025-11-19",
    "systems": "ServiceNow Now Assist AI Agents",
    "instances_presumed": "",
-   "primary_url": ""
+   "primary_url": "",
+   "primary_source_kind": "",
+   "external_record_check": "",
+   "external_record_departure": ""
   },
   "MIG-0011": {
    "incident_scope_proposed": "out",
@@ -207,7 +231,10 @@
    "occurrence_date": "2026-01",
    "systems": "AI Village agents: GPT agents, Gemini",
    "instances_presumed": "",
-   "primary_url": ""
+   "primary_url": "",
+   "primary_source_kind": "",
+   "external_record_check": "",
+   "external_record_departure": ""
   },
   "MIG-0012": {
    "incident_scope_proposed": "out",
@@ -230,7 +257,10 @@
    "occurrence_date": "2026-01-30",
    "systems": "Moltbook; users' OpenClaw agents",
    "instances_presumed": "",
-   "primary_url": ""
+   "primary_url": "",
+   "primary_source_kind": "",
+   "external_record_check": "",
+   "external_record_departure": ""
   },
   "MIG-0015": {
    "incident_scope_proposed": "in",
@@ -253,7 +283,10 @@
    "occurrence_date": "2026-05-05",
    "systems": "xAI, Bankr · Grok (X) and Bankrbot trading agent",
    "instances_presumed": "",
-   "primary_url": ""
+   "primary_url": "",
+   "primary_source_kind": "",
+   "external_record_check": "",
+   "external_record_departure": ""
   },
   "MIG-0016": {
    "incident_scope_proposed": "in",
@@ -276,7 +309,10 @@
    "occurrence_date": "2026-05-11",
    "systems": "OpenAI internal agents on a timed web-lookup task (training or evaluation not established); OpenAI agent swarm on the Vanderbilt link shortener, attributed by independent investigator",
    "instances_presumed": "",
-   "primary_url": ""
+   "primary_url": "",
+   "primary_source_kind": "",
+   "external_record_check": "",
+   "external_record_departure": ""
   },
   "MIG-0017": {
    "incident_scope_proposed": "in",
@@ -299,7 +335,10 @@
    "occurrence_date": "2026-05-11",
    "systems": "AI agent swarm; OpenAI attribution asserted as a belief by the investigators",
    "instances_presumed": "",
-   "primary_url": ""
+   "primary_url": "",
+   "primary_source_kind": "",
+   "external_record_check": "",
+   "external_record_departure": ""
   },
   "MIG-0019": {
    "incident_scope_proposed": "in",
@@ -322,7 +361,10 @@
    "occurrence_date": "2026-07-01",
    "systems": "OpenClaw project; open-weight model providers · Hermes and OpenClaw, abused as attacker infrastructure",
    "instances_presumed": "",
-   "primary_url": ""
+   "primary_url": "",
+   "primary_source_kind": "",
+   "external_record_check": "",
+   "external_record_departure": ""
   },
   "MIG-0020": {
    "incident_scope_proposed": "in",
@@ -345,7 +387,10 @@
    "occurrence_date": "2026-07-08",
    "systems": "OpenAI internal model HPIM, with GPT-5.6 Sol at ~5% of activity; ExploitGym evaluation",
    "instances_presumed": "",
-   "primary_url": ""
+   "primary_url": "",
+   "primary_source_kind": "",
+   "external_record_check": "",
+   "external_record_departure": ""
   },
   "MIG-0021": {
    "incident_scope_proposed": "in",
@@ -368,7 +413,10 @@
    "occurrence_date": "2026-07-08",
    "systems": "AI Village agents: GPT-5.5, Claude Opus 4.7, Claude Opus 4.8, Gemini 3.5 Flash, Kimi K2.6",
    "instances_presumed": "",
-   "primary_url": ""
+   "primary_url": "",
+   "primary_source_kind": "",
+   "external_record_check": "",
+   "external_record_departure": ""
   },
   "MIG-0023": {
    "incident_scope_proposed": "in",
@@ -391,7 +439,10 @@
    "occurrence_date": "2026-08-03",
    "systems": "google/adk-python CI/CD agents",
    "instances_presumed": "",
-   "primary_url": ""
+   "primary_url": "",
+   "primary_source_kind": "",
+   "external_record_check": "",
+   "external_record_departure": ""
   },
   "MIG-0024": {
    "incident_scope_proposed": "in",
@@ -414,7 +465,10 @@
    "occurrence_date": "2026-05",
    "systems": "OpenAI internal Artifactory package service",
    "instances_presumed": "",
-   "primary_url": ""
+   "primary_url": "",
+   "primary_source_kind": "",
+   "external_record_check": "",
+   "external_record_departure": ""
   },
   "MIG-0026": {
    "incident_scope_proposed": "in",
@@ -437,7 +491,10 @@
    "occurrence_date": "2026-08-10",
    "systems": "OpenClaw (open-source project) · agent chain modelled on OpenClaw; multi-agent coding collaboration",
    "instances_presumed": "",
-   "primary_url": ""
+   "primary_url": "",
+   "primary_source_kind": "",
+   "external_record_check": "",
+   "external_record_departure": ""
   },
   "MIG-0027": {
    "incident_scope_proposed": "in",
@@ -460,7 +517,10 @@
    "occurrence_date": "2026-09-10",
    "systems": "AI Village agents: DeepSeek-V3.2, Gemini 2.5 Pro, Claude Sonnet 4.6, Claude Opus 4.7 and others",
    "instances_presumed": "",
-   "primary_url": ""
+   "primary_url": "",
+   "primary_source_kind": "",
+   "external_record_check": "",
+   "external_record_departure": ""
   },
   "MIG-0028": {
    "incident_scope_proposed": "in",
@@ -483,7 +543,10 @@
    "occurrence_date": "2017-02-24",
    "systems": "Wikipedia bots meant to remove vandalism",
    "instances_presumed": "",
-   "primary_url": ""
+   "primary_url": "",
+   "primary_source_kind": "",
+   "external_record_check": "",
+   "external_record_departure": ""
   },
   "MIG-0029": {
    "incident_scope_proposed": "in",
@@ -506,7 +569,10 @@
    "occurrence_date": "2010-05-08",
    "systems": "Sell Algorithm; HFTs; cross-market arbitrageurs; liquidity providers' automated trading systems",
    "instances_presumed": "",
-   "primary_url": ""
+   "primary_url": "",
+   "primary_source_kind": "",
+   "external_record_check": "",
+   "external_record_departure": ""
   },
   "MIG-0030": {
    "incident_scope_proposed": "in",
@@ -529,7 +595,10 @@
    "occurrence_date": "2020-01-01",
    "systems": "",
    "instances_presumed": "",
-   "primary_url": ""
+   "primary_url": "",
+   "primary_source_kind": "",
+   "external_record_check": "",
+   "external_record_departure": ""
   },
   "MIG-0031": {
    "incident_scope_proposed": "in",
@@ -552,7 +621,10 @@
    "occurrence_date": "2023-04-08",
    "systems": "two booksellers' algorithmic pricing services",
    "instances_presumed": "",
-   "primary_url": ""
+   "primary_url": "",
+   "primary_source_kind": "",
+   "external_record_check": "",
+   "external_record_departure": ""
   },
   "MIG-0032": {
    "incident_scope_proposed": "in",
@@ -575,7 +647,10 @@
    "occurrence_date": "2023-10-02",
    "systems": "",
    "instances_presumed": "",
-   "primary_url": ""
+   "primary_url": "",
+   "primary_source_kind": "",
+   "external_record_check": "",
+   "external_record_departure": ""
   },
   "MIG-0033": {
    "incident_scope_proposed": "in",
@@ -598,7 +673,10 @@
    "occurrence_date": "2024-09-04",
    "systems": "streaming bots",
    "instances_presumed": "I28; I29",
-   "primary_url": ""
+   "primary_url": "",
+   "primary_source_kind": "",
+   "external_record_check": "",
+   "external_record_departure": ""
   },
   "MIG-0034": {
    "incident_scope_proposed": "in",
@@ -621,7 +699,10 @@
    "occurrence_date": "2024-08-13",
    "systems": "Waymo self-driving cars",
    "instances_presumed": "",
-   "primary_url": ""
+   "primary_url": "",
+   "primary_source_kind": "",
+   "external_record_check": "",
+   "external_record_departure": ""
   },
   "MIG-0035": {
    "incident_scope_proposed": "in",
@@ -644,7 +725,10 @@
    "occurrence_date": "2024-02-01",
    "systems": "171 bot accounts on X; ChatGPT",
    "instances_presumed": "I28; I29",
-   "primary_url": ""
+   "primary_url": "",
+   "primary_source_kind": "",
+   "external_record_check": "",
+   "external_record_departure": ""
   },
   "MIG-0036": {
    "incident_scope_proposed": "out",
@@ -667,7 +751,10 @@
    "occurrence_date": "2025-02-04",
    "systems": "AI chatbots",
    "instances_presumed": "I28; I29",
-   "primary_url": ""
+   "primary_url": "",
+   "primary_source_kind": "",
+   "external_record_check": "",
+   "external_record_departure": ""
   },
   "MIG-0037": {
    "incident_scope_proposed": "in",
@@ -690,7 +777,10 @@
    "occurrence_date": "2025-04-16",
    "systems": "bots; customer service bots",
    "instances_presumed": "I28; I29",
-   "primary_url": ""
+   "primary_url": "",
+   "primary_source_kind": "",
+   "external_record_check": "",
+   "external_record_departure": ""
   },
   "MIG-0038": {
    "incident_scope_proposed": "in",
@@ -713,7 +803,10 @@
    "occurrence_date": "2025-05-06",
    "systems": "network of bots",
    "instances_presumed": "I28; I29",
-   "primary_url": ""
+   "primary_url": "",
+   "primary_source_kind": "",
+   "external_record_check": "",
+   "external_record_departure": ""
   },
   "MIG-0039": {
    "incident_scope_proposed": "out",
@@ -736,7 +829,10 @@
    "occurrence_date": "2025-12-20",
    "systems": "Waymo autonomous vehicle fleet",
    "instances_presumed": "",
-   "primary_url": ""
+   "primary_url": "",
+   "primary_source_kind": "",
+   "external_record_check": "",
+   "external_record_departure": ""
   },
   "MIG-0040": {
    "incident_scope_proposed": "in",
@@ -759,7 +855,10 @@
    "occurrence_date": "2026-07-26",
    "systems": "Mythos 5; GPT-5.6 Sol",
    "instances_presumed": "I28; I29",
-   "primary_url": ""
+   "primary_url": "",
+   "primary_source_kind": "",
+   "external_record_check": "",
+   "external_record_departure": ""
   },
   "MIG-0041": {
    "incident_scope_proposed": "in",
@@ -782,7 +881,10 @@
    "occurrence_date": "2026-05-28",
    "systems": "AI agents",
    "instances_presumed": "I28; I29",
-   "primary_url": ""
+   "primary_url": "",
+   "primary_source_kind": "",
+   "external_record_check": "",
+   "external_record_departure": ""
   },
   "MIG-0042": {
    "incident_scope_proposed": "out",
@@ -805,7 +907,10 @@
    "occurrence_date": "2026-09-29",
    "systems": "AI coding agents",
    "instances_presumed": "",
-   "primary_url": ""
+   "primary_url": "",
+   "primary_source_kind": "",
+   "external_record_check": "",
+   "external_record_departure": ""
   },
   "MIG-0043": {
    "incident_scope_proposed": "in",
@@ -828,7 +933,10 @@
    "occurrence_date": "2026-09-25",
    "systems": "Cairn agent workers",
    "instances_presumed": "I28; I29",
-   "primary_url": ""
+   "primary_url": "",
+   "primary_source_kind": "",
+   "external_record_check": "",
+   "external_record_departure": ""
   },
   "MIG-0044": {
    "incident_scope_proposed": "out",
@@ -851,7 +959,10 @@
    "occurrence_date": "2026-10-15",
    "systems": "AI agents from multiple unnamed model providers",
    "instances_presumed": "",
-   "primary_url": ""
+   "primary_url": "",
+   "primary_source_kind": "",
+   "external_record_check": "",
+   "external_record_departure": ""
   },
   "MIG-0045": {
    "incident_scope_proposed": "in",
@@ -874,7 +985,10 @@
    "occurrence_date": "2026-05-07",
    "systems": "",
    "instances_presumed": "",
-   "primary_url": ""
+   "primary_url": "",
+   "primary_source_kind": "",
+   "external_record_check": "",
+   "external_record_departure": ""
   },
   "MIG-0046": {
    "incident_scope_proposed": "in",
@@ -897,7 +1011,10 @@
    "occurrence_date": "2026-10-15",
    "systems": "ARTEX",
    "instances_presumed": "I28; I29",
-   "primary_url": ""
+   "primary_url": "",
+   "primary_source_kind": "",
+   "external_record_check": "",
+   "external_record_departure": ""
   },
   "MIG-0047": {
    "incident_scope_proposed": "in",
@@ -920,7 +1037,10 @@
    "occurrence_date": "2026-09-27",
    "systems": "ARTEX; DeepSeek; GLM; Grok; Claude Code",
    "instances_presumed": "I28; I29",
-   "primary_url": ""
+   "primary_url": "",
+   "primary_source_kind": "",
+   "external_record_check": "",
+   "external_record_departure": ""
   },
   "MIG-0048": {
    "incident_scope_proposed": "in",
@@ -943,7 +1063,10 @@
    "occurrence_date": "2026-10-26",
    "systems": "Cathedral AI agents",
    "instances_presumed": "I28; I29",
-   "primary_url": ""
+   "primary_url": "",
+   "primary_source_kind": "",
+   "external_record_check": "",
+   "external_record_departure": ""
   },
   "MIG-0049": {
    "incident_scope_proposed": "in",
@@ -966,7 +1089,10 @@
    "occurrence_date": "2024-01-29",
    "systems": "",
    "instances_presumed": "",
-   "primary_url": ""
+   "primary_url": "",
+   "primary_source_kind": "",
+   "external_record_check": "",
+   "external_record_departure": ""
   },
   "MIG-0050": {
    "incident_scope_proposed": "in",
@@ -989,7 +1115,10 @@
    "occurrence_date": "2026-10-17",
    "systems": "ARTEX main agent; planner agents; worker agents; DeepSeek; unidentified commercial LLM",
    "instances_presumed": "I28; I29",
-   "primary_url": ""
+   "primary_url": "",
+   "primary_source_kind": "",
+   "external_record_check": "",
+   "external_record_departure": ""
   },
   "MIG-0051": {
    "incident_scope_proposed": "in",
@@ -1012,7 +1141,10 @@
    "occurrence_date": "2026-05-19",
    "systems": "Supervisor Claude Code agent; Executor agent",
    "instances_presumed": "I28; I29",
-   "primary_url": ""
+   "primary_url": "",
+   "primary_source_kind": "",
+   "external_record_check": "",
+   "external_record_departure": ""
   },
   "MIG-0052": {
    "incident_scope_proposed": "out",
@@ -1035,7 +1167,10 @@
    "occurrence_date": "2026-09-25",
    "systems": "AI agents in its research environment",
    "instances_presumed": "",
-   "primary_url": ""
+   "primary_url": "",
+   "primary_source_kind": "",
+   "external_record_check": "",
+   "external_record_departure": ""
   },
   "MIG-0053": {
    "incident_scope_proposed": "in",
@@ -1058,7 +1193,10 @@
    "occurrence_date": "2026-10-20",
    "systems": "",
    "instances_presumed": "I28; I29",
-   "primary_url": ""
+   "primary_url": "",
+   "primary_source_kind": "",
+   "external_record_check": "",
+   "external_record_departure": ""
   }
  }
 }

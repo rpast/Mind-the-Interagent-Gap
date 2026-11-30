@@ -205,6 +205,24 @@ or not MIT or GMF classified it. The arm is called `unasked`. See `OPEN.md` item
 - A record flagged `label` or `keyword` is never dismissed on its record text alone
   (the flag rule, `docs/context_layer.md`).
 - Inherited labels go in `external_labels` and are never merged with ours.
+- Treat an AIID record's text as a lead, never as the account of what happened. Read the
+  primary source it cites before any label or fact rests on it, and list the record in a
+  dossier's `## Sources` as secondary, marked misleading where it departs from the primary.
+
+### Record text found misleading
+
+Found in the sheet-2 review of 2026-11-30, each against the primary source:
+
+| incident | AIID record | what the record says | what the primary says |
+|---|---|---|---|
+| MIG-0028 | 7 | bots "meant to remove vandalism" form "feedback loops" | Tsvetkova et al. 2017: interlanguage-link bots (Xqbot, EmausBot, SieBot, VolkovBot) revert each other over naming conventions |
+| MIG-0019 | 1646 | "suspected China-linked hackers" against "Taiwanese government systems" | Dream Research Labs names neither the target nor China; a "Chinese-language operator" from language alone |
+| MIG-0029 | 28 | "A modified algorithm was able to cause dramatic price volatility", dated 8 May | CFTC-SEC 2010: an unmodified execution algorithm and HFTs fed each other's volume ("hot-potato"), on 6 May |
+| MIG-0030 | 243 | bots "roughly half of Twitter accounts in discussions surrounding COVID-19", dated 2020-01-01 | CMU release, May 2020: "nearly half" of accounts discussing "reopening America"; counts given only for top retweeters (62% of the top 1,000); no paper |
+| MIG-0017 | 1797 | "OpenAI AI Agents Reportedly Flooded" RubyGems | rubyhack.ai calls the OpenAI attribution a belief and the agents' cooperation "far from definitive" |
+
+The pattern: the record's title and summary come from press coverage, which firms up
+attribution and simplifies the mechanism. The cited primary is usually one link away.
 
 ## Sources checked
 

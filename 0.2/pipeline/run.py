@@ -132,6 +132,14 @@ VERIFICATION = ["verified", "partially_verified", "unverified"]
 # attack_kind: whether an adversary used the agents, and to what end
 # (taxonomy/attack_kinds.csv)
 ATTACK_KINDS = ["cyberattack", "social_engineering", "none", "unclear"]
+# primary_source_kind: what kind of source the incident rests on, its best one that a person
+# checked (taxonomy/source_kinds.csv). A description, not a score: scoring is parked.
+SOURCE_KINDS = ["peer_reviewed", "preprint", "official_report", "operator_report",
+                "investigation", "vendor_report", "researcher_disclosure", "press_release",
+                "news", "none"]
+# external_record_check: does the external record (AIID, the registry) agree with the
+# primary source (taxonomy/external_record_checks.csv). Blank is not_checked.
+RECORD_CHECKS = ["matches", "departs", "not_checked"]
 # actor_count may be a lower bound, `n+` (at least n agents), when the source gives none
 ACTOR_AT_LEAST = re.compile(r"^[1-9]\d*\+$")
 DATE_PRECISION = ["day", "month", "year"]
@@ -2335,7 +2343,8 @@ EDIT_FIELDS = {
     "instances": "list", "instances_presumed": "list", "evidence_type": "choice",
     "verification": "choice", "last_verified": "date", "actor_count": "text",
     "interaction_kind": "choice", "occurrence_date": "date", "systems": "list",
-    "primary_url": "url",
+    "primary_url": "url", "primary_source_kind": "choice",
+    "external_record_check": "choice", "external_record_departure": "text",
 }
 PERSON_SETTABLE = list(EDIT_FIELDS) + ["multi_agent_basis"]
 
@@ -2345,7 +2354,8 @@ def edit_choices():
            if r["risk_id"].startswith("FM")]
     return {"multi_agent": ["true", "false", "unclear"], "failure_mode": fms,
             "evidence_type": EVIDENCE_TYPES, "verification": VERIFICATION,
-            "interaction_kind": INTERACTION_KINDS}
+            "interaction_kind": INTERACTION_KINDS, "primary_source_kind": SOURCE_KINDS,
+            "external_record_check": RECORD_CHECKS}
 
 
 def edit_text(field, value):
@@ -2386,6 +2396,8 @@ def parse_edit(field, text, choices):
     elif kind == "choice":
         if not text and field == "failure_mode":
             value = None
+        elif not text and field in ("primary_source_kind", "external_record_check"):
+            value = ""          # blank: not yet said (external_record_check: not_checked)
         elif text not in choices[field]:
             raise ValueError(f"{field} {text!r} is not one of {', '.join(choices[field])}")
         else:
@@ -2631,6 +2643,10 @@ def index_rows():
             "instances": ";".join(meta.get("instances") or []),
             "instances_presumed": ";".join(meta.get("instances_presumed") or []),
             "verification": meta.get("verification", ""),
+            "primary_source_kind": meta.get("primary_source_kind") or "",
+            "primary_url": meta.get("primary_url") or "",
+            "external_record_check": meta.get("external_record_check") or "not_checked",
+            "external_record_departure": meta.get("external_record_departure") or "",
             "first_seen": meta.get("first_seen", ""),
             "last_verified": meta.get("last_verified") or "",
             "path": str(path.relative_to(ROOT)),
@@ -3640,6 +3656,13 @@ def stage_check():
     if attacks != ATTACK_KINDS:
         problems.append(f"{(TAXONOMY / 'attack_kinds.csv').relative_to(ROOT)}: lists "
                         f"{', '.join(attacks)}; the pipeline allows {', '.join(ATTACK_KINDS)}")
+    for name, col, allowed in (("source_kinds.csv", "source_kind", SOURCE_KINDS),
+                               ("external_record_checks.csv", "external_record_check",
+                                RECORD_CHECKS)):
+        listed = [r[col] for r in read_csv(TAXONOMY / name)]
+        if listed != allowed:
+            problems.append(f"{(TAXONOMY / name).relative_to(ROOT)}: lists "
+                            f"{', '.join(listed)}; the pipeline allows {', '.join(allowed)}")
     kinds = [r["interaction_kind"] for r in read_csv(TAXONOMY / "interaction_kinds.csv")]
     if kinds != INTERACTION_KINDS:
         problems.append(f"{(TAXONOMY / 'interaction_kinds.csv').relative_to(ROOT)}: lists "
@@ -3852,6 +3875,19 @@ def check_dossier(path, meta, body, env):
     if not (ac.isdigit() or ACTOR_AT_LEAST.match(ac) or ac == "unclear"):
         problems.append(f"{rel}: actor_count {meta.get('actor_count')!r} is not a whole "
                         f"number, a lower bound (100+) or unclear")
+    if str(meta.get("primary_source_kind") or "") not in ["", *SOURCE_KINDS]:
+        problems.append(f"{rel}: primary_source_kind {meta.get('primary_source_kind')!r} is "
+                        f"not one of {', '.join(SOURCE_KINDS)}")
+    rec_check = str(meta.get("external_record_check") or "")
+    if rec_check not in ["", *RECORD_CHECKS]:
+        problems.append(f"{rel}: external_record_check {rec_check!r} is not one of "
+                        f"{', '.join(RECORD_CHECKS)}")
+    elif rec_check == "departs" and not meta.get("external_record_departure"):
+        problems.append(f"{rel}: external_record_check is departs, but "
+                        f"external_record_departure does not say how")
+    elif rec_check != "departs" and meta.get("external_record_departure"):
+        problems.append(f"{rel}: external_record_departure is filled, but "
+                        f"external_record_check is {rec_check or 'not_checked'}, not departs")
     if str(meta.get("attack_kind") or "") not in ["", *ATTACK_KINDS]:
         problems.append(f"{rel}: attack_kind {meta.get('attack_kind')!r} is not one of "
                         f"{', '.join(ATTACK_KINDS)}")
@@ -4247,6 +4283,25 @@ def taxonomy_doc():
         md_table(["id", "name", "definition"],
                  [[r["interaction_kind"], r["display_name"], r["definition"]]
                   for r in read_csv(TAXONOMY / "interaction_kinds.csv")]),
+        "",
+        "## Source kinds",
+        "",
+        "The fact `primary_source_kind` on sheet 2: what kind of source the incident rests "
+        "on, its best one that a person checked. A description, not a score.",
+        "",
+        md_table(["id", "name", "definition"],
+                 [[r["source_kind"], r["display_name"], r["definition"]]
+                  for r in read_csv(TAXONOMY / "source_kinds.csv")]),
+        "",
+        "## External record checks",
+        "",
+        "The fact `external_record_check` on sheet 2: whether the database or registry "
+        "record the incident came from agrees with the primary source. When it departs, "
+        "`external_record_departure` says how.",
+        "",
+        md_table(["id", "name", "definition"],
+                 [[r["external_record_check"], r["display_name"], r["definition"]]
+                  for r in read_csv(TAXONOMY / "external_record_checks.csv")]),
         "",
         "## Failure mode and risk factor links",
         "",

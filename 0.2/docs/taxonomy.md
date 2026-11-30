@@ -199,6 +199,33 @@ The label `interaction_kind` on sheet 2: how the agents acted on each other. Pro
 | none | None | The source shows no interaction between AI agents. |
 | unclear | Unclear | The source does not say how the agents interacted. |
 
+## Source kinds
+
+The fact `primary_source_kind` on sheet 2: what kind of source the incident rests on, its best one that a person checked. A description, not a score.
+
+| id | name | definition |
+|---|---|---|
+| peer_reviewed | Peer-reviewed | A paper in a journal or conference proceedings that went through peer review. |
+| preprint | Preprint | A research paper posted without peer review, such as an arXiv preprint. |
+| official_report | Official report | A report by a regulator, a government body or a court on what happened. |
+| operator_report | Operator report | The account of the organisation that ran the agents: an incident report, a technical report or the operator's own blog about its system. |
+| investigation | Independent investigation | An investigation by a third party with no stake in the agents, which sets out its evidence. |
+| vendor_report | Vendor report | A security or analytics firm's report on activity it observed, often resting on data it does not publish. |
+| researcher_disclosure | Researcher disclosure | A researcher's own write-up of a vulnerability or behaviour they found and demonstrated. |
+| press_release | Press release | An institution's announcement of a finding, without the paper or data behind it. |
+| news | News | A news article reporting the event or someone else's finding. |
+| none | None | No source beyond the database or registry record itself was found. |
+
+## External record checks
+
+The fact `external_record_check` on sheet 2: whether the database or registry record the incident came from agrees with the primary source. When it departs, `external_record_departure` says how.
+
+| id | name | definition |
+|---|---|---|
+| matches | Matches | The external record (AIID, Agent Incident Registry) agrees with the primary source on what happened, who acted, when and why. |
+| departs | Departs | The external record says something the primary source does not support: a wider scope, a firmer attribution, another mechanism, a wrong date or the wrong agents. What differs goes in external_record_departure. |
+| not_checked | Not checked | Nobody has compared the external record with the primary source. A blank cell means the same. |
+
 ## Failure mode and risk factor links
 
 Only links the paper makes; never inferred from two labels on one incident. A pair not listed carries no information.

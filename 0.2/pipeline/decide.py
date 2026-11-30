@@ -56,7 +56,9 @@ RETIRED_LABELS = ("harm_domain", "intent")
 FACTS = {"verification": "verification", "last_verified": "last_verified",
          "incident_title": "title", "occurrence_date": "occurrence_date",
          "systems": "systems", "instances_presumed": "instances_presumed",
-         "primary_url": "primary_url"}
+         "primary_url": "primary_url", "primary_source_kind": "primary_source_kind",
+         "external_record_check": "external_record_check",
+         "external_record_departure": "external_record_departure"}
 # Shown on sheet 2 for reading, never changed there. Empty since 2026-11-29: title, date,
 # systems and the presumed instances are facts a person may change (the rules set the
 # presumed instances when the dossier is made; a person replaces them when a source
@@ -243,6 +245,8 @@ def new_incident(rm, pair, row, inst_prop, rec):
     out = {"incident_title": rec.get("title", ""), "occurrence_date": rec.get("date", ""),
            "occurrence_date_precision": precision or "year",
            "systems": row.get("agent_names", ""), "primary_url": "",
+           "primary_source_kind": "", "external_record_check": "",
+           "external_record_departure": "",
            "instances_presumed": row.get("rules_instances_presumed", ""),
            "verification": "unverified", "last_verified": ""}
     for label, (p, why) in pipeline_proposals(rm, row, inst_prop).items():
@@ -381,10 +385,14 @@ def frontmatter_from(rm, meta, row):
         else ledger.as_list(row.get("systems", ""))
     new["instances_presumed"] = ledger.as_list(row.get("instances_presumed", ""))
     # the primary source a person found (sheet 2); the records' own urls stay in sources
-    if row.get("primary_url"):
-        new["primary_url"] = row["primary_url"]
-    else:
-        new.pop("primary_url", None)
+    # what the sources are worth and whether the external record holds up (sheet 2);
+    # written only when a person said, so an unchecked dossier carries none of them
+    for key in ("primary_url", "primary_source_kind", "external_record_check",
+                "external_record_departure"):
+        if row.get(key):
+            new[key] = row[key]
+        else:
+            new.pop(key, None)
     new["verification"] = row.get("verification", "") or "unverified"
     new["last_verified"] = row.get("last_verified", "")
     new.pop(rm.SET_BY_PERSON, None)
@@ -394,7 +402,8 @@ def frontmatter_from(rm, meta, row):
 RENDERED = ["title", "occurrence_date", "occurrence_date_precision", "actor_count",
             "interaction_kind", "systems", "evidence_type", "multi_agent",
             "multi_agent_label_source", "failure_mode", "failure_mode_source", "instances",
-            "instances_presumed", "verification", "last_verified", "attack_kind", "primary_url"]
+            "instances_presumed", "verification", "last_verified", "attack_kind", "primary_url",
+            "primary_source_kind", "external_record_check", "external_record_departure"]
 
 
 def norm(v):
@@ -956,6 +965,15 @@ INCIDENT_HELP = [
     "input_instances_presumed: the rules set it when the dossier is made (I28; I29 for a "
     "fleet attack whose mechanism the source does not state). It is either empty or I28; "
     "I29; empty it when a source settles the mechanism.",
+    "input_primary_source_kind: what kind of source the incident rests on, the best one "
+    "you checked: peer_reviewed, preprint, official_report, operator_report, investigation, "
+    "vendor_report, researcher_disclosure, press_release, news or none "
+    "(0.2/taxonomy/source_kinds.csv). A description, not a score.",
+    "input_external_record_check: does the record the incident came from (AIID, the "
+    "Agent Incident Registry) agree with the primary source? matches, departs or "
+    "not_checked; blank is not_checked. For departs, input_external_record_departure "
+    "says in one sentence what the record gets wrong (\"calls them anti-vandalism bots; "
+    "the study found interlanguage-link bots\"). The report counts these.",
     "input_reason goes into the incident's scope basis; input_verification_note is added "
     "to ## Verification notes with the date. Raising verification sets last_verified to "
     "today unless you set it.",
@@ -1059,7 +1077,9 @@ def write_incidents_sheet(rm, typed=None):
           "evidence_type_decision": list(rm.EVIDENCE_TYPES),
           "attack_kind_decision": list(rm.ATTACK_KINDS),
           "interaction_kind_decision": list(rm.INTERACTION_KINDS),
-          "verification": rm.VERIFICATION},
+          "verification": rm.VERIFICATION,
+          "primary_source_kind": rm.SOURCE_KINDS,
+          "external_record_check": rm.RECORD_CHECKS},
          INCIDENT_HELP, snap_cols, rm.REVIEW / INCIDENTS["file"], typed)
     return rows
 

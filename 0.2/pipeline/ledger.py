@@ -55,7 +55,8 @@ OWNERS = {
     # sheet shows them since 2026-11-27
     "incidents": ["mig_key", "incident_key", "canonical", "incident_title",
                   "occurrence_date", "occurrence_date_precision", "systems",
-                  "primary_url"]
+                  "primary_url", "primary_source_kind", "external_record_check",
+                  "external_record_departure"]
                  + [f"{label}_{part}" for label in ("incident_scope", "failure_mode",
                                                     "instances", "evidence_type",
                                                     "risk_factors", "harm_domain",
