@@ -1,0 +1,16 @@
+Decide records: 1_records.csv
+
+- Decide records: is each record a multi-agent incident, and is it one the index already holds?
+- Fill in only the columns whose name starts with input_; every other column is for reading. Each label has a proposal (`*_proposed`), the reason for it (`*_why`) and your decision (`input_*_decision`). Write the proposed value to agree with it, or another. A blank decision is not agreement: the row comes back next time.
+- input_scope_decision: in, out or unclear. in: two or more AI agents, and the harm came from them acting on each other. out: one agent, or many doing what one could. unclear: the source was read and does not say.
+- input_duplicate_of_decision, needed for every record you decide in: new (a new incident, a dossier is made) or the MIG key of the incident it already is (the record joins that dossier); write the proposed one to agree with it.
+- input_reason is optional; a line is worth writing. It goes into the log; on an incident's row (ask incident) it is added to the dossier's scope basis, with or without a new scope decision.
+- scope_basis, for reading: why the scope is what it is now. For an incident, its dossier's multi_agent_basis; for a decided record, the reason logged with the decision.
+- ask: yes = decide this; check = the rules leave it out, decide only to sample-check them; duplicate = you decided it in, it still needs duplicate_of; decided = decided before and in no incident: its decision shows, change it to decide again (the log keeps the old one); incident = the record of an incident decided out or unclear, which is not on sheet 2: its scope shows, change input_scope_decision to in to put the incident back on sheet 2 (duplicate_of is not asked: it already is that incident).
+- Right of input_reason: everything the pipeline extracted for the record (the model's answers with quotes, the rules' steps, the reading of the source).
+- Save it as CSV, UTF-8, keeping the header row as it is (comma- or semicolon-separated both read). Close it, then run `python 0.2/pipeline/run.py review` or press Continue on the page. Excel turns a date such as 2026-06 into its own format when it saves: LibreOffice, or a text editor, keeps what you typed.
+
+Columns that ask for your input (named input_...): input_scope_decision, input_duplicate_of_decision, input_reason.
+
+Values each one takes:
+- input_scope_decision: in, out, unclear

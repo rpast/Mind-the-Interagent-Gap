@@ -35,8 +35,10 @@ the newest row per `mig_key` and label wins. The current values are also in the 
 (`../ledger/ledger.csv`): the record decisions in its `scope_*`, `duplicate_of_*` and
 `dossier_*` columns, the incident's in its incident columns.
 
-The sheets are generated and not committed (`.gitignore`). The logs are data and are
-committed. Do not edit them by hand.
+The sheets are generated and, since 2026-11-30, committed with their snapshot and help, so
+they show in a file browser that hides ignored files. A sheet and its snapshot are
+committed together: one without the other cannot be read. The logs are data and are
+committed. Do not edit the logs by hand.
 
 ## Proposal and decision
 

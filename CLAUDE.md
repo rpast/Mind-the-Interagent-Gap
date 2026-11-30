@@ -49,7 +49,7 @@ Project-level files stay at the root: `resources/` (source documents),
   reading, with quotes and the depth read. Machine-written. See `0.2/docs/context_layer.md`.
 - `0.2/review/` holds the two sheets a person fills in, CSV files (`1_records.csv`: scope
   and duplicate_of per record; `2_incidents.csv`: each incident's labels and facts;
-  generated, gitignored; every column a person fills in is named `input_<column>`, the
+  generated, committed with their snapshot and help; every column a person fills in is named `input_<column>`, the
   rest are for reading) and their logs (`record_decisions_log.csv`,
   `incident_decisions_log.csv`; data, committed, append-only, written only by
   `run.py review` when it reads a filled sheet). Every label has a proposal and a
