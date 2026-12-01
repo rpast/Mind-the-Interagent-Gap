@@ -219,6 +219,8 @@ Found in the sheet-2 review of 2026-11-30, each against the primary source:
 | MIG-0019 | 1646 | "suspected China-linked hackers" against "Taiwanese government systems" | Dream Research Labs names neither the target nor China; a "Chinese-language operator" from language alone |
 | MIG-0029 | 28 | "A modified algorithm was able to cause dramatic price volatility", dated 8 May | CFTC-SEC 2010: an unmodified execution algorithm and HFTs fed each other's volume ("hot-potato"), on 6 May |
 | MIG-0030 | 243 | bots "roughly half of Twitter accounts in discussions surrounding COVID-19", dated 2020-01-01 | CMU release, May 2020: "nearly half" of accounts discussing "reopening America"; counts given only for top retweeters (62% of the top 1,000); no paper |
+| MIG-0031 | 528 | "Amazon's pricing algorithm was implicated", dated 2023-04-08 | Eisen's post, via The Register 2011: two sellers' own repricing rules (0.9983 and 1.270589 times each other's price) peaked on 18 April 2011 |
+| MIG-0032 | 602 | "Russia Reportedly Using Artificial Intelligence in Disinformation Campaigns", dated 2023-10-02 | A catch-all of seven reports; only ABC News, 2022-03-30, shows agents: bot accounts liking Kremlin tweets, operators unknown, no AI shown |
 | MIG-0017 | 1797 | "OpenAI AI Agents Reportedly Flooded" RubyGems | rubyhack.ai calls the OpenAI attribution a belief and the agents' cooperation "far from definitive" |
 
 The pattern: the record's title and summary come from press coverage, which firms up
