@@ -1910,6 +1910,12 @@
    "scope_decision": "out",
    "ask": "decided"
   },
+  "MIG-0145": {
+   "scope_proposed": "out",
+   "duplicate_of_proposed": "MIG-0145",
+   "scope_decision": "unclear",
+   "ask": "incident"
+  },
   "MIG-0151": {
    "scope_proposed": "out",
    "duplicate_of_proposed": "new",
