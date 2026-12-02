@@ -4389,6 +4389,8 @@ def report_data():
                 v=r["checked_against"] or "not_checked", n=r["check_note"],
                 pk=r["primary_source_kind"], a=eff(r, "attack_kind"),
                 x=r["external_record_check"] or "not_checked",
+                xd=r["external_record_departure"],
+                ip=ledger.as_list(r["instances_presumed"]),
                 c=r["source_id"], s=sorted(sources[r["incident_key"]]), u=r["url"])
            for r in sorted(rows.values(),
                            key=lambda r: (str(r["occurrence_date"]), r["incident_key"]))

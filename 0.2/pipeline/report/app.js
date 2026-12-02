@@ -14,6 +14,9 @@ const KIND = {cyberattack: ["cyberattack", "Agents used to break into, steal fro
   social_engineering: ["social engineering", "Agents used to deceive or manipulate people: fraud, impersonation, influence operations."],
   none: ["no attack", "No adversary used or attacked the agents: the harm arose from the agents' own interaction."],
   unclear: ["unclear", "The sources read do not say whether an adversary was involved."]};
+const RECORD = {matches: ["matches", "The external record the incident came from, AIID or the Agent Incident Registry, agrees with the primary source."],
+  departs: ["departs", "The external record says something the primary source does not. Click to see what it gets wrong."],
+  not_checked: ["not checked", "The external record was not compared with the primary source."]};
 const SK = Object.fromEntries((D.kinds || []).map(k => [k.id, k]));
 const skName = k => SK[k]?.n || (k ? k.replace(/_/g, " ") : "");
 const SHORT = {aiid: "AIID", air_enkrypt: "Agent Incident Registry", aivillage: "AI Village", lesswrong: "LessWrong"};
@@ -189,6 +192,8 @@ const COLS = [
     opts: srcIds.map(s => [s, SHORT[s] || s]), test: (x, q) => x.c === q},
   {id: "v", label: "Check", sort: x => VRANK[x.v], filter: "select",
     opts: Object.keys(CHECK).map(k => [k, CHECKLBL[k]]), test: (x, q) => x.v === q},
+  {id: "x", label: "Record", sort: x => Object.keys(RECORD).indexOf(x.x), filter: "select",
+    opts: Object.keys(RECORD).map(k => [k, RECORD[k][0]]), test: (x, q) => x.x === q},
   {id: "pk", label: "Source kind", sort: x => (D.kinds || []).findIndex(k => k.id === (x.pk || "none")), filter: "select",
     opts: (D.kinds || []).filter(k => inc.some(x => (x.pk || "none") === k.id)).map(k => [k.id, k.n]), test: (x, q) => (x.pk || "none") === q},
 ];
@@ -196,6 +201,11 @@ const COLS = [
 const checkCell = x => {
   const tag = `<span class="vf ${x.v}">${CHECKLBL[x.v]}</span>`;
   return x.n ? `<details class="cn" title="${esc(x.n)}"><summary>${tag}</summary><p>${esc(x.n)}</p></details>` : `<span title="${esc(CHECK[x.v])}">${tag}</span>`;
+};
+// whether the external record holds up; for one that departs, what it gets wrong
+const recordCell = x => {
+  const tag = `<span class="rc ${x.x}">${RECORD[x.x]?.[0] || x.x}</span>`;
+  return x.xd ? `<details class="cn" title="${esc(x.xd)}"><summary>${tag}</summary><p>${esc(x.xd)}</p></details>` : `<span title="${esc(RECORD[x.x]?.[1] || "")}">${tag}</span>`;
 };
 const colq = {};
 let sortBy = "d", sortDir = -1;
@@ -221,11 +231,12 @@ function rows() {
       <td>${tierMark(x.e)}${esc(x.t)}</td>
       <td class="m">${x.d}</td>
       <td class="m">${x.fm ? abbr(x.fm, riskOf[x.fm].n) : dash}</td>
-      <td class="m">${x.i.length ? x.i.map(i => abbr(i, instOf[i]?.n || i)).join("") : dash}</td>
+      <td class="m">${x.i.length ? x.i.map(i => abbr(i, instOf[i]?.n || i)).join("") : x.ip?.length ? x.ip.map(i => `<abbr class="presumed" title="${esc((instOf[i]?.n || i) + ": presumed by rule, not quoted from the source, and not counted")}">${i}</abbr>`).join("") : dash}</td>
       <td class="m"><span title="${esc(KIND[x.a]?.[1] || "")}">${esc(KIND[x.a]?.[0] || x.a || "")}</span></td>
       <td class="m"><a href="${esc(x.u)}" title="${esc(srcName(x.c))}">${esc(SHORT[x.c] || x.c)} ↗</a></td>
       <td>${checkCell(x)}</td>
-      <td class="m"><span title="${esc(SK[x.pk || "none"]?.d || "")}">${esc(skName(x.pk || "none"))}</span></td></tr>`).join("") ||
+      <td class="m"><span title="${esc(SK[x.pk || "none"]?.d || "")}">${esc(skName(x.pk || "none"))}</span></td>
+      <td class="m">${recordCell(x)}</td></tr>`).join("") ||
     `<tr><td colspan="${COLS.length}" class="empty">No incident matches these filters.</td></tr>`;
   const bits = [];
   if (sel) bits.push(esc(parts(sel).map(([k, v]) => DESC[k](v)[0]).join(" × ")));
@@ -281,10 +292,11 @@ document.getElementById("defs").innerHTML =
   group("Columns", [
     dd("Key", "MIG-nnnn, the index's own incident key. Given once, never changed or reused."),
     dd("FM", "The incident's failure mode, derived by rule. Blank when the facts read do not settle it."),
-    dd("Instances", "The mechanisms assigned to the incident, each quoted from the source. Each instance sits under the risk where the paper discusses it; that placement gives the incident no label."),
+    dd("Instances", "The mechanisms assigned to the incident, each quoted from the source. Each instance sits under the risk where the paper discusses it; that placement gives the incident no label. Shown faint and slanted: an instance presumed by rule, not quoted, for an attack run by a fleet of agents whose mechanism the source does not state, I28 and I29. Presumed instances are not counted anywhere."),
     dd("Kind", "Whether an adversary used the agents, or attacked them, and to what end: cyberattack, social engineering, or no attack. Set apart from scope and from the failure mode, which it does not change."),
     dd("Source", "Link to the incident in its canonical source."),
-    dd("Source kind", "The kind of source the incident rests on: the best one a person checked it against. A description, not a score.")]) +
+    dd("Source kind", "The kind of source the incident rests on: the best one a person checked it against. A description, not a score."),
+    dd("Record", "Whether the external record the incident came from, AIID or the Agent Incident Registry, agrees with the primary source: matches, departs or not checked. Click a departs to see what the record gets wrong.")]) +
   group("Kind", Object.entries(KIND).map(([k, [n, d]]) => dd(n, d))) +
   group("Check", [...Object.entries(CHECK).map(([k, v]) => dd(`<span class="vf ${k}">${CHECKLBL[k]}</span>`, v)),
     dd("Note", "Click a check to open its note: in one sentence, what was read and what is still unconfirmed.")]) +
