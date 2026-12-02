@@ -84,7 +84,7 @@ const fig = (key, v, of, l, sub, gap) => `<div class="${gap ? "gap" : ""}"><span
 document.querySelectorAll(".nscreened").forEach(el => el.textContent = num(F.screened));
 document.querySelectorAll(".nrulesout").forEach(el => el.textContent = num(F.rules_out));
 document.getElementById("lede").innerHTML = `Of ${num(F.screened)} records screened, ${inc.length} show harm from AI agents acting on each other. ` +
-  `${nAtk * 2 > inc.length ? "Most are attacks" : `${nAtk} are attacks`}; ${withFm} fit one of Hammond et al.'s three failure modes.`;
+  `${nAtk * 2 > inc.length ? "Most are attacks" : `${nAtk} are attacks`}; ${withFm} fit one of <a href="https://arxiv.org/abs/2502.14143">Hammond et al.</a>'s three failure modes.`;
 const fmSub = FMs.map(f => [f.id, nFmOf(f.id)]).sort((a, b) => b[1] - a[1]).map(([id, n]) => `${hit("fm:" + id, id)} ${n}`).join(" · ");
 document.getElementById("figs").innerHTML =
   fig("", inc.length, num(F.screened), "In scope", `${hit("tier:real_world", nReal)} real world · ${inc.length - nReal} lab or synthetic`) +
