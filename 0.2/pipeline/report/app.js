@@ -272,7 +272,7 @@ function rows() {
     b.classList.toggle("on", on); b.querySelector(".arr").textContent = on ? (sortDir > 0 ? " ↑" : " ↓") : "";
     b.closest("th").setAttribute("aria-sort", on ? (sortDir > 0 ? "ascending" : "descending") : "none"); });
   document.getElementById("rows").innerHTML = list.map(x => `<tr>
-      <td class="m">${x.k}</td>
+      <td class="m">${D.dossiers?.[x.k] ? `<button type="button" class="dos" data-k="${x.k}" title="Open the dossier">${x.k}</button>` : x.k}</td>
       <td>${tierMark(x.e)}${esc(x.t)}</td>
       <td class="m">${x.d}</td>
       <td class="m">${x.fm ? abbr(x.fm, riskOf[x.fm].n) : dash}</td>
@@ -336,7 +336,25 @@ function render() {
   if (minimised) { barf.classList.remove("flash"); void barf.offsetWidth; barf.classList.add("flash"); }
 }
 function pick(key) { sel = sel === key ? null : key; render(); }
+// the dossier, opened from its key in the table
+const dlg = document.getElementById("dossier");
+function openDossier(k) {
+  const x = inc.find(y => y.k === k);
+  if (!x || !D.dossiers?.[k]) return;
+  const facts = [x.d, tierName(x.e), x.fm ? `${x.fm} ${riskOf[x.fm].n}` : "no failure mode",
+    KIND[x.a]?.[0], `checked: ${CHECKLBL[x.v]}`].filter(Boolean);
+  dlg.innerHTML = `<div class="d-head"><span class="lab">Dossier · ${esc(k)}</span>
+      <button type="button" class="x" id="d-close" aria-label="Close the dossier" title="Close">×</button></div>
+    <div class="d-body"><h2>${esc(x.t)}</h2><p class="d-facts mono">${facts.map(esc).join(" · ")}</p>
+      ${x.i.length ? `<p class="d-facts mono">Instances: ${x.i.map(i => abbr(i, instOf[i]?.n || i)).join(" ")} · ${BASIS[basisOf(x)][0]}</p>` : ""}
+      <div class="d-md">${D.dossiers[k]}</div></div>`;
+  dlg.showModal();
+  dlg.querySelector(".d-body").scrollTop = 0;
+}
+dlg.addEventListener("click", e => { if (e.target === dlg || e.target.closest("#d-close")) dlg.close(); });
 document.addEventListener("click", e => {
+  const dos = e.target.closest("button.dos");
+  if (dos) { openDossier(dos.dataset.k); return; }
   if (e.target.closest("#clear-tbl")) { for (const k in colq) delete colq[k]; thead.querySelectorAll("[data-q]").forEach(el => el.value = ""); fmChip(); }
   if (e.target.closest("#p-close, #p-clear, #clear-tbl, #bf-x")) { sel = null; render(); return; }
   if (e.target.closest("#p-min")) { minimised = true; render(); document.getElementById("bf-open")?.focus(); return; }
@@ -344,6 +362,7 @@ document.addEventListener("click", e => {
   const el = e.target.closest("[data-f]"); if (el) pick(el.dataset.f);
 });
 document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && dlg.open) return;     // the dialog closes itself
   if (e.key === "Escape" && sel) { sel = null; render(); return; }
   const el = e.target.closest && e.target.closest("[data-f]");
   if (el && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pick(el.dataset.f); }
@@ -355,7 +374,7 @@ const dd = (t, d) => `<dt>${t}</dt><dd>${d}</dd>`;
 const group = (title, items) => `<details class="sub"><summary><span class="lab">${title}</span><span class="cnt">${items.length}</span></summary><dl class="defs">${items.join("")}</dl></details>`;
 document.getElementById("defs").innerHTML =
   group("Columns", [
-    dd("Key", "MIG-nnnn, the index's own incident key. Given once, never changed or reused."),
+    dd("Key", "MIG-nnnn, the index's own incident key. Given once, never changed or reused. Click it to open the incident's dossier: what happened, the mechanism, the agents, and what was checked."),
     dd("FM", "The incident's failure mode, derived by rule. Blank when the facts read do not settle it."),
     dd("Instances", "The mechanisms assigned to the incident, each quoted from the source. Each instance sits under the risk where the paper discusses it; that placement gives the incident no label. Includes the instances presumed by rule unless they are switched off at the top of the page."),
     dd("Instance basis", "Where the incident's instances come from: from source, each quoted from the source; presumed, by rule, for an attack run by a fleet of agents whose mechanism the source does not state, I28 and I29; both; or none."),
