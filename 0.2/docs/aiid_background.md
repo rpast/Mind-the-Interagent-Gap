@@ -211,7 +211,7 @@ or not MIT or GMF classified it. The arm is called `unasked`. See `OPEN.md` item
 
 ### Record text found misleading
 
-Found in the sheet-2 review of 2026-11-30, each against the primary source:
+Found in the sheet-2 reviews from 2026-11-30 on, each against the primary source:
 
 | incident | AIID record | what the record says | what the primary says |
 |---|---|---|---|
@@ -223,6 +223,7 @@ Found in the sheet-2 review of 2026-11-30, each against the primary source:
 | MIG-0032 | 602 | "Russia Reportedly Using Artificial Intelligence in Disinformation Campaigns", dated 2023-10-02 | A catch-all of seven reports; only ABC News, 2022-03-30, shows agents: bot accounts liking Kremlin tweets, operators unknown, no AI shown |
 | MIG-0036 | 954 | "Chatbots Allegedly Used in Romance Scams Targeting Nearly One-Third" of dating app users | NZ Herald on a Norton survey: one in three were scam targets of any kind; 50% "believed" they talked with AI-written text; no chatbot shown |
 | MIG-0017 | 1797 | "OpenAI AI Agents Reportedly Flooded" RubyGems | rubyhack.ai calls the OpenAI attribution a belief and the agents' cooperation "far from definitive" |
+| MIG-0047 | 1782 | dated 2026-09-27; Shinhan Bank and KB Kookmin Bank listed as harmed | CrowdStrike 2026-10-07, the record's only report: "late September 2026 to early October 2026"; names no bank |
 
 The pattern: the record's title and summary come from press coverage, which firms up
 attribution and simplifies the mechanism. The cited primary is usually one link away.
