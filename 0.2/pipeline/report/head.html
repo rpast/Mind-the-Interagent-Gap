@@ -298,7 +298,8 @@ table.inc { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width
 .vf.primary_partial { border-style: solid; background: var(--hatch-soft); }
 .vf.secondary_only { border-style: solid; color: var(--ink-2); }
 .vf.not_checked { border-style: dashed; color: var(--ink-2); }
-.proposal label { display: inline-flex; gap: 6px; align-items: center; margin-left: 12px; color: var(--ink); cursor: pointer; }
+.proposal { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; }
+.chipsep { display: inline-block; width: 1px; height: 18px; background: var(--rule); margin: 0 4px; vertical-align: middle; }
 .rc { font: 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
 .rc.departs { color: var(--gap); }
 .rc.not_checked { color: var(--ink-2); }

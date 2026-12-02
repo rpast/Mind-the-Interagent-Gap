@@ -167,8 +167,11 @@ document.getElementById("mx2").innerHTML = mx;
 }
 drawMatrix();
 // the one switch: presumed instances in or out of every count
-document.getElementById("presumed").addEventListener("change", e => {
-  withPresumed = e.target.checked; setInstances(); drawFigs(); drawFmcap(); drawMatrix(); render();
+const presBtn = document.getElementById("presumed");
+const presLabel = () => { presBtn.setAttribute("aria-pressed", withPresumed); presBtn.textContent = `Presumed instances: ${withPresumed ? "counted" : "not counted"}`; };
+presLabel();
+presBtn.addEventListener("click", () => {
+  withPresumed = !withPresumed; presLabel(); setInstances(); drawFigs(); drawFmcap(); drawMatrix(); render();
 });
 
 // §3 cumulative by year from the earliest incident, AIID full sourcing marked. Each year is a click band.
@@ -196,8 +199,13 @@ document.getElementById("timecap").innerHTML = `<b>Fig. 3</b> Click a year to fi
 // §4 all incidents
 const fl = document.getElementById("filters");
 fl.innerHTML = [["all", "All"], ...TIERS].map(([t, l]) => `<button class="chip" type="button" id="f-${t}" data-t="${t}" aria-pressed="${t === "all"}">${l} · ${t === "all" ? inc.length : inc.filter(x => x.e === t).length}</button>`).join("");
-fl.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; tierChip = b.dataset.t;
-  fl.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); render(); });
+// beside the evidence types, one chip for every incident with a failure mode: it sets the FM column's filter
+fl.insertAdjacentHTML("beforeend", `<span class="chipsep" aria-hidden="true"></span><button class="chip" type="button" id="f-hasfm" aria-pressed="false">Has a failure mode · ${inc.filter(x => x.fm).length}</button>`);
+const fmChip = () => document.getElementById("f-hasfm").setAttribute("aria-pressed", colq.fm === "any");
+fl.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+  if (b.id === "f-hasfm") { colq.fm = colq.fm === "any" ? "" : "any"; document.getElementById("q-fm").value = colq.fm; fmChip(); rows(); return; }
+  tierChip = b.dataset.t;
+  fl.querySelectorAll("button[data-t]").forEach(x => x.setAttribute("aria-pressed", x === b)); render(); });
 const dash = `<span style="color:var(--ink-2)">·</span>`;
 // sortable, filterable columns
 const VRANK = Object.fromEntries(Object.keys(CHECK).map((k, i) => [k, i]));
@@ -206,7 +214,7 @@ const COLS = [
   {id: "t", label: "Incident", sort: x => x.t.toLowerCase(), filter: "text", test: (x, q) => x.t.toLowerCase().includes(q)},
   {id: "d", label: "Date", sort: x => x.d, filter: "text", test: (x, q) => x.d.startsWith(q)},
   {id: "fm", label: "FM", sort: x => x.fm || "~", filter: "select",
-    opts: [...FMs.map(f => [f.id, `${f.id} ${f.n}`]), ["none", "none"]], test: (x, q) => q === "none" ? !x.fm : x.fm === q},
+    opts: [["any", "any failure mode"], ...FMs.map(f => [f.id, `${f.id} ${f.n}`]), ["none", "none"]], test: (x, q) => q === "any" ? !!x.fm : q === "none" ? !x.fm : x.fm === q},
   {id: "i", label: "Instances", sort: x => x.i.length ? x.i.join(" ") : "~", filter: "select",
     opts: inst.filter(i => inc.some(x => x.q.includes(i.id) || x.ip.includes(i.id))).map(i => [i.id, `${i.id} ${i.n}`]).concat([["none", "none"]]), test: (x, q) => q === "none" ? !x.i.length : x.i.includes(q)},
   {id: "ib", label: "Instance basis", sort: x => Object.keys(BASIS).indexOf(basisOf(x)), filter: "select",
@@ -242,7 +250,7 @@ document.getElementById("thead").innerHTML =
 const thead = document.getElementById("thead");
 thead.addEventListener("click", e => { const b = e.target.closest("button.sort"); if (!b) return;
   if (sortBy === b.dataset.s) sortDir = -sortDir; else { sortBy = b.dataset.s; sortDir = 1; } rows(); });
-thead.addEventListener("input", e => { const el = e.target.closest("[data-q]"); if (!el) return; colq[el.dataset.q] = el.value.trim(); rows(); });
+thead.addEventListener("input", e => { const el = e.target.closest("[data-q]"); if (!el) return; colq[el.dataset.q] = el.value.trim(); rows(); fmChip(); });
 const colsActive = () => COLS.filter(c => colq[c.id]);
 function rows() {
   const sc = COLS.find(c => c.id === sortBy);
@@ -298,7 +306,7 @@ function render() {
 }
 function pick(key) { sel = sel === key ? null : key; render(); }
 document.addEventListener("click", e => {
-  if (e.target.closest("#clear-tbl")) { for (const k in colq) delete colq[k]; thead.querySelectorAll("[data-q]").forEach(el => el.value = ""); }
+  if (e.target.closest("#clear-tbl")) { for (const k in colq) delete colq[k]; thead.querySelectorAll("[data-q]").forEach(el => el.value = ""); fmChip(); }
   if (e.target.closest("#p-close, #p-clear, #clear-tbl, #bf-x")) { sel = null; render(); return; }
   if (e.target.closest("#p-min")) { minimised = true; render(); document.getElementById("bf-open")?.focus(); return; }
   if (e.target.closest("#bf-open")) { minimised = false; render(); document.getElementById("p-min")?.focus(); return; }
