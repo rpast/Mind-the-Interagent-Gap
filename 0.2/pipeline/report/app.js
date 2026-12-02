@@ -287,9 +287,28 @@ function rows() {
   const bits = [];
   if (sel) bits.push(esc(parts(sel).map(([k, v]) => DESC[k](v)[0]).join(" × ")));
   if (colsActive().length) bits.push(colsActive().map(c => `${c.label}: ${esc(colq[c.id])}`).join(", "));
+  requestAnimationFrame(syncBar);
   document.getElementById("tblstate").innerHTML = `Showing ${list.length} of ${inc.length}${bits.length ? " · " + bits.join(" · ") : ""}` +
     (sel || colsActive().length ? ` <button type="button" class="chip" id="clear-tbl">Clear filters</button>` : "");
 }
+
+// the table's scroll indicator: shown only when the table is wider than the page
+const tw = document.getElementById("tblwrap"), sb = document.getElementById("sbar"), thumb = sb.querySelector("i");
+function syncBar() {
+  const over = tw.scrollWidth - tw.clientWidth;
+  sb.hidden = over <= 1;
+  if (sb.hidden) return;
+  const share = tw.clientWidth / tw.scrollWidth;
+  thumb.style.width = `${share * 100}%`;
+  thumb.style.left = `${tw.scrollLeft / tw.scrollWidth * 100}%`;
+}
+tw.addEventListener("scroll", syncBar, {passive: true});
+window.addEventListener("resize", syncBar);
+// drag or click the indicator to scroll the table
+const scrollTo = e => { const r = sb.getBoundingClientRect(), share = tw.clientWidth / tw.scrollWidth;
+  const f = (e.clientX - r.left) / r.width - share / 2; tw.scrollLeft = Math.max(0, f) * tw.scrollWidth; };
+sb.addEventListener("pointerdown", e => { sb.setPointerCapture(e.pointerId); scrollTo(e); });
+sb.addEventListener("pointermove", e => { if (sb.hasPointerCapture(e.pointerId)) scrollTo(e); });
 
 // the floating panel; minimised, it docks as a chip in the top bar
 const panel = document.getElementById("panel"), barf = document.getElementById("barfilter");
