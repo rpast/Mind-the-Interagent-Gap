@@ -10,6 +10,12 @@ const CHECK = {primary_full: "Checked against the primary source, read in full."
   not_checked: "Not yet checked against any source by a person."};
 const CHECKLBL = {primary_full: "primary · full", primary_partial: "primary · part", secondary_only: "secondhand", not_checked: "not checked"};
 const ATTACK = ["cyberattack", "social_engineering"];
+const KIND = {cyberattack: ["cyberattack", "Agents used to break into, steal from or disrupt computer systems, or an attack on the agents themselves, such as prompt injection."],
+  social_engineering: ["social engineering", "Agents used to deceive or manipulate people: fraud, impersonation, influence operations."],
+  none: ["no attack", "No adversary used or attacked the agents: the harm arose from the agents' own interaction."],
+  unclear: ["unclear", "The sources read do not say whether an adversary was involved."]};
+const SK = Object.fromEntries((D.kinds || []).map(k => [k.id, k]));
+const skName = k => SK[k]?.n || (k ? k.replace(/_/g, " ") : "");
 const SHORT = {aiid: "AIID", air_enkrypt: "Agent Incident Registry", aivillage: "AI Village", lesswrong: "LessWrong"};
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 const instOf = Object.fromEntries(inst.map(i => [i.id, i]));
@@ -33,6 +39,7 @@ const PRED = {
   v: v => x => x.v === v,
   x: v => x => x.x === v,
   atk: v => x => v === "any" ? ATTACK.includes(x.a) : x.a === v,
+  pk: v => x => (x.pk || "none") === v,
   hasfm: () => x => !!x.fm,
   hasinst: () => x => x.i.length > 0,
 };
@@ -47,6 +54,7 @@ const DESC = {
   v: v => [CHECKLBL[v], CHECK[v]],
   x: v => [`External record ${v}`, v === "departs" ? "Incidents whose external record (AIID, the Agent Incident Registry) says something the primary source does not." : v === "matches" ? "Incidents whose external record agrees with the primary source." : "Incidents whose external record was not compared with the primary source."],
   atk: v => [v === "any" ? "Attacks" : v.replace("_", " "), v === "any" ? "Incidents where agents are used to attack a target: cyberattacks and social engineering. The harm is intended, so most carry no failure mode." : `Incidents of the attack kind ${v.replace("_", " ")}.`],
+  pk: v => [skName(v), SK[v]?.d || ""],
   hasfm: () => ["Has a failure mode", "Incidents with a failure mode derived by the Gate 2 tree."],
   hasinst: () => ["Has an instance", "Incidents with at least one instance assigned."],
 };
@@ -175,14 +183,18 @@ const COLS = [
     opts: [...FMs.map(f => [f.id, `${f.id} ${f.n}`]), ["none", "none"]], test: (x, q) => q === "none" ? !x.fm : x.fm === q},
   {id: "i", label: "Instances", sort: x => x.i.length ? x.i.join(" ") : "~", filter: "select",
     opts: inst.filter(i => nInst(i.id)).map(i => [i.id, `${i.id} ${i.n}`]).concat([["none", "none"]]), test: (x, q) => q === "none" ? !x.i.length : x.i.includes(q)},
+  {id: "a", label: "Kind", sort: x => Object.keys(KIND).indexOf(x.a), filter: "select",
+    opts: Object.keys(KIND).filter(k => inc.some(x => x.a === k)).map(k => [k, KIND[k][0]]), test: (x, q) => x.a === q},
   {id: "c", label: "Source", sort: x => SHORT[x.c] || x.c, filter: "select",
     opts: srcIds.map(s => [s, SHORT[s] || s]), test: (x, q) => x.c === q},
   {id: "v", label: "Check", sort: x => VRANK[x.v], filter: "select",
     opts: Object.keys(CHECK).map(k => [k, CHECKLBL[k]]), test: (x, q) => x.v === q},
+  {id: "pk", label: "Source kind", sort: x => (D.kinds || []).findIndex(k => k.id === (x.pk || "none")), filter: "select",
+    opts: (D.kinds || []).filter(k => inc.some(x => (x.pk || "none") === k.id)).map(k => [k.id, k.n]), test: (x, q) => (x.pk || "none") === q},
 ];
 // the check, the kind of source it rests on, and the note: on hover, or open on click
 const checkCell = x => {
-  const tag = `<span class="vf ${x.v}">${CHECKLBL[x.v]}</span>${x.pk ? `<span class="pk">${esc(x.pk.replace("_", " "))}</span>` : ""}`;
+  const tag = `<span class="vf ${x.v}">${CHECKLBL[x.v]}</span>`;
   return x.n ? `<details class="cn" title="${esc(x.n)}"><summary>${tag}</summary><p>${esc(x.n)}</p></details>` : `<span title="${esc(CHECK[x.v])}">${tag}</span>`;
 };
 const colq = {};
@@ -210,9 +222,11 @@ function rows() {
       <td class="m">${x.d}</td>
       <td class="m">${x.fm ? abbr(x.fm, riskOf[x.fm].n) : dash}</td>
       <td class="m">${x.i.length ? x.i.map(i => abbr(i, instOf[i]?.n || i)).join("") : dash}</td>
+      <td class="m"><span title="${esc(KIND[x.a]?.[1] || "")}">${esc(KIND[x.a]?.[0] || x.a || "")}</span></td>
       <td class="m"><a href="${esc(x.u)}" title="${esc(srcName(x.c))}">${esc(SHORT[x.c] || x.c)} ↗</a></td>
-      <td>${checkCell(x)}</td></tr>`).join("") ||
-    `<tr><td colspan="7" class="empty">No incident matches these filters.</td></tr>`;
+      <td>${checkCell(x)}</td>
+      <td class="m"><span title="${esc(SK[x.pk || "none"]?.d || "")}">${esc(skName(x.pk || "none"))}</span></td></tr>`).join("") ||
+    `<tr><td colspan="${COLS.length}" class="empty">No incident matches these filters.</td></tr>`;
   const bits = [];
   if (sel) bits.push(esc(parts(sel).map(([k, v]) => DESC[k](v)[0]).join(" × ")));
   if (colsActive().length) bits.push(colsActive().map(c => `${c.label}: ${esc(colq[c.id])}`).join(", "));
@@ -268,10 +282,13 @@ document.getElementById("defs").innerHTML =
     dd("Key", "MIG-nnnn, the index's own incident key. Given once, never changed or reused."),
     dd("FM", "The incident's failure mode, derived by rule. Blank when the facts read do not settle it."),
     dd("Instances", "The mechanisms assigned to the incident, each quoted from the source. Each instance sits under the risk where the paper discusses it; that placement gives the incident no label."),
-    dd("Source", "Link to the incident in its canonical source.")]) +
+    dd("Kind", "Whether an adversary used the agents, or attacked them, and to what end: cyberattack, social engineering, or no attack. Set apart from scope and from the failure mode, which it does not change."),
+    dd("Source", "Link to the incident in its canonical source."),
+    dd("Source kind", "The kind of source the incident rests on: the best one a person checked it against. A description, not a score.")]) +
+  group("Kind", Object.entries(KIND).map(([k, [n, d]]) => dd(n, d))) +
   group("Check", [...Object.entries(CHECK).map(([k, v]) => dd(`<span class="vf ${k}">${CHECKLBL[k]}</span>`, v)),
-    dd("Source kind", "Beside the check: the kind of source the incident rests on, the best one checked, such as vendor report, news or official report. A description, not a score."),
     dd("Note", "Click a check to open its note: in one sentence, what was read and what is still unconfirmed.")]) +
+  group("Source kind", (D.kinds || []).map(k => dd(esc(k.n), esc(k.d)))) +
   group("Evidence type", TIERS.map(([t]) => dd(`${tierMark(t)}${t}`, TIERDEF[t]))) +
   group("Failure modes · Hammond et al. 2025", FMs.map(r => dd(r.id, `${esc(r.n)}. <span style="color:var(--ink-2)">${esc(r.d)}</span>`))) +
   group("Risk factors · Hammond et al. 2025 · not yet classified", RFs.map(r => dd(r.id, `${esc(r.n)}. <span style="color:var(--ink-2)">${esc(r.d)}</span>`))) +
