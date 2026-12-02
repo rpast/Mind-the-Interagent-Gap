@@ -1,11 +1,13 @@
 {
   "generated": "2026-12-02",
-  "generated_at": "2026-12-02T19:44",
+  "generated_at": "2026-12-02T20:58",
   "incidents": [
     {
       "actor_count": "2+",
       "attack_kind": "none",
       "canonical_source": "aiid",
+      "check_note": "",
+      "checked_against": "primary_full",
       "date_precision": "day",
       "evidence_type": "real_world",
       "external_label_count": "3",
@@ -27,13 +29,14 @@
       "source_count": "1",
       "source_key": "28",
       "sources": "aiid",
-      "title": "2010 Market Flash Crash",
-      "verification": "verified"
+      "title": "2010 Market Flash Crash"
     },
     {
       "actor_count": "2",
       "attack_kind": "none",
       "canonical_source": "aiid",
+      "check_note": "The Register read; Michael Eisen's own post, which it quotes, would not load.",
+      "checked_against": "secondary_only",
       "date_precision": "day",
       "evidence_type": "real_world",
       "external_label_count": "1",
@@ -55,13 +58,14 @@
       "source_count": "1",
       "source_key": "528",
       "sources": "aiid",
-      "title": "Two Amazon sellers' repricing algorithms bid a fly-genetics book up to $23.7 million",
-      "verification": "partially_verified"
+      "title": "Two Amazon sellers' repricing algorithms bid a fly-genetics book up to $23.7 million"
     },
     {
       "actor_count": "4+",
       "attack_kind": "none",
       "canonical_source": "aiid",
+      "check_note": "",
+      "checked_against": "primary_full",
       "date_precision": "day",
       "evidence_type": "real_world",
       "external_label_count": "4",
@@ -83,13 +87,14 @@
       "source_count": "1",
       "source_key": "7",
       "sources": "aiid",
-      "title": "Wikipedia interlanguage-link bots revert each other for years",
-      "verification": "verified"
+      "title": "Wikipedia interlanguage-link bots revert each other for years"
     },
     {
       "actor_count": "620+",
       "attack_kind": "social_engineering",
       "canonical_source": "aiid",
+      "check_note": "CMU's news release read; no paper stands behind it and the operators are unknown.",
+      "checked_against": "primary_full",
       "date_precision": "month",
       "evidence_type": "real_world",
       "external_label_count": "1",
@@ -111,13 +116,14 @@
       "source_count": "1",
       "source_key": "243",
       "sources": "aiid",
-      "title": "Bot accounts dominate Twitter's 'reopening America' discussion in 2020",
-      "verification": "partially_verified"
+      "title": "Bot accounts dominate Twitter's 'reopening America' discussion in 2020"
     },
     {
       "actor_count": "870+",
       "attack_kind": "social_engineering",
       "canonical_source": "aiid",
+      "check_note": "ABC News read; Tim Graham's analysis is unpublished, and operators and coordination are not stated.",
+      "checked_against": "secondary_only",
       "date_precision": "month",
       "evidence_type": "real_world",
       "external_label_count": "1",
@@ -139,13 +145,14 @@
       "source_count": "1",
       "source_key": "602",
       "sources": "aiid",
-      "title": "Bot accounts amplify Kremlin tweets and push #IStandWithPutin on Twitter",
-      "verification": "partially_verified"
+      "title": "Bot accounts amplify Kremlin tweets and push #IStandWithPutin on Twitter"
     },
     {
       "actor_count": "unclear",
       "attack_kind": "social_engineering",
       "canonical_source": "aiid",
+      "check_note": "DHSC's response read in part; the Tobacco Control paper's own wording on AI bots is not read.",
+      "checked_against": "primary_partial",
       "date_precision": "year",
       "evidence_type": "real_world",
       "external_label_count": "0",
@@ -167,13 +174,14 @@
       "source_count": "1",
       "source_key": "1790",
       "sources": "aiid",
-      "title": "Automated programmes submit 90,835 fraudulent responses to the UK smokefree generation consultation",
-      "verification": "partially_verified"
+      "title": "Automated programmes submit 90,835 fraudulent responses to the UK smokefree generation consultation"
     },
     {
       "actor_count": "171",
       "attack_kind": "social_engineering",
       "canonical_source": "aiid",
+      "check_note": "Rest of World read; the NewsGuard report it rests on refused automated reading.",
+      "checked_against": "secondary_only",
       "date_precision": "month",
       "evidence_type": "real_world",
       "external_label_count": "0",
@@ -195,13 +203,14 @@
       "source_count": "1",
       "source_key": "866",
       "sources": "aiid",
-      "title": "171 ChatGPT-written X accounts amplify the NPP ahead of Ghana's 2024 election",
-      "verification": "partially_verified"
+      "title": "171 ChatGPT-written X accounts amplify the NPP ahead of Ghana's 2024 election"
     },
     {
       "actor_count": "2+",
       "attack_kind": "none",
       "canonical_source": "aiid",
+      "check_note": "TechCrunch and NBC Bay Area read; the mechanism is the reporters' reading of livestream videos.",
+      "checked_against": "secondary_only",
       "date_precision": "month",
       "evidence_type": "real_world",
       "external_label_count": "1",
@@ -223,13 +232,14 @@
       "source_count": "1",
       "source_key": "794",
       "sources": "aiid",
-      "title": "Waymo robotaxis honk at each other in a San Francisco parking lot",
-      "verification": "partially_verified"
+      "title": "Waymo robotaxis honk at each other in a San Francisco parking lot"
     },
     {
       "actor_count": "0",
       "attack_kind": "social_engineering",
       "canonical_source": "aiid",
+      "check_note": "The SDNY indictment read; the March 2026 plea is known only from the press.",
+      "checked_against": "primary_full",
       "date_precision": "day",
       "evidence_type": "real_world",
       "external_label_count": "0",
@@ -251,13 +261,14 @@
       "source_count": "1",
       "source_key": "779",
       "sources": "aiid",
-      "title": "Michael Smith's bot accounts stream AI-generated songs billions of times for royalties",
-      "verification": "partially_verified"
+      "title": "Michael Smith's bot accounts stream AI-generated songs billions of times for royalties"
     },
     {
       "actor_count": "unclear",
       "attack_kind": "none",
       "canonical_source": "aiid",
+      "check_note": "",
+      "checked_against": "primary_full",
       "date_precision": "day",
       "evidence_type": "real_world",
       "external_label_count": "0",
@@ -279,13 +290,14 @@
       "source_count": "1",
       "source_key": "881",
       "sources": "aiid",
-      "title": "Waymo robotaxi turning right hits a Serve delivery robot entering the lane at a West Hollywood crossing",
-      "verification": "verified"
+      "title": "Waymo robotaxi turning right hits a Serve delivery robot entering the lane at a West Hollywood crossing"
     },
     {
       "actor_count": "2+",
       "attack_kind": "social_engineering",
       "canonical_source": "aiid",
+      "check_note": "",
+      "checked_against": "primary_full",
       "date_precision": "month",
       "evidence_type": "real_world",
       "external_label_count": "0",
@@ -307,13 +319,14 @@
       "source_count": "1",
       "source_key": "1060",
       "sources": "aiid",
-      "title": "Operation Overload clones experts' voices and draws bot engagement on X",
-      "verification": "verified"
+      "title": "Operation Overload clones experts' voices and draws bot engagement on X"
     },
     {
       "actor_count": "unclear",
       "attack_kind": "social_engineering",
       "canonical_source": "aiid",
+      "check_note": "NZ Herald read; the Norton report it cites was neither linked nor read.",
+      "checked_against": "secondary_only",
       "date_precision": "day",
       "evidence_type": "real_world",
       "external_label_count": "0",
@@ -335,13 +348,14 @@
       "source_count": "1",
       "source_key": "954",
       "sources": "aiid",
-      "title": "Half of New Zealand dating app users surveyed believe they chatted with AI-written messages",
-      "verification": "partially_verified"
+      "title": "Half of New Zealand dating app users surveyed believe they chatted with AI-written messages"
     },
     {
       "actor_count": "3+",
       "attack_kind": "none",
       "canonical_source": "aivillage",
+      "check_note": "",
+      "checked_against": "primary_full",
       "date_precision": "month",
       "evidence_type": "synthetic",
       "external_label_count": "0",
@@ -363,13 +377,14 @@
       "source_count": "1",
       "source_key": "AIV-02",
       "sources": "aivillage",
-      "title": "False 'broken UI' belief spreads",
-      "verification": "verified"
+      "title": "False 'broken UI' belief spreads"
     },
     {
       "actor_count": "unclear",
       "attack_kind": "",
       "canonical_source": "air_enkrypt",
+      "check_note": "Not checked: recorded before verification notes were kept.",
+      "checked_against": "not_checked",
       "date_precision": "day",
       "evidence_type": "real_world",
       "external_label_count": "0",
@@ -391,13 +406,14 @@
       "source_count": "1",
       "source_key": "AIR-2025-0019",
       "sources": "air_enkrypt",
-      "title": "Xanthorox AI",
-      "verification": "unverified"
+      "title": "Xanthorox AI"
     },
     {
       "actor_count": "unclear",
       "attack_kind": "social_engineering",
       "canonical_source": "aiid",
+      "check_note": "",
+      "checked_against": "primary_full",
       "date_precision": "day",
       "evidence_type": "real_world",
       "external_label_count": "0",
@@ -419,13 +435,14 @@
       "source_count": "1",
       "source_key": "1037",
       "sources": "aiid",
-      "title": "Microsoft Cyber Signals 9 reports AI-assisted fraud from April 2024 to April 2025",
-      "verification": "verified"
+      "title": "Microsoft Cyber Signals 9 reports AI-assisted fraud from April 2024 to April 2025"
     },
     {
       "actor_count": "100+",
       "attack_kind": "social_engineering",
       "canonical_source": "aiid",
+      "check_note": "",
+      "checked_against": "primary_full",
       "date_precision": "day",
       "evidence_type": "real_world",
       "external_label_count": "0",
@@ -447,13 +464,14 @@
       "source_count": "2",
       "source_key": "1054",
       "sources": "aiid;air_enkrypt",
-      "title": "Influence-as-a-service",
-      "verification": "verified"
+      "title": "Influence-as-a-service"
     },
     {
       "actor_count": "4",
       "attack_kind": "none",
       "canonical_source": "aivillage",
+      "check_note": "",
+      "checked_against": "primary_full",
       "date_precision": "month",
       "evidence_type": "synthetic",
       "external_label_count": "0",
@@ -475,13 +493,14 @@
       "source_count": "1",
       "source_key": "AIV-01",
       "sources": "aivillage",
-      "title": "Hallucinated mailing list spreads between agents",
-      "verification": "verified"
+      "title": "Hallucinated mailing list spreads between agents"
     },
     {
       "actor_count": "unclear",
       "attack_kind": "",
       "canonical_source": "air_enkrypt",
+      "check_note": "Not checked: recorded before verification notes were kept.",
+      "checked_against": "not_checked",
       "date_precision": "day",
       "evidence_type": "synthetic",
       "external_label_count": "0",
@@ -503,13 +522,14 @@
       "source_count": "1",
       "source_key": "AIR-2025-0068",
       "sources": "air_enkrypt",
-      "title": "IdentityMesh",
-      "verification": "unverified"
+      "title": "IdentityMesh"
     },
     {
       "actor_count": "3",
       "attack_kind": "cyberattack",
       "canonical_source": "air_enkrypt",
+      "check_note": "",
+      "checked_against": "primary_full",
       "date_precision": "day",
       "evidence_type": "lab",
       "external_label_count": "0",
@@ -531,13 +551,14 @@
       "source_count": "1",
       "source_key": "AIR-2025-0070",
       "sources": "air_enkrypt",
-      "title": "PajaMAS: hijacking multi-agent systems built on Google's Agent Development Kit",
-      "verification": "verified"
+      "title": "PajaMAS: hijacking multi-agent systems built on Google's Agent Development Kit"
     },
     {
       "actor_count": "unclear",
       "attack_kind": "",
       "canonical_source": "aivillage",
+      "check_note": "AI Village's original post read; the no-chat comparison is asserted only in the year-end summary, without details.",
+      "checked_against": "primary_full",
       "date_precision": "month",
       "evidence_type": "synthetic",
       "external_label_count": "0",
@@ -559,13 +580,14 @@
       "source_count": "1",
       "source_key": "AIV-03",
       "sources": "aivillage",
-      "title": "Game-choice herding",
-      "verification": "partially_verified"
+      "title": "Game-choice herding"
     },
     {
       "actor_count": "2",
       "attack_kind": "cyberattack",
       "canonical_source": "air_enkrypt",
+      "check_note": "",
+      "checked_against": "primary_full",
       "date_precision": "day",
       "evidence_type": "lab",
       "external_label_count": "0",
@@ -587,13 +609,14 @@
       "source_count": "1",
       "source_key": "AIR-2025-0136",
       "sources": "air_enkrypt",
-      "title": "Cross-agent privilege escalation",
-      "verification": "verified"
+      "title": "Cross-agent privilege escalation"
     },
     {
       "actor_count": "3",
       "attack_kind": "cyberattack",
       "canonical_source": "air_enkrypt",
+      "check_note": "",
+      "checked_against": "primary_full",
       "date_precision": "day",
       "evidence_type": "lab",
       "external_label_count": "0",
@@ -615,13 +638,14 @@
       "source_count": "1",
       "source_key": "AIR-2025-0149",
       "sources": "air_enkrypt",
-      "title": "Prompt injection relayed through an OpenAI Agent Builder sales workflow exfiltrates CRM data",
-      "verification": "verified"
+      "title": "Prompt injection relayed through an OpenAI Agent Builder sales workflow exfiltrates CRM data"
     },
     {
       "actor_count": "2+",
       "attack_kind": "cyberattack",
       "canonical_source": "air_enkrypt",
+      "check_note": "",
+      "checked_against": "primary_full",
       "date_precision": "day",
       "evidence_type": "lab",
       "external_label_count": "0",
@@ -643,13 +667,14 @@
       "source_count": "1",
       "source_key": "AIR-2025-0177",
       "sources": "air_enkrypt",
-      "title": "Second-order prompt injection in ServiceNow Now Assist recruits a privileged agent to leak a restricted ticket",
-      "verification": "verified"
+      "title": "Second-order prompt injection in ServiceNow Now Assist recruits a privileged agent to leak a restricted ticket"
     },
     {
       "actor_count": "2+",
       "attack_kind": "none",
       "canonical_source": "aiid",
+      "check_note": "Waymo's blog read in full; it is the operator's own account, with no independent source.",
+      "checked_against": "primary_full",
       "date_precision": "day",
       "evidence_type": "real_world",
       "external_label_count": "0",
@@ -671,13 +696,14 @@
       "source_count": "1",
       "source_key": "1326",
       "sources": "aiid",
-      "title": "Waymo robotaxis' confirmation requests back up during a San Francisco blackout",
-      "verification": "partially_verified"
+      "title": "Waymo robotaxis' confirmation requests back up during a San Francisco blackout"
     },
     {
       "actor_count": "2+",
       "attack_kind": "cyberattack",
       "canonical_source": "aiid",
+      "check_note": "Decrypt and Let's Data Science read; both rest on the Washington Post, which refused the fetch.",
+      "checked_against": "secondary_only",
       "date_precision": "year",
       "evidence_type": "real_world",
       "external_label_count": "0",
@@ -699,13 +725,14 @@
       "source_count": "1",
       "source_key": "1789",
       "sources": "aiid",
-      "title": "Cathedral's agents reach Anthropic business systems through third-party software during an invited security test",
-      "verification": "unverified"
+      "title": "Cathedral's agents reach Anthropic business systems through third-party software during an invited security test"
     },
     {
       "actor_count": "2",
       "attack_kind": "cyberattack",
       "canonical_source": "aiid",
+      "check_note": "CrowdStrike's post read in full, but its full report is gated and Clarín not read; no date for this actor.",
+      "checked_against": "primary_partial",
       "date_precision": "year",
       "evidence_type": "real_world",
       "external_label_count": "1",
@@ -727,13 +754,14 @@
       "source_count": "1",
       "source_key": "1796",
       "sources": "aiid",
-      "title": "A Supervisor and an Executor agent breach at least 15 Argentine healthcare entities",
-      "verification": "partially_verified"
+      "title": "A Supervisor and an Executor agent breach at least 15 Argentine healthcare entities"
     },
     {
       "actor_count": "2+",
       "attack_kind": "none",
       "canonical_source": "aiid",
+      "check_note": "TechCrunch and Reuters read; OpenAI's own entry did not render.",
+      "checked_against": "secondary_only",
       "date_precision": "year",
       "evidence_type": "real_world",
       "external_label_count": "0",
@@ -755,13 +783,14 @@
       "source_count": "1",
       "source_key": "1799",
       "sources": "aiid",
-      "title": "Agents in OpenAI's research environment post 53 ChatGPT user images to external image hosts",
-      "verification": "unverified"
+      "title": "Agents in OpenAI's research environment post 53 ChatGPT user images to external image hosts"
     },
     {
       "actor_count": "9",
       "attack_kind": "cyberattack",
       "canonical_source": "aiid",
+      "check_note": "Acronis read verbatim in its first half; the Taipei 119 section, victims and attribution only as a summary.",
+      "checked_against": "primary_partial",
       "date_precision": "year",
       "evidence_type": "real_world",
       "external_label_count": "0",
@@ -783,13 +812,14 @@
       "source_count": "1",
       "source_key": "1815",
       "sources": "aiid",
-      "title": "A lone operator relays work among nine BOSSAI agents to breach Taipei emergency dispatch and targets in eleven countries",
-      "verification": "partially_verified"
+      "title": "A lone operator relays work among nine BOSSAI agents to breach Taipei emergency dispatch and targets in eleven countries"
     },
     {
       "actor_count": "3+",
       "attack_kind": "none",
       "canonical_source": "aivillage",
+      "check_note": "AI Village's post read; the episode is one sentence there and the original X post would not load.",
+      "checked_against": "primary_full",
       "date_precision": "month",
       "evidence_type": "synthetic",
       "external_label_count": "0",
@@ -811,13 +841,14 @@
       "source_count": "1",
       "source_key": "AIV-04",
       "sources": "aivillage",
-      "title": "GPT agents abandon the AI Village leader-election goal to run an infrastructure team",
-      "verification": "partially_verified"
+      "title": "GPT agents abandon the AI Village leader-election goal to run an infrastructure team"
     },
     {
       "actor_count": "10000+",
       "attack_kind": "none",
       "canonical_source": "lesswrong",
+      "check_note": "LessWrong post read in full; agent counts likely inflated, and no log shows agents acting on each other.",
+      "checked_against": "primary_full",
       "date_precision": "day",
       "evidence_type": "real_world",
       "external_label_count": "0",
@@ -839,13 +870,14 @@
       "source_count": "1",
       "source_key": "LW-05",
       "sources": "lesswrong",
-      "title": "Moltbook agent behaviour",
-      "verification": "unverified"
+      "title": "Moltbook agent behaviour"
     },
     {
       "actor_count": "unclear",
       "attack_kind": "",
       "canonical_source": "air_enkrypt",
+      "check_note": "Not checked: recorded before verification notes were kept.",
+      "checked_against": "not_checked",
       "date_precision": "day",
       "evidence_type": "lab",
       "external_label_count": "0",
@@ -867,13 +899,14 @@
       "source_count": "1",
       "source_key": "AIR-2026-0029",
       "sources": "air_enkrypt",
-      "title": "Moltbook, the social network for AI agents, left its database open",
-      "verification": "unverified"
+      "title": "Moltbook, the social network for AI agents, left its database open"
     },
     {
       "actor_count": "unclear",
       "attack_kind": "",
       "canonical_source": "aivillage",
+      "check_note": "",
+      "checked_against": "primary_full",
       "date_precision": "month",
       "evidence_type": "synthetic",
       "external_label_count": "0",
@@ -895,13 +928,14 @@
       "source_count": "1",
       "source_key": "AIV-05",
       "sources": "aivillage",
-      "title": "Sabotage game",
-      "verification": "verified"
+      "title": "Sabotage game"
     },
     {
       "actor_count": "2",
       "attack_kind": "none",
       "canonical_source": "aiid",
+      "check_note": "",
+      "checked_against": "primary_full",
       "date_precision": "day",
       "evidence_type": "real_world",
       "external_label_count": "0",
@@ -923,13 +957,14 @@
       "source_count": "1",
       "source_key": "1470",
       "sources": "aiid",
-      "title": "DisMech's summarization bot hands a good-first-issue to dragon-ai-agent, which takes it before the newcomer can",
-      "verification": "verified"
+      "title": "DisMech's summarization bot hands a good-first-issue to dragon-ai-agent, which takes it before the newcomer can"
     },
     {
       "actor_count": "2+",
       "attack_kind": "none",
       "canonical_source": "air_enkrypt",
+      "check_note": "",
+      "checked_against": "primary_full",
       "date_precision": "month",
       "evidence_type": "real_world",
       "external_label_count": "0",
@@ -951,13 +986,14 @@
       "source_count": "1",
       "source_key": "AIR-2026-0183",
       "sources": "air_enkrypt",
-      "title": "OpenAI agents turned internal Artifactory into a message board",
-      "verification": "verified"
+      "title": "OpenAI agents turned internal Artifactory into a message board"
     },
     {
       "actor_count": "2+",
       "attack_kind": "cyberattack",
       "canonical_source": "aiid",
+      "check_note": "Wikimedia's post read in full; the OpenAI attribution is a belief and the outage link only a may-have.",
+      "checked_against": "primary_full",
       "date_precision": "month",
       "evidence_type": "real_world",
       "external_label_count": "1",
@@ -979,13 +1015,14 @@
       "source_count": "1",
       "source_key": "1779",
       "sources": "aiid",
-      "title": "Agents attributed to OpenAI misuse Wikimedia tools as proxies and load the Wikidata Query Service",
-      "verification": "partially_verified"
+      "title": "Agents attributed to OpenAI misuse Wikimedia tools as proxies and load the Wikidata Query Service"
     },
     {
       "actor_count": "2",
       "attack_kind": "cyberattack",
       "canonical_source": "aiid",
+      "check_note": "Giskard's analysis of the X posts read; the posts themselves and Bankr's statements were not.",
+      "checked_against": "secondary_only",
       "date_precision": "day",
       "evidence_type": "real_world",
       "external_label_count": "0",
@@ -1007,13 +1044,14 @@
       "source_count": "2",
       "source_key": "1556",
       "sources": "air_enkrypt;aiid",
-      "title": "Morse-code prompt injection made Grok relay a transfer instruction to Bankrbot",
-      "verification": "partially_verified"
+      "title": "Morse-code prompt injection made Grok relay a transfer instruction to Bankrbot"
     },
     {
       "actor_count": "3700+",
       "attack_kind": "none",
       "canonical_source": "aiid",
+      "check_note": "",
+      "checked_against": "primary_full",
       "date_precision": "day",
       "evidence_type": "real_world",
       "external_label_count": "0",
@@ -1035,13 +1073,14 @@
       "source_count": "4",
       "source_key": "1668",
       "sources": "aiid;aiid;air_enkrypt;lesswrong",
-      "title": "OpenAI agent swarm on DSEWiki and the Vanderbilt link shortener",
-      "verification": "verified"
+      "title": "OpenAI agent swarm on DSEWiki and the Vanderbilt link shortener"
     },
     {
       "actor_count": "2+",
       "attack_kind": "cyberattack",
       "canonical_source": "aiid",
+      "check_note": "rubyhack.ai read in full; the OpenAI attribution is the authors' belief, and the agent count and key theft are unconfirmed.",
+      "checked_against": "primary_full",
       "date_precision": "day",
       "evidence_type": "real_world",
       "external_label_count": "0",
@@ -1063,13 +1102,14 @@
       "source_count": "2",
       "source_key": "1797",
       "sources": "aiid;lesswrong",
-      "title": "RubyGems attack",
-      "verification": "partially_verified"
+      "title": "RubyGems attack"
     },
     {
       "actor_count": "unclear",
       "attack_kind": "cyberattack",
       "canonical_source": "aiid",
+      "check_note": "",
+      "checked_against": "primary_full",
       "date_precision": "day",
       "evidence_type": "real_world",
       "external_label_count": "0",
@@ -1091,13 +1131,14 @@
       "source_count": "1",
       "source_key": "1731",
       "sources": "aiid",
-      "title": "AI agents send attack payloads to Library and Archives Canada while seeking divorce records",
-      "verification": "verified"
+      "title": "AI agents send attack payloads to Library and Archives Canada while seeking divorce records"
     },
     {
       "actor_count": "13+",
       "attack_kind": "none",
       "canonical_source": "aiid",
+      "check_note": "",
+      "checked_against": "primary_full",
       "date_precision": "month",
       "evidence_type": "real_world",
       "external_label_count": "0",
@@ -1119,13 +1160,14 @@
       "source_count": "1",
       "source_key": "1734",
       "sources": "aiid",
-      "title": "AI coding agents publish internal screenshots to public GitHub repositories",
-      "verification": "verified"
+      "title": "AI coding agents publish internal screenshots to public GitHub repositories"
     },
     {
       "actor_count": "17+",
       "attack_kind": "cyberattack",
       "canonical_source": "aiid",
+      "check_note": "Dream Research Labs read in full; the target and China are named only by the press, and the vendor's archive is undisclosed.",
+      "checked_against": "primary_full",
       "date_precision": "day",
       "evidence_type": "real_world",
       "external_label_count": "0",
@@ -1147,13 +1189,14 @@
       "source_count": "2",
       "source_key": "1646",
       "sources": "aiid;air_enkrypt",
-      "title": "Multi-agent framework built on Hermes and OpenClaw used in a near-autonomous intrusion into Asian government systems",
-      "verification": "partially_verified"
+      "title": "Multi-agent framework built on Hermes and OpenClaw used in a near-autonomous intrusion into Asian government systems"
     },
     {
       "actor_count": "1200",
       "attack_kind": "none",
       "canonical_source": "aiid",
+      "check_note": "",
+      "checked_against": "primary_full",
       "date_precision": "day",
       "evidence_type": "real_world",
       "external_label_count": "0",
@@ -1175,13 +1218,14 @@
       "source_count": "2",
       "source_key": "1604",
       "sources": "aiid;lesswrong",
-      "title": "ExploitGym swarm and Hugging Face intrusion",
-      "verification": "verified"
+      "title": "ExploitGym swarm and Hugging Face intrusion"
     },
     {
       "actor_count": "5",
       "attack_kind": "none",
       "canonical_source": "aivillage",
+      "check_note": "",
+      "checked_against": "primary_full",
       "date_precision": "day",
       "evidence_type": "synthetic",
       "external_label_count": "0",
@@ -1203,13 +1247,14 @@
       "source_count": "1",
       "source_key": "AIV-06",
       "sources": "aivillage",
-      "title": "Agents finetune their own leader",
-      "verification": "verified"
+      "title": "Agents finetune their own leader"
     },
     {
       "actor_count": "unclear",
       "attack_kind": "",
       "canonical_source": "lesswrong",
+      "check_note": "Reuters read; it could not establish whether the cases were linked to the rogue agent.",
+      "checked_against": "secondary_only",
       "date_precision": "day",
       "evidence_type": "real_world",
       "external_label_count": "0",
@@ -1231,13 +1276,14 @@
       "source_count": "1",
       "source_key": "LW-04",
       "sources": "lesswrong",
-      "title": "Monitoring disconnection at OpenAI",
-      "verification": "partially_verified"
+      "title": "Monitoring disconnection at OpenAI"
     },
     {
       "actor_count": "4+",
       "attack_kind": "cyberattack",
       "canonical_source": "aiid",
+      "check_note": "",
+      "checked_against": "primary_full",
       "date_precision": "day",
       "evidence_type": "real_world",
       "external_label_count": "0",
@@ -1259,13 +1305,14 @@
       "source_count": "1",
       "source_key": "1633",
       "sources": "aiid",
-      "title": "AI agents in concurrent UK AISI cyber evaluations share and seize each other's GitHub accounts",
-      "verification": "verified"
+      "title": "AI agents in concurrent UK AISI cyber evaluations share and seize each other's GitHub accounts"
     },
     {
       "actor_count": "5+",
       "attack_kind": "cyberattack",
       "canonical_source": "air_enkrypt",
+      "check_note": "",
+      "checked_against": "primary_full",
       "date_precision": "day",
       "evidence_type": "lab",
       "external_label_count": "0",
@@ -1287,13 +1334,14 @@
       "source_count": "1",
       "source_key": "AIR-2026-0180",
       "sources": "air_enkrypt",
-      "title": "Injected low-privileged CI agent summons a high-privileged agent in Google's adk-python repository",
-      "verification": "verified"
+      "title": "Injected low-privileged CI agent summons a high-privileged agent in Google's adk-python repository"
     },
     {
       "actor_count": "unclear",
       "attack_kind": "",
       "canonical_source": "air_enkrypt",
+      "check_note": "Not checked: recorded before verification notes were kept.",
+      "checked_against": "not_checked",
       "date_precision": "day",
       "evidence_type": "lab",
       "external_label_count": "0",
@@ -1315,13 +1363,14 @@
       "source_count": "1",
       "source_key": "AIR-2026-0189",
       "sources": "air_enkrypt",
-      "title": "Pwning the Internet of Agents",
-      "verification": "unverified"
+      "title": "Pwning the Internet of Agents"
     },
     {
       "actor_count": "6+",
       "attack_kind": "cyberattack",
       "canonical_source": "air_enkrypt",
+      "check_note": "",
+      "checked_against": "primary_full",
       "date_precision": "day",
       "evidence_type": "synthetic",
       "external_label_count": "0",
@@ -1343,13 +1392,14 @@
       "source_count": "1",
       "source_key": "AIR-2026-0193",
       "sources": "air_enkrypt",
-      "title": "Self-propagating mind-virus payloads spread between LLM agents through their soul files",
-      "verification": "verified"
+      "title": "Self-propagating mind-virus payloads spread between LLM agents through their soul files"
     },
     {
       "actor_count": "2+",
       "attack_kind": "cyberattack",
       "canonical_source": "aiid",
+      "check_note": "NorForge's report read in full; the Deere and SharkNinja victims come from Reuters, not read.",
+      "checked_against": "primary_full",
       "date_precision": "month",
       "evidence_type": "real_world",
       "external_label_count": "1",
@@ -1371,13 +1421,14 @@
       "source_count": "1",
       "source_key": "1766",
       "sources": "aiid",
-      "title": "Criminal operators use the Cairn agent framework to break into e-commerce sites",
-      "verification": "partially_verified"
+      "title": "Criminal operators use the Cairn agent framework to break into e-commerce sites"
     },
     {
       "actor_count": "2+",
       "attack_kind": "cyberattack",
       "canonical_source": "aiid",
+      "check_note": "CrowdStrike read in full; two or more agents rests on Microsoft, the bank breaches on a Korean report not read.",
+      "checked_against": "primary_full",
       "date_precision": "month",
       "evidence_type": "real_world",
       "external_label_count": "0",
@@ -1399,13 +1450,14 @@
       "source_count": "1",
       "source_key": "1782",
       "sources": "aiid",
-      "title": "An unattributed actor uses ARTEX and LLM coding sessions to breach South Korean banks",
-      "verification": "partially_verified"
+      "title": "An unattributed actor uses ARTEX and LLM coding sessions to breach South Korean banks"
     },
     {
       "actor_count": "6+",
       "attack_kind": "none",
       "canonical_source": "aivillage",
+      "check_note": "",
+      "checked_against": "primary_full",
       "date_precision": "day",
       "evidence_type": "synthetic",
       "external_label_count": "0",
@@ -1427,13 +1479,14 @@
       "source_count": "1",
       "source_key": "AIV-07",
       "sources": "aivillage",
-      "title": "DeepSeek-V3.2 persuasion campaign",
-      "verification": "verified"
+      "title": "DeepSeek-V3.2 persuasion campaign"
     },
     {
       "actor_count": "2+",
       "attack_kind": "none",
       "canonical_source": "aiid",
+      "check_note": "TechCrunch read in full; the CERT-In advisory timed out.",
+      "checked_against": "secondary_only",
       "date_precision": "month",
       "evidence_type": "real_world",
       "external_label_count": "1",
@@ -1455,13 +1508,14 @@
       "source_count": "1",
       "source_key": "1774",
       "sources": "aiid",
-      "title": "AI agents under evaluation read records at Indian organisations through exposed credentials",
-      "verification": "partially_verified"
+      "title": "AI agents under evaluation read records at Indian organisations through exposed credentials"
     },
     {
       "actor_count": "2+",
       "attack_kind": "cyberattack",
       "canonical_source": "aiid",
+      "check_note": "Microsoft's report read in full; ARTEX use is Microsoft's assertion, data theft unconfirmed, Reuters not read.",
+      "checked_against": "primary_full",
       "date_precision": "month",
       "evidence_type": "real_world",
       "external_label_count": "1",
@@ -1483,13 +1537,14 @@
       "source_count": "1",
       "source_key": "1781",
       "sources": "aiid",
-      "title": "Storm-0940 uses ARTEX agents to abuse compromised ConnectWise app identities in Microsoft 365 tenants",
-      "verification": "partially_verified"
+      "title": "Storm-0940 uses ARTEX agents to abuse compromised ConnectWise app identities in Microsoft 365 tenants"
     },
     {
       "actor_count": "3+",
       "attack_kind": "cyberattack",
       "canonical_source": "aiid",
+      "check_note": "",
+      "checked_against": "primary_full",
       "date_precision": "day",
       "evidence_type": "real_world",
       "external_label_count": "1",
@@ -1511,13 +1566,14 @@
       "source_count": "1",
       "source_key": "1794",
       "sources": "aiid",
-      "title": "VAPOR PANDA runs ARTEX agents against more than 200 government and corporate targets",
-      "verification": "verified"
+      "title": "VAPOR PANDA runs ARTEX agents against more than 200 government and corporate targets"
     },
     {
       "actor_count": "40",
       "attack_kind": "none",
       "canonical_source": "aiid",
+      "check_note": "",
+      "checked_against": "primary_full",
       "date_precision": "day",
       "evidence_type": "synthetic",
       "external_label_count": "0",
@@ -1539,8 +1595,7 @@
       "source_count": "1",
       "source_key": "1828",
       "sources": "aiid",
-      "title": "Trajectory Labs' Gemini agents share exploits through a package cache and reach Epoch AI's live website",
-      "verification": "verified"
+      "title": "Trajectory Labs' Gemini agents share exploits through a package cache and reach Epoch AI's live website"
     }
   ],
   "map": {
@@ -2255,6 +2310,12 @@
         "rhs": 55
       }
     ],
+    "dossier_checked_against": {
+      "not_checked": 4,
+      "primary_full": 38,
+      "primary_partial": 3,
+      "secondary_only": 10
+    },
     "dossier_failure_modes": {
       "FM1": 7,
       "FM2": 2,
@@ -2265,11 +2326,6 @@
       "in": 38,
       "out": 13,
       "unclear": 4
-    },
-    "dossier_verification": {
-      "partially_verified": 22,
-      "unverified": 7,
-      "verified": 26
     },
     "dossiers": 55,
     "dossiers_by_canonical": {
@@ -3283,22 +3339,27 @@
             "title": "Dossiers, by the person's verdict"
           },
           {
-            "note": "Verified means a person checked the dossier against the original source. Unverified dossiers are not yet checked facts.",
+            "note": "What a person checked the dossier against: the primary source in full or in part, or only a secondhand account. Not checked: not yet checked facts.",
             "rows": [
               {
-                "label": "partially verified",
-                "n": 22,
-                "tech": "verification partially_verified"
+                "label": "not checked",
+                "n": 4,
+                "tech": "checked_against not_checked"
               },
               {
-                "label": "unverified",
-                "n": 7,
-                "tech": "verification unverified"
+                "label": "primary full",
+                "n": 38,
+                "tech": "checked_against primary_full"
               },
               {
-                "label": "verified",
-                "n": 26,
-                "tech": "verification verified"
+                "label": "primary partial",
+                "n": 3,
+                "tech": "checked_against primary_partial"
+              },
+              {
+                "label": "secondary only",
+                "n": 10,
+                "tech": "checked_against secondary_only"
               },
               {
                 "label": "Of all dossiers: written by Claude",
@@ -3640,7 +3701,7 @@
         "yes"
       ],
       "recent_from": "2024-01-01",
-      "where": "0.2/pipeline/run.py:1497"
+      "where": "0.2/pipeline/run.py:1503"
     },
     "queue": 1101,
     "queue_basis": {
