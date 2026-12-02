@@ -225,6 +225,7 @@ Found in the sheet-2 reviews from 2026-11-30 on, each against the primary source
 | MIG-0017 | 1797 | "OpenAI AI Agents Reportedly Flooded" RubyGems | rubyhack.ai calls the OpenAI attribution a belief and the agents' cooperation "far from definitive" |
 | MIG-0047 | 1782 | dated 2026-09-27; Shinhan Bank and KB Kookmin Bank listed as harmed | CrowdStrike 2026-10-07, the record's only report: "late September 2026 to early October 2026"; names no bank |
 | MIG-0049 | 1790 | "Purported AI bots reportedly submitted 90,835 fraudulent responses" | DHSC's government response: "automated programmes, commonly known as bots", found by survey flow, duplicates and a few IP addresses; no AI named. The Bath release says "bot-generated"; only BMJ's release says "AI bots" |
+| MIG-0382 | 1470 | "Completed GitHub Issue Intended as New Contributor's Learning Task" | DisMech #1800: the 2026-04-27 pickup was a skeleton PR, closed; the entry that closed the issue came in June, after the newcomer wrote "An agent can take this on" |
 
 The pattern: the record's title and summary come from press coverage, which firms up
 attribution and simplifies the mechanism. The cited primary is usually one link away.
