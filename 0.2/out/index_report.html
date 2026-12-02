@@ -447,7 +447,7 @@ const DESC = {
   year: v => [`Event year ${v}`, "Incidents dated to this year. Studies are dated by publication."],
   v: v => [CHECKLBL[v], CHECK[v]],
   x: v => [`External record ${v}`, v === "departs" ? "Incidents whose external record (AIID, the Agent Incident Registry) says something the primary source does not." : v === "matches" ? "Incidents whose external record agrees with the primary source." : "Incidents whose external record was not compared with the primary source."],
-  atk: v => [v === "any" ? "Attacks" : v.replace("_", " "), v === "any" ? "Incidents where agents are used to attack a target: cyberattacks and social engineering. None of the three failure modes fits an attack by definition: the harm is intended." : `Incidents of the attack kind ${v.replace("_", " ")}.`],
+  atk: v => [v === "any" ? "Attacks" : v.replace("_", " "), v === "any" ? "Incidents where agents are used to attack a target: cyberattacks and social engineering. The harm is intended, so most carry no failure mode." : `Incidents of the attack kind ${v.replace("_", " ")}.`],
   hasfm: () => ["Has a failure mode", "Incidents with a failure mode derived by the Gate 2 tree."],
   hasinst: () => ["Has an instance", "Incidents with at least one instance assigned."],
 };
@@ -498,7 +498,7 @@ const yrs = l => [...new Set(l.map(x => x.d.slice(0, 4)))].sort().join(", ");
 const fm2 = inc.filter(x => x.fm === "FM2");
 const xs = inc.filter(x => x.x !== "not_checked"), dep = xs.filter(x => x.x === "departs").length;
 document.getElementById("findings").innerHTML = [
-  `${hit("fm:FM3;tier:real_world", `FM3 collusion in the real world`)} appears only among frontier-lab agents under test: ${fm3w.length} of ${fm3.length} FM3 incidents, all from ${yrs(fm3w)}.`,
+  `${hit("fm:FM3;tier:real_world", `FM3 collusion in the real world`)}: ${fm3w.length} of ${fm3.length} FM3 incidents, all from ${yrs(fm3w)}.`,
   `${hit("fm:FM2", "FM2 conflict")} has no case among LLM agents: its ${fm2.length} incidents are pre-LLM trading bots, from ${yrs(fm2)}.`,
   `${hit("x:departs", "The external record departs from the primary source")} in ${dep} of the ${xs.length} incidents where the two were compared: AIID and the Agent Incident Registry are leads, not evidence.`,
 ].map(t => `<li>${t}</li>`).join("");
@@ -517,7 +517,7 @@ document.getElementById("riskrows").innerHTML = fmRows.map(r => {
   return `<div class="nm"><span class="mono">${r.id === "none" ? "·" : r.id}</span>${hit("fm:" + r.id, esc(r.n), r.id === "none" ? "quiet" : "")}</div>
     <div class="track">${r.u.length ? bars : `<span class="none">no incident</span>`}</div>
     <div class="n${r.u.length ? "" : " z"}">${hit("fm:" + r.id, r.u.length)}</div>`; }).join("");
-document.getElementById("fmcap").innerHTML = `<b>Fig. 1</b> A count of incidents, not a score. ${inc.length - withFm} incidents have no failure mode. ${inc.filter(x => !x.fm && x.i.some(i => SEC.includes(i))).length} of them carry a security instance, I28 to I33: attacks, where none of the three modes fits by definition.`;
+document.getElementById("fmcap").innerHTML = `<b>Fig. 1</b> A count of incidents, not a score. ${inc.length - withFm} incidents have no failure mode. ${inc.filter(x => !x.fm && x.i.some(i => SEC.includes(i))).length} of them carry a security instance, I28 to I33: attacks, where none of the three modes fits.`;
 
 // §2 instance x failure-mode matrix
 const cols = [...FMs.map(f => ({id: f.id, n: f.n})), {id: "none", n: "No failure mode yet"}];

@@ -58,7 +58,7 @@ Project-level files stay at the root: `resources/` (source documents),
 - `0.2/incidents/<ID>.md` is the incident's dossier: one per incident. Its prose (the
   sections, `multi_agent_basis`, `sources`) is written by hand, or by Claude when the
   curator asks (see Rules). Its labels and facts (scope, failure mode, instances,
-  evidence type, title, date, actors, systems, verification) are a copy written from the
+  evidence type, title, date, actors, systems, checked_against, check_note) are a copy written from the
   ledger by `run.py review`: never edit them in the dossier, change them on sheet 2.
   `check` fails on a dossier whose labels differ from the ledger.
 - `0.2/proposals/` holds classifier output. It is never authoritative; a human promotes.
@@ -106,8 +106,11 @@ On the Raspberry Pi host, run every command below with `.venv/bin/python` instea
 - Add an incident only if the behaviour arises from interaction between two or more AI
   agents (one agent acting on another counts). A swarm doing what one capable agent could
   have done is a multi-agent *setup*, not a multi-agent *risk*.
-- Verify every claim against the primary source before adding it. Record the verdict in
-  `verification` and the reason in `## Verification notes`. A primary source beats a summary.
+- Verify every claim against the primary source before adding it. Record what the claims
+  were checked against in `checked_against` (`primary_full` · `primary_partial` ·
+  `secondary_only` · `not_checked`: what was read, not how sure we are), in one sentence
+  what was read and what is still unconfirmed in `check_note`, and the detail in
+  `## Verification notes`. A primary source beats a summary.
 - **An external or machine label may mark a candidate. It may never, by itself, put an
   incident in scope.** Only a human verdict sets `multi_agent: true` with
   `multi_agent_label_source: ours`. Inherited labels go in `external_labels`, never
@@ -122,14 +125,16 @@ On the Raspberry Pi host, run every command below with `.venv/bin/python` instea
   confirm it.
 - **Manual incidents**, added with `update --manual DIR`, are in scope on the curator's word, which is a
   human verdict. Their failure mode, evidence type and instances are still judged, and a
-  dossier resting only on the write-up is never `verified`.
+  dossier resting only on the write-up stays `checked_against: not_checked`: the write-up
+  is not a primary source.
 - **Claude-written dossiers.** Claude writes a dossier's prose only when the curator asks,
   and only from what the pipeline holds: the record decisions, the ledger, the
   `extract_gate` facts, the context reading and the `assign_instances` proposal. Claude
   never writes a dossier's labels or facts: they come from the ledger, proposed by the
   pipeline and decided by a person on sheet 2. Its `## Verification notes` open with
-  "Written by Claude", and it stays `unverified` until a person checks it against the
-  primary source.
+  "Written by Claude". Its `checked_against` and `check_note` record what Claude read, are
+  set on sheet 2 like any other fact, and stand only once a person has confirmed them
+  against the primary source.
 - For file changes, use the Edit tool, not python/sed/heredoc scripts. If you need a script,
   write it to a file first, then run it.
 - One fact per field. Never encode information in parentheses.
