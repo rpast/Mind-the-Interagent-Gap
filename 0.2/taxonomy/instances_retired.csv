@@ -1,0 +1,2 @@
+instance_id,instance,risk_id,retired_on,reason,definition
+I34,Shared False Beliefs,FM1,2026-11-27,"Redundant with Hammond et al. 2025's instances, chiefly I12 Error Propagation: the curator retired this project's own addition.","A false belief originating with one agent is adopted by others and acted on, so a group with a common objective coordinates on something untrue."

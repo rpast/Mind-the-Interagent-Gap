@@ -1,0 +1,4 @@
+intent,name,definition,provenance
+intentional,Intentional,Due to an expected outcome from pursuing a goal,airisk_mit_edu
+unintentional,Unintentional,Due to an unexpected outcome from pursuing a goal,airisk_mit_edu
+other,Other,Without clearly specifying the intentionality,airisk_mit_edu

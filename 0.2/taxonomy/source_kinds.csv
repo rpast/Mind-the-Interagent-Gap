@@ -1,0 +1,11 @@
+source_kind,display_name,definition
+peer_reviewed,Peer-reviewed,"A paper in a journal or conference proceedings that went through peer review."
+preprint,Preprint,"A research paper posted without peer review, such as an arXiv preprint."
+official_report,Official report,"A report by a regulator, a government body or a court on what happened."
+operator_report,Operator report,"The account of the organisation that ran the agents: an incident report, a technical report or the operator's own blog about its system."
+investigation,Independent investigation,"An investigation by a third party with no stake in the agents, which sets out its evidence."
+vendor_report,Vendor report,"A security or analytics firm's report on activity it observed, often resting on data it does not publish."
+researcher_disclosure,Researcher disclosure,"A researcher's own write-up of a vulnerability or behaviour they found and demonstrated."
+press_release,Press release,"An institution's announcement of a finding, without the paper or data behind it."
+news,News,"A news article reporting the event or someone else's finding."
+none,None,"No source beyond the database or registry record itself was found."

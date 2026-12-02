@@ -1,0 +1,4 @@
+external_record_check,display_name,definition
+matches,Matches,"The external record (AIID, Agent Incident Registry) agrees with the primary source on what happened, who acted, when and why."
+departs,Departs,"The external record says something the primary source does not support: a wider scope, a firmer attribution, another mechanism, a wrong date or the wrong agents. What differs goes in external_record_departure."
+not_checked,Not checked,"Nobody has compared the external record with the primary source. A blank cell means the same."

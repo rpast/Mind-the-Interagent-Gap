@@ -1,0 +1,7 @@
+interaction_kind,display_name,definition
+communication,Communication,"Agents exchange content addressed to one another, and each recipient decides for itself what to do with it. Influence runs through what the recipient accepts as true and chooses to act on. The medium does not matter: chat, a shared channel, an exchanged plan, or a note in a shared doc written for others all count."
+one-acting-on-another,One acting on another,"One agent is the actor and another is the target. The actor takes over, alters or manipulates the target's behaviour, for example through prompt injection, recruiting the target into its own task, deliberate deception, or an attack. Influence is one-directional and usually runs against the target's interests or instructions."
+orchestration,Orchestration,"One agent directs the actions of other agents under the same principal, by design. The directed agents carry out the instructions without independent choice, and the direction is sanctioned rather than against their interests or instructions. Typical cases are an orchestrator assigning tasks to sub-agents, or a controller deciding what a fleet of bot personas does."
+shared-environment,Shared environment,"Agents do not address each other. They affect one another through side effects of their actions on a shared world state, such as prices, a depleted resource, or code another agent later runs. Nothing is written for anyone."
+none,None,The source shows no interaction between AI agents.
+unclear,Unclear,The source does not say how the agents interacted.

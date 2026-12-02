@@ -1,0 +1,386 @@
+const {inc, risks, inst, src} = D;
+// An incident's instances: x.q quoted from the source, x.ip presumed by rule (I28 and I29 for
+// an attack run by a fleet of agents whose mechanism the source does not state). x.i is what
+// every count, filter and cell uses: both by default, the quoted ones only when switched off.
+let withPresumed = true;
+for (const x of inc) { x.q = x.i; x.ip = x.ip || []; }
+const setInstances = () => inc.forEach(x => { x.i = withPresumed ? [...new Set([...x.q, ...x.ip])].sort() : x.q; });
+setInstances();
+const BASIS = {quoted: ["from source", "Every instance is quoted from the source."],
+  presumed: ["presumed", "Presumed by rule, not quoted: an attack run by a fleet of agents whose mechanism the source does not state is given I28 and I29."],
+  both: ["both", "Some instances quoted from the source, others presumed by rule."],
+  none: ["none", "No instance assigned."]};
+const basisOf = x => x.q.length && x.ip.length ? "both" : x.q.length ? "quoted" : x.ip.length ? "presumed" : "none";
+const TIERS = [["real_world", "Observed in real world"], ["synthetic", "Synthetic"], ["lab", "Lab"]];
+const TIERDEF = {real_world: "Deployed systems acting on real stakes, outside experimenter control.",
+  synthetic: "Agents interacting in a simulated or researcher-built environment.",
+  lab: "A controlled experiment on real models in a narrow task probe, with no environment."};
+// what a person checked the incident against: what was read, not how sure we are
+const CHECK = {primary_full: "Checked against the primary source, read in full.",
+  primary_partial: "Checked against the primary source, read only in part: a paywall, a gated report or a section that would not load.",
+  secondary_only: "Checked only against reports of the primary source; the primary itself was not read.",
+  not_checked: "Not yet checked against any source by a person."};
+const CHECKLBL = {primary_full: "primary · full", primary_partial: "primary · part", secondary_only: "secondhand", not_checked: "not checked"};
+const ATTACK = ["cyberattack", "social_engineering"];
+const KIND = {cyberattack: ["cyberattack", "Agents used to break into, steal from or disrupt computer systems, or an attack on the agents themselves, such as prompt injection."],
+  social_engineering: ["social engineering", "Agents used to deceive or manipulate people: fraud, impersonation, influence operations."],
+  none: ["no attack", "No adversary used or attacked the agents: the harm arose from the agents' own interaction."],
+  unclear: ["unclear", "The sources read do not say whether an adversary was involved."]};
+const RECORD = {matches: ["matches", "The external record the incident came from, AIID or the Agent Incident Registry, agrees with the primary source."],
+  departs: ["departs", "The external record says something the primary source does not. Click to see what it gets wrong."],
+  not_checked: ["not checked", "The external record was not compared with the primary source."]};
+const SK = Object.fromEntries((D.kinds || []).map(k => [k.id, k]));
+const skName = k => SK[k]?.n || (k ? k.replace(/_/g, " ") : "");
+const SHORT = {aiid: "AIID", air_enkrypt: "Agent Incident Registry", aivillage: "AI Village", lesswrong: "LessWrong"};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const instOf = Object.fromEntries(inst.map(i => [i.id, i]));
+const riskOf = Object.fromEntries(risks.map(r => [r.id, r]));
+const FMs = risks.filter(r => r.k === "Failure mode"), RFs = risks.filter(r => r.k === "Risk factor");
+const nInst = id => inc.filter(x => x.i.includes(id)).length;
+const abbr = (id, name) => `<abbr title="${esc(name)}">${id}</abbr>`;
+const tierMark = t => `<i class="tier t-${t}" title="${t}"></i>`;
+const tierName = t => TIERS.find(z => z[0] === t)[1];
+const srcName = s => src[s]?.n || s;
+
+/* ---- one filter for the whole page. A key is ";"-joined parts, each "kind:value", ANDed. */
+const PRED = {
+  fm: v => x => v === "none" ? !x.fm : x.fm === v,
+  tier: v => x => x.e === v,
+  inst: v => x => x.i.includes(v),
+  src: v => x => x.s.includes(v),
+  canon: v => x => x.c === v,
+  also: v => x => x.c !== v && x.s.includes(v),
+  year: v => x => x.d.startsWith(v),
+  v: v => x => x.v === v,
+  x: v => x => x.x === v,
+  atk: v => x => v === "any" ? ATTACK.includes(x.a) : x.a === v,
+  pk: v => x => (x.pk || "none") === v,
+  hasfm: () => x => !!x.fm,
+  hasinst: () => x => x.i.length > 0,
+};
+const DESC = {
+  fm: v => v === "none" ? ["No failure mode yet", "The facts read so far do not settle the Gate 2 tree."] : [`${v} ${riskOf[v].n}`, riskOf[v].d],
+  tier: v => [tierName(v), TIERDEF[v]],
+  inst: v => [`${v} ${instOf[v].n}`, `${instOf[v].d} The paper discusses it under ${instOf[v].r} ${riskOf[instOf[v].r].n}.`],
+  src: v => [srcName(v), "Every incident this source reports."],
+  canon: v => [srcName(v), "Incidents whose canonical source this is."],
+  also: v => [srcName(v), "Incidents this source also reports, with another canonical source."],
+  year: v => [`Event year ${v}`, "Incidents dated to this year. Studies are dated by publication."],
+  v: v => [CHECKLBL[v], CHECK[v]],
+  x: v => [`External record ${v}`, v === "departs" ? "Incidents whose external record (AIID, the Agent Incident Registry) says something the primary source does not." : v === "matches" ? "Incidents whose external record agrees with the primary source." : "Incidents whose external record was not compared with the primary source."],
+  atk: v => [v === "any" ? "Attacks" : v.replace("_", " "), v === "any" ? "Incidents where agents are used to attack a target: cyberattacks and social engineering. The harm is intended, so most carry no failure mode." : `Incidents of the attack kind ${v.replace("_", " ")}.`],
+  pk: v => [skName(v), SK[v]?.d || ""],
+  hasfm: () => ["Has a failure mode", "Incidents with a failure mode derived by the Gate 2 tree."],
+  hasinst: () => ["Has an instance", "Incidents with at least one instance assigned."],
+};
+const parts = key => key.split(";").map(p => { const k = p.indexOf(":"); return [p.slice(0, k), p.slice(k + 1)]; });
+let sel = null;   // the active key, or null
+let tierChip = "all";
+const matches = x => (!sel || parts(sel).every(([k, v]) => PRED[k](v)(x))) && (tierChip === "all" || x.e === tierChip);
+const hit = (key, inner, cls = "") => `<span class="hit ${cls}" data-f="${key}" tabindex="0" role="button">${inner}</span>`;
+
+// Fig. 0 sources
+const srcIds = [...new Set(inc.flatMap(x => x.s))];
+const srcRows = srcIds.map(s => ({s, canon: inc.filter(x => x.c === s).length, also: inc.filter(x => x.c !== s && x.s.includes(s)).length}))
+  .sort((a, b) => b.canon + b.also - a.canon - a.also);
+const smax = Math.max(...srcRows.map(r => r.canon + r.also));
+document.getElementById("ver").textContent = `v${D.version}`;
+document.getElementById("dates").textContent = [`Version ${D.version}`,
+  D.refreshed && `Sources last refreshed ${D.refreshed}`, `index as of ${D.asof}`].filter(Boolean).join(" · ");
+document.getElementById("ninst").textContent = D.inst.length;
+document.getElementById("srckey").innerHTML = `<span><i class="sw t-real_world"></i>Canonical source</span><span><i class="sw t-lab"></i>Also reported here</span>`;
+document.getElementById("srcs").innerHTML = srcRows.map(r => `
+  <div>${hit("src:" + r.s, esc(srcName(r.s)))} <a class="ext" href="${esc(src[r.s]?.u || "#")}" title="Open ${esc(srcName(r.s))}">↗</a></div>
+  <div class="track"><i class="t-real_world" data-f="canon:${r.s}" style="width:${r.canon / smax * 100}%"></i>${r.also ? `<i class="t-lab" data-f="also:${r.s}" style="width:${r.also / smax * 100}%"></i>` : ""}</div>
+  <div class="n">${hit("canon:" + r.s, r.canon)}${r.also ? ` <small>${hit("also:" + r.s, "+" + r.also)}</small>` : ""}</div>`).join("");
+
+// headline results
+const F = D.funnel, num = n => n.toLocaleString("en");
+const withFm = inc.filter(x => x.fm).length;
+const nAtk = inc.filter(x => ATTACK.includes(x.a)).length, atkNoFm = inc.filter(x => ATTACK.includes(x.a) && !x.fm).length;
+const nReal = inc.filter(x => x.e === "real_world").length;
+const nFmOf = id => inc.filter(x => x.fm === id).length;
+const SEC = ["I28", "I29", "I30", "I31", "I32", "I33"];
+const fmSeen = FMs.filter(f => inc.some(x => x.fm === f.id)).length;
+const fig = (key, v, of, l, sub, gap) => `<div class="${gap ? "gap" : ""}"><span class="v">${key ? hit(key, v) : v}${of ? `<small> / ${of}</small>` : ""}</span><span class="lab">${l}</span><span class="sub">${sub}</span></div>`;
+document.querySelectorAll(".nscreened").forEach(el => el.textContent = num(F.screened));
+document.querySelectorAll(".nrulesout").forEach(el => el.textContent = num(F.rules_out));
+document.getElementById("lede").innerHTML = `Of ${num(F.screened)} records screened, ${inc.length} show harm from AI agents acting on each other. ` +
+  `${nAtk * 2 > inc.length ? "Most are attacks" : `${nAtk} are attacks`}; ${withFm} fit one of <a href="https://arxiv.org/abs/2502.14143">Hammond et al.</a>'s three failure modes.`;
+const fmSub = FMs.map(f => [f.id, nFmOf(f.id)]).sort((a, b) => b[1] - a[1]).map(([id, n]) => `${hit("fm:" + id, id)} ${n}`).join(" · ");
+function drawFigs() {
+const instSeen = inst.filter(i => nInst(i.id)).length;
+document.getElementById("figs").innerHTML =
+  fig("", inc.length, num(F.screened), "In scope", `${hit("tier:real_world", nReal)} real world · ${inc.length - nReal} lab or synthetic`) +
+  fig("atk:any", nAtk, inc.length, "Attacks", `${hit("atk:cyberattack", inc.filter(x => x.a === "cyberattack").length)} cyber · ${hit("atk:social_engineering", inc.filter(x => x.a === "social_engineering").length)} social engineering · ${atkNoFm} with no failure mode`) +
+  fig("hasfm:1", withFm, inc.length, "Have a failure mode", fmSub, fmSeen < FMs.length) +
+  fig("hasinst:1", instSeen, inst.length, "Instances observed", `<span class="gapt">${inst.length - instSeen} with no incident</span> · presumed ${withPresumed ? "counted" : "not counted"}`, instSeen < inst.length);
+}
+drawFigs();
+// findings: the numbers computed, the reading of them the analyst's
+const fm3 = inc.filter(x => x.fm === "FM3"), fm3w = fm3.filter(x => x.e === "real_world");
+const yrs = l => [...new Set(l.map(x => x.d.slice(0, 4)))].sort().join(", ");
+const fm2 = inc.filter(x => x.fm === "FM2");
+const xs = inc.filter(x => x.x !== "not_checked"), dep = xs.filter(x => x.x === "departs").length;
+document.getElementById("findings").innerHTML = [
+  `${hit("fm:FM3;tier:real_world", `FM3 collusion in the real world`)}: ${fm3w.length} of ${fm3.length} FM3 incidents, all from ${yrs(fm3w)}.`,
+  `${hit("fm:FM2", "FM2 conflict")} has no case among LLM agents: its ${fm2.length} incidents are pre-LLM trading bots, from ${yrs(fm2)}.`,
+  `${hit("x:departs", "The external record departs from the primary source")} in ${dep} of the ${xs.length} incidents where the two were compared: AIID and the Agent Incident Registry are leads, not evidence.`,
+].map(t => `<li>${t}</li>`).join("");
+const nv = k => inc.filter(x => x.v === k).length;
+document.getElementById("quality").innerHTML = `<b>Checked against</b> the primary source in full: ${hit("v:primary_full", nv("primary_full"))} · in part: ${hit("v:primary_partial", nv("primary_partial"))} · only secondhand: ${hit("v:secondary_only", nv("secondary_only"))}` +
+  (nv("not_checked") ? ` · not checked: ${hit("v:not_checked", nv("not_checked"))}` : "") +
+  `. The ${num(F.rules_out)} records the rules put out were spot-checked, not decided one by one.`;
+
+// §1 failure modes, by the derived failure mode only
+document.getElementById("key").innerHTML = TIERS.map(([t, l]) => hit("tier:" + t, `<i class="sw t-${t}"></i>${l}`, "keyitem")).join("");
+const fmRows = [...FMs.map(f => ({id: f.id, n: f.n, u: inc.filter(x => x.fm === f.id)})), {id: "none", n: "No failure mode yet", u: inc.filter(x => !x.fm)}];
+const max = Math.max(...fmRows.map(r => r.u.length));
+document.getElementById("riskrows").innerHTML = fmRows.map(r => {
+  const bars = TIERS.map(([t]) => { const n = r.u.filter(x => x.e === t).length;
+    return n ? `<i class="t-${t}" data-f="fm:${r.id};tier:${t}" style="width:${n / max * 100}%" title="${n} ${t}"></i>` : ""; }).join("");
+  return `<div class="nm"><span class="mono">${r.id === "none" ? "·" : r.id}</span>${hit("fm:" + r.id, esc(r.n), r.id === "none" ? "quiet" : "")}</div>
+    <div class="track">${r.u.length ? bars : `<span class="none">no incident</span>`}</div>
+    <div class="n${r.u.length ? "" : " z"}">${hit("fm:" + r.id, r.u.length)}</div>`; }).join("");
+const drawFmcap = () => document.getElementById("fmcap").innerHTML = `<b>Fig. 1</b> A count of incidents, not a score. ${inc.length - withFm} incidents have no failure mode. ${inc.filter(x => !x.fm && x.i.some(i => SEC.includes(i))).length} of them carry a security instance, I28 to I33: attacks, where none of the three modes fits.${withPresumed ? " Instances presumed by rule are counted." : " Instances presumed by rule are not counted."}`;
+drawFmcap();
+
+// §2 instance x failure-mode matrix
+const cols = [...FMs.map(f => ({id: f.id, n: f.n})), {id: "none", n: "No failure mode yet"}];
+const inCol = (x, c) => c.id === "none" ? !x.fm : x.fm === c.id;
+function drawMatrix() {
+const cmax = Math.max(...inst.flatMap(i => cols.map(c => inc.filter(x => inCol(x, c) && x.i.includes(i.id)).length)));
+const dens = n => n === 0 ? "" : n >= Math.ceil(cmax * 2 / 3) ? "d3" : n >= Math.ceil(cmax / 3) ? "d2" : "d1";
+let mx = `<thead><tr><th colspan="2">Instance</th>${cols.map(c => `<th class="num">${hit("fm:" + c.id, c.id === "none" ? "None" : c.id)}</th>`).join("")}<th class="num">All</th></tr></thead>`;
+// one flat list in id order: grouping rows by the paper's FM/RF placement would cross RF blocks with FM columns
+const placed = i => i.p === "ours" ? `Proposed: not in the paper. Added by this index, placed under ${i.r} ${riskOf[i.r].n}` : `Discussed under ${i.r} ${riskOf[i.r].n} in the paper`;
+mx += `<tbody>`;
+for (const i of inst) {
+  const tot = nInst(i.id);
+  mx += `<tr class="${tot ? "" : "z"}"><td class="id">${i.id}</td><td class="nm" title="${esc(placed(i))}">${tot ? hit("inst:" + i.id, esc(i.n)) : esc(i.n)}${i.p === "ours" ? `<span class="ours">proposed</span>` : ""}</td>` +
+    cols.map(c => { const n = inc.filter(x => inCol(x, c) && x.i.includes(i.id)).length;
+      return `<td class="num${n ? "" : " zero"}">${n ? hit(`inst:${i.id};fm:${c.id}`, n, dens(n)) : "<span>·</span>"}</td>`; }).join("") +
+    `<td class="num tot">${tot ? hit("inst:" + i.id, tot) : "<span>0</span>"}</td></tr>`;
+}
+mx += `</tbody>`;
+document.getElementById("mx2").innerHTML = mx;
+}
+drawMatrix();
+// the one switch: presumed instances in or out of every count
+const presBtn = document.getElementById("presumed");
+const presLabel = () => { presBtn.setAttribute("aria-pressed", withPresumed); presBtn.textContent = `Presumed instances: ${withPresumed ? "counted" : "not counted"}`; };
+presLabel();
+presBtn.addEventListener("click", () => {
+  withPresumed = !withPresumed; presLabel(); setInstances(); drawFigs(); drawFmcap(); drawMatrix(); render();
+});
+
+// §3 cumulative by year from the earliest incident, AIID full sourcing marked. Each year is a click band.
+const years = inc.map(x => +x.d.slice(0, 4)), y0 = Math.min(...years), y1 = Math.max(...years), FULL = 2024;
+// drawn at the width the page gives it, so it never scrolls; redrawn when that width changes
+const chartEl = document.getElementById("chart");
+let W = 840;
+const H = 220, L = 34, R = 14, T = 24, B = 26;
+function drawTime() {
+W = Math.round(Math.min(840, Math.max(280, chartEl.clientWidth || 840)));
+const X = y => L + (y - y0) / (y1 + 1 - y0) * (W - L - R), Y = n => T + (1 - n / inc.length) * (H - T - B);
+// a year label every `step` years, so labels never touch
+const step = Math.max(1, Math.ceil(36 / (X(y0 + 1) - X(y0))));
+let cum = 0; const pts = [[X(y0), Y(0)]];
+for (let y = y0; y <= y1; y++) { const k = years.filter(v => v === y).length; pts.push([X(y), Y(cum)]); cum += k; pts.push([X(y), Y(cum)]); }
+pts.push([X(y1 + 1), Y(cum)]);
+const d = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join("");
+const ticksY = [0, 10, 20, 30, 40, 50].filter(n => n <= inc.length);
+const bands = []; for (let y = y0; y <= y1; y++) { const k = years.filter(v => v === y).length;
+  bands.push(`<g class="band${k ? "" : " empty"}"${k ? ` data-f="year:${y}" tabindex="0" role="button" aria-label="${y}: ${k} incidents"` : ""}><rect x="${X(y)}" y="${T}" width="${X(y + 1) - X(y)}" height="${H - T - B}"/>${k ? `<title>${y}: ${k} incidents</title>` : ""}<text x="${X(y + 0.5)}" y="${H - 6}" text-anchor="middle">${(y1 - y) % step === 0 ? y : ""}</text></g>`); }
+chartEl.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Cumulative incidents by year, ${y0} to ${y1}">
+  ${ticksY.map(n => `<line class="ax" x1="${L}" x2="${W - R}" y1="${Y(n)}" y2="${Y(n)}"/><text x="${L - 8}" y="${Y(n) + 4}" text-anchor="end">${n}</text>`).join("")}
+  <path class="ar" d="${d}L${X(y1 + 1)} ${Y(0)}Z"/><path class="ln" d="${d}"/>
+  ${bands.join("")}
+  <line class="mark" x1="${X(FULL)}" x2="${X(FULL)}" y1="${T - 14}" y2="${H - B}"/>
+  <text class="marktx" x="${X(FULL) - 6}" y="${T - 4}" text-anchor="end">Full AIID sourcing from 2024</text>
+  <circle cx="${X(y1 + 1)}" cy="${Y(cum)}" r="3.5" fill="var(--ink)"/>
+  <text x="${X(y1 + 1) - 8}" y="${Y(cum) + 16}" text-anchor="end" style="fill:var(--ink)">${cum}</text></svg>`;
+chartEl.querySelectorAll("[data-f]").forEach(el => el.classList.toggle("sel", el.dataset.f === sel));
+}
+drawTime();
+let lastW = chartEl.clientWidth;
+window.addEventListener("resize", () => { if (chartEl.clientWidth !== lastW) { lastW = chartEl.clientWidth; drawTime(); } });
+const before = years.filter(y => y < FULL).length;
+document.getElementById("timecap").innerHTML = `<b>Fig. 3</b> Click a year to filter. The axis starts at ${y0}, the year of the earliest incident in the index. ${before} incidents predate ${FULL}, when full AIID sourcing begins; each was flagged or found by hand, so the years before the line are sampled, not screened.`;
+
+// §4 all incidents
+const fl = document.getElementById("filters");
+fl.innerHTML = [["all", "All"], ...TIERS].map(([t, l]) => `<button class="chip" type="button" id="f-${t}" data-t="${t}" aria-pressed="${t === "all"}">${l} · ${t === "all" ? inc.length : inc.filter(x => x.e === t).length}</button>`).join("");
+// beside the evidence types, one chip for every incident with a failure mode: it sets the FM column's filter
+fl.insertAdjacentHTML("beforeend", `<span class="chipsep" aria-hidden="true"></span><button class="chip" type="button" id="f-hasfm" aria-pressed="false">Has a failure mode · ${inc.filter(x => x.fm).length}</button>`);
+const fmChip = () => document.getElementById("f-hasfm").setAttribute("aria-pressed", colq.fm === "any");
+fl.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+  if (b.id === "f-hasfm") { colq.fm = colq.fm === "any" ? "" : "any"; document.getElementById("q-fm").value = colq.fm; fmChip(); rows(); return; }
+  tierChip = b.dataset.t;
+  fl.querySelectorAll("button[data-t]").forEach(x => x.setAttribute("aria-pressed", x === b)); render(); });
+const dash = `<span style="color:var(--ink-2)">·</span>`;
+// sortable, filterable columns
+const VRANK = Object.fromEntries(Object.keys(CHECK).map((k, i) => [k, i]));
+const COLS = [
+  {id: "k", label: "Key", sort: x => x.k, filter: "text", test: (x, q) => x.k.toLowerCase().includes(q)},
+  {id: "t", label: "Incident", sort: x => x.t.toLowerCase(), filter: "text", test: (x, q) => x.t.toLowerCase().includes(q)},
+  {id: "d", label: "Date", sort: x => x.d, filter: "text", test: (x, q) => x.d.startsWith(q)},
+  {id: "fm", label: "FM", sort: x => x.fm || "~", filter: "select",
+    opts: [["any", "any failure mode"], ...FMs.map(f => [f.id, `${f.id} ${f.n}`]), ["none", "none"]], test: (x, q) => q === "any" ? !!x.fm : q === "none" ? !x.fm : x.fm === q},
+  {id: "i", label: "Instances", sort: x => x.i.length ? x.i.join(" ") : "~", filter: "select",
+    opts: inst.filter(i => inc.some(x => x.q.includes(i.id) || x.ip.includes(i.id))).map(i => [i.id, `${i.id} ${i.n}`]).concat([["none", "none"]]), test: (x, q) => q === "none" ? !x.i.length : x.i.includes(q)},
+  {id: "ib", label: "Instance basis", sort: x => Object.keys(BASIS).indexOf(basisOf(x)), filter: "select",
+    opts: Object.keys(BASIS).filter(k => inc.some(x => basisOf(x) === k)).map(k => [k, BASIS[k][0]]), test: (x, q) => basisOf(x) === q},
+  {id: "a", label: "Kind", sort: x => Object.keys(KIND).indexOf(x.a), filter: "select",
+    opts: Object.keys(KIND).filter(k => inc.some(x => x.a === k)).map(k => [k, KIND[k][0]]), test: (x, q) => x.a === q},
+  {id: "c", label: "Source", sort: x => SHORT[x.c] || x.c, filter: "select",
+    opts: srcIds.map(s => [s, SHORT[s] || s]), test: (x, q) => x.c === q},
+  {id: "v", label: "Check", sort: x => VRANK[x.v], filter: "select",
+    opts: Object.keys(CHECK).map(k => [k, CHECKLBL[k]]), test: (x, q) => x.v === q},
+  {id: "pk", label: "Source kind", sort: x => (D.kinds || []).findIndex(k => k.id === (x.pk || "none")), filter: "select",
+    opts: (D.kinds || []).filter(k => inc.some(x => (x.pk || "none") === k.id)).map(k => [k.id, k.n]), test: (x, q) => (x.pk || "none") === q},
+  {id: "x", label: "Record", sort: x => Object.keys(RECORD).indexOf(x.x), filter: "select",
+    opts: Object.keys(RECORD).map(k => [k, RECORD[k][0]]), test: (x, q) => x.x === q},
+];
+// the check, the kind of source it rests on, and the note: on hover, or open on click
+const checkCell = x => {
+  const tag = `<span class="vf ${x.v}">${CHECKLBL[x.v]}</span>`;
+  return x.n ? `<details class="cn" title="${esc(x.n)}"><summary>${tag}</summary><p>${esc(x.n)}</p></details>` : `<span title="${esc(CHECK[x.v])}">${tag}</span>`;
+};
+// whether the external record holds up; for one that departs, what it gets wrong
+const recordCell = x => {
+  const tag = `<span class="rc ${x.x}">${RECORD[x.x]?.[0] || x.x}</span>`;
+  return x.xd ? `<details class="cn" title="${esc(x.xd)}"><summary>${tag}</summary><p>${esc(x.xd)}</p></details>` : `<span title="${esc(RECORD[x.x]?.[1] || "")}">${tag}</span>`;
+};
+const colq = {};
+let sortBy = "d", sortDir = -1;
+document.getElementById("thead").innerHTML =
+  `<tr>${COLS.map(c => `<th><button type="button" class="sort" data-s="${c.id}" id="s-${c.id}">${c.label}<span class="arr" aria-hidden="true"></span></button></th>`).join("")}</tr>` +
+  `<tr class="fr">${COLS.map(c => `<th>${c.filter === "text"
+    ? `<input type="search" id="q-${c.id}" data-q="${c.id}" placeholder="${c.id === "d" ? "2025" : "filter"}" aria-label="Filter ${c.label}">`
+    : `<select id="q-${c.id}" data-q="${c.id}" aria-label="Filter ${c.label}"><option value="">all</option>${c.opts.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join("")}</select>`}</th>`).join("")}</tr>`;
+const thead = document.getElementById("thead");
+thead.addEventListener("click", e => { const b = e.target.closest("button.sort"); if (!b) return;
+  if (sortBy === b.dataset.s) sortDir = -sortDir; else { sortBy = b.dataset.s; sortDir = 1; } rows(); });
+thead.addEventListener("input", e => { const el = e.target.closest("[data-q]"); if (!el) return; colq[el.dataset.q] = el.value.trim(); rows(); fmChip(); });
+const colsActive = () => COLS.filter(c => colq[c.id]);
+function rows() {
+  const sc = COLS.find(c => c.id === sortBy);
+  const list = inc.filter(matches).filter(x => colsActive().every(c => c.test(x, c.filter === "text" ? colq[c.id].toLowerCase() : colq[c.id])))
+    .sort((a, b) => { const p = sc.sort(a), q = sc.sort(b); return (p < q ? -1 : p > q ? 1 : 0) * sortDir || b.d.localeCompare(a.d); });
+  thead.querySelectorAll("button.sort").forEach(b => { const on = b.dataset.s === sortBy;
+    b.classList.toggle("on", on); b.querySelector(".arr").textContent = on ? (sortDir > 0 ? " ↑" : " ↓") : "";
+    b.closest("th").setAttribute("aria-sort", on ? (sortDir > 0 ? "ascending" : "descending") : "none"); });
+  document.getElementById("rows").innerHTML = list.map(x => `<tr>
+      <td class="m">${x.k}</td>
+      <td>${tierMark(x.e)}${esc(x.t)}</td>
+      <td class="m">${x.d}</td>
+      <td class="m">${x.fm ? abbr(x.fm, riskOf[x.fm].n) : dash}</td>
+      <td class="m">${x.i.length ? x.i.map(i => abbr(i, instOf[i]?.n || i)).join("") : dash}</td>
+      <td class="m"><span title="${esc(BASIS[basisOf(x)][1])}">${BASIS[basisOf(x)][0]}</span></td>
+      <td class="m"><span title="${esc(KIND[x.a]?.[1] || "")}">${esc(KIND[x.a]?.[0] || x.a || "")}</span></td>
+      <td class="m"><a href="${esc(x.u)}" title="${esc(srcName(x.c))}">${esc(SHORT[x.c] || x.c)} ↗</a></td>
+      <td>${checkCell(x)}</td>
+      <td class="m"><span title="${esc(SK[x.pk || "none"]?.d || "")}">${esc(skName(x.pk || "none"))}</span></td>
+      <td class="m">${recordCell(x)}</td></tr>`).join("") ||
+    `<tr><td colspan="${COLS.length}" class="empty">No incident matches these filters.</td></tr>`;
+  const bits = [];
+  if (sel) bits.push(esc(parts(sel).map(([k, v]) => DESC[k](v)[0]).join(" × ")));
+  if (colsActive().length) bits.push(colsActive().map(c => `${c.label}: ${esc(colq[c.id])}`).join(", "));
+  requestAnimationFrame(syncBar);
+  document.getElementById("tblstate").innerHTML = `Showing ${list.length} of ${inc.length}${bits.length ? " · " + bits.join(" · ") : ""}` +
+    (sel || colsActive().length ? ` <button type="button" class="chip" id="clear-tbl">Clear filters</button>` : "");
+}
+
+// the table's scroll indicator: shown only when the table is wider than the page
+const tw = document.getElementById("tblwrap"), sb = document.getElementById("sbar"), thumb = sb.querySelector("i");
+function syncBar() {
+  const over = tw.scrollWidth - tw.clientWidth;
+  sb.hidden = over <= 1;
+  if (sb.hidden) return;
+  const share = tw.clientWidth / tw.scrollWidth;
+  thumb.style.width = `${share * 100}%`;
+  thumb.style.left = `${tw.scrollLeft / tw.scrollWidth * 100}%`;
+}
+tw.addEventListener("scroll", syncBar, {passive: true});
+window.addEventListener("resize", syncBar);
+// drag or click the indicator to scroll the table
+const scrollTo = e => { const r = sb.getBoundingClientRect(), share = tw.clientWidth / tw.scrollWidth;
+  const f = (e.clientX - r.left) / r.width - share / 2; tw.scrollLeft = Math.max(0, f) * tw.scrollWidth; };
+sb.addEventListener("pointerdown", e => { sb.setPointerCapture(e.pointerId); scrollTo(e); });
+sb.addEventListener("pointermove", e => { if (sb.hasPointerCapture(e.pointerId)) scrollTo(e); });
+
+// the floating panel; minimised, it docks as a chip in the top bar
+const panel = document.getElementById("panel"), barf = document.getElementById("barfilter");
+let minimised = false;
+function render() {
+  document.querySelectorAll("[data-f]").forEach(el => el.classList.toggle("sel", el.dataset.f === sel));
+  rows();
+  if (!sel) { panel.hidden = true; barf.hidden = true; document.body.classList.remove("docked"); return; }
+  const list = inc.filter(x => parts(sel).every(([k, v]) => PRED[k](v)(x)));
+  const ps = parts(sel).map(([k, v]) => DESC[k](v));
+  const title = ps.map(p => p[0]).join(" × ");
+  panel.innerHTML = `<div class="p-head"><span class="lab">Filter</span><span class="p-btns">
+      <button type="button" class="x" id="p-min" aria-label="Minimise to the top bar" title="Minimise">–</button>
+      <button type="button" class="x" id="p-close" aria-label="Clear filter" title="Clear">×</button></span></div>
+    <div class="p-body">
+      ${ps.map(([t, dsc]) => `<div class="p-part"><b>${esc(t)}</b><p>${esc(dsc)}</p></div>`).join(`<div class="p-and">and</div>`)}
+      <div class="p-count"><span class="v">${list.length}</span> incident${list.length === 1 ? "" : "s"}</div>
+      <ul class="p-list">${list.slice(0, 8).map(x => `<li><span class="mono">${x.k}</span> ${esc(x.t)}</li>`).join("")}${list.length > 8 ? `<li class="more">and ${list.length - 8} more</li>` : ""}</ul>
+    </div>
+    <div class="p-act"><a class="chip" href="#incidents">Show in table</a><button type="button" class="chip" id="p-clear">Clear</button></div>`;
+  barf.innerHTML = `<button type="button" class="bf-open" id="bf-open" title="Open the filter window">Filter · <b>${esc(title)}</b> · ${list.length}</button><button type="button" class="bf-x" id="bf-x" aria-label="Clear filter" title="Clear">×</button>`;
+  panel.hidden = minimised;
+  barf.hidden = !minimised;
+  document.body.classList.toggle("docked", minimised);
+  if (minimised) { barf.classList.remove("flash"); void barf.offsetWidth; barf.classList.add("flash"); }
+}
+function pick(key) { sel = sel === key ? null : key; render(); }
+document.addEventListener("click", e => {
+  if (e.target.closest("#clear-tbl")) { for (const k in colq) delete colq[k]; thead.querySelectorAll("[data-q]").forEach(el => el.value = ""); fmChip(); }
+  if (e.target.closest("#p-close, #p-clear, #clear-tbl, #bf-x")) { sel = null; render(); return; }
+  if (e.target.closest("#p-min")) { minimised = true; render(); document.getElementById("bf-open")?.focus(); return; }
+  if (e.target.closest("#bf-open")) { minimised = false; render(); document.getElementById("p-min")?.focus(); return; }
+  const el = e.target.closest("[data-f]"); if (el) pick(el.dataset.f);
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && sel) { sel = null; render(); return; }
+  const el = e.target.closest && e.target.closest("[data-f]");
+  if (el && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pick(el.dataset.f); }
+});
+render();
+
+// §5 data dictionary, one foldable group per kind of code
+const dd = (t, d) => `<dt>${t}</dt><dd>${d}</dd>`;
+const group = (title, items) => `<details class="sub"><summary><span class="lab">${title}</span><span class="cnt">${items.length}</span></summary><dl class="defs">${items.join("")}</dl></details>`;
+document.getElementById("defs").innerHTML =
+  group("Columns", [
+    dd("Key", "MIG-nnnn, the index's own incident key. Given once, never changed or reused."),
+    dd("FM", "The incident's failure mode, derived by rule. Blank when the facts read do not settle it."),
+    dd("Instances", "The mechanisms assigned to the incident, each quoted from the source. Each instance sits under the risk where the paper discusses it; that placement gives the incident no label. Includes the instances presumed by rule unless they are switched off at the top of the page."),
+    dd("Instance basis", "Where the incident's instances come from: from source, each quoted from the source; presumed, by rule, for an attack run by a fleet of agents whose mechanism the source does not state, I28 and I29; both; or none."),
+    dd("Kind", "Whether an adversary used the agents, or attacked them, and to what end: cyberattack, social engineering, or no attack. Set apart from scope and from the failure mode, which it does not change."),
+    dd("Source", "Link to the incident in its canonical source."),
+    dd("Source kind", "The kind of source the incident rests on: the best one a person checked it against. A description, not a score."),
+    dd("Record", "Whether the external record the incident came from, AIID or the Agent Incident Registry, agrees with the primary source: matches, departs or not checked. Click a departs to see what the record gets wrong.")]) +
+  group("Kind", Object.entries(KIND).map(([k, [n, d]]) => dd(n, d))) +
+  group("Check", [...Object.entries(CHECK).map(([k, v]) => dd(`<span class="vf ${k}">${CHECKLBL[k]}</span>`, v)),
+    dd("Note", "Click a check to open its note: in one sentence, what was read and what is still unconfirmed.")]) +
+  group("Source kind", (D.kinds || []).map(k => dd(esc(k.n), esc(k.d)))) +
+  group("Evidence type", TIERS.map(([t]) => dd(`${tierMark(t)}${t}`, TIERDEF[t]))) +
+  group("Failure modes · Hammond et al. 2025", FMs.map(r => dd(r.id, `${esc(r.n)}. <span style="color:var(--ink-2)">${esc(r.d)}</span>`))) +
+  group("Risk factors · Hammond et al. 2025 · not yet classified", RFs.map(r => dd(r.id, `${esc(r.n)}. <span style="color:var(--ink-2)">${esc(r.d)}</span>`))) +
+  group("Instances", inst.map(i => dd(i.id, `${esc(i.n)} <span class="mono" style="font-size:11px">· ${i.r}${i.p === "ours" ? " · proposed" : ""}</span>`)));
+
+// Folded report sections: a link to a section, or into one, opens it first.
+const openFor = hash => {
+  const t = hash && hash.length > 1 && document.getElementById(decodeURIComponent(hash.slice(1)));
+  const f = t && (t.querySelector(":scope > details.fold") || t.closest("details.fold"));
+  if (f && !f.open) f.open = true;
+};
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (a) openFor(a.getAttribute("href"));
+}, true);
+window.addEventListener("hashchange", () => openFor(location.hash));
+openFor(location.hash);
