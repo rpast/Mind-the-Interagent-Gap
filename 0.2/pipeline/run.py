@@ -4409,9 +4409,18 @@ def report_data():
     # the kinds of source an incident may rest on, in the vocabulary's order
     kinds = [dict(id=r["source_kind"], n=r["display_name"], d=r["definition"])
              for r in read_csv(TAXONOMY / "source_kinds.csv")]
+    # each indexed incident's dossier body, as HTML, for the reader to open from the table
+    sys.path.insert(0, str(REPORT_PARTS))
+    import md as report_md  # noqa: E402
+    dossiers = {}
+    for x in inc:
+        path = dossier_path(x["k"])
+        if path.exists():
+            dossiers[x["k"]] = report_md.to_html(read_dossier(path)[1])
     state = json.loads(state_path.read_text(encoding="utf-8"))
     aiid_raw = RAW / "aiid"
     return dict(inc=inc, risks=risks, inst=inst, src=src, kinds=kinds, funnel=funnel,
+                dossiers=dossiers,
                 version=(REPORT_PARTS / "VERSION").read_text(encoding="utf-8").strip(),
                 asof=str(state.get("generated_at", ""))[:10],
                 refreshed=aiid_fetched_at(aiid_raw) if (aiid_raw / "FETCHED.md").exists() else "")
