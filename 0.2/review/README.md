@@ -76,9 +76,10 @@ it still needs `duplicate_of`), `decided` (decided before; change it to decide a
 - `duplicate_of_decision`, needed for every record decided in: `new`, or the MIG
   key of the incident the record already is. The proposal comes from
   `pipeline/dedupe.py` (same url, or close text and dates).
-- `reason`: optional, one line; it goes into the log. On an incident's row (`ask`
-  `incident`) it is also added to the dossier's scope basis (`multi_agent_basis`), with or
-  without a new scope decision.
+- `reason`: optional, one line; it goes into the log. On a decided row whose decision you
+  leave as it is, it is logged under label `reason`, so a spot check leaves its trace. On
+  an incident's row (`ask` `incident`) it is also added to the dossier's scope basis
+  (`multi_agent_basis`), with or without a new scope decision.
 - `scope_basis`, for reading: why the scope is what it is now. For an incident, its
   dossier's `multi_agent_basis`; for a decided record, the reason logged with its decision.
   Every change of an incident's scope, on either sheet, is added to `multi_agent_basis`

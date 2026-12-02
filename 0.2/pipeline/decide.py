@@ -87,7 +87,8 @@ def read_log(rm, kind):
     return rm.read_csv(p) if p.exists() else []
 
 
-RECORD_LABELS = {"scope": SCOPES, "duplicate_of": None, "dossier": ("no",)}
+# reason: a reason written on a decided record's row with its decision left as it was
+RECORD_LABELS = {"scope": SCOPES, "duplicate_of": None, "dossier": ("no",), "reason": None}
 
 
 def check_logs(rm, problems):
@@ -566,9 +567,10 @@ RECORDS_HELP = [
     "input_duplicate_of_decision, needed for every record you decide in: new (a new "
     "incident, a dossier is made) or the MIG key of the incident it already is (the "
     "record joins that dossier); write the proposed one to agree with it.",
-    "input_reason is optional; a line is worth writing. It goes into the log; on an "
-    "incident's row (ask incident) it is added to the dossier's scope basis, with or "
-    "without a new scope decision.",
+    "input_reason is optional; a line is worth writing. It goes into the log, also on a "
+    "decided row whose decision you leave as it is (label reason); on an incident's row "
+    "(ask incident) it is added to the dossier's scope basis, with or without a new "
+    "scope decision.",
     "scope_basis, for reading: why the scope is what it is now. For an incident, its "
     "dossier's multi_agent_basis; for a decided record, the reason logged with the "
     "decision.",
@@ -644,6 +646,11 @@ def records_rows(rm, state, records):
             row["scope_basis"] = (f"{said['final']} on {said['decided_on'] or 'an earlier '
                                   'sheet'}: {said['reason']}" if said.get("reason")
                                   else f"{said['final']}, no reason given")
+            # a reason logged later, with the decision kept
+            note = dec[key].get("reason")
+            if note and note["decided_on"] >= (said.get("decided_on") or ""):
+                row["scope_basis"] = (row["scope_basis"].rstrip(" .") + ". Then on "
+                                      f"{note['decided_on']}: {note['reason']}")
         elif state[key] == "incident":
             meta, _ = rm.read_dossier(rm.dossier_path(r["incident_key"]))
             row["scope_basis"] = meta.get("multi_agent_basis") or "no basis written"
@@ -742,6 +749,11 @@ def read_records_sheet(rm, records):
         # an incident's row (ask incident) is also read for a reason alone
         if scope_cell == scope_then and not c.get("duplicate_of_decision") and not (
                 c.get("reason") and (snapshot.get(mig) or {}).get("ask") == "incident"):
+            # a reason written on a decided record, its decision kept, is still logged
+            if c.get("reason") and scope_then:
+                logged += [None] * log_record_reason(
+                    rm, mig, c["reason"], by_key, state, generated,
+                    f"{RECORDS['file']} row {r['row']} {mig}")
             continue
         where = f"{RECORDS['file']} row {r['row']} {mig}"
         pair = by_key.get(mig)
@@ -829,6 +841,28 @@ def read_records_sheet(rm, records):
         logged += new_rows
         rm.info(f"  ok    {mig}: " + ", ".join(f"{x['label']} {x['final']}" for x in new_rows))
     return len(logged), fresh
+
+
+def log_record_reason(rm, mig, reason, by_key, state, generated, where):
+    """Sheet 1, a decided record whose decision was left as it was but given a reason: the
+    reason is logged under label `reason`, unless it is the newest one already logged for
+    the record. Returns the number of log rows written."""
+    reason = reason.strip()
+    pair = by_key.get(mig)
+    if not pair or state.get(rm.record_key(*pair)) != "decided":
+        rm.info(f"  warn  {where}: not a decided record this sheet shows now; its reason is "
+                f"not read")
+        return 0
+    said = [r["reason"].strip() for r in read_log(rm, "record")
+            if r["mig_key"] == mig and r["label"] in ("scope", "reason")]
+    if said and said[-1] == reason:
+        rm.info(f"  note  {where}: the reason is the one already written; not added again")
+        return 0
+    append_log(rm, "record", [{"mig_key": mig, "label": "reason", "proposed": "",
+                               "decision": reason, "final": reason, "reason": reason,
+                               "decided_on": rm.TODAY, "sheet_generated_on": generated}])
+    rm.info(f"  ok    {mig}: reason logged, decision kept")
+    return 1
 
 
 def decide_incident_scope(rm, lr, cell, snap, c, generated, where):
