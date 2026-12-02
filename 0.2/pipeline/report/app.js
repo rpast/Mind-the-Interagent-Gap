@@ -192,10 +192,10 @@ const COLS = [
     opts: srcIds.map(s => [s, SHORT[s] || s]), test: (x, q) => x.c === q},
   {id: "v", label: "Check", sort: x => VRANK[x.v], filter: "select",
     opts: Object.keys(CHECK).map(k => [k, CHECKLBL[k]]), test: (x, q) => x.v === q},
-  {id: "x", label: "Record", sort: x => Object.keys(RECORD).indexOf(x.x), filter: "select",
-    opts: Object.keys(RECORD).map(k => [k, RECORD[k][0]]), test: (x, q) => x.x === q},
   {id: "pk", label: "Source kind", sort: x => (D.kinds || []).findIndex(k => k.id === (x.pk || "none")), filter: "select",
     opts: (D.kinds || []).filter(k => inc.some(x => (x.pk || "none") === k.id)).map(k => [k.id, k.n]), test: (x, q) => (x.pk || "none") === q},
+  {id: "x", label: "Record", sort: x => Object.keys(RECORD).indexOf(x.x), filter: "select",
+    opts: Object.keys(RECORD).map(k => [k, RECORD[k][0]]), test: (x, q) => x.x === q},
 ];
 // the check, the kind of source it rests on, and the note: on hover, or open on click
 const checkCell = x => {
