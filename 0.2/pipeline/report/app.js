@@ -1,4 +1,16 @@
 const {inc, risks, inst, src} = D;
+// An incident's instances: x.q quoted from the source, x.ip presumed by rule (I28 and I29 for
+// an attack run by a fleet of agents whose mechanism the source does not state). x.i is what
+// every count, filter and cell uses: both by default, the quoted ones only when switched off.
+let withPresumed = true;
+for (const x of inc) { x.q = x.i; x.ip = x.ip || []; }
+const setInstances = () => inc.forEach(x => { x.i = withPresumed ? [...new Set([...x.q, ...x.ip])].sort() : x.q; });
+setInstances();
+const BASIS = {quoted: ["from source", "Every instance is quoted from the source."],
+  presumed: ["presumed", "Presumed by rule, not quoted: an attack run by a fleet of agents whose mechanism the source does not state is given I28 and I29."],
+  both: ["both", "Some instances quoted from the source, others presumed by rule."],
+  none: ["none", "No instance assigned."]};
+const basisOf = x => x.q.length && x.ip.length ? "both" : x.q.length ? "quoted" : x.ip.length ? "presumed" : "none";
 const TIERS = [["real_world", "Observed in real world"], ["synthetic", "Synthetic"], ["lab", "Lab"]];
 const TIERDEF = {real_world: "Deployed systems acting on real stakes, outside experimenter control.",
   synthetic: "Agents interacting in a simulated or researcher-built environment.",
@@ -90,18 +102,21 @@ const nReal = inc.filter(x => x.e === "real_world").length;
 const nFmOf = id => inc.filter(x => x.fm === id).length;
 const SEC = ["I28", "I29", "I30", "I31", "I32", "I33"];
 const fmSeen = FMs.filter(f => inc.some(x => x.fm === f.id)).length;
-const instSeen = inst.filter(i => nInst(i.id)).length;
 const fig = (key, v, of, l, sub, gap) => `<div class="${gap ? "gap" : ""}"><span class="v">${key ? hit(key, v) : v}${of ? `<small> / ${of}</small>` : ""}</span><span class="lab">${l}</span><span class="sub">${sub}</span></div>`;
 document.querySelectorAll(".nscreened").forEach(el => el.textContent = num(F.screened));
 document.querySelectorAll(".nrulesout").forEach(el => el.textContent = num(F.rules_out));
 document.getElementById("lede").innerHTML = `Of ${num(F.screened)} records screened, ${inc.length} show harm from AI agents acting on each other. ` +
   `${nAtk * 2 > inc.length ? "Most are attacks" : `${nAtk} are attacks`}; ${withFm} fit one of <a href="https://arxiv.org/abs/2502.14143">Hammond et al.</a>'s three failure modes.`;
 const fmSub = FMs.map(f => [f.id, nFmOf(f.id)]).sort((a, b) => b[1] - a[1]).map(([id, n]) => `${hit("fm:" + id, id)} ${n}`).join(" · ");
+function drawFigs() {
+const instSeen = inst.filter(i => nInst(i.id)).length;
 document.getElementById("figs").innerHTML =
   fig("", inc.length, num(F.screened), "In scope", `${hit("tier:real_world", nReal)} real world · ${inc.length - nReal} lab or synthetic`) +
   fig("atk:any", nAtk, inc.length, "Attacks", `${hit("atk:cyberattack", inc.filter(x => x.a === "cyberattack").length)} cyber · ${hit("atk:social_engineering", inc.filter(x => x.a === "social_engineering").length)} social engineering · ${atkNoFm} with no failure mode`) +
   fig("hasfm:1", withFm, inc.length, "Have a failure mode", fmSub, fmSeen < FMs.length) +
-  fig("hasinst:1", instSeen, inst.length, "Instances backed", `<span class="gapt">${inst.length - instSeen} with no incident</span>`, instSeen < inst.length);
+  fig("hasinst:1", instSeen, inst.length, "Instances observed", `<span class="gapt">${inst.length - instSeen} with no incident</span> · presumed ${withPresumed ? "counted" : "not counted"}`, instSeen < inst.length);
+}
+drawFigs();
 // findings: the numbers computed, the reading of them the analyst's
 const fm3 = inc.filter(x => x.fm === "FM3"), fm3w = fm3.filter(x => x.e === "real_world");
 const yrs = l => [...new Set(l.map(x => x.d.slice(0, 4)))].sort().join(", ");
@@ -127,11 +142,13 @@ document.getElementById("riskrows").innerHTML = fmRows.map(r => {
   return `<div class="nm"><span class="mono">${r.id === "none" ? "·" : r.id}</span>${hit("fm:" + r.id, esc(r.n), r.id === "none" ? "quiet" : "")}</div>
     <div class="track">${r.u.length ? bars : `<span class="none">no incident</span>`}</div>
     <div class="n${r.u.length ? "" : " z"}">${hit("fm:" + r.id, r.u.length)}</div>`; }).join("");
-document.getElementById("fmcap").innerHTML = `<b>Fig. 1</b> A count of incidents, not a score. ${inc.length - withFm} incidents have no failure mode. ${inc.filter(x => !x.fm && x.i.some(i => SEC.includes(i))).length} of them carry a security instance, I28 to I33: attacks, where none of the three modes fits.`;
+const drawFmcap = () => document.getElementById("fmcap").innerHTML = `<b>Fig. 1</b> A count of incidents, not a score. ${inc.length - withFm} incidents have no failure mode. ${inc.filter(x => !x.fm && x.i.some(i => SEC.includes(i))).length} of them carry a security instance, I28 to I33: attacks, where none of the three modes fits.${withPresumed ? " Instances presumed by rule are counted." : " Instances presumed by rule are not counted."}`;
+drawFmcap();
 
 // §2 instance x failure-mode matrix
 const cols = [...FMs.map(f => ({id: f.id, n: f.n})), {id: "none", n: "No failure mode yet"}];
 const inCol = (x, c) => c.id === "none" ? !x.fm : x.fm === c.id;
+function drawMatrix() {
 const cmax = Math.max(...inst.flatMap(i => cols.map(c => inc.filter(x => inCol(x, c) && x.i.includes(i.id)).length)));
 const dens = n => n === 0 ? "" : n >= Math.ceil(cmax * 2 / 3) ? "d3" : n >= Math.ceil(cmax / 3) ? "d2" : "d1";
 let mx = `<thead><tr><th colspan="2">Instance</th>${cols.map(c => `<th class="num">${hit("fm:" + c.id, c.id === "none" ? "None" : c.id)}</th>`).join("")}<th class="num">All</th></tr></thead>`;
@@ -147,6 +164,12 @@ for (const i of inst) {
 }
 mx += `</tbody>`;
 document.getElementById("mx2").innerHTML = mx;
+}
+drawMatrix();
+// the one switch: presumed instances in or out of every count
+document.getElementById("presumed").addEventListener("change", e => {
+  withPresumed = e.target.checked; setInstances(); drawFigs(); drawFmcap(); drawMatrix(); render();
+});
 
 // §3 cumulative by year from the earliest incident, AIID full sourcing marked. Each year is a click band.
 const years = inc.map(x => +x.d.slice(0, 4)), y0 = Math.min(...years), y1 = Math.max(...years), FULL = 2024;
@@ -185,7 +208,9 @@ const COLS = [
   {id: "fm", label: "FM", sort: x => x.fm || "~", filter: "select",
     opts: [...FMs.map(f => [f.id, `${f.id} ${f.n}`]), ["none", "none"]], test: (x, q) => q === "none" ? !x.fm : x.fm === q},
   {id: "i", label: "Instances", sort: x => x.i.length ? x.i.join(" ") : "~", filter: "select",
-    opts: inst.filter(i => nInst(i.id)).map(i => [i.id, `${i.id} ${i.n}`]).concat([["none", "none"]]), test: (x, q) => q === "none" ? !x.i.length : x.i.includes(q)},
+    opts: inst.filter(i => inc.some(x => x.q.includes(i.id) || x.ip.includes(i.id))).map(i => [i.id, `${i.id} ${i.n}`]).concat([["none", "none"]]), test: (x, q) => q === "none" ? !x.i.length : x.i.includes(q)},
+  {id: "ib", label: "Instance basis", sort: x => Object.keys(BASIS).indexOf(basisOf(x)), filter: "select",
+    opts: Object.keys(BASIS).filter(k => inc.some(x => basisOf(x) === k)).map(k => [k, BASIS[k][0]]), test: (x, q) => basisOf(x) === q},
   {id: "a", label: "Kind", sort: x => Object.keys(KIND).indexOf(x.a), filter: "select",
     opts: Object.keys(KIND).filter(k => inc.some(x => x.a === k)).map(k => [k, KIND[k][0]]), test: (x, q) => x.a === q},
   {id: "c", label: "Source", sort: x => SHORT[x.c] || x.c, filter: "select",
@@ -231,7 +256,8 @@ function rows() {
       <td>${tierMark(x.e)}${esc(x.t)}</td>
       <td class="m">${x.d}</td>
       <td class="m">${x.fm ? abbr(x.fm, riskOf[x.fm].n) : dash}</td>
-      <td class="m">${x.i.length ? x.i.map(i => abbr(i, instOf[i]?.n || i)).join("") : x.ip?.length ? x.ip.map(i => `<abbr class="presumed" title="${esc((instOf[i]?.n || i) + ": presumed by rule, not quoted from the source, and not counted")}">${i}</abbr>`).join("") : dash}</td>
+      <td class="m">${x.i.length ? x.i.map(i => abbr(i, instOf[i]?.n || i)).join("") : dash}</td>
+      <td class="m"><span title="${esc(BASIS[basisOf(x)][1])}">${BASIS[basisOf(x)][0]}</span></td>
       <td class="m"><span title="${esc(KIND[x.a]?.[1] || "")}">${esc(KIND[x.a]?.[0] || x.a || "")}</span></td>
       <td class="m"><a href="${esc(x.u)}" title="${esc(srcName(x.c))}">${esc(SHORT[x.c] || x.c)} ↗</a></td>
       <td>${checkCell(x)}</td>
@@ -292,7 +318,8 @@ document.getElementById("defs").innerHTML =
   group("Columns", [
     dd("Key", "MIG-nnnn, the index's own incident key. Given once, never changed or reused."),
     dd("FM", "The incident's failure mode, derived by rule. Blank when the facts read do not settle it."),
-    dd("Instances", "The mechanisms assigned to the incident, each quoted from the source. Each instance sits under the risk where the paper discusses it; that placement gives the incident no label. Shown faint and slanted: an instance presumed by rule, not quoted, for an attack run by a fleet of agents whose mechanism the source does not state, I28 and I29. Presumed instances are not counted anywhere."),
+    dd("Instances", "The mechanisms assigned to the incident, each quoted from the source. Each instance sits under the risk where the paper discusses it; that placement gives the incident no label. Includes the instances presumed by rule unless they are switched off at the top of the page."),
+    dd("Instance basis", "Where the incident's instances come from: from source, each quoted from the source; presumed, by rule, for an attack run by a fleet of agents whose mechanism the source does not state, I28 and I29; both; or none."),
     dd("Kind", "Whether an adversary used the agents, or attacked them, and to what end: cyberattack, social engineering, or no attack. Set apart from scope and from the failure mode, which it does not change."),
     dd("Source", "Link to the incident in its canonical source."),
     dd("Source kind", "The kind of source the incident rests on: the best one a person checked it against. A description, not a score."),
