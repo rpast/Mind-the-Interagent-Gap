@@ -61,9 +61,8 @@ a:hover { text-decoration-thickness: 2px; }
 .fmcol li .mono { font-size: 11px; color: var(--ink-2); display: block; }
 .undet { margin-top: 14px; border: 1px dashed var(--ink-2); padding: 10px 12px; font-size: 13px; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; }
 .undet b { font: 500 20px var(--mono); color: var(--ink); }
-@media (max-width: 700px) { .fmcols { grid-template-columns: 1fr; } .srcs { grid-template-columns: 1fr 56px; } .srcs .track { grid-column: 1 / -1; border-top: 0; padding-top: 0; } }
-.chart { overflow-x: auto; }
-.chart svg { min-width: 560px; }
+@media (max-width: 700px) { .fmcols { grid-template-columns: 1fr; } .srcs { grid-template-columns: minmax(0, 1fr) 56px; grid-auto-flow: row dense; } .srcs .track { grid-column: 1 / -1; border-top: 0; padding-top: 0; } }
+.chart svg { display: block; max-width: 100%; }
 svg .mark { stroke: var(--gap); stroke-dasharray: 3 3; stroke-width: 1.2; }
 svg .marktx { fill: var(--gap); }
 h1 { font: 500 clamp(32px, 6vw, 52px)/1.08 var(--sans); letter-spacing: -.02em; margin: 14px 0 16px; text-wrap: balance; }
@@ -151,8 +150,15 @@ svg .ar { fill: var(--ink); opacity: .07; }
 @media (max-width: 620px) { .ig .row, .risks { grid-template-columns: 1fr; } .risks .n { text-align: left; } .risks .track { margin-bottom: 4px; } }
 
 /* §2 instance x failure-mode matrix */
-.mxw { overflow-x: auto; }
-table.mx2 { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 13.5px; }
+table.mx2 { border-collapse: collapse; width: 100%; font-size: 13.5px; table-layout: auto; }
+@media (max-width: 620px) {
+  table.mx2 { font-size: 12.5px; }
+  .mx2 th, .mx2 td { padding: 4px 3px; }
+  .mx2 thead th.num, .mx2 td.num { width: 34px; }
+  .mx2 td.id { width: 30px; padding-left: 0; font-size: 11px; }
+  .mx2 td.num span, .mx2 td.num .hit { min-width: 22px; }
+  .mx2 .ours { display: block; margin-left: 0; }
+}
 .mx2 th, .mx2 td { padding: 5px 8px; text-align: left; font-weight: 400; }
 .mx2 thead th { font: 500 10.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); vertical-align: bottom; border-bottom: 1px solid var(--ink); }
 .mx2 thead th.num, .mx2 td.num { text-align: center; width: 64px; }
@@ -183,8 +189,8 @@ table.mx2 { border-collapse: collapse; width: 100%; min-width: 560px; font-size:
 .inc tr.fr th:nth-child(2) input { max-width: 260px; }
 
 /* §5 method flowchart. Actor is the encoding: script outline, model dashed, rule grey, person ink. */
-.flow { margin: 8px 0 0; overflow-x: auto; }
-.flow svg.fc { display: block; width: 100%; max-width: 640px; min-width: 520px; height: auto; }
+.flow { margin: 8px 0 0; }
+.flow svg.fc { display: block; width: 100%; max-width: 640px; height: auto; }
 .fc text { font-family: var(--sans); }
 .fc .fc-t { font-size: 13px; font-weight: 500; fill: var(--ink); }
 .fc .fc-s { font-size: 11px; fill: var(--ink-2); }
@@ -582,16 +588,23 @@ presBtn.addEventListener("click", () => {
 
 // §3 cumulative by year from the earliest incident, AIID full sourcing marked. Each year is a click band.
 const years = inc.map(x => +x.d.slice(0, 4)), y0 = Math.min(...years), y1 = Math.max(...years), FULL = 2024;
-const W = 840, H = 220, L = 34, R = 14, T = 24, B = 26;
+// drawn at the width the page gives it, so it never scrolls; redrawn when that width changes
+const chartEl = document.getElementById("chart");
+let W = 840;
+const H = 220, L = 34, R = 14, T = 24, B = 26;
+function drawTime() {
+W = Math.round(Math.min(840, Math.max(280, chartEl.clientWidth || 840)));
 const X = y => L + (y - y0) / (y1 + 1 - y0) * (W - L - R), Y = n => T + (1 - n / inc.length) * (H - T - B);
+// a year label every `step` years, so labels never touch
+const step = Math.max(1, Math.ceil(36 / (X(y0 + 1) - X(y0))));
 let cum = 0; const pts = [[X(y0), Y(0)]];
 for (let y = y0; y <= y1; y++) { const k = years.filter(v => v === y).length; pts.push([X(y), Y(cum)]); cum += k; pts.push([X(y), Y(cum)]); }
 pts.push([X(y1 + 1), Y(cum)]);
 const d = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join("");
 const ticksY = [0, 10, 20, 30, 40, 50].filter(n => n <= inc.length);
 const bands = []; for (let y = y0; y <= y1; y++) { const k = years.filter(v => v === y).length;
-  bands.push(`<g class="band${k ? "" : " empty"}"${k ? ` data-f="year:${y}" tabindex="0" role="button" aria-label="${y}: ${k} incidents"` : ""}><rect x="${X(y)}" y="${T}" width="${X(y + 1) - X(y)}" height="${H - T - B}"/>${k ? `<title>${y}: ${k} incidents</title>` : ""}<text x="${X(y + 0.5)}" y="${H - 6}" text-anchor="middle">${y === y0 || y === y1 || y % 2 === 0 ? y : ""}</text></g>`); }
-document.getElementById("chart").innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Cumulative incidents by year, ${y0} to ${y1}">
+  bands.push(`<g class="band${k ? "" : " empty"}"${k ? ` data-f="year:${y}" tabindex="0" role="button" aria-label="${y}: ${k} incidents"` : ""}><rect x="${X(y)}" y="${T}" width="${X(y + 1) - X(y)}" height="${H - T - B}"/>${k ? `<title>${y}: ${k} incidents</title>` : ""}<text x="${X(y + 0.5)}" y="${H - 6}" text-anchor="middle">${(y1 - y) % step === 0 ? y : ""}</text></g>`); }
+chartEl.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Cumulative incidents by year, ${y0} to ${y1}">
   ${ticksY.map(n => `<line class="ax" x1="${L}" x2="${W - R}" y1="${Y(n)}" y2="${Y(n)}"/><text x="${L - 8}" y="${Y(n) + 4}" text-anchor="end">${n}</text>`).join("")}
   <path class="ar" d="${d}L${X(y1 + 1)} ${Y(0)}Z"/><path class="ln" d="${d}"/>
   ${bands.join("")}
@@ -599,6 +612,11 @@ document.getElementById("chart").innerHTML = `<svg viewBox="0 0 ${W} ${H}" width
   <text class="marktx" x="${X(FULL) - 6}" y="${T - 4}" text-anchor="end">Full AIID sourcing from 2024</text>
   <circle cx="${X(y1 + 1)}" cy="${Y(cum)}" r="3.5" fill="var(--ink)"/>
   <text x="${X(y1 + 1) - 8}" y="${Y(cum) + 16}" text-anchor="end" style="fill:var(--ink)">${cum}</text></svg>`;
+chartEl.querySelectorAll("[data-f]").forEach(el => el.classList.toggle("sel", el.dataset.f === sel));
+}
+drawTime();
+let lastW = chartEl.clientWidth;
+window.addEventListener("resize", () => { if (chartEl.clientWidth !== lastW) { lastW = chartEl.clientWidth; drawTime(); } });
 const before = years.filter(y => y < FULL).length;
 document.getElementById("timecap").innerHTML = `<b>Fig. 3</b> Click a year to filter. The axis starts at ${y0}, the year of the earliest incident in the index. ${before} incidents predate ${FULL}, when full AIID sourcing begins; each was flagged or found by hand, so the years before the line are sampled, not screened.`;
 

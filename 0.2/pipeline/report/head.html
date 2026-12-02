@@ -61,9 +61,8 @@ a:hover { text-decoration-thickness: 2px; }
 .fmcol li .mono { font-size: 11px; color: var(--ink-2); display: block; }
 .undet { margin-top: 14px; border: 1px dashed var(--ink-2); padding: 10px 12px; font-size: 13px; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; }
 .undet b { font: 500 20px var(--mono); color: var(--ink); }
-@media (max-width: 700px) { .fmcols { grid-template-columns: 1fr; } .srcs { grid-template-columns: 1fr 56px; } .srcs .track { grid-column: 1 / -1; border-top: 0; padding-top: 0; } }
-.chart { overflow-x: auto; }
-.chart svg { min-width: 560px; }
+@media (max-width: 700px) { .fmcols { grid-template-columns: 1fr; } .srcs { grid-template-columns: minmax(0, 1fr) 56px; grid-auto-flow: row dense; } .srcs .track { grid-column: 1 / -1; border-top: 0; padding-top: 0; } }
+.chart svg { display: block; max-width: 100%; }
 svg .mark { stroke: var(--gap); stroke-dasharray: 3 3; stroke-width: 1.2; }
 svg .marktx { fill: var(--gap); }
 h1 { font: 500 clamp(32px, 6vw, 52px)/1.08 var(--sans); letter-spacing: -.02em; margin: 14px 0 16px; text-wrap: balance; }
@@ -151,8 +150,15 @@ svg .ar { fill: var(--ink); opacity: .07; }
 @media (max-width: 620px) { .ig .row, .risks { grid-template-columns: 1fr; } .risks .n { text-align: left; } .risks .track { margin-bottom: 4px; } }
 
 /* §2 instance x failure-mode matrix */
-.mxw { overflow-x: auto; }
-table.mx2 { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 13.5px; }
+table.mx2 { border-collapse: collapse; width: 100%; font-size: 13.5px; table-layout: auto; }
+@media (max-width: 620px) {
+  table.mx2 { font-size: 12.5px; }
+  .mx2 th, .mx2 td { padding: 4px 3px; }
+  .mx2 thead th.num, .mx2 td.num { width: 34px; }
+  .mx2 td.id { width: 30px; padding-left: 0; font-size: 11px; }
+  .mx2 td.num span, .mx2 td.num .hit { min-width: 22px; }
+  .mx2 .ours { display: block; margin-left: 0; }
+}
 .mx2 th, .mx2 td { padding: 5px 8px; text-align: left; font-weight: 400; }
 .mx2 thead th { font: 500 10.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); vertical-align: bottom; border-bottom: 1px solid var(--ink); }
 .mx2 thead th.num, .mx2 td.num { text-align: center; width: 64px; }
@@ -183,8 +189,8 @@ table.mx2 { border-collapse: collapse; width: 100%; min-width: 560px; font-size:
 .inc tr.fr th:nth-child(2) input { max-width: 260px; }
 
 /* §5 method flowchart. Actor is the encoding: script outline, model dashed, rule grey, person ink. */
-.flow { margin: 8px 0 0; overflow-x: auto; }
-.flow svg.fc { display: block; width: 100%; max-width: 640px; min-width: 520px; height: auto; }
+.flow { margin: 8px 0 0; }
+.flow svg.fc { display: block; width: 100%; max-width: 640px; height: auto; }
 .fc text { font-family: var(--sans); }
 .fc .fc-t { font-size: 13px; font-weight: 500; fill: var(--ink); }
 .fc .fc-s { font-size: 11px; fill: var(--ink-2); }

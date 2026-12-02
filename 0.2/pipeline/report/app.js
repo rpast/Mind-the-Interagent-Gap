@@ -176,16 +176,23 @@ presBtn.addEventListener("click", () => {
 
 // §3 cumulative by year from the earliest incident, AIID full sourcing marked. Each year is a click band.
 const years = inc.map(x => +x.d.slice(0, 4)), y0 = Math.min(...years), y1 = Math.max(...years), FULL = 2024;
-const W = 840, H = 220, L = 34, R = 14, T = 24, B = 26;
+// drawn at the width the page gives it, so it never scrolls; redrawn when that width changes
+const chartEl = document.getElementById("chart");
+let W = 840;
+const H = 220, L = 34, R = 14, T = 24, B = 26;
+function drawTime() {
+W = Math.round(Math.min(840, Math.max(280, chartEl.clientWidth || 840)));
 const X = y => L + (y - y0) / (y1 + 1 - y0) * (W - L - R), Y = n => T + (1 - n / inc.length) * (H - T - B);
+// a year label every `step` years, so labels never touch
+const step = Math.max(1, Math.ceil(36 / (X(y0 + 1) - X(y0))));
 let cum = 0; const pts = [[X(y0), Y(0)]];
 for (let y = y0; y <= y1; y++) { const k = years.filter(v => v === y).length; pts.push([X(y), Y(cum)]); cum += k; pts.push([X(y), Y(cum)]); }
 pts.push([X(y1 + 1), Y(cum)]);
 const d = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join("");
 const ticksY = [0, 10, 20, 30, 40, 50].filter(n => n <= inc.length);
 const bands = []; for (let y = y0; y <= y1; y++) { const k = years.filter(v => v === y).length;
-  bands.push(`<g class="band${k ? "" : " empty"}"${k ? ` data-f="year:${y}" tabindex="0" role="button" aria-label="${y}: ${k} incidents"` : ""}><rect x="${X(y)}" y="${T}" width="${X(y + 1) - X(y)}" height="${H - T - B}"/>${k ? `<title>${y}: ${k} incidents</title>` : ""}<text x="${X(y + 0.5)}" y="${H - 6}" text-anchor="middle">${y === y0 || y === y1 || y % 2 === 0 ? y : ""}</text></g>`); }
-document.getElementById("chart").innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Cumulative incidents by year, ${y0} to ${y1}">
+  bands.push(`<g class="band${k ? "" : " empty"}"${k ? ` data-f="year:${y}" tabindex="0" role="button" aria-label="${y}: ${k} incidents"` : ""}><rect x="${X(y)}" y="${T}" width="${X(y + 1) - X(y)}" height="${H - T - B}"/>${k ? `<title>${y}: ${k} incidents</title>` : ""}<text x="${X(y + 0.5)}" y="${H - 6}" text-anchor="middle">${(y1 - y) % step === 0 ? y : ""}</text></g>`); }
+chartEl.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Cumulative incidents by year, ${y0} to ${y1}">
   ${ticksY.map(n => `<line class="ax" x1="${L}" x2="${W - R}" y1="${Y(n)}" y2="${Y(n)}"/><text x="${L - 8}" y="${Y(n) + 4}" text-anchor="end">${n}</text>`).join("")}
   <path class="ar" d="${d}L${X(y1 + 1)} ${Y(0)}Z"/><path class="ln" d="${d}"/>
   ${bands.join("")}
@@ -193,6 +200,11 @@ document.getElementById("chart").innerHTML = `<svg viewBox="0 0 ${W} ${H}" width
   <text class="marktx" x="${X(FULL) - 6}" y="${T - 4}" text-anchor="end">Full AIID sourcing from 2024</text>
   <circle cx="${X(y1 + 1)}" cy="${Y(cum)}" r="3.5" fill="var(--ink)"/>
   <text x="${X(y1 + 1) - 8}" y="${Y(cum) + 16}" text-anchor="end" style="fill:var(--ink)">${cum}</text></svg>`;
+chartEl.querySelectorAll("[data-f]").forEach(el => el.classList.toggle("sel", el.dataset.f === sel));
+}
+drawTime();
+let lastW = chartEl.clientWidth;
+window.addEventListener("resize", () => { if (chartEl.clientWidth !== lastW) { lastW = chartEl.clientWidth; drawTime(); } });
 const before = years.filter(y => y < FULL).length;
 document.getElementById("timecap").innerHTML = `<b>Fig. 3</b> Click a year to filter. The axis starts at ${y0}, the year of the earliest incident in the index. ${before} incidents predate ${FULL}, when full AIID sourcing begins; each was flagged or found by hand, so the years before the line are sampled, not screened.`;
 
