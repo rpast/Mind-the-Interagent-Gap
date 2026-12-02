@@ -224,6 +224,7 @@ Found in the sheet-2 reviews from 2026-11-30 on, each against the primary source
 | MIG-0036 | 954 | "Chatbots Allegedly Used in Romance Scams Targeting Nearly One-Third" of dating app users | NZ Herald on a Norton survey: one in three were scam targets of any kind; 50% "believed" they talked with AI-written text; no chatbot shown |
 | MIG-0017 | 1797 | "OpenAI AI Agents Reportedly Flooded" RubyGems | rubyhack.ai calls the OpenAI attribution a belief and the agents' cooperation "far from definitive" |
 | MIG-0047 | 1782 | dated 2026-09-27; Shinhan Bank and KB Kookmin Bank listed as harmed | CrowdStrike 2026-10-07, the record's only report: "late September 2026 to early October 2026"; names no bank |
+| MIG-0049 | 1790 | "Purported AI bots reportedly submitted 90,835 fraudulent responses" | DHSC's government response: "automated programmes, commonly known as bots", found by survey flow, duplicates and a few IP addresses; no AI named. The Bath release says "bot-generated"; only BMJ's release says "AI bots" |
 
 The pattern: the record's title and summary come from press coverage, which firms up
 attribution and simplifies the mechanism. The cited primary is usually one link away.
