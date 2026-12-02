@@ -1,6 +1,6 @@
 {
  "sheet": "Decide records",
- "generated_on": "2026-11-30",
+ "generated_on": "2026-12-02",
  "columns": [
   "scope_proposed",
   "duplicate_of_proposed",
@@ -8,12 +8,6 @@
   "ask"
  ],
  "rows": {
-  "MIG-0058": {
-   "scope_proposed": "out",
-   "duplicate_of_proposed": "new",
-   "scope_decision": "",
-   "ask": "check"
-  },
   "MIG-0059": {
    "scope_proposed": "out",
    "duplicate_of_proposed": "new",
@@ -152,12 +146,6 @@
    "scope_decision": "",
    "ask": "check"
   },
-  "MIG-0085": {
-   "scope_proposed": "out",
-   "duplicate_of_proposed": "new",
-   "scope_decision": "",
-   "ask": "check"
-  },
   "MIG-0086": {
    "scope_proposed": "out",
    "duplicate_of_proposed": "new",
@@ -201,12 +189,6 @@
    "ask": "check"
   },
   "MIG-0095": {
-   "scope_proposed": "out",
-   "duplicate_of_proposed": "new",
-   "scope_decision": "",
-   "ask": "check"
-  },
-  "MIG-0096": {
    "scope_proposed": "out",
    "duplicate_of_proposed": "new",
    "scope_decision": "",
@@ -392,18 +374,6 @@
    "scope_decision": "",
    "ask": "check"
   },
-  "MIG-0134": {
-   "scope_proposed": "out",
-   "duplicate_of_proposed": "new",
-   "scope_decision": "",
-   "ask": "check"
-  },
-  "MIG-0135": {
-   "scope_proposed": "out",
-   "duplicate_of_proposed": "new",
-   "scope_decision": "",
-   "ask": "check"
-  },
   "MIG-0136": {
    "scope_proposed": "out",
    "duplicate_of_proposed": "new",
@@ -447,12 +417,6 @@
    "ask": "check"
   },
   "MIG-0144": {
-   "scope_proposed": "out",
-   "duplicate_of_proposed": "new",
-   "scope_decision": "",
-   "ask": "check"
-  },
-  "MIG-0145": {
    "scope_proposed": "out",
    "duplicate_of_proposed": "new",
    "scope_decision": "",
@@ -620,12 +584,6 @@
    "scope_decision": "",
    "ask": "check"
   },
-  "MIG-0178": {
-   "scope_proposed": "out",
-   "duplicate_of_proposed": "new",
-   "scope_decision": "",
-   "ask": "check"
-  },
   "MIG-0180": {
    "scope_proposed": "out",
    "duplicate_of_proposed": "new",
@@ -675,12 +633,6 @@
    "ask": "check"
   },
   "MIG-0189": {
-   "scope_proposed": "out",
-   "duplicate_of_proposed": "new",
-   "scope_decision": "",
-   "ask": "check"
-  },
-  "MIG-0190": {
    "scope_proposed": "out",
    "duplicate_of_proposed": "new",
    "scope_decision": "",
@@ -765,12 +717,6 @@
    "ask": "check"
   },
   "MIG-0211": {
-   "scope_proposed": "out",
-   "duplicate_of_proposed": "new",
-   "scope_decision": "",
-   "ask": "check"
-  },
-  "MIG-0212": {
    "scope_proposed": "out",
    "duplicate_of_proposed": "new",
    "scope_decision": "",
@@ -1130,18 +1076,6 @@
    "scope_decision": "",
    "ask": "check"
   },
-  "MIG-0278": {
-   "scope_proposed": "out",
-   "duplicate_of_proposed": "new",
-   "scope_decision": "",
-   "ask": "check"
-  },
-  "MIG-0279": {
-   "scope_proposed": "out",
-   "duplicate_of_proposed": "new",
-   "scope_decision": "",
-   "ask": "check"
-  },
   "MIG-0280": {
    "scope_proposed": "out",
    "duplicate_of_proposed": "new",
@@ -1161,12 +1095,6 @@
    "ask": "check"
   },
   "MIG-0284": {
-   "scope_proposed": "out",
-   "duplicate_of_proposed": "new",
-   "scope_decision": "",
-   "ask": "check"
-  },
-  "MIG-0285": {
    "scope_proposed": "out",
    "duplicate_of_proposed": "new",
    "scope_decision": "",
@@ -1298,12 +1226,6 @@
    "scope_decision": "",
    "ask": "check"
   },
-  "MIG-0308": {
-   "scope_proposed": "out",
-   "duplicate_of_proposed": "new",
-   "scope_decision": "",
-   "ask": "check"
-  },
   "MIG-0309": {
    "scope_proposed": "out",
    "duplicate_of_proposed": "new",
@@ -1347,12 +1269,6 @@
    "ask": "check"
   },
   "MIG-0318": {
-   "scope_proposed": "out",
-   "duplicate_of_proposed": "new",
-   "scope_decision": "",
-   "ask": "check"
-  },
-  "MIG-0319": {
    "scope_proposed": "out",
    "duplicate_of_proposed": "new",
    "scope_decision": "",
@@ -1425,12 +1341,6 @@
    "ask": "check"
   },
   "MIG-0331": {
-   "scope_proposed": "out",
-   "duplicate_of_proposed": "new",
-   "scope_decision": "",
-   "ask": "check"
-  },
-  "MIG-0332": {
    "scope_proposed": "out",
    "duplicate_of_proposed": "new",
    "scope_decision": "",
@@ -1622,12 +1532,6 @@
    "scope_decision": "",
    "ask": "check"
   },
-  "MIG-0367": {
-   "scope_proposed": "out",
-   "duplicate_of_proposed": "new",
-   "scope_decision": "",
-   "ask": "check"
-  },
   "MIG-0368": {
    "scope_proposed": "out",
    "duplicate_of_proposed": "new",
@@ -1688,19 +1592,7 @@
    "scope_decision": "",
    "ask": "check"
   },
-  "MIG-0379": {
-   "scope_proposed": "out",
-   "duplicate_of_proposed": "new",
-   "scope_decision": "",
-   "ask": "check"
-  },
   "MIG-0381": {
-   "scope_proposed": "out",
-   "duplicate_of_proposed": "new",
-   "scope_decision": "",
-   "ask": "check"
-  },
-  "MIG-0382": {
    "scope_proposed": "out",
    "duplicate_of_proposed": "new",
    "scope_decision": "",
@@ -1724,12 +1616,6 @@
    "scope_decision": "",
    "ask": "check"
   },
-  "MIG-0389": {
-   "scope_proposed": "out",
-   "duplicate_of_proposed": "new",
-   "scope_decision": "",
-   "ask": "check"
-  },
   "MIG-0390": {
    "scope_proposed": "out",
    "duplicate_of_proposed": "new",
@@ -1743,30 +1629,6 @@
    "ask": "check"
   },
   "MIG-0392": {
-   "scope_proposed": "out",
-   "duplicate_of_proposed": "new",
-   "scope_decision": "",
-   "ask": "check"
-  },
-  "MIG-0393": {
-   "scope_proposed": "out",
-   "duplicate_of_proposed": "new",
-   "scope_decision": "",
-   "ask": "check"
-  },
-  "MIG-0395": {
-   "scope_proposed": "out",
-   "duplicate_of_proposed": "new",
-   "scope_decision": "",
-   "ask": "check"
-  },
-  "MIG-0397": {
-   "scope_proposed": "out",
-   "duplicate_of_proposed": "new",
-   "scope_decision": "",
-   "ask": "check"
-  },
-  "MIG-0398": {
    "scope_proposed": "out",
    "duplicate_of_proposed": "new",
    "scope_decision": "",
@@ -1856,12 +1718,6 @@
    "scope_decision": "",
    "ask": "check"
   },
-  "MIG-0425": {
-   "scope_proposed": "out",
-   "duplicate_of_proposed": "new",
-   "scope_decision": "",
-   "ask": "check"
-  },
   "MIG-0426": {
    "scope_proposed": "out",
    "duplicate_of_proposed": "new",
@@ -1887,12 +1743,6 @@
    "ask": "check"
   },
   "MIG-0437": {
-   "scope_proposed": "out",
-   "duplicate_of_proposed": "new",
-   "scope_decision": "",
-   "ask": "check"
-  },
-  "MIG-0438": {
    "scope_proposed": "out",
    "duplicate_of_proposed": "new",
    "scope_decision": "",
@@ -1937,10 +1787,16 @@
   "MIG-0056": {
    "scope_proposed": "out",
    "duplicate_of_proposed": "new",
-   "scope_decision": "unclear",
+   "scope_decision": "out",
    "ask": "decided"
   },
   "MIG-0057": {
+   "scope_proposed": "out",
+   "duplicate_of_proposed": "new",
+   "scope_decision": "out",
+   "ask": "decided"
+  },
+  "MIG-0058": {
    "scope_proposed": "out",
    "duplicate_of_proposed": "new",
    "scope_decision": "unclear",
@@ -1949,7 +1805,7 @@
   "MIG-0060": {
    "scope_proposed": "out",
    "duplicate_of_proposed": "new",
-   "scope_decision": "unclear",
+   "scope_decision": "out",
    "ask": "decided"
   },
   "MIG-0061": {
@@ -1959,6 +1815,12 @@
    "ask": "decided"
   },
   "MIG-0064": {
+   "scope_proposed": "out",
+   "duplicate_of_proposed": "new",
+   "scope_decision": "out",
+   "ask": "decided"
+  },
+  "MIG-0085": {
    "scope_proposed": "out",
    "duplicate_of_proposed": "new",
    "scope_decision": "out",
@@ -1976,6 +1838,12 @@
    "scope_decision": "out",
    "ask": "decided"
   },
+  "MIG-0096": {
+   "scope_proposed": "out",
+   "duplicate_of_proposed": "new",
+   "scope_decision": "out",
+   "ask": "decided"
+  },
   "MIG-0106": {
    "scope_proposed": "out",
    "duplicate_of_proposed": "new",
@@ -1987,6 +1855,12 @@
    "duplicate_of_proposed": "new",
    "scope_decision": "out",
    "ask": "decided"
+  },
+  "MIG-0033": {
+   "scope_proposed": "in",
+   "duplicate_of_proposed": "MIG-0033",
+   "scope_decision": "out",
+   "ask": "incident"
   },
   "MIG-0115": {
    "scope_proposed": "out",
@@ -2013,6 +1887,18 @@
    "ask": "decided"
   },
   "MIG-0133": {
+   "scope_proposed": "out",
+   "duplicate_of_proposed": "new",
+   "scope_decision": "out",
+   "ask": "decided"
+  },
+  "MIG-0134": {
+   "scope_proposed": "out",
+   "duplicate_of_proposed": "new",
+   "scope_decision": "out",
+   "ask": "decided"
+  },
+  "MIG-0135": {
    "scope_proposed": "out",
    "duplicate_of_proposed": "new",
    "scope_decision": "out",
@@ -2054,14 +1940,32 @@
    "scope_decision": "out",
    "ask": "decided"
   },
+  "MIG-0178": {
+   "scope_proposed": "out",
+   "duplicate_of_proposed": "new",
+   "scope_decision": "out",
+   "ask": "decided"
+  },
   "MIG-0179": {
    "scope_proposed": "out",
    "duplicate_of_proposed": "new",
    "scope_decision": "out",
    "ask": "decided"
   },
+  "MIG-0036": {
+   "scope_proposed": "out",
+   "duplicate_of_proposed": "MIG-0036",
+   "scope_decision": "out",
+   "ask": "incident"
+  },
   "MIG-0187": {
    "scope_proposed": "in",
+   "duplicate_of_proposed": "new",
+   "scope_decision": "unclear",
+   "ask": "decided"
+  },
+  "MIG-0190": {
+   "scope_proposed": "out",
    "duplicate_of_proposed": "new",
    "scope_decision": "out",
    "ask": "decided"
@@ -2108,6 +2012,18 @@
    "scope_decision": "out",
    "ask": "decided"
   },
+  "MIG-0212": {
+   "scope_proposed": "out",
+   "duplicate_of_proposed": "new",
+   "scope_decision": "out",
+   "ask": "decided"
+  },
+  "MIG-0037": {
+   "scope_proposed": "in",
+   "duplicate_of_proposed": "MIG-0037",
+   "scope_decision": "out",
+   "ask": "incident"
+  },
   "MIG-0218": {
    "scope_proposed": "out",
    "duplicate_of_proposed": "new",
@@ -2144,13 +2060,37 @@
    "scope_decision": "out",
    "ask": "decided"
   },
+  "MIG-0278": {
+   "scope_proposed": "out",
+   "duplicate_of_proposed": "new",
+   "scope_decision": "out",
+   "ask": "decided"
+  },
+  "MIG-0279": {
+   "scope_proposed": "out",
+   "duplicate_of_proposed": "new",
+   "scope_decision": "out",
+   "ask": "decided"
+  },
   "MIG-0283": {
    "scope_proposed": "in",
    "duplicate_of_proposed": "new",
    "scope_decision": "out",
    "ask": "decided"
   },
+  "MIG-0285": {
+   "scope_proposed": "out",
+   "duplicate_of_proposed": "new",
+   "scope_decision": "out",
+   "ask": "decided"
+  },
   "MIG-0301": {
+   "scope_proposed": "out",
+   "duplicate_of_proposed": "new",
+   "scope_decision": "out",
+   "ask": "decided"
+  },
+  "MIG-0308": {
    "scope_proposed": "out",
    "duplicate_of_proposed": "new",
    "scope_decision": "out",
@@ -2166,6 +2106,18 @@
    "scope_proposed": "in",
    "duplicate_of_proposed": "new",
    "scope_decision": "out",
+   "ask": "decided"
+  },
+  "MIG-0319": {
+   "scope_proposed": "out",
+   "duplicate_of_proposed": "new",
+   "scope_decision": "out",
+   "ask": "decided"
+  },
+  "MIG-0332": {
+   "scope_proposed": "out",
+   "duplicate_of_proposed": "new",
+   "scope_decision": "unclear",
    "ask": "decided"
   },
   "MIG-0349": {
@@ -2186,7 +2138,19 @@
    "scope_decision": "out",
    "ask": "decided"
   },
+  "MIG-0367": {
+   "scope_proposed": "out",
+   "duplicate_of_proposed": "new",
+   "scope_decision": "out",
+   "ask": "decided"
+  },
   "MIG-0371": {
+   "scope_proposed": "out",
+   "duplicate_of_proposed": "new",
+   "scope_decision": "out",
+   "ask": "decided"
+  },
+  "MIG-0379": {
    "scope_proposed": "out",
    "duplicate_of_proposed": "new",
    "scope_decision": "out",
@@ -2195,13 +2159,13 @@
   "MIG-0380": {
    "scope_proposed": "out",
    "duplicate_of_proposed": "new",
-   "scope_decision": "unclear",
+   "scope_decision": "out",
    "ask": "decided"
   },
   "MIG-0385": {
    "scope_proposed": "out",
    "duplicate_of_proposed": "new",
-   "scope_decision": "unclear",
+   "scope_decision": "out",
    "ask": "decided"
   },
   "MIG-0386": {
@@ -2216,7 +2180,25 @@
    "scope_decision": "unclear",
    "ask": "decided"
   },
+  "MIG-0389": {
+   "scope_proposed": "out",
+   "duplicate_of_proposed": "new",
+   "scope_decision": "out",
+   "ask": "decided"
+  },
+  "MIG-0393": {
+   "scope_proposed": "out",
+   "duplicate_of_proposed": "new",
+   "scope_decision": "out",
+   "ask": "decided"
+  },
   "MIG-0394": {
+   "scope_proposed": "out",
+   "duplicate_of_proposed": "new",
+   "scope_decision": "out",
+   "ask": "decided"
+  },
+  "MIG-0395": {
    "scope_proposed": "out",
    "duplicate_of_proposed": "new",
    "scope_decision": "out",
@@ -2228,9 +2210,15 @@
    "scope_decision": "out",
    "ask": "decided"
   },
-  "MIG-0399": {
-   "scope_proposed": "in",
-   "duplicate_of_proposed": "MIG-0015",
+  "MIG-0397": {
+   "scope_proposed": "out",
+   "duplicate_of_proposed": "new",
+   "scope_decision": "out",
+   "ask": "decided"
+  },
+  "MIG-0398": {
+   "scope_proposed": "out",
+   "duplicate_of_proposed": "new",
    "scope_decision": "out",
    "ask": "decided"
   },
@@ -2300,6 +2288,12 @@
    "scope_decision": "out",
    "ask": "decided"
   },
+  "MIG-0425": {
+   "scope_proposed": "out",
+   "duplicate_of_proposed": "new",
+   "scope_decision": "out",
+   "ask": "decided"
+  },
   "MIG-0427": {
    "scope_proposed": "out",
    "duplicate_of_proposed": "new",
@@ -2342,11 +2336,35 @@
    "scope_decision": "out",
    "ask": "decided"
   },
-  "MIG-0441": {
+  "MIG-0041": {
    "scope_proposed": "in",
+   "duplicate_of_proposed": "MIG-0041",
+   "scope_decision": "out",
+   "ask": "incident"
+  },
+  "MIG-0044": {
+   "scope_proposed": "out",
+   "duplicate_of_proposed": "MIG-0044",
+   "scope_decision": "out",
+   "ask": "incident"
+  },
+  "MIG-0049": {
+   "scope_proposed": "in",
+   "duplicate_of_proposed": "MIG-0049",
+   "scope_decision": "out",
+   "ask": "incident"
+  },
+  "MIG-0438": {
+   "scope_proposed": "out",
    "duplicate_of_proposed": "new",
    "scope_decision": "out",
    "ask": "decided"
+  },
+  "MIG-0052": {
+   "scope_proposed": "out",
+   "duplicate_of_proposed": "MIG-0052",
+   "scope_decision": "out",
+   "ask": "incident"
   },
   "MIG-0002": {
    "scope_proposed": "",
@@ -2378,6 +2396,12 @@
    "scope_decision": "unclear",
    "ask": "incident"
   },
+  "MIG-0011": {
+   "scope_proposed": "out",
+   "duplicate_of_proposed": "MIG-0011",
+   "scope_decision": "out",
+   "ask": "incident"
+  },
   "MIG-0014": {
    "scope_proposed": "",
    "duplicate_of_proposed": "MIG-0014",
@@ -2388,6 +2412,12 @@
    "scope_proposed": "",
    "duplicate_of_proposed": "MIG-0022",
    "scope_decision": "unclear",
+   "ask": "incident"
+  },
+  "MIG-0012": {
+   "scope_proposed": "out",
+   "duplicate_of_proposed": "MIG-0012",
+   "scope_decision": "out",
    "ask": "incident"
   }
  }
