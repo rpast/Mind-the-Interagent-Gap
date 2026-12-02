@@ -66,6 +66,7 @@ document.getElementById("srcs").innerHTML = srcRows.map(r => `
 // headline results
 const nVer = inc.filter(x => x.v === "verified").length, nPart = inc.filter(x => x.v === "partially_verified").length;
 const withFm = inc.filter(x => x.fm).length;
+const SEC = ["I28", "I29", "I30", "I31", "I32", "I33"];
 const fmSeen = FMs.filter(f => inc.some(x => x.fm === f.id)).length;
 const instSeen = inst.filter(i => nInst(i.id)).length;
 const fig = (key, v, of, l, sub, gap) => `<div class="${gap ? "gap" : ""}"><span class="v">${key ? hit(key, v) : v}${of ? `<small> / ${of}</small>` : ""}</span><span class="lab">${l}</span><span class="sub">${sub}</span></div>`;
@@ -85,7 +86,7 @@ document.getElementById("riskrows").innerHTML = fmRows.map(r => {
   return `<div class="nm"><span class="mono">${r.id === "none" ? "·" : r.id}</span>${hit("fm:" + r.id, esc(r.n), r.id === "none" ? "quiet" : "")}</div>
     <div class="track">${r.u.length ? bars : `<span class="none">no incident</span>`}</div>
     <div class="n${r.u.length ? "" : " z"}">${hit("fm:" + r.id, r.u.length)}</div>`; }).join("");
-document.getElementById("fmcap").innerHTML = `<b>Fig. 1</b> A count of incidents, not a score. ${inc.length - withFm} incidents have no failure mode. 30 of them carry a security instance, I28 to I33: attacks, where none of the three modes fits by definition.`;
+document.getElementById("fmcap").innerHTML = `<b>Fig. 1</b> A count of incidents, not a score. ${inc.length - withFm} incidents have no failure mode. ${inc.filter(x => !x.fm && x.i.some(i => SEC.includes(i))).length} of them carry a security instance, I28 to I33: attacks, where none of the three modes fits by definition.`;
 
 // §2 instance x failure-mode matrix
 const cols = [...FMs.map(f => ({id: f.id, n: f.n})), {id: "none", n: "No failure mode yet"}];
