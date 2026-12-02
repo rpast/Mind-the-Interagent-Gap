@@ -63,7 +63,7 @@ OWNERS = {
                                                     "intent", "attack_kind",
                                                     "actor_count", "interaction_kind")
                     for part in ("proposed", "why", "decision", "final")]
-                 + ["instances_presumed", "verification", "last_verified"],
+                 + ["instances_presumed", "checked_against", "check_note", "last_verified"],
     # where every record ended, and why (run.py ledger_outcome, at index)
     "outcome": ["in_index", "stage", "reason"],
 }

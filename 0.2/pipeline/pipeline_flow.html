@@ -736,7 +736,7 @@ function figures() {
 // kind: proc | doc | hand | end  ·  by: a key of BY
 // plain / tech may be a string or a list of paragraphs
 function defs() {
-  const F = figures(), ds = O(M.dossier_scope), dv = O(M.dossier_verification), gold = O(M.gold);
+  const F = figures(), ds = O(M.dossier_scope), dv = O(M.dossier_checked_against), gold = O(M.gold);
   const where = F.rules.where || "0.2/pipeline/run.py";
   const fetchCap = F.fetchable != null ? "of " + n(F.fetchable) + " sources downloads by itself"
                                        : "source downloads by itself, of " + n(M.sources) + " listed";
@@ -764,7 +764,7 @@ function defs() {
   const fstop = id => (fl(id).stop || []).reduce((a, s) => a + Number(O(s).n || 0), 0);
   const grp = (id, title) => ((fl(id).groups || []).find(g => g && g.title === title) || { rows: [] }).rows || [];
   const row = (id, title, tech) => Number((grp(id, title).find(r => r && r.tech === tech) || {}).n || 0);
-  const verified = row("dossiers", "Dossiers, by how well they were checked", "verification verified");
+  const verified = row("dossiers", "Dossiers, by how well they were checked", "checked_against primary_full");
   const secondary = row("readsrc", "Source read, by how deep", "secondary");
   const unclearN = Number(O((fl("scope").stop || [])[1]).n || 0);
   return [
@@ -807,8 +807,8 @@ function defs() {
   { id: "manual", kind: "hand", status: M.manual ? "run" : "waiting", by: "person", x: 250, y: 450, title: "Add by hand",
     num: n(fl("manual").n), cap: "records added by hand",
     plain: ["You, the curator, point the pipeline at a folder of your own write-ups in plain text: one file per incident, or several in one file separated by ## headings.",
-            "Each becomes a record like any other. The prefilter queues it on your word, with no rule needed, and it skips both readings: it goes straight to “Ready for the model's questions”, in scope on your word. You are the person who vouches for it. Its failure type, evidence type and patterns are still judged like any other, and its dossier cannot be marked verified on your write-up alone."],
-    tech: "update --manual DIR. Verbatim copies to 0.2/raw/manual/; records to 0.2/records/manual.jsonl (meta.manual = true, meta.origin_path); queue basis manual; context row in 0.2/context/manual.jsonl with manual: true, agent_count several, read depth curator. readiness: scope ready; evidence type, failure mode and instances provisional. check refuses verification: verified on a curator reading.",
+            "Each becomes a record like any other. The prefilter queues it on your word, with no rule needed, and it skips both readings: it goes straight to “Ready for the model's questions”, in scope on your word. You are the person who vouches for it. Its failure type, evidence type and patterns are still judged like any other, and its dossier cannot say it was checked against a primary source on your write-up alone."],
+    tech: "update --manual DIR. Verbatim copies to 0.2/raw/manual/; records to 0.2/records/manual.jsonl (meta.manual = true, meta.origin_path); queue basis manual; context row in 0.2/context/manual.jsonl with manual: true, agent_count several, read depth curator. readiness: scope ready; evidence type, failure mode and instances provisional. check refuses checked_against primary_full or primary_partial on a curator reading with no primary_url.",
     byNote: "You write the files; run.py update --manual copies them in.",
     inp: "A folder of .txt or .md files.", out: "Records marked as added by hand, already in scope.", prod: "0.2/records/manual.jsonl",
     cmd: "python 0.2/pipeline/run.py update --manual DIR" },
@@ -861,7 +861,7 @@ function defs() {
     num: n(fl("ready").n), cap: "ready: enough is known to ask",
     plain: ["A checkpoint. Ready means enough is known to ask the model's fact questions. It does not mean the record is in scope, or that it is good: many ready records will be judged out.",
             "Two cases look alike and are not. If the source was read and is silent on a fact, that silence is a finding: the answer is “unclear”, and the record can go on. If nobody has opened the source yet, there is no answer at all, so the record waits until somebody reads it.",
-            "Open the box to see how firm the facts are. Firm: the original source was read in full. Provisional: only the database's page or part of the source was read; the record goes on, but its dossier cannot be marked verified on that reading."],
+            "Open the box to see how firm the facts are. Firm: the original source was read in full. Provisional: only the database's page or part of the source was read; the record goes on, marked provisional, and the person reviewing its dossier says what they checked it against."],
     tech: "run.py readiness. Per decision: ready / provisional / not_ready / not_needed, from 0.2/context/. A fact not_stated resolves (→ unclear); a fact unread does not. Records settled one/none are excluded from these counts. Manual rows: scope ready on the curator's word. Enforced by the skill, by promote and by check.",
     inp: "A candidate and its reading.", out: "The candidates with enough behind them to be judged.", prod: "0.2/state/readiness.jsonl",
     cmd: "python 0.2/pipeline/run.py readiness" },
@@ -940,19 +940,19 @@ function defs() {
     inp: "A record a person decided in.", out: "A new incident, or a further source of one.", prod: "0.2/incidents/<mig_key>.md",
     extra: reviewGuide, cmd: "python 0.2/pipeline/run.py review" },
   { id: "dossiers", kind: "doc", status: M.dossiers ? "run" : "waiting", by: "person", x: 1280, y: 680, title: "Dossiers",
-    num: n(fl("dossiers").n), cap: "incidents, from " + n(fl("dossiers").in) + " source records · " + n(verified) + " verified",
+    num: n(fl("dossiers").n), cap: "incidents, from " + n(fl("dossiers").in) + " source records · " + n(verified) + " checked against the primary in full",
     plain: ["A dossier is our own file on one incident. It says what happened, how, which agents were involved, the person's verdict (in scope, out of scope or unclear) and how well it was checked against the original source.",
-            "Every dossier is a row of the index, whatever its verdict: an “out of scope” dossier records that someone looked, and why it was turned away. Verified means a person checked it against the original source; " + n(verified) + " of " + n(M.dossiers) + " are verified so far, so most dossiers are not yet checked facts.",
+            "Every dossier is a row of the index, whatever its verdict: an “out of scope” dossier records that someone looked, and why it was turned away. Each says what a person checked it against: the original source in full or in part, or only a secondhand account; " + n(verified) + " of " + n(M.dossiers) + " were checked against the original in full so far.",
             "From this box on, the map counts incidents, not records: one dossier is one incident, however many sources tell it. The " + n(fl("dossiers").in) + " records that reach this box become " + n(fl("dossiers").n) + " incidents; the rest are other sources' reports of an incident already counted."],
-    tech: "0.2/incidents/<mig_key>.md. YAML frontmatter plus seven fixed sections. The labels and facts (scope, failure mode, instances, evidence type, title, date, actors, systems, verification) live in the ledger, 0.2/ledger/ledger.csv, on the incident's canonical record; they are proposed by the pipeline and decided on 0.2/review/2_incidents.xlsx, logged in 0.2/review/incident_decisions_log.csv, and written into the frontmatter by run.py review. The prose (sections, multi_agent_basis, sources) is written by hand, or by Claude on the curator's request (always unverified, notes open “Written by Claude”). The count: dossiers with a record behind them, one per incident; in = records listed in a dossier's sources (dossier_source_refs ∩ records).",
+    tech: "0.2/incidents/<mig_key>.md. YAML frontmatter plus seven fixed sections. The labels and facts (scope, failure mode, instances, evidence type, title, date, actors, systems, checked_against, check_note) live in the ledger, 0.2/ledger/ledger.csv, on the incident's canonical record; they are proposed by the pipeline and decided on 0.2/review/2_incidents.xlsx, logged in 0.2/review/incident_decisions_log.csv, and written into the frontmatter by run.py review. The prose (sections, multi_agent_basis, sources) is written by hand, or by Claude on the curator's request (notes open “Written by Claude”). The count: dossiers with a record behind them, one per incident; in = records listed in a dossier's sources (dossier_source_refs ∩ records).",
     byNote: "Made by a script; labels proposed by the pipeline and decided by a person on sheet 2; prose written by a person, or by Claude when the curator asks.",
     inp: "A person’s decision.", out: "The curated record.", prod: "0.2/incidents/<mig_key>.md",
     cmd: "python 0.2/pipeline/run.py review  (sheet 2: decide incidents)" },
   { id: "check", status: fl("check").n ? "run" : "waiting", by: "script", x: 1530, y: 680, title: "Check",
     num: n(fl("check").n), cap: "incidents checked on the way to the index",
     plain: ["An automatic inspection of the dossiers and the logs. In an update it must pass before the index is rebuilt; run by hand, run it before the index yourself.",
-            "It fails on a malformed dossier or log, a record that points at nothing, a machine’s tag used as a final answer, or a dossier marked verified on a reading that was only partial, secondary or the curator's own. It keeps no result file: the number shows what it checks, not that it passed."],
-    tech: "run.py check, exit 0 required. Validates dossiers (fields, vocabularies, label provenance, verification against read depth, and that their labels equal the ledger), the ledger against the records, proposals and context, the frozen list, the MIG key registry, record keys and hashes, the two decision logs, and the context layer. It gates the index only inside an update run (step_check fails the run); run.py index does not call it.",
+            "It fails on a malformed dossier or log, a record that points at nothing, a machine’s tag used as a final answer, or a dossier said to be checked against a primary source that rests on the curator's write-up and names none. It keeps no result file: the number shows what it checks, not that it passed."],
+    tech: "run.py check, exit 0 required. Validates dossiers (fields, vocabularies, label provenance, checked_against against read depth, and that their labels equal the ledger), the ledger against the records, proposals and context, the frozen list, the MIG key registry, record keys and hashes, the two decision logs, and the context layer. It gates the index only inside an update run (step_check fails the run); run.py index does not call it.",
     inp: "All the incident files and logs.", out: "Pass, or a list of problems.", prod: "nothing: it only reports",
     cmd: "python 0.2/pipeline/run.py check" },
   { id: "index", kind: "doc", status: kept("index"), by: "script", x: 1780, y: 680, title: "Index",
@@ -1057,15 +1057,15 @@ function reviewGuide(box) {
   box.appendChild(el("h3", "", "How to complete an incident"));
   const ol = el("ol");
   [
-    ["Write the prose of the new dossier in 0.2/incidents/ (its sections and ", ["code", "multi_agent_basis"], "), or ask Claude to write it from the pipeline's readings: a dossier Claude writes stays unverified until you check it, and its notes open “Written by Claude”."],
+    ["Write the prose of the new dossier in 0.2/incidents/ (its sections and ", ["code", "multi_agent_basis"], "), or ask Claude to write it from the pipeline's readings: its notes open “Written by Claude”, and you check it against the original source."],
     ["Read the original source, not only the summary or the machine’s suggestion."],
     ["Decide its labels in ", ["code", "0.2/review/2_incidents.xlsx"], ": for incident_scope, failure_mode, instances and evidence_type, ", ["code", "ok"], " takes the proposal, a value replaces it. Change the facts (date, actors, systems) in their cells. Never edit labels in the dossier itself: they are written there from the ledger."],
-    ["Say how well you checked it: set ", ["code", "verification"], " (verified, partially_verified, unverified) and write what you read in ", ["code", "verification_note"], "; it is added to ", ["code", "## Verification notes"], ", dated."],
+    ["Say what you checked it against: set ", ["code", "checked_against"], " (primary_full, primary_partial, secondary_only, not_checked), say in one sentence in ", ["code", "check_note"], " what you read and what is unconfirmed, and write the detail in ", ["code", "verification_note"], "; it is added to ", ["code", "## Verification notes"], ", dated."],
     ["Run ", ["code", "python 0.2/pipeline/run.py review"], ", then ", ["code", "python 0.2/pipeline/run.py check"], ". It must pass."],
   ].forEach(parts => ol.appendChild(line(parts, "li")));
   box.appendChild(ol);
   box.appendChild(el("p", "note", "Out of scope does not delete anything. The dossier stays and the index lists it as out of scope: it records that someone looked, and why it was turned away."));
-  box.appendChild(el("p", "note", "An incident you added by hand is in scope on your word, but your write-up alone is never “verified”: leave it unverified unless you check it against an outside source."));
+  box.appendChild(el("p", "note", "An incident you added by hand is in scope on your word, but your write-up is not a primary source: leave checked_against at not_checked unless you check it against an outside source."));
   box.appendChild(el("p", "note", "Only a person writes “ours”. A machine’s suggestion or another database’s tag can nominate an incident, never put it in; the check refuses a dossier that tries."));
 }
 

@@ -56,7 +56,7 @@ phases.
 | | `canonical` | `true` on the one record that carries the incident's columns |
 | *incident level, canonical row only* | `incident_title`, `occurrence_date`, `occurrence_date_precision`, `actor_count`, `interaction_kind`, `systems` | the incident's facts |
 | | `<label>_proposed`, `_why`, `_decision`, `_final` | for `incident_scope`, `failure_mode`, `instances`, `evidence_type`, `risk_factors` (reserved): the proposal and its reason, the person's decision, and the value it settles on |
-| | `instances_presumed`, `verification`, `last_verified` | as in the dossier |
+| | `instances_presumed`, `checked_against`, `check_note`, `last_verified` | as in the dossier |
 
 `rules_*` and `scope_proposed` are proposals. Only a person's decision puts a record in
 scope.

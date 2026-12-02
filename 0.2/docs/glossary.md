@@ -67,7 +67,7 @@ duplicate; `out` and `unclear` end there.
 
 **Decide incidents.** The sheet `0.2/review/2_incidents.csv`: each incident's labels
 (scope, failure mode, instances, evidence type) as proposal and decision, its facts and
-its verification. Decisions go into the ledger and the incident decision log.
+what it was checked against. Decisions go into the ledger and the incident decision log.
 
 **Decision log.** `0.2/review/record_decisions_log.csv` and `incident_decisions_log.csv`: a
 person's decisions, one row per label (`mig_key, label, proposed, decision, final, reason,
@@ -235,11 +235,14 @@ no taxonomy had asked the multi-agent question. Retired on 2026-11-17: every AII
 columns in the ledger, made by rule from model facts. A *human verdict* is a person's
 decision on a review sheet; only it puts an incident in scope.
 
-**Verification.** A dossier field: `verified`, `partially_verified` or `unverified`.
-`verified` needs the primary source read in full. `partially_verified`: the primary source
-was read, and at least one claim in the dossier is not confirmed by it: the source is silent,
-hedged, or the claim rests on a secondary source. `## Verification notes` names each such
-claim.
+**Checked against.** A dossier field, `checked_against`: what the incident's claims were
+checked against when a person reviewed it. `primary_full`: the primary source, read in
+full. `primary_partial`: the primary, read in part (a paywall, a page that would not load
+past a point). `secondary_only`: only reports of the primary. `not_checked`. It says what
+was read, not how sure we are; `check_note` says in one sentence what was read and what
+is still unconfirmed, and `## Verification notes` gives the detail. It shares its words
+with `read_depth`, which is the pipeline's reading before scope, not the review's. It
+replaced `verification` (verified, partially_verified, unverified) on 2026-12-02.
 
 **Work order.** A note per source, in `0.2/state/work_orders.md`, saying what a person must
 search and paste back for a source no script can reach.

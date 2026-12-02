@@ -128,7 +128,12 @@ TODAY = date.today().isoformat()
 EVIDENCE_TYPES = ["real_world", "synthetic", "lab", "theoretical"]
 INTERACTION_KINDS = ["communication", "one-acting-on-another", "orchestration",
                      "shared-environment", "none", "unclear"]
-VERIFICATION = ["verified", "partially_verified", "unverified"]
+# checked_against: what a person checked the dossier against, deepest first. The words of
+# READ_DEPTH, but a different reading: READ_DEPTH is the pipeline's, before scope is
+# decided; this is the review's, of the incident's primary source (since 2026-12-02;
+# it replaces verified / partially_verified / unverified). check_note says in one
+# sentence what was read and what the source does not confirm.
+CHECKED_AGAINST = ["primary_full", "primary_partial", "secondary_only", "not_checked"]
 # attack_kind: whether an adversary used the agents, and to what end
 # (taxonomy/attack_kinds.csv)
 ATTACK_KINDS = ["cyberattack", "social_engineering", "none", "unclear"]
@@ -153,7 +158,7 @@ REQUIRED_KEYS = [
     "actor_count", "interaction_kind", "evidence_type", "multi_agent",
     "multi_agent_basis", "multi_agent_label_source", "external_labels",
     "failure_mode", "failure_mode_source", "instances", "instances_presumed",
-    "verification",
+    "checked_against",
 ]
 
 # The multi-agent-attack presumption carries to the instance layer: an attack whose
@@ -846,7 +851,8 @@ def incident_columns(meta, body, row, inst_prop):
            "occurrence_date_precision": meta.get("occurrence_date_precision", ""),
            "systems": meta.get("systems") or [],
            "instances_presumed": meta.get("instances_presumed") or [],
-           "verification": meta.get("verification", ""),
+           "checked_against": meta.get("checked_against", ""),
+           "check_note": meta.get("check_note") or "",
            "last_verified": str(meta.get("last_verified") or "")}
     for label in ledger.INCIDENT_LABELS:
         value = label_token(label, meta)
@@ -1953,7 +1959,7 @@ def promote_one(ref, records, context, made, force=False):
         "failure_mode_source": "",
         "instances": [],
         "instances_presumed": [],
-        "verification": "unverified",
+        "checked_against": "not_checked",
     }
     pending = "_pending_"
     sections = {name: pending for name in SECTIONS}
@@ -2165,7 +2171,7 @@ def scope_sheet_rows(state, records):
             "dossier_multi_agent": sheet_value(dos.get("multi_agent")) if dos else "",
             "dossier_failure_mode": (dos.get("failure_mode") or "") if dos else "",
             "dossier_instances": sheet_value(dos.get("instances")) if dos else "",
-            "dossier_verification": (dos.get("verification") or "") if dos else "",
+            "dossier_checked_against": (dos.get("checked_against") or "") if dos else "",
             "read_depth": best_depth(ctx) if ctx else "",
             "agent_count": ctx.get("agent_count", ""),
             **{f"{f}_reading": reading_cell((ctx.get("facts") or {}).get(f))
@@ -2200,7 +2206,7 @@ SCOPE_COLUMNS = (["mig_key", "source_id", "source_key", "ask", "title", "date", 
                  + [c for f in MODEL_FIELDS if f != "confidence"
                     for c in ([f, f"{f}_quote"] if f in QUOTED_FIELDS else [f])]
                  + ["decided", "decided_on", "decided_reason", "dossier_multi_agent",
-                    "dossier_failure_mode", "dossier_instances", "dossier_verification",
+                    "dossier_failure_mode", "dossier_instances", "dossier_checked_against",
                     "read_depth", "agent_count"]
                  + [f"{f}_reading" for f in CONTEXT_FACTS]
                  + ["instances_proposed", "instances_rejected", "instances_note"])
@@ -2341,7 +2347,8 @@ SET_BY_PERSON = "set_by_person"
 EDIT_FIELDS = {
     "title": "text", "multi_agent": "scope", "failure_mode": "choice",
     "instances": "list", "instances_presumed": "list", "evidence_type": "choice",
-    "verification": "choice", "last_verified": "date", "actor_count": "text",
+    "checked_against": "choice", "check_note": "text", "last_verified": "date",
+    "actor_count": "text",
     "interaction_kind": "choice", "occurrence_date": "date", "systems": "list",
     "primary_url": "url", "primary_source_kind": "choice",
     "external_record_check": "choice", "external_record_departure": "text",
@@ -2353,7 +2360,7 @@ def edit_choices():
     fms = [r["risk_id"] for r in read_csv(TAXONOMY / "risks.csv")
            if r["risk_id"].startswith("FM")]
     return {"multi_agent": ["true", "false", "unclear"], "failure_mode": fms,
-            "evidence_type": EVIDENCE_TYPES, "verification": VERIFICATION,
+            "evidence_type": EVIDENCE_TYPES, "checked_against": CHECKED_AGAINST,
             "interaction_kind": INTERACTION_KINDS, "primary_source_kind": SOURCE_KINDS,
             "external_record_check": RECORD_CHECKS}
 
@@ -2642,7 +2649,8 @@ def index_rows():
             "failure_mode": meta.get("failure_mode") or "",
             "instances": ";".join(meta.get("instances") or []),
             "instances_presumed": ";".join(meta.get("instances_presumed") or []),
-            "verification": meta.get("verification", ""),
+            "checked_against": meta.get("checked_against", ""),
+            "check_note": meta.get("check_note") or "",
             "primary_source_kind": meta.get("primary_source_kind") or "",
             "primary_url": meta.get("primary_url") or "",
             "external_record_check": meta.get("external_record_check") or "not_checked",
@@ -2925,7 +2933,7 @@ def map_flow(reg, records, queue, context, index_rows):
     for path in all_dossiers():
         meta, body = read_dossier(path)
         f_scope[scope_word.get(meta.get("multi_agent"), "unclear")] += 1
-        v = meta.get("verification") or "not set"
+        v = meta.get("checked_against") or "not set"
         f_ver[v] = f_ver.get(v, 0) + 1
         f_claude += "Written by Claude" in (body or "")
 
@@ -3305,10 +3313,12 @@ def map_flow(reg, records, queue, context, index_rows):
                   ("Out of scope", f_scope["out"], "incident_scope out (ledger)"),
                   ("Unclear", f_scope["unclear"], "incident_scope unclear (ledger)"))},
              {"title": "Dossiers, by how well they were checked",
-              "note": "Verified means a person checked the dossier against the original "
-                      "source. Unverified dossiers are not yet checked facts.",
+              "note": "What a person checked the dossier against: the primary source in "
+                      "full or in part, or only a secondhand account. Not checked: not yet "
+                      "checked facts.",
               "rows": rows(
-                  *[(v.replace("_", " "), n, f"verification {v}") for v, n in sorted(f_ver.items())],
+                  *[(v.replace("_", " "), n, f"checked_against {v}")
+                    for v, n in sorted(f_ver.items())],
                   ("Of all dossiers: written by Claude", f_claude,
                    "## Verification notes open with \"Written by Claude\""))},
              {"title": "Risk instances, for the records a person put in scope",
@@ -3437,13 +3447,13 @@ def pipeline_map(reg, records, queue, proposals, index_rows):
     verdicts = dict(counts.get("verdict_split") or {s: 0 for s in rules.STATUSES})
     verdict_rows_all = len(read_verdicts())
     scope = {"in": 0, "out": 0, "unclear": 0}
-    verification, failure_modes = {}, {}
+    checked, failure_modes = {}, {}
     for path in all_dossiers():
         meta, _ = read_dossier(path)
         key = {True: "in", False: "out"}.get(meta.get("multi_agent"), "unclear")
         scope[key] += 1
-        v = meta.get("verification", "")
-        verification[v] = verification.get(v, 0) + 1
+        v = meta.get("checked_against", "")
+        checked[v] = checked.get(v, 0) + 1
         fm = meta.get("failure_mode") or "none"
         if key == "in":
             failure_modes[fm] = failure_modes.get(fm, 0) + 1
@@ -3508,7 +3518,7 @@ def pipeline_map(reg, records, queue, proposals, index_rows):
         "verdicts_rules": rules.RULES_VERSION,
         "instances_due": len(instances_due()),
         "dossiers": len(all_dossiers()), "dossier_scope": scope,
-        "dossier_verification": verification, "dossier_failure_modes": failure_modes,
+        "dossier_checked_against": checked, "dossier_failure_modes": failure_modes,
         "risks": len(read_csv(TAXONOMY / "risks.csv")),
         "instances": len(read_csv(TAXONOMY / "instances.csv")),
         "instances_by_provenance": count_by(read_csv(TAXONOMY / "instances.csv"), "provenance"),
@@ -3894,9 +3904,11 @@ def check_dossier(path, meta, body, env):
     if str(meta.get("intent") or "") not in ["", *intents()]:
         problems.append(f"{rel}: intent {meta.get('intent')!r} is not one of "
                         f"{', '.join(intents())}")
-    if meta.get("verification") not in VERIFICATION:
-        problems.append(f"{rel}: verification {meta.get('verification')!r} "
-                        f"not in {VERIFICATION}")
+    if meta.get("checked_against") not in CHECKED_AGAINST:
+        problems.append(f"{rel}: checked_against {meta.get('checked_against')!r} "
+                        f"not in {CHECKED_AGAINST}")
+    if meta.get("check_note") and "\n" in str(meta.get("check_note")):
+        problems.append(f"{rel}: check_note is one sentence on one line")
 
     label_source = meta.get("multi_agent_label_source") or ""
     if meta.get("multi_agent") is True and label_source != "ours":
@@ -3969,18 +3981,21 @@ def check_dossier(path, meta, body, env):
         best = min((READY_LEVELS.index(v["level"]) for v in levels), default=2)
         deepest = max((best_depth(c) for c in ctxs if c),
                       key=READ_DEPTH.index, default="unreadable")
-        if deepest == "curator" and meta.get("verification") == "verified":
-            problems.append(f"{rel}: verification is 'verified' but the deepest reading "
-                            f"behind it is the curator's own write-up; read the primary "
-                            f"source or lower the verification")
+        # A curator's write-up is not a primary source: a dossier resting only on one is
+        # checked against the primary only when the review names it (primary_url).
+        checked = meta.get("checked_against")
+        if deepest == "curator" and checked in ("primary_full", "primary_partial") \
+                and not meta.get("primary_url"):
+            problems.append(f"{rel}: checked_against is {checked!r} but the deepest reading "
+                            f"behind it is the curator's own write-up and no primary_url "
+                            f"names the primary source; name it or lower checked_against")
+        # checked_against is the review's reading of the primary, not the pipeline's: a
+        # dossier checked in full may rest on a pipeline reading that was partial (until
+        # 2026-12-02 that failed; it was the old label's mixing of the two readings)
         if READY_LEVELS[best] == "not_ready":
             problems.append(f"{rel}: multi_agent is {meta.get('multi_agent')} but no source "
                             f"has been read far enough to decide scope "
                             f"({levels[0]['why'] if levels else 'no sources'})")
-        elif READY_LEVELS[best] == "provisional" and meta.get("verification") == "verified":
-            problems.append(f"{rel}: verification is 'verified' but scope rests on a partial "
-                            f"or secondary reading; read the primary source in full or "
-                            f"lower the verification")
         elif READY_LEVELS[best] == "provisional":
             warnings.append(f"{rel}: scope rests on a partial or secondary reading")
     return problems, warnings
@@ -4371,11 +4386,19 @@ def report_data():
                 e=eff(r, "evidence_type"),
                 fm="" if eff(r, "failure_mode") in ("", "none") else eff(r, "failure_mode"),
                 i=[] if eff(r, "instances") in ("", "none") else ledger.as_list(eff(r, "instances")),
-                v=r["verification"], c=r["source_id"],
-                s=sorted(sources[r["incident_key"]]), u=r["url"])
+                v=r["checked_against"] or "not_checked", n=r["check_note"],
+                pk=r["primary_source_kind"], a=eff(r, "attack_kind"),
+                x=r["external_record_check"] or "not_checked",
+                c=r["source_id"], s=sorted(sources[r["incident_key"]]), u=r["url"])
            for r in sorted(rows.values(),
                            key=lambda r: (str(r["occurrence_date"]), r["incident_key"]))
            if r["canonical"] == "true" and r["in_index"] == "true"]
+    # the denominator: records the prefilter let through to be read, and of them those the
+    # rules put out that no person decided (spot-checked only)
+    stages = [r["stage"] for r in rows.values()]
+    funnel = dict(records=len(stages),
+                  screened=sum(1 for s in stages if not s.startswith("1 ")),
+                  rules_out=sum(1 for s in stages if s.startswith("3 ")))
     risks = [dict(id=r["risk_id"], n=r["risk"], k=r["risk_type"], d=r["definition"])
              for r in read_csv(TAXONOMY / "risks.csv")]
     inst = [dict(id=r["instance_id"], n=r["instance"], r=r["risk_id"], p=r["provenance"],
@@ -4383,7 +4406,7 @@ def report_data():
     src = {r["source_id"]: dict(n=r["name"], u=r["url"]) for r in read_csv(REGISTRY)}
     state = json.loads(state_path.read_text(encoding="utf-8"))
     aiid_raw = RAW / "aiid"
-    return dict(inc=inc, risks=risks, inst=inst, src=src,
+    return dict(inc=inc, risks=risks, inst=inst, src=src, funnel=funnel,
                 version=(REPORT_PARTS / "VERSION").read_text(encoding="utf-8").strip(),
                 asof=str(state.get("generated_at", ""))[:10],
                 refreshed=aiid_fetched_at(aiid_raw) if (aiid_raw / "FETCHED.md").exists() else "")

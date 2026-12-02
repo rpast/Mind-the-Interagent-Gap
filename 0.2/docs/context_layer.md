@@ -133,8 +133,8 @@ record with its `record_key`.
 
 | level | meaning | what it permits |
 |---|---|---|
-| `ready` | primary source read in full, facts resolved | any label; `verification: verified` |
-| `provisional` | facts resolved from a partial or secondary reading | a label, marked as resting on that reading; never `verified` |
+| `ready` | primary source read in full, facts resolved | any label; `checked_against: primary_full` |
+| `provisional` | facts resolved from a partial or secondary reading | a label, marked as resting on that reading |
 | `not_ready` | a needed fact is unread, or nothing usable was read | nothing — enrich first |
 | `not_needed` | the record is out of scope | — |
 
@@ -161,8 +161,8 @@ Each manual record gets a context row written by the pipeline, not by a model:
 
 The classifier skips the record pass and the Gate 1 verdict for them, and still proposes
 evidence type, failure mode and instances from the write-up. `curator` is not a primary
-reading: it ranks below `primary_partial`, and a dossier that rests on it may not be
-`verification: verified`.
+reading: it ranks below `primary_partial`, and a dossier that rests on it may claim
+`checked_against: primary_full` or `primary_partial` only with a `primary_url`.
 
 ## How it is enforced
 

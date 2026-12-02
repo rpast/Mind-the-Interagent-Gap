@@ -89,6 +89,11 @@ section { padding-top: 64px; scroll-margin-top: 56px; }
 .fold:not([open]) > summary h2 { color: var(--ink-2); }
 .fold > summary h2 { margin-bottom: 8px; }
 .results .figs { margin-top: 12px; }
+.results .lede { max-width: 62ch; color: var(--ink); font: 500 19px/1.4 var(--sans); margin: 8px 0 0; text-wrap: pretty; }
+.findings { margin: 16px 0 0; padding-left: 18px; max-width: 72ch; display: grid; gap: 6px; font-size: 14px; }
+.findings li::marker { color: var(--ink-2); }
+.quality { margin-top: 10px; }
+.gapt { color: var(--gap); }
 h2 { font: 500 26px/1.2 var(--sans); letter-spacing: -.01em; margin: 12px 0 8px; text-wrap: balance; }
 .note { max-width: 62ch; color: var(--ink-2); margin: 0 0 22px; font-size: 14px; }
 .cap { font: 11px/1.45 var(--mono); color: var(--ink-2); margin-top: 12px; max-width: 70ch; }
@@ -289,9 +294,16 @@ table.inc { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width
 .inc td.m { font: 12px var(--mono); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .inc .tier { display: inline-block; width: 12px; height: 9px; vertical-align: 0; margin-right: 6px; }
 .vf { font: 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 2px 6px; border: 1px solid var(--ink); white-space: nowrap; }
-.vf.verified { background: var(--ink); color: var(--paper); }
-.vf.partially_verified { border-style: solid; background: var(--hatch-soft); }
-.vf.unverified { border-style: dashed; color: var(--ink-2); }
+.vf.primary_full { background: var(--ink); color: var(--paper); }
+.vf.primary_partial { border-style: solid; background: var(--hatch-soft); }
+.vf.secondary_only { border-style: solid; color: var(--ink-2); }
+.vf.not_checked { border-style: dashed; color: var(--ink-2); }
+.pk { display: block; font: 10px var(--mono); color: var(--ink-2); margin-top: 3px; white-space: nowrap; }
+.cn > summary { list-style: none; cursor: pointer; }
+.cn > summary::-webkit-details-marker { display: none; }
+.cn > summary:focus-visible { outline: 2px dotted var(--ink); outline-offset: 2px; }
+.cn[open] > summary .vf { outline: 1px solid var(--ink); outline-offset: 1px; }
+.cn p { margin: 6px 0 0; font-size: 12px; line-height: 1.4; color: var(--ink-2); max-width: 32ch; white-space: normal; }
 
 /* §6 method */
 dl.defs { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 10px 18px; margin: 0; font-size: 14px; }

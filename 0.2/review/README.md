@@ -16,7 +16,7 @@ code is `../pipeline/decide.py`.
 
 Since 2026-11-30 the sheets are CSV, not workbooks: UTF-8 with a byte-order mark,
 comma-separated, one header row. **A column you fill in is named `input_<column>`**
-(`input_scope_decision`, `input_verification`, `input_reason`); every other column is for
+(`input_scope_decision`, `input_checked_against`, `input_reason`); every other column is for
 reading. That prefix is the only mark: a CSV file has no colours and no dropdowns, so the
 values each input column takes are listed in the sheet's `_help.txt`.
 
@@ -128,8 +128,15 @@ taxonomy (`../taxonomy/instances_retired.csv`) leaves every proposal; a decision
 one is opened again, with that decision minus the retired id as its proposal, and the
 incident log says so.
 
-Then `verification` and `last_verified`, filled with their current value: change a cell to
-change it. Raising `verification` sets `last_verified` to today unless you set it.
+Then `checked_against`, `check_note` and `last_verified`, filled with their current value:
+change a cell to change it. `checked_against` says what the incident's claims were checked
+against: `primary_full` (the primary source, read in full), `primary_partial` (the
+primary, read in part), `secondary_only` (only reports of it) or `not_checked`. It records
+what was read, not how sure we are. `check_note` is one sentence on one line, about 160
+characters: what was read and what is still unconfirmed; the report shows it beside the
+check. Raising `checked_against` sets `last_verified` to today unless you set it. Until
+2026-12-02 the field was `verification` (verified, partially_verified, unverified);
+`pipeline/migrate_checked_against_20261202.py` replaced it.
 `incident_title`, `occurrence_date`, `systems` and `instances_presumed` follow, the same way:
 the first three come from the record, the rules set the presumed instances (empty, or
 `I28; I29`) when the dossier is made; change a cell to change it. `primary_url`, blank

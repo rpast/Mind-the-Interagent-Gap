@@ -475,7 +475,7 @@ def cli(real_rm, discover=False, refetch=False, manual=False, skip=()):
 
 def compare_cases(rm, manual):
     """Where each case ended, against `expect` in cases.json: its ledger stage, and the
-    verification of its dossier. Returns what differs, one line each."""
+    checked_against of its dossier. Returns what differs, one line each."""
     rows = rm.ledger.read(rm.LEDGER)
     wrong = []
     for case in cases():
@@ -488,11 +488,11 @@ def compare_cases(rm, manual):
             continue
         if "stage" in expect and row["stage"] != expect["stage"]:
             wrong.append(f"{ref}: stage {row['stage']!r}, expected {expect['stage']!r}")
-        if "verification" in expect:
+        if "checked_against" in expect:
             path = rm.INCIDENTS / f"{row['incident_key']}.md"
-            got = (rm.read_dossier(path)[0].get("verification")
+            got = (rm.read_dossier(path)[0].get("checked_against")
                    if row["incident_key"] and path.exists() else None)
-            if got != expect["verification"]:
-                wrong.append(f"{ref}: verification {got!r}, expected "
-                             f"{expect['verification']!r}")
+            if got != expect["checked_against"]:
+                wrong.append(f"{ref}: checked_against {got!r}, expected "
+                             f"{expect['checked_against']!r}")
     return wrong

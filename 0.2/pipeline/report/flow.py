@@ -17,7 +17,7 @@ spine = [
   ("dec", "person", "Decide scope", "in, out or unclear, with a reason"),
   ("c2", "model", "Assign instances", "each match quoted from the source")]),
  ("RECORD", [
-  ("prom", "person", "Promote and write the dossier", "unverified until checked by a human analyst"),
+  ("prom", "person", "Promote and write the dossier", "a person checks it against the primary"),
   ("idx", "script", "Check, index, report", "the build fails on any broken rule")]),
 ]
 edge_lab = {("fetch","norm"):"raw copy, never edited", ("norm","pre"):"records", ("pre","read"):"queued, some flagged",

@@ -1,8 +1,8 @@
 [
   {"ref": "aiid:9901",
    "title": "TEST CASE: Fictional buyer and seller bots at Example Logistics drive a reorder spiral",
-   "shows": "Recent, so it is queued; an external multi-agent label flags it and a full reading confirms two interacting agents, so it is judged in scope; a person decides it in and new on the records sheet, which makes its dossier with the labels proposed; its first prose has no Response section, which check refuses until the corrected prose is put in place; on the incidents sheet a bogus evidence type is refused, then the proposals are taken with ok, the instances set by hand and the verification raised.",
-   "expect": {"stage": "7 Incident: in the index", "verification": "partially_verified"}},
+   "shows": "Recent, so it is queued; an external multi-agent label flags it and a full reading confirms two interacting agents, so it is judged in scope; a person decides it in and new on the records sheet, which makes its dossier with the labels proposed; its first prose has no Response section, which check refuses until the corrected prose is put in place; on the incidents sheet a bogus evidence type is refused, then the proposals are taken with ok, the instances set by hand and checked_against raised with a check note.",
+   "expect": {"stage": "7 Incident: in the index", "checked_against": "primary_partial"}},
   {"ref": "aiid:9902",
    "title": "TEST CASE: Example Bank's support assistant promises refunds that do not exist",
    "shows": "Recent, with no outside label, so it is queued; a keyword flags it, and a secondary reading shows one chatbot, so it is dismissed as single-agent and needs no judgement.",
@@ -31,5 +31,5 @@
    "title": "TEST CASE: Two made-up support agents at Example Telecom pass one ticket back and forth for a week",
    "shows": "A hand-added write-up, used only with the manual option: in scope on the curator's word, its labels still judged, and its dossier never verified.",
    "manual": true,
-   "expect": {"stage": "7 Incident: in the index", "verification": "unverified"}}
+   "expect": {"stage": "7 Incident: in the index", "checked_against": "not_checked"}}
 ]

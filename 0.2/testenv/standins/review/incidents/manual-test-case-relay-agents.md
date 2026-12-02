@@ -28,7 +28,7 @@ failure_mode_source: ours
 instances:
 - I01
 instances_presumed: []
-verification: unverified
+checked_against: not_checked
 ---
 
 ## Context

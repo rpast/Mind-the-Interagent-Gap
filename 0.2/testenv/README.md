@@ -11,7 +11,7 @@ python 0.2/pipeline/run.py testrun [--refetch] [--manual] [--discover] [--skip S
 or the "Test run" button on the page `run.py serve` puts up. The command answers every prompt
 with its first action, `skip` at the steps named in `--skip`, and exits 0 only if the run
 ends `done` and every case ends where `cases.json` expects it: its stage in the ledger
-and, for a dossier, its verification. It is also the regression test of these fixtures.
+and, for a dossier, what it was checked against. It is also the regression test of these fixtures.
 With `--skip` the cases are not compared, since a skipped step changes where they end.
 
 Nothing here is real. Every title starts `TEST CASE`, every organisation is fictional, the
@@ -61,7 +61,7 @@ Then the real steps run. Three things differ from a real run:
   `standins/check/incidents/` in place. Then it decides MIG-0001 on `2_incidents.csv` in two rounds: round 1 types an
   evidence type that does not exist, which refuses the whole row; round 2 takes the
   proposed scope and failure mode with `ok`, sets its instances and evidence type,
-  raises its verification and adds a note, which go into the ledger and
+  raises its checked_against and adds a note, which go into the ledger and
   `0.2/review/incident_decisions_log.csv` and are written into the dossier.
 
 Each waiting or failed prompt in a test run carries `test_note`, a sentence saying what the
@@ -76,7 +76,7 @@ path; delete the workspace when done.
 
 | path | what |
 |---|---|
-| `cases.json` | one entry per case: `ref`, `title`, `shows` (what it demonstrates), `expect` (the stage it ends at and, for a dossier, its verification) and `manual` (only with `--manual`) |
+| `cases.json` | one entry per case: `ref`, `title`, `shows` (what it demonstrates), `expect` (the stage it ends at and, for a dossier, its checked_against) and `manual` (only with `--manual`) |
 | `aiid/` | the AIID sample: `incidents.jsonl`, `classifications.jsonl`, `FETCHED.md` |
 | `manual/` | the hand-written write-up |
 | `0.2/registry/sources.csv` | the registry of the test world |

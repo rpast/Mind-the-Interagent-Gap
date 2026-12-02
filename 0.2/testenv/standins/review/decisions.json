@@ -30,7 +30,8 @@
       "input_failure_mode_decision": "ok",
       "input_instances_decision": "I01; I02",
       "input_evidence_type_decision": "real_world",
-      "input_verification": "partially_verified",
+      "input_checked_against": "primary_partial",
+      "input_check_note": "Test: the source read in part; the second bot's operator not confirmed.",
       "input_verification_note": "Test: checked the two bots against the source."}}]
   ]
 }

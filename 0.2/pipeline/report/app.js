@@ -3,9 +3,13 @@ const TIERS = [["real_world", "Observed in real world"], ["synthetic", "Syntheti
 const TIERDEF = {real_world: "Deployed systems acting on real stakes, outside experimenter control.",
   synthetic: "Agents interacting in a simulated or researcher-built environment.",
   lab: "A controlled experiment on real models in a narrow task probe, with no environment."};
-const CHECK = {verified: "Primary source read in full and every claim checked against it.",
-  partially_verified: "The primary source was read, and at least one claim in the dossier is not confirmed by it: the source is silent, hedged, or the claim rests on a secondary source. The dossier's verification notes name each such claim.",
-  unverified: "Not yet checked against the primary source. A dossier written by Claude stays here until a person checks it."};
+// what a person checked the incident against: what was read, not how sure we are
+const CHECK = {primary_full: "Checked against the primary source, read in full.",
+  primary_partial: "Checked against the primary source, read only in part: a paywall, a gated report or a section that would not load.",
+  secondary_only: "Checked only against reports of the primary source; the primary itself was not read.",
+  not_checked: "Not yet checked against any source by a person."};
+const CHECKLBL = {primary_full: "primary · full", primary_partial: "primary · part", secondary_only: "secondhand", not_checked: "not checked"};
+const ATTACK = ["cyberattack", "social_engineering"];
 const SHORT = {aiid: "AIID", air_enkrypt: "Agent Incident Registry", aivillage: "AI Village", lesswrong: "LessWrong"};
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 const instOf = Object.fromEntries(inst.map(i => [i.id, i]));
@@ -27,6 +31,8 @@ const PRED = {
   also: v => x => x.c !== v && x.s.includes(v),
   year: v => x => x.d.startsWith(v),
   v: v => x => x.v === v,
+  x: v => x => x.x === v,
+  atk: v => x => v === "any" ? ATTACK.includes(x.a) : x.a === v,
   hasfm: () => x => !!x.fm,
   hasinst: () => x => x.i.length > 0,
 };
@@ -38,7 +44,9 @@ const DESC = {
   canon: v => [srcName(v), "Incidents whose canonical source this is."],
   also: v => [srcName(v), "Incidents this source also reports, with another canonical source."],
   year: v => [`Event year ${v}`, "Incidents dated to this year. Studies are dated by publication."],
-  v: v => [v.replace("_", " "), CHECK[v]],
+  v: v => [CHECKLBL[v], CHECK[v]],
+  x: v => [`External record ${v}`, v === "departs" ? "Incidents whose external record (AIID, the Agent Incident Registry) says something the primary source does not." : v === "matches" ? "Incidents whose external record agrees with the primary source." : "Incidents whose external record was not compared with the primary source."],
+  atk: v => [v === "any" ? "Attacks" : v.replace("_", " "), v === "any" ? "Incidents where agents are used to attack a target: cyberattacks and social engineering. None of the three failure modes fits an attack by definition: the harm is intended." : `Incidents of the attack kind ${v.replace("_", " ")}.`],
   hasfm: () => ["Has a failure mode", "Incidents with a failure mode derived by the Gate 2 tree."],
   hasinst: () => ["Has an instance", "Incidents with at least one instance assigned."],
 };
@@ -64,17 +72,39 @@ document.getElementById("srcs").innerHTML = srcRows.map(r => `
   <div class="n">${hit("canon:" + r.s, r.canon)}${r.also ? ` <small>${hit("also:" + r.s, "+" + r.also)}</small>` : ""}</div>`).join("");
 
 // headline results
-const nVer = inc.filter(x => x.v === "verified").length, nPart = inc.filter(x => x.v === "partially_verified").length;
+const F = D.funnel, num = n => n.toLocaleString("en");
 const withFm = inc.filter(x => x.fm).length;
+const nAtk = inc.filter(x => ATTACK.includes(x.a)).length, atkNoFm = inc.filter(x => ATTACK.includes(x.a) && !x.fm).length;
+const nReal = inc.filter(x => x.e === "real_world").length;
+const nFmOf = id => inc.filter(x => x.fm === id).length;
 const SEC = ["I28", "I29", "I30", "I31", "I32", "I33"];
 const fmSeen = FMs.filter(f => inc.some(x => x.fm === f.id)).length;
 const instSeen = inst.filter(i => nInst(i.id)).length;
 const fig = (key, v, of, l, sub, gap) => `<div class="${gap ? "gap" : ""}"><span class="v">${key ? hit(key, v) : v}${of ? `<small> / ${of}</small>` : ""}</span><span class="lab">${l}</span><span class="sub">${sub}</span></div>`;
+document.querySelectorAll(".nscreened").forEach(el => el.textContent = num(F.screened));
+document.querySelectorAll(".nrulesout").forEach(el => el.textContent = num(F.rules_out));
+document.getElementById("lede").innerHTML = `Of ${num(F.screened)} records screened, ${inc.length} show harm from AI agents acting on each other. ` +
+  `${nAtk * 2 > inc.length ? "Most are attacks" : `${nAtk} are attacks`}; ${withFm} fit one of Hammond et al.'s three failure modes.`;
+const fmSub = FMs.map(f => [f.id, nFmOf(f.id)]).sort((a, b) => b[1] - a[1]).map(([id, n]) => `${hit("fm:" + id, id)} ${n}`).join(" · ");
 document.getElementById("figs").innerHTML =
-  fig("", inc.length, 0, "Multi-agent incidents", "in scope by a person's decision") +
-  fig("v:verified", nVer, inc.length, "Verified", `${hit("v:partially_verified", nPart)} more partially verified`) +
-  fig("hasfm:1", fmSeen, FMs.length, "Failure modes observed", `${withFm} of ${inc.length} incidents have one`, fmSeen < FMs.length) +
-  fig("hasinst:1", instSeen, inst.length, "Instances observed", "at least one incident each", instSeen < inst.length);
+  fig("", inc.length, num(F.screened), "In scope", `${hit("tier:real_world", nReal)} real world · ${inc.length - nReal} lab or synthetic`) +
+  fig("atk:any", nAtk, inc.length, "Attacks", `${hit("atk:cyberattack", inc.filter(x => x.a === "cyberattack").length)} cyber · ${hit("atk:social_engineering", inc.filter(x => x.a === "social_engineering").length)} social engineering · ${atkNoFm} with no failure mode`) +
+  fig("hasfm:1", withFm, inc.length, "Have a failure mode", fmSub, fmSeen < FMs.length) +
+  fig("hasinst:1", instSeen, inst.length, "Instances backed", `<span class="gapt">${inst.length - instSeen} with no incident</span>`, instSeen < inst.length);
+// findings: the numbers computed, the reading of them the analyst's
+const fm3 = inc.filter(x => x.fm === "FM3"), fm3w = fm3.filter(x => x.e === "real_world");
+const yrs = l => [...new Set(l.map(x => x.d.slice(0, 4)))].sort().join(", ");
+const fm2 = inc.filter(x => x.fm === "FM2");
+const xs = inc.filter(x => x.x !== "not_checked"), dep = xs.filter(x => x.x === "departs").length;
+document.getElementById("findings").innerHTML = [
+  `${hit("fm:FM3;tier:real_world", `FM3 collusion in the real world`)} appears only among frontier-lab agents under test: ${fm3w.length} of ${fm3.length} FM3 incidents, all from ${yrs(fm3w)}.`,
+  `${hit("fm:FM2", "FM2 conflict")} has no case among LLM agents: its ${fm2.length} incidents are pre-LLM trading bots, from ${yrs(fm2)}.`,
+  `${hit("x:departs", "The external record departs from the primary source")} in ${dep} of the ${xs.length} incidents where the two were compared: AIID and the Agent Incident Registry are leads, not evidence.`,
+].map(t => `<li>${t}</li>`).join("");
+const nv = k => inc.filter(x => x.v === k).length;
+document.getElementById("quality").innerHTML = `<b>Checked against</b> the primary source in full: ${hit("v:primary_full", nv("primary_full"))} · in part: ${hit("v:primary_partial", nv("primary_partial"))} · only secondhand: ${hit("v:secondary_only", nv("secondary_only"))}` +
+  (nv("not_checked") ? ` · not checked: ${hit("v:not_checked", nv("not_checked"))}` : "") +
+  `. The ${num(F.rules_out)} records the rules put out were spot-checked, not decided one by one.`;
 
 // §1 failure modes, by the derived failure mode only
 document.getElementById("key").innerHTML = TIERS.map(([t, l]) => hit("tier:" + t, `<i class="sw t-${t}"></i>${l}`, "keyitem")).join("");
@@ -136,7 +166,7 @@ fl.addEventListener("click", e => { const b = e.target.closest("button"); if (!b
   fl.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); render(); });
 const dash = `<span style="color:var(--ink-2)">·</span>`;
 // sortable, filterable columns
-const VRANK = {verified: 0, partially_verified: 1, unverified: 2};
+const VRANK = Object.fromEntries(Object.keys(CHECK).map((k, i) => [k, i]));
 const COLS = [
   {id: "k", label: "Key", sort: x => x.k, filter: "text", test: (x, q) => x.k.toLowerCase().includes(q)},
   {id: "t", label: "Incident", sort: x => x.t.toLowerCase(), filter: "text", test: (x, q) => x.t.toLowerCase().includes(q)},
@@ -148,8 +178,13 @@ const COLS = [
   {id: "c", label: "Source", sort: x => SHORT[x.c] || x.c, filter: "select",
     opts: srcIds.map(s => [s, SHORT[s] || s]), test: (x, q) => x.c === q},
   {id: "v", label: "Check", sort: x => VRANK[x.v], filter: "select",
-    opts: Object.keys(CHECK).map(k => [k, k.replace("_", " ")]), test: (x, q) => x.v === q},
+    opts: Object.keys(CHECK).map(k => [k, CHECKLBL[k]]), test: (x, q) => x.v === q},
 ];
+// the check, the kind of source it rests on, and the note: on hover, or open on click
+const checkCell = x => {
+  const tag = `<span class="vf ${x.v}">${CHECKLBL[x.v]}</span>${x.pk ? `<span class="pk">${esc(x.pk.replace("_", " "))}</span>` : ""}`;
+  return x.n ? `<details class="cn" title="${esc(x.n)}"><summary>${tag}</summary><p>${esc(x.n)}</p></details>` : `<span title="${esc(CHECK[x.v])}">${tag}</span>`;
+};
 const colq = {};
 let sortBy = "d", sortDir = -1;
 document.getElementById("thead").innerHTML =
@@ -176,7 +211,7 @@ function rows() {
       <td class="m">${x.fm ? abbr(x.fm, riskOf[x.fm].n) : dash}</td>
       <td class="m">${x.i.length ? x.i.map(i => abbr(i, instOf[i]?.n || i)).join("") : dash}</td>
       <td class="m"><a href="${esc(x.u)}" title="${esc(srcName(x.c))}">${esc(SHORT[x.c] || x.c)} ↗</a></td>
-      <td><span class="vf ${x.v}" title="${esc(CHECK[x.v])}">${x.v.replace("_", " ")}</span></td></tr>`).join("") ||
+      <td>${checkCell(x)}</td></tr>`).join("") ||
     `<tr><td colspan="7" class="empty">No incident matches these filters.</td></tr>`;
   const bits = [];
   if (sel) bits.push(esc(parts(sel).map(([k, v]) => DESC[k](v)[0]).join(" × ")));
@@ -234,7 +269,9 @@ document.getElementById("defs").innerHTML =
     dd("FM", "The incident's failure mode, derived by rule. Blank when the facts read do not settle it."),
     dd("Instances", "The mechanisms assigned to the incident, each quoted from the source. Each instance sits under the risk where the paper discusses it; that placement gives the incident no label."),
     dd("Source", "Link to the incident in its canonical source.")]) +
-  group("Check", Object.entries(CHECK).map(([k, v]) => dd(`<span class="vf ${k}">${k.replace("_", " ")}</span>`, v))) +
+  group("Check", [...Object.entries(CHECK).map(([k, v]) => dd(`<span class="vf ${k}">${CHECKLBL[k]}</span>`, v)),
+    dd("Source kind", "Beside the check: the kind of source the incident rests on, the best one checked, such as vendor report, news or official report. A description, not a score."),
+    dd("Note", "Click a check to open its note: in one sentence, what was read and what is still unconfirmed.")]) +
   group("Evidence type", TIERS.map(([t]) => dd(`${tierMark(t)}${t}`, TIERDEF[t]))) +
   group("Failure modes · Hammond et al. 2025", FMs.map(r => dd(r.id, `${esc(r.n)}. <span style="color:var(--ink-2)">${esc(r.d)}</span>`))) +
   group("Risk factors · Hammond et al. 2025 · not yet classified", RFs.map(r => dd(r.id, `${esc(r.n)}. <span style="color:var(--ink-2)">${esc(r.d)}</span>`))) +

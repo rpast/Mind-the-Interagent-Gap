@@ -272,7 +272,7 @@ Required frontmatter: `mig_key`, `source_key`, `title`, `canonical_source`, `sou
 `occurrence_date_precision`, `first_seen`, `last_verified`, `systems`, `actor_count`,
 `interaction_kind`, `evidence_type`, `multi_agent`, `multi_agent_basis`,
 `multi_agent_label_source`, `external_labels`, `failure_mode`, `failure_mode_source`,
-`instances`, `instances_presumed`, `verification`.
+`instances`, `instances_presumed`, `checked_against`, `check_note`.
 
 Sections, in this order: `## Context`, `## What happened`, `## Mechanism`,
 `## Agents and interaction`, `## Response`, `## Verification notes`, `## Sources`.
@@ -285,7 +285,7 @@ score fields.
 - `evidence_type`: `real_world` · `synthetic` · `lab` · `theoretical`
 - `interaction_kind`: `communication` · `one-acting-on-another` · `orchestration` ·
   `shared-environment` · `none` · `unclear`
-- `verification`: `verified` · `partially_verified` · `unverified`
+- `checked_against`: `primary_full` · `primary_partial` · `secondary_only` · `not_checked`
 - `multi_agent_label_source`: `ours` · `external:<source_id>` · `classifier:<prompt>@<ver>`
 - `failure_mode_source`: `ours` (a person judged it) · `classifier:<prompt>@<ver>` (derived
   by rule from that prompt's facts and not yet confirmed by a person) · empty when there is

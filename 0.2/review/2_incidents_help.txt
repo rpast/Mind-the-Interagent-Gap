@@ -6,17 +6,18 @@ Decide incidents: 2_incidents.csv
 - incident_scope: in, out or unclear. failure_mode: FM1, FM2, FM3, or none. instances: ids separated by ';' (0.2/taxonomy/instances.csv), or none. evidence_type: real_world, synthetic, lab, theoretical.
 - attack_kind: cyberattack, social_engineering, none (no adversary) or unclear; proposed by rule from the kind of harm (AIID's MIT classification, or the classify_harm prompt) and whether the record is a security record. actor_count: a whole number, a lower bound such as 100+ (at least 100 agents) when the source gives no count, or unclear. interaction_kind: communication, one-acting-on-another, orchestration, shared-environment, none or unclear. Both proposed by the describe_incident prompt, else from extract_gate. All values: 0.2/docs/taxonomy.md.
 - failure_mode_proposed_names and instances_proposed_names repeat the proposal with each id's name, for reading only; the decision takes ids.
-- input_verification, input_last_verified, input_incident_title, input_occurrence_date, input_systems and input_instances_presumed show their current value: change a cell to change it. systems and instances_presumed are lists separated by ';'.
+- input_checked_against, input_check_note, input_last_verified, input_incident_title, input_occurrence_date, input_systems and input_instances_presumed show their current value: change a cell to change it. systems and instances_presumed are lists separated by ';'.
 - url is the first record's address, for reading. input_primary_url, blank until you fill it: the primary source you checked the incident against (https://...). It goes into the dossier as primary_url; the records' own addresses stay in its sources.
 - input_instances_presumed: the rules set it when the dossier is made (I28; I29 for a fleet attack whose mechanism the source does not state). It is either empty or I28; I29; empty it when a source settles the mechanism.
 - input_primary_source_kind: what kind of source the incident rests on, the best one you checked: peer_reviewed, preprint, official_report, operator_report, investigation, vendor_report, researcher_disclosure, press_release, news or none (0.2/taxonomy/source_kinds.csv). A description, not a score.
 - input_external_record_check: does the record the incident came from (AIID, the Agent Incident Registry) agree with the primary source? matches, departs or not_checked; blank is not_checked. For departs, input_external_record_departure says in one sentence what the record gets wrong ("calls them anti-vandalism bots; the study found interlanguage-link bots"). The report counts these.
-- input_reason goes into the incident's scope basis; input_verification_note is added to ## Verification notes with the date. Raising verification sets last_verified to today unless you set it.
+- input_checked_against: what you checked the incident's claims against. primary_full (the primary source, read in full), primary_partial (the primary, read in part: a paywall, a page that would not load), secondary_only (only reports of it) or not_checked. It says what was read, not how sure we are. input_check_note: one sentence on one line, about 160 characters, saying what was read and what is still unconfirmed; the report shows it beside the check.
+- input_reason goes into the incident's scope basis; input_verification_note is added to ## Verification notes with the date. Raising checked_against sets last_verified to today unless you set it.
 - ask lists the labels with no decision yet.
 - A row that would break a dossier rule (run.py check) is not written. An edit to a value or a decision that changed after the sheet was written is refused. A refused row keeps what you typed on the fresh sheet, so you can correct it.
 - Save it as CSV, UTF-8, keeping the header row as it is (comma- or semicolon-separated both read). Close it, then run `python 0.2/pipeline/run.py review` or press Continue on the page. Excel turns a date such as 2026-06 into its own format when it saves: LibreOffice, or a text editor, keeps what you typed.
 
-Columns that ask for your input (named input_...): input_incident_scope_decision, input_failure_mode_decision, input_instances_decision, input_evidence_type_decision, input_attack_kind_decision, input_actor_count_decision, input_interaction_kind_decision, input_verification, input_last_verified, input_incident_title, input_occurrence_date, input_systems, input_instances_presumed, input_primary_url, input_primary_source_kind, input_external_record_check, input_external_record_departure, input_reason, input_verification_note.
+Columns that ask for your input (named input_...): input_incident_scope_decision, input_failure_mode_decision, input_instances_decision, input_evidence_type_decision, input_attack_kind_decision, input_actor_count_decision, input_interaction_kind_decision, input_checked_against, input_check_note, input_last_verified, input_incident_title, input_occurrence_date, input_systems, input_instances_presumed, input_primary_url, input_primary_source_kind, input_external_record_check, input_external_record_departure, input_reason, input_verification_note.
 
 Values each one takes:
 - input_incident_scope_decision: in, out, unclear
@@ -24,6 +25,6 @@ Values each one takes:
 - input_evidence_type_decision: real_world, synthetic, lab, theoretical
 - input_attack_kind_decision: cyberattack, social_engineering, none, unclear
 - input_interaction_kind_decision: communication, one-acting-on-another, orchestration, shared-environment, none, unclear
-- input_verification: verified, partially_verified, unverified
+- input_checked_against: primary_full, primary_partial, secondary_only, not_checked
 - input_primary_source_kind: peer_reviewed, preprint, official_report, operator_report, investigation, vendor_report, researcher_disclosure, press_release, news, none
 - input_external_record_check: matches, departs, not_checked

@@ -29,7 +29,7 @@ Three kinds of actor touch a record. Keep them apart; the project depends on it.
 | **script** (`0.2/pipeline/run.py`) | moves and counts data: fetch, normalise, prefilter, readiness, check, index | `raw/`, `records/`, `state/`, `out/` |
 | **model** (Claude, following a prompt in `0.2/prompts/`, run by the `/classify-incidents` skill) | **judgement**: reads sources and writes down facts; extracts gate facts; picks instances | `context/`, `proposals/` |
 | **fixed rule** (`0.2/pipeline/derive.py`) | turns the model's facts into labels, the same way every time | the ledger's derive columns |
-| **person** | decides scope for the index, writes the dossier (or asks Claude to), sets `verification` | `incidents/` |
+| **person** | decides scope for the index, writes the dossier (or asks Claude to), sets `checked_against` | `incidents/` |
 
 Only a person can put an incident in scope. In a dossier that is `multi_agent: true` with
 `multi_agent_label_source: ours`, and `run.py check` fails the build on any other
@@ -241,7 +241,7 @@ characters), and the facts the gates need are usually missing from them.
 - **1668:** the person finds it duplicates an incident already in the index: dossier
   **MIG-0016**, "OpenAI agent swarm on DSEWiki and the Vanderbilt link shortener", which a
   person already judged `multi_agent: true`, `multi_agent_label_source: ours`,
-  `failure_mode: FM3`, `instances: I35; I26; I28`, `verification: partially_verified`. So
+  `failure_mode: FM3`, `instances: I35; I26; I28`, then `verification: partially_verified`. So
   1668 is **not promoted**: it should be added to MIG-0016's `sources` (`OPEN.md` items 25
   and 63). On 2026-11-16 that link has not been made yet. **Made 2026-11-23:** 1668 and
   1800 are now sources of that dossier and AIID is canonical. The dossier is
@@ -259,13 +259,14 @@ characters), and the facts the gates need are usually missing from them.
   and comes back. `python 0.2/pipeline/run.py promote <mig_key>` still makes one dossier by
   hand, and refuses a `not_ready` record unless given `--force`.
 - **Then sheet 2**, `0.2/review/2_incidents.csv`: per incident, the scope, failure mode,
-  instances and evidence type as proposal and decision, the facts, and the verification
-  with a note. The decisions go into the ledger and `0.2/review/incident_decisions_log.csv`,
+  instances and evidence type as proposal and decision, the facts, and what it was checked
+  against with a note. The decisions go into the ledger and `0.2/review/incident_decisions_log.csv`,
   and the run writes the dossier's frontmatter from the ledger. A label edited in the
   dossier by hand fails `check`.
 - **The prose.** The person writes the seven sections against the primary source, or, at
-  the curator's request, Claude writes them from what the pipeline holds; such a dossier
-  stays `unverified` until a person checks it (the rule is in `CLAUDE.md`). First done
+  the curator's request, Claude writes them from what the pipeline holds; such a dossier's
+  `## Verification notes` open with "Written by Claude", and a person checks it against
+  the primary source (the rule is in `CLAUDE.md`). First done
   2026-11-23, for 26 dossiers. Claude never writes the labels.
 - **Duplicates, before 0.2.** On 2026-11-23 six records were linked by hand into five
   dossiers, which were renamed from `MIG-` to `AIID-` ids. Later that day every dossier was
@@ -486,7 +487,7 @@ the same, with `gate1: out` as the label if a person confirms the facts.
   instances. Same facts in, same labels out.
 - **Only a person:** whether an incident enters the index (`multi_agent: true`,
   `multi_agent_label_source: ours` in a dossier), the dossier's final failure mode, instances
-  and evidence type, its `verification`, and whether a curator's write-up is added at all.
+  and evidence type, its `checked_against`, and whether a curator's write-up is added at all.
 
 ## How good is it?
 

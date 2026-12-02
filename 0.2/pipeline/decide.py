@@ -3,10 +3,10 @@
 Sheet 1, 1_records.csv: one row per record awaiting a person. Labels `scope` (in, out,
 unclear) and, for a record decided in, `duplicate_of` (new, or an existing MIG key).
 Sheet 2, 2_incidents.csv: one row per incident. Labels `incident_scope`, `failure_mode`,
-`instances`, `evidence_type`; then the incident's facts and its verification.
+`instances`, `evidence_type`; then the incident's facts and what it was checked against.
 
 The sheets are CSV files. A column a person fills in is named `input_<column>` in the
-file (input_scope_decision, input_verification, input_reason); every other column is for
+file (input_scope_decision, input_checked_against, input_reason); every other column is for
 reading. Beside each sheet: `.<sheet>.snapshot.json`, what the sheet showed when it was
 written, and `<sheet>_help.txt`, how to fill it in.
 
@@ -50,10 +50,12 @@ LABELS = ["incident_scope", "failure_mode", "instances", "evidence_type", "attac
 # labels added after sheets were in use: a sheet written before them lacks their columns,
 # and is read without them
 LATER_LABELS = ("attack_kind", "actor_count", "interaction_kind")
-# labels sheet 2 no longer shows (2026-11-27): their older log rows stay valid
-RETIRED_LABELS = ("harm_domain", "intent")
+# labels sheet 2 no longer shows (harm_domain and intent since 2026-11-27, verification
+# since 2026-12-02, replaced by checked_against): their older log rows stay valid
+RETIRED_LABELS = ("harm_domain", "intent", "verification")
 # Facts a person may change on sheet 2, as run.parse_edit knows them (dossier field name).
-FACTS = {"verification": "verification", "last_verified": "last_verified",
+FACTS = {"checked_against": "checked_against", "check_note": "check_note",
+         "last_verified": "last_verified",
          "incident_title": "title", "occurrence_date": "occurrence_date",
          "systems": "systems", "instances_presumed": "instances_presumed",
          "primary_url": "primary_url", "primary_source_kind": "primary_source_kind",
@@ -249,7 +251,7 @@ def new_incident(rm, pair, row, inst_prop, rec):
            "primary_source_kind": "", "external_record_check": "",
            "external_record_departure": "",
            "instances_presumed": row.get("rules_instances_presumed", ""),
-           "verification": "unverified", "last_verified": ""}
+           "checked_against": "not_checked", "check_note": "", "last_verified": ""}
     for label, (p, why) in pipeline_proposals(rm, row, inst_prop).items():
         out[f"{label}_proposed"], out[f"{label}_why"] = p, why
     scope = record_decisions(rm).get(rm.record_key(*pair), {}).get("scope")
@@ -394,7 +396,11 @@ def frontmatter_from(rm, meta, row):
             new[key] = row[key]
         else:
             new.pop(key, None)
-    new["verification"] = row.get("verification", "") or "unverified"
+    new["checked_against"] = row.get("checked_against", "") or "not_checked"
+    if row.get("check_note"):
+        new["check_note"] = row["check_note"]
+    else:
+        new.pop("check_note", None)
     new["last_verified"] = row.get("last_verified", "")
     new.pop(rm.SET_BY_PERSON, None)
     return new
@@ -403,7 +409,8 @@ def frontmatter_from(rm, meta, row):
 RENDERED = ["title", "occurrence_date", "occurrence_date_precision", "actor_count",
             "interaction_kind", "systems", "evidence_type", "multi_agent",
             "multi_agent_label_source", "failure_mode", "failure_mode_source", "instances",
-            "instances_presumed", "verification", "last_verified", "attack_kind", "primary_url",
+            "instances_presumed", "checked_against", "check_note", "last_verified",
+            "attack_kind", "primary_url",
             "primary_source_kind", "external_record_check", "external_record_departure"]
 
 
@@ -989,7 +996,7 @@ INCIDENT_HELP = [
     "describe_incident prompt, else from extract_gate. All values: 0.2/docs/taxonomy.md.",
     "failure_mode_proposed_names and instances_proposed_names repeat the proposal with "
     "each id's name, for reading only; the decision takes ids.",
-    "input_verification, input_last_verified, input_incident_title, "
+    "input_checked_against, input_check_note, input_last_verified, input_incident_title, "
     "input_occurrence_date, input_systems and input_instances_presumed show their "
     "current value: change a cell to change it. systems and instances_presumed are lists "
     "separated by ';'.",
@@ -1008,9 +1015,15 @@ INCIDENT_HELP = [
     "not_checked; blank is not_checked. For departs, input_external_record_departure "
     "says in one sentence what the record gets wrong (\"calls them anti-vandalism bots; "
     "the study found interlanguage-link bots\"). The report counts these.",
+    "input_checked_against: what you checked the incident's claims against. primary_full "
+    "(the primary source, read in full), primary_partial (the primary, read in part: a "
+    "paywall, a page that would not load), secondary_only (only reports of it) or "
+    "not_checked. It says what was read, not how sure we are. input_check_note: one "
+    "sentence on one line, about 160 characters, saying what was read and what is still "
+    "unconfirmed; the report shows it beside the check.",
     "input_reason goes into the incident's scope basis; input_verification_note is added "
-    "to ## Verification notes with the date. Raising verification sets last_verified to "
-    "today unless you set it.",
+    "to ## Verification notes with the date. Raising checked_against sets last_verified "
+    "to today unless you set it.",
     "ask lists the labels with no decision yet.",
     "A row that would break a dossier rule (run.py check) is not written. An edit to a value "
     "or a decision that changed after the sheet was written is refused. A refused row "
@@ -1111,7 +1124,7 @@ def write_incidents_sheet(rm, typed=None):
           "evidence_type_decision": list(rm.EVIDENCE_TYPES),
           "attack_kind_decision": list(rm.ATTACK_KINDS),
           "interaction_kind_decision": list(rm.INTERACTION_KINDS),
-          "verification": rm.VERIFICATION,
+          "checked_against": rm.CHECKED_AGAINST,
           "primary_source_kind": rm.SOURCE_KINDS,
           "external_record_check": rm.RECORD_CHECKS},
          INCIDENT_HELP, snap_cols, rm.REVIEW / INCIDENTS["file"], typed)
@@ -1254,12 +1267,12 @@ def read_incidents_sheet(rm):
             new[col] = canon
             if col == "occurrence_date":
                 new["occurrence_date_precision"] = rm.parse_iso(canon)[1]
-        # raising verification (rm.VERIFICATION runs from highest to lowest) dates it
-        # today, unless the person dated it; lowering it leaves the date as it was
-        rank = {v: i for i, v in enumerate(rm.VERIFICATION)}
-        raised = rank.get(new["verification"], len(rank)) < rank.get(now["verification"]
-                                                                   or "unverified", len(rank))
-        if raised and any(e["label"] == "verification" for e in entries) and not any(
+        # raising checked_against (rm.CHECKED_AGAINST runs from deepest to none) dates
+        # it today, unless the person dated it; lowering it leaves the date as it was
+        rank = {v: i for i, v in enumerate(rm.CHECKED_AGAINST)}
+        raised = rank.get(new["checked_against"], len(rank)) < rank.get(
+            now["checked_against"] or "not_checked", len(rank))
+        if raised and any(e["label"] == "checked_against" for e in entries) and not any(
                 e["label"] == "last_verified" for e in entries):
             new["last_verified"] = rm.TODAY
             entries.append({"label": "last_verified", "proposed": now["last_verified"],
