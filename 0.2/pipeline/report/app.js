@@ -68,7 +68,7 @@ const DESC = {
   year: v => [`Event year ${v}`, "Incidents dated to this year. Studies are dated by publication."],
   v: v => [CHECKLBL[v], CHECK[v]],
   x: v => [`External record ${v}`, v === "departs" ? "Incidents whose external record (AIID, the Agent Incident Registry) says something the primary source does not." : v === "matches" ? "Incidents whose external record agrees with the primary source." : "Incidents whose external record was not compared with the primary source."],
-  atk: v => [v === "any" ? "Attacks" : v.replace("_", " "), v === "any" ? "Incidents where agents are used to attack a target: cyberattacks and social engineering. The harm is intended, so most carry no failure mode." : `Incidents of the attack kind ${v.replace("_", " ")}.`],
+  atk: v => [v === "any" ? "Attacks" : v.replace("_", " "), v === "any" ? "Incidents where agents are used to attack a target: cyberattacks and social engineering. The harm is intended. Most carry no failure mode." : `Incidents of the attack kind ${v.replace("_", " ")}.`],
   pk: v => [skName(v), SK[v]?.d || ""],
   hasfm: () => ["Has a failure mode", "Incidents with a failure mode derived by the Gate 2 tree."],
   hasinst: () => ["Has an instance", "Incidents with at least one instance assigned."],
