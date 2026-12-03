@@ -4391,6 +4391,12 @@ def report_data():
                 x=r["external_record_check"] or "not_checked",
                 xd=r["external_record_departure"],
                 ip=ledger.as_list(r["instances_presumed"]),
+                # the incident's agent count and interaction, as decided on sheet 2; the
+                # rest is what extract_gate read in the canonical record's sources
+                ac=eff(r, "actor_count"), ik=eff(r, "interaction_kind"),
+                env=r["environment_controlled_by"], co=r["cooperation_occurred"],
+                ce=r["cooperation_expected"], obj=r["objective_relation"],
+                conf=r["confidence"],
                 c=r["source_id"], s=sorted(sources[r["incident_key"]]), u=r["url"])
            for r in sorted(rows.values(),
                            key=lambda r: (str(r["occurrence_date"]), r["incident_key"]))

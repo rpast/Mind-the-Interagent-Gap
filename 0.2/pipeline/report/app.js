@@ -33,6 +33,17 @@ const KIND = {cyberattack: ["cyberattack", "Agents used to break into, steal fro
 const RECORD = {matches: ["matches", "The external record the incident came from, AIID or the Agent Incident Registry, agrees with the primary source."],
   departs: ["departs", "The external record says something the primary source does not. Click to see what it gets wrong."],
   not_checked: ["not checked", "The external record was not compared with the primary source."]};
+// the gate facts shown as columns: [field, heading, what it says]; values are shown as read
+const GATE = [
+  ["ac", "Agents", "How many AI agents the incident involves, as decided on the incidents sheet. n+ means at least n."],
+  ["ik", "Interaction", "How the agents interact: communication, one acting on another, orchestration, a shared environment, none or unclear. As decided on the incidents sheet."],
+  ["env", "Environment", "Who controls the environment the agents act in: nobody, an operator, an experimenter, or unclear. Read by the model from the sources."],
+  ["co", "Cooperation", "Did the agents cooperate: yes, no or unclear. Read by the model from the sources."],
+  ["ce", "Expected", "Was their cooperation, or its absence, what their deployers expected: expected, unexpected or unclear. Read by the model from the sources."],
+  ["obj", "Objectives", "How the agents' objectives relate: identical, mixed, opposing or unclear. Read by the model from the sources."],
+  ["conf", "Confidence", "The model's own confidence in the facts it read: high only when the source states them rather than implies them. It is not a measure of the evidence."],
+];
+const gv = v => v ? v.replace(/-/g, " ").replace(/_/g, " ") : "";
 const SK = Object.fromEntries((D.kinds || []).map(k => [k.id, k]));
 const skName = k => SK[k]?.n || (k ? k.replace(/_/g, " ") : "");
 const SHORT = {aiid: "AIID", air_enkrypt: "Agent Incident Registry", aivillage: "AI Village", lesswrong: "LessWrong"};
@@ -237,6 +248,9 @@ const COLS = [
     opts: Object.keys(BASIS).filter(k => inc.some(x => basisOf(x) === k)).map(k => [k, BASIS[k][0]]), test: (x, q) => basisOf(x) === q},
   {id: "a", label: "Kind", sort: x => Object.keys(KIND).indexOf(x.a), filter: "select",
     opts: Object.keys(KIND).filter(k => inc.some(x => x.a === k)).map(k => [k, KIND[k][0]]), test: (x, q) => x.a === q},
+  ...GATE.map(([f, label]) => ({id: f, label, sort: x => x[f] || "~", filter: "select",
+    opts: [...new Set(inc.map(x => x[f]).filter(Boolean))].sort((a, b) => a.localeCompare(b, "en", {numeric: true})).map(v => [v, gv(v)]),
+    test: (x, q) => x[f] === q})),
   {id: "c", label: "Source", sort: x => SHORT[x.c] || x.c, filter: "select",
     opts: srcIds.map(s => [s, SHORT[s] || s]), test: (x, q) => x.c === q},
   {id: "v", label: "Check", sort: x => VRANK[x.v], filter: "select",
@@ -283,6 +297,7 @@ function rows() {
       <td class="m">${x.i.length ? x.i.map(i => abbr(instLabel(i), instOf[i]?.n || i)).join("") : dash}</td>
       <td class="m"><span title="${esc(BASIS[basisOf(x)][1])}">${BASIS[basisOf(x)][0]}</span></td>
       <td class="m"><span title="${esc(KIND[x.a]?.[1] || "")}">${esc(KIND[x.a]?.[0] || x.a || "")}</span></td>
+      ${GATE.map(([f]) => `<td class="m g">${x[f] ? esc(gv(x[f])) : dash}</td>`).join("")}
       <td class="m"><a href="${esc(x.u)}" title="${esc(srcName(x.c))}">${esc(SHORT[x.c] || x.c)} ↗</a></td>
       <td>${checkCell(x)}</td>
       <td class="m"><span title="${esc(SK[x.pk || "none"]?.d || "")}">${esc(skName(x.pk || "none"))}</span></td>
@@ -383,6 +398,7 @@ document.getElementById("defs").innerHTML =
     dd("Instances", "The mechanisms assigned to the incident, each quoted from the source. Each instance sits under the risk where the paper discusses it; that placement gives the incident no label. Includes the instances presumed by rule unless they are switched off at the top of the page."),
     dd("Instance basis", "Where the incident's instances come from: from source, each quoted from the source; presumed, by rule, for an attack run by a fleet of agents whose mechanism the source does not state, I28 or I29, not known which; both; or none."),
     dd("Kind", "Whether an adversary used the agents, or attacked them, and to what end: cyberattack, social engineering, or no attack. Set apart from scope and from the failure mode, which it does not change."),
+    ...GATE.map(([, label, d]) => dd(label, d)),
     dd("Source", "Link to the incident in its canonical source."),
     dd("Source kind", "The kind of source the incident rests on: the best one a person checked it against. A description, not a score."),
     dd("Record", "Whether the external record the incident came from, AIID or the Agent Incident Registry, agrees with the primary source: matches, departs or not checked. Click a departs to see what the record gets wrong.")]) +
