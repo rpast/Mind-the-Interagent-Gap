@@ -282,10 +282,50 @@ thead.addEventListener("click", e => { const b = e.target.closest("button.sort")
   if (sortBy === b.dataset.s) sortDir = -sortDir; else { sortBy = b.dataset.s; sortDir = 1; } rows(); });
 thead.addEventListener("input", e => { const el = e.target.closest("[data-q]"); if (!el) return; colq[el.dataset.q] = el.value.trim(); rows(); fmChip(); });
 const colsActive = () => COLS.filter(c => colq[c.id]);
+// the rows the table shows, for the CSV download
+let shown = [];
+// the CSV: one row per incident shown, one fact per column, codes as in §6
+const CSV_COLS = [
+  ["mig_key", x => x.k], ["title", x => x.t], ["date", x => x.d], ["evidence_type", x => x.e],
+  ["failure_mode", x => x.fm || "none"], ["instances", x => x.i.filter(i => i !== PRES.id).join("; ") || "none"],
+  ["instances_presumed", x => x.ip.join("; ")], ["instance_basis", x => basisOf(x)],
+  ["attack_kind", x => x.a], ["agents", x => x.ac], ["interaction", x => x.ik],
+  ["environment", x => x.env], ["cooperated", x => x.co], ["cooperation_expected", x => x.ce],
+  ["objectives", x => x.obj], ["model_confidence_in_source", x => x.conf],
+  ["source", x => srcName(x.c)], ["url", x => x.u], ["checked_against", x => x.v],
+  ["check_note", x => x.n], ["source_kind", x => x.pk || "none"],
+  ["external_record_check", x => x.x], ["external_record_departure", x => x.xd],
+];
+const csvCell = v => {
+  let t = String(v ?? "");
+  if (/^[=+\-@\t\r]/.test(t)) t = "'" + t;          // never read as a formula
+  return /[",\n\r]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t;
+};
+const toCsv = list => "\ufeff" + [CSV_COLS.map(([h]) => h), ...list.map(x => CSV_COLS.map(([, f]) => f(x)))]
+  .map(r => r.map(csvCell).join(",")).join("\r\n") + "\r\n";
+// claude.ai saves through its downloads capability; a copy opened as a file, by a link
+let downloads;
+if (window.claude?.use) window.claude.use("downloads").then(d => (downloads = d)).catch(() => {});
+async function saveCsv(btn) {
+  const filename = `mind-the-interagent-gap-${D.version}-incidents.csv`, data = toCsv(shown);
+  const say = t => { btn.textContent = t; setTimeout(() => (btn.textContent = "Download CSV"), 2500); };
+  if (window.claude?.use) {
+    if (!downloads) { say("Download unavailable here"); return; }
+    try { await downloads.save({filename, data}); say("Saved"); }
+    catch (e) { say(e?.code === "declined" ? "Not saved" : e?.code === "host_unavailable"
+      ? "Open in a browser to save" : "Download unavailable here"); }
+    return;
+  }
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([data], {type: "text/csv"}));
+  a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
 function rows() {
   const sc = COLS.find(c => c.id === sortBy);
   const list = inc.filter(matches).filter(x => colsActive().every(c => c.test(x, c.filter === "text" ? colq[c.id].toLowerCase() : colq[c.id])))
     .sort((a, b) => { const p = sc.sort(a), q = sc.sort(b); return (p < q ? -1 : p > q ? 1 : 0) * sortDir || b.d.localeCompare(a.d); });
+  shown = list;
   thead.querySelectorAll("button.sort").forEach(b => { const on = b.dataset.s === sortBy;
     b.classList.toggle("on", on); b.querySelector(".arr").textContent = on ? (sortDir > 0 ? " ↑" : " ↓") : "";
     b.closest("th").setAttribute("aria-sort", on ? (sortDir > 0 ? "ascending" : "descending") : "none"); });
@@ -308,7 +348,8 @@ function rows() {
   if (colsActive().length) bits.push(colsActive().map(c => `${c.label}: ${esc(colq[c.id])}`).join(", "));
   requestAnimationFrame(syncBar);
   document.getElementById("tblstate").innerHTML = `Showing ${list.length} of ${inc.length}${bits.length ? " · " + bits.join(" · ") : ""}` +
-    (sel || colsActive().length ? ` <button type="button" class="chip" id="clear-tbl">Clear filters</button>` : "");
+    (sel || colsActive().length ? ` <button type="button" class="chip" id="clear-tbl">Clear filters</button>` : "") +
+    (list.length ? ` <button type="button" class="chip" id="csv-tbl" title="The ${list.length} incident(s) shown, as a CSV file">Download CSV</button>` : "");
 }
 
 // the table's scroll indicator: shown only when the table is wider than the page
@@ -374,6 +415,8 @@ dlg.addEventListener("click", e => { if (e.target === dlg || e.target.closest("#
 document.addEventListener("click", e => {
   const dos = e.target.closest("button.dos");
   if (dos) { openDossier(dos.dataset.k); return; }
+  const csvb = e.target.closest("#csv-tbl");
+  if (csvb) { saveCsv(csvb); return; }
   if (e.target.closest("#clear-tbl")) { for (const k in colq) delete colq[k]; thead.querySelectorAll("[data-q]").forEach(el => el.value = ""); fmChip(); }
   if (e.target.closest("#p-close, #p-clear, #clear-tbl, #bf-x")) { sel = null; render(); return; }
   if (e.target.closest("#p-min")) { minimised = true; render(); document.getElementById("bf-open")?.focus(); return; }
