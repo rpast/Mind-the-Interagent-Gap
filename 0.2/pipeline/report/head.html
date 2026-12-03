@@ -330,6 +330,11 @@ table.inc { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width
 .inc th { font: 500 10.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); text-align: left; padding: 8px 10px 8px 0; }
 .inc td { padding: 8px 10px 8px 0; border-top: 1px solid var(--rule); vertical-align: top; }
 .inc td.m { font: 12px var(--mono); white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* the model's columns: a long heading wraps over its column, never past it, and a wider
+   gap keeps each heading over its own values */
+.inc th.w { min-width: 9ch; max-width: 13ch; padding-right: 18px; }
+.inc th.w .sort { white-space: normal; text-align: left; }
+.inc td.g { padding-right: 18px; }
 .inc .tier { display: inline-block; width: 12px; height: 9px; vertical-align: 0; margin-right: 6px; }
 .vf { font: 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 2px 6px; border: 1px solid var(--ink); white-space: nowrap; }
 .vf.primary_full { background: var(--ink); color: var(--paper); }
