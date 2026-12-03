@@ -4409,14 +4409,16 @@ def report_data():
     # the kinds of source an incident may rest on, in the vocabulary's order
     kinds = [dict(id=r["source_kind"], n=r["display_name"], d=r["definition"])
              for r in read_csv(TAXONOMY / "source_kinds.csv")]
-    # each indexed incident's dossier body, as HTML, for the reader to open from the table
+    # each indexed incident's dossier body, as HTML, for the reader to open from the table;
+    # ## Verification notes is the project's own working record and stays out of the report
     sys.path.insert(0, str(REPORT_PARTS))
     import md as report_md  # noqa: E402
     dossiers = {}
     for x in inc:
         path = dossier_path(x["k"])
         if path.exists():
-            dossiers[x["k"]] = report_md.to_html(read_dossier(path)[1])
+            dossiers[x["k"]] = report_md.to_html(
+                report_md.without(read_dossier(path)[1], "Verification notes"))
     state = json.loads(state_path.read_text(encoding="utf-8"))
     aiid_raw = RAW / "aiid"
     return dict(inc=inc, risks=risks, inst=inst, src=src, kinds=kinds, funnel=funnel,
