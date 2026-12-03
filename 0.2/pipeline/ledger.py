@@ -29,50 +29,51 @@ GATE_FIELDS = ["n_ai_agents", "agent_names", "interaction_present", "interaction
                "single_agent_counterfactual", "multiplicity_role", "cooperation_occurred",
                "cooperation_expected", "objective_relation", "confidence"]
 
+# A column's prefix says who produced it: read_ the reading (context layer), gate_ the
+# model (extract_gate), rules_ the rules (derive.py). Since 2026-12-03 (0.2.3).
+READ_STATUS = {f: f"read_{f}_status" for f in CONTEXT_FACTS}
+GATE = {f: f"gate_{f}" for f in GATE_FIELDS}
+RULES = ["rules_version", "rules_is_attack", "rules_presumption_fires",
+         "rules_counterfactual", "rules_by_presumption", "rules_gate1", "rules_status",
+         "rules_why_a_person", "rules_evidence_type", "rules_failure_mode",
+         "rules_instances_presumed"]
+
+# the labels a person decides on sheet 2, each with proposed, why and decision columns
+INCIDENT_LABELS = ["incident_scope", "failure_mode", "instances", "evidence_type",
+                   "attack_kind", "actor_count", "interaction_kind"]
+
 # owner -> its columns, in pipeline order. The file's columns are these, in this order.
+# A *_decision column holds the value decided (the log keeps what the person typed, such
+# as ok); blank when nobody decided.
 OWNERS = {
     "load": ["record_key", "source_id", "source_key", "title", "date", "url",
-             "loaded_on", "fetched_at", "content_hash", "external_ma_label"],
+             "loaded_on", "content_hash", "external_ma_label"],
     "prefilter": ["queued", "queue_basis", "flags", "keyword_terms", "label_values"],
-    "readiness": ["read_depth", "agent_count"]
-                 + [f"{f}_status" for f in CONTEXT_FACTS] + ["context_ref"],
-    "derive": ["gate_prompt", "gate_run_date"] + GATE_FIELDS + ["gate_ref",
-               "rules_version", "is_attack", "presumption_fires", "counterfactual",
-               "by_presumption", "gate1", "rules_status", "why_a_person",
-               "labels_settled", "rules_multi_agent", "rules_evidence_type",
-               "rules_failure_mode", "rules_instances_presumed",
-               "scope_proposed", "scope_why"],
+    "readiness": ["read_depth", "read_agent_count"] + list(READ_STATUS.values())
+                 + ["read_ref"],
+    "derive": ["gate_prompt", "gate_run_date"] + list(GATE.values()) + ["gate_ref"]
+              + RULES + ["scope_proposed", "scope_why"],
     # whether the record reports an incident the index already holds (dedupe.py)
     "dedupe": ["duplicate_of_proposed", "duplicate_of_why"],
     # a person's newest decision on the records sheet, per label (decide.py); the full
     # history is review/record_decisions_log.csv
     "decisions": [f"{label}_{part}" for label in ("scope", "duplicate_of", "dossier")
-                  for part in ("decision", "final", "decided_on")],
+                  for part in ("decision", "decided_on")],
     # mig_key: the record's own key (as the sheets show it); incident_key: the incident
     # (dossier) the record belongs to; canonical: the record that carries the incident's
     # columns. The rest are incident level, on the canonical row only.
-    # harm_domain and intent: proposals only, the inputs to attack_kind's proposal; no
-    # sheet shows them since 2026-11-27
     "incidents": ["mig_key", "incident_key", "canonical", "incident_title",
                   "occurrence_date", "occurrence_date_precision", "systems",
                   "primary_url", "primary_source_kind", "external_record_check",
                   "external_record_departure"]
-                 + [f"{label}_{part}" for label in ("incident_scope", "failure_mode",
-                                                    "instances", "evidence_type",
-                                                    "risk_factors", "harm_domain",
-                                                    "intent", "attack_kind",
-                                                    "actor_count", "interaction_kind")
-                    for part in ("proposed", "why", "decision", "final")]
+                 + [f"{label}_{part}" for label in INCIDENT_LABELS
+                    for part in ("proposed", "why", "decision")]
                  + ["instances_presumed", "checked_against", "check_note", "last_verified"],
     # where every record ended, and why (run.py ledger_outcome, at index)
     "outcome": ["in_index", "stage", "reason"],
 }
-INCIDENT_LABELS = ["incident_scope", "failure_mode", "instances", "evidence_type",
-                   "risk_factors", "harm_domain", "intent", "attack_kind", "actor_count",
-                   "interaction_kind"]
 # Columns a ledger written before 2026-11-27 still has: read without error, and gone at
-# the next write. actor_count is a label since then (actor_count_proposed, ...), and the
-# incident's interaction_kind, which shared its name with the extract_gate answer, too.
+# the next write. actor_count is a label since then (actor_count_proposed, ...).
 RETIRED_COLUMNS = ("actor_count",)
 INCIDENT_COLUMNS = [c for c in OWNERS["incidents"]
                     if c not in ("mig_key", "incident_key", "canonical")]

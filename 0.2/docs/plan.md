@@ -128,25 +128,26 @@ Grouped by the step that owns them, in pipeline order. **R** = on every record r
 
 | group (owner) | | columns |
 |---|---|---|
-| identity (load) | R | `record_key`, `source_id`, `source_key`, `title`, `date`, `url`, `loaded_on`, `fetched_at`, `content_hash`, `external_ma_label` |
+| identity (load) | R | `record_key`, `source_id`, `source_key`, `title`, `date`, `url`, `loaded_on`, `content_hash`, `external_ma_label` |
 | prefilter | R | `queued`, `queue_basis`, `flags`, `keyword_terms`, `label_values` |
-| reading (readiness, from what enrich_context wrote) | R | `read_depth`, `agent_count`, `<fact>_status` ×7, `context_ref` |
-| model (derive, from what extract_gate wrote) | R | `gate_prompt`, `gate_run_date`, the 12 answers, `confidence`, `gate_ref` |
-| rules (derive) | R | `rules_version`, `is_attack`, `presumption_fires`, `counterfactual`, `by_presumption`, `gate1`, `rules_status`, `why_a_person`, `labels_settled`, and the record-level labels the rules derive: `rules_multi_agent`, `rules_evidence_type`, `rules_failure_mode`, `rules_instances_presumed`. `scope_proposed` and `scope_why` are written here too. |
-| record scope label | R | `scope_proposed`, `scope_why`, `scope_decision`, `scope_final`, `scope_decided_on` |
-| duplicate label | R | `duplicate_of_proposed`, `duplicate_of_why`, `duplicate_of_decision`, `duplicate_of_final`, `duplicate_of_decided_on` |
-| incident key (sheet 1) | R | `mig_key`, `canonical` |
-| incident facts | I | `incident_title`, `occurrence_date`, `occurrence_date_precision`, `actor_count`, `interaction_kind`, `systems` |
-| incident scope label | I | `incident_scope_proposed`, `_why`, `_decision`, `_final` |
-| failure_mode label | I | `failure_mode_proposed`, `_why`, `_decision`, `_final` |
-| instances label | I | `instances_proposed`, `_why`, `_decision`, `_final`, `instances_presumed` |
-| evidence_type label | I | `evidence_type_proposed`, `_why`, `_decision`, `_final` |
-| risk_factors label | I | the same four, reserved, empty until a classifier exists |
-| verification | I | `verification`, `last_verified` |
+| reading (readiness, from what enrich_context wrote) | R | `read_depth`, `read_agent_count`, `read_<fact>_status` ×7, `read_ref` |
+| model (derive, from what extract_gate wrote) | R | `gate_prompt`, `gate_run_date`, the 13 answers as `gate_<field>`, `gate_ref` |
+| rules (derive) | R | `rules_version`, `rules_is_attack`, `rules_presumption_fires`, `rules_counterfactual`, `rules_by_presumption`, `rules_gate1`, `rules_status`, `rules_why_a_person`, and the record-level labels the rules derive: `rules_evidence_type`, `rules_failure_mode`, `rules_instances_presumed`. `scope_proposed` and `scope_why` are written here too. |
+| record scope label | R | `scope_proposed`, `scope_why`, `scope_decision`, `scope_decided_on` |
+| duplicate label | R | `duplicate_of_proposed`, `duplicate_of_why`, `duplicate_of_decision`, `duplicate_of_decided_on` |
+| incident key (sheet 1) | R | `mig_key`, `incident_key`, `canonical` |
+| incident facts | I | `incident_title`, `occurrence_date`, `occurrence_date_precision`, `systems`, `primary_url`, `primary_source_kind`, `external_record_check`, `external_record_departure` |
+| labels | I | `<label>_proposed`, `_why`, `_decision` for `incident_scope`, `failure_mode`, `instances`, `evidence_type`, `attack_kind`, `actor_count`, `interaction_kind`; `instances_presumed` |
+| verification | I | `checked_against`, `check_note`, `last_verified` |
 | outcome (index) | R | `stage`, `reason`, `in_index` |
 
+As of 0.2.3 (2026-12-03): a prefix names the producer (`read_`, `gate_`, `rules_`); each
+label has one `_decision` column, holding the value decided; copies (`fetched_at`,
+`rules_multi_agent`, `labels_settled`) and the unused harm domain, intent and risk factor
+columns are gone (`pipeline/migrate_ledger_20261203.py`).
+
 `loaded_on` is new: the date the record was first written to `records/`, never changed.
-Existing records are backfilled from `fetched_at`, the closest date on file.
+Existing records are backfilled from the fetch date, the closest date on file.
 
 An incident's proposals come from its canonical record's proposals; the other records'
 proposals are named in `*_why` when they differ.
@@ -180,8 +181,9 @@ Every label, on both sheets, has the same three columns:
 
 - Blank is never agreement. Only `ok` or a value decides.
 - For a multi-value label, `ok` takes the whole proposed set; a value replaces it whole.
-- `<label>_final` is written by the review run: the proposal if `ok`, the value otherwise.
-  The log stores the concrete value agreed to, never just `ok`.
+- The review run writes the value into the ledger's `<label>_decision`: the proposal if
+  `ok`, the value otherwise. The log keeps what was written (`decision`) and the concrete
+  value (`final`).
 - If the proposal changed after the sheet was written (a new prompt version, a re-read), an
   `ok` is refused and the row comes back with the new proposal.
 - If a new proposal arrives for a label already decided, the decision stands, and the sheet
@@ -246,7 +248,7 @@ report, with the promote stage folded into the scope decision.
   store every step writes to. The map's counts come from the ledger's `stage` column, so the
   conservation checks become sums over one column.
 - **The report (`index_report.html`).** Reads the ledger. Shows each incident's
-  `failure_mode_final`, or `failure_mode_proposed` where no decision exists yet, the same
+  `failure_mode_decision`, or `failure_mode_proposed` where no decision exists yet, the same
   way. Version 0.2.
 - **`index_report.xlsx` and `index_report.py` are removed.** Every sheet in it is a filter
   of the ledger or a copy of the taxonomy. The column descriptions move to the ledger's

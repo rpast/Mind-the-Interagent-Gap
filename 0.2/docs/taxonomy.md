@@ -1,6 +1,6 @@
 # Taxonomy: every code and what it means
 
-Every code a label uses, in one place: failure modes, risk factors, instances, evidence types, attack kinds, interaction kinds, harm domains, intent, and the links between failure modes and risk factors. Made by `run.py index` and `run.py viz` from the CSVs in `0.2/taxonomy/`, which are hand-curated and the source of truth. Do not edit this page: edit the CSV, then run `index`. How each label is decided is in [definitions.md](definitions.md).
+Every code a label uses, in one place: failure modes, risk factors, instances, evidence types, attack kinds, interaction kinds, and the links between failure modes and risk factors. Made by `run.py index` and `run.py viz` from the CSVs in `0.2/taxonomy/`, which are hand-curated and the source of truth. Do not edit this page: edit the CSV, then run `index`. How each label is decided is in [definitions.md](definitions.md).
 
 ## Failure modes
 
@@ -134,7 +134,7 @@ Taken out of the taxonomy: no proposal holds them, and a decision that held one 
 
 ## Attack kinds
 
-The label `attack_kind` on sheet 2: whether an adversary used the agents, or attacked them, and to what end. It sets cyberattacks and social engineering apart from the incidents with no adversary; it changes neither scope nor the failure mode. Proposed by rule (`run.attack_kind_rule`) from the incident's harm domain and intent (below) and from whether extract_gate made its record a security record: 2.2 or 4.2 is `cyberattack`, 4.1 or 4.3 `social_engineering`, 2.1 with intent `intentional` `cyberattack`; else intent `unintentional` is `none`, a security record `cyberattack`, any other harm domain `none`.
+The label `attack_kind` on sheet 2: whether an adversary used the agents, or attacked them, and to what end. It sets cyberattacks and social engineering apart from the incidents with no adversary; it changes neither scope nor the failure mode. Proposed by rule (`run.attack_kind_rule`) from whether extract_gate made its record a security record (the ledger's `rules_is_attack`): not one is `none`; for one the rule proposes nothing, since it cannot tell a cyberattack from social engineering, and a person decides.
 
 | id | name | definition |
 |---|---|---|
@@ -142,49 +142,6 @@ The label `attack_kind` on sheet 2: whether an adversary used the agents, or att
 | social_engineering | Social engineering | An adversary uses AI agents to deceive or sway people: disinformation and influence campaigns, fraud and scams, impersonation, manipulation of individuals. |
 | none | None | No adversary: the harm came out of the agents acting on each other while they pursued goals nobody set to cause harm. |
 | unclear | Unclear | The source does not say whether there was an adversary or what it did. |
-
-## Harm domains
-
-Not a label on any sheet since 2026-11-27: every incident here is multi-agent, so the MIT taxonomy does not tell them apart on its own. A harm domain is proposed for each incident as the input to attack_kind's proposal. The subdomains of the MIT AI Risk Repository's domain taxonomy (airisk.mit.edu). From the MIT classification AIID carries, when the incident has one, else by the classify_harm prompt (`run.py harm-due` lists the incidents due). `provenance` `airisk_mit_edu`: the name verbatim from https://airisk.mit.edu/risks, checked on 2026-11-27 (AIID's copy words some names differently; the ids are the same).
-
-`description` is the opening of MIT's description, quoted; the page has the rest.
-
-| id | name | description | domain | provenance |
-|---|---|---|---|---|
-| 1.1 | Unfair discrimination and misrepresentation | Unequal treatment of individuals or groups by AI, often based on race, gender, or other sensitive characteristics … | 1 Discrimination & Toxicity | airisk_mit_edu |
-| 1.2 | Exposure to toxic content | AI exposing users to harmful, abusive, unsafe or inappropriate content. | 1 Discrimination & Toxicity | airisk_mit_edu |
-| 1.3 | Unequal performance across groups | Accuracy and effectiveness of AI decisions and actions is dependent on group membership … | 1 Discrimination & Toxicity | airisk_mit_edu |
-| 2.1 | Compromise of privacy by obtaining, leaking or correctly inferring sensitive information | AI systems that memorize and leak sensitive personal data or infer private information … | 2 Privacy & Security | airisk_mit_edu |
-| 2.2 | AI system security vulnerabilities and attacks | Vulnerabilities in AI systems, software development toolchains, and hardware that can be exploited … | 2 Privacy & Security | airisk_mit_edu |
-| 3.1 | False or misleading information | AI systems that inadvertently generate or spread incorrect or deceptive information … | 3 Misinformation | airisk_mit_edu |
-| 3.2 | Pollution of information ecosystem and loss of consensus reality | Highly personalized AI-generated misinformation creating … | 3 Misinformation | airisk_mit_edu |
-| 4.1 | Disinformation, surveillance, and influence at scale | Using AI systems to conduct large-scale disinformation campaigns, malicious surveillance … | 4 Malicious Actors | airisk_mit_edu |
-| 4.2 | Cyberattacks, weapons development or use and mass harm | Using AI systems to develop cyber weapons (e.g., coding cheaper, more effective malware) … | 4 Malicious Actors | airisk_mit_edu |
-| 4.3 | Fraud, scams, and targeted manipulation | Using AI systems to gain a personal advantage over others such as through cheating, fraud, scams … | 4 Malicious Actors | airisk_mit_edu |
-| 5.1 | Overreliance and unsafe use | Users anthropomorphizing, trusting, or relying on AI systems, leading to emotional or material dependence … | 5 Human-Computer Interaction | airisk_mit_edu |
-| 5.2 | Loss of human agency and autonomy | Humans delegating key decisions to AI systems, or AI systems making decisions that diminish human control … | 5 Human-Computer Interaction | airisk_mit_edu |
-| 6.1 | Power centralization and unfair distribution of benefits | AI-driven concentration of power and resources within certain entities or groups … | 6 Socioeconomic & Environmental | airisk_mit_edu |
-| 6.2 | Increased inequality and decline in employment quality | Widespread use of AI increasing social and economic inequalities, such as by automating jobs … | 6 Socioeconomic & Environmental | airisk_mit_edu |
-| 6.3 | Economic and cultural devaluation of human effort | AI systems capable of creating economic or cultural value, including through reproduction of human innovation … | 6 Socioeconomic & Environmental | airisk_mit_edu |
-| 6.4 | Competitive dynamics | AI developers or state-like actors competing in an AI 'race' by rapidly developing, deploying … | 6 Socioeconomic & Environmental | airisk_mit_edu |
-| 6.5 | Governance failure | Inadequate regulatory frameworks and oversight mechanisms failing to keep pace with AI development … | 6 Socioeconomic & Environmental | airisk_mit_edu |
-| 6.6 | Environmental harm | The development and operation of AI systems causing environmental harm, such as through energy consumption … | 6 Socioeconomic & Environmental | airisk_mit_edu |
-| 7.1 | AI pursuing its own goals in conflict with human goals or values | AI systems acting in conflict with human goals or values, especially the goals of designers or users … | 7 AI System Safety, Failures, & Limitations | airisk_mit_edu |
-| 7.2 | AI possessing dangerous capabilities | AI systems that develop, access, or are provided with capabilities that increase their potential … | 7 AI System Safety, Failures, & Limitations | airisk_mit_edu |
-| 7.3 | Lack of capability or robustness | AI systems that fail to perform reliably or effectively under varying conditions … | 7 AI System Safety, Failures, & Limitations | airisk_mit_edu |
-| 7.4 | Lack of transparency or interpretability | Challenges in understanding or explaining the decision-making processes of AI systems … | 7 AI System Safety, Failures, & Limitations | airisk_mit_edu |
-| 7.5 | AI welfare and rights | Ethical considerations regarding the treatment of potentially sentient AI entities … | 7 AI System Safety, Failures, & Limitations | airisk_mit_edu |
-| 7.6 | Multi-agent risks | Risks from multi-agent interactions, due to incentives (which can lead to conflict or collusion) … | 7 AI System Safety, Failures, & Limitations | airisk_mit_edu |
-
-## Intent
-
-Not a label on any sheet since 2026-11-27; an input to attack_kind's proposal, as the harm domain is. From the MIT AI Risk Repository's causal taxonomy. Definitions verbatim from https://airisk.mit.edu/risks, checked on 2026-11-27. Proposed from AIID's MIT classification, or else by the classify_harm prompt. It does not enter Gate 1 ([definitions.md](definitions.md#intent-does-not-enter-gate-1)).
-
-| id | name | definition |
-|---|---|---|
-| intentional | Intentional | Due to an expected outcome from pursuing a goal |
-| unintentional | Unintentional | Due to an unexpected outcome from pursuing a goal |
-| other | Other | Without clearly specifying the intentionality |
 
 ## Interaction kinds
 

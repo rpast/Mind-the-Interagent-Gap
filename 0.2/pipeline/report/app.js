@@ -41,7 +41,7 @@ const GATE = [
   ["co", "Cooperation", "Did the agents cooperate: yes, no or unclear. Read by the model from the sources."],
   ["ce", "Expected", "Was their cooperation, or its absence, what their deployers expected: expected, unexpected or unclear. Read by the model from the sources."],
   ["obj", "Objectives", "How the agents' objectives relate: identical, mixed, opposing or unclear. Read by the model from the sources."],
-  ["conf", "Confidence", "The model's own confidence in the facts it read: high only when the source states them rather than implies them. It is not a measure of the evidence."],
+  ["conf", "Model confidence in source", "Whether the source states the facts the model read, or the model inferred them: high only when the source states them; medium or low when the model read them between the lines. It says nothing about the quality of the evidence."],
 ];
 const gv = v => v ? v.replace(/-/g, " ").replace(/_/g, " ") : "";
 const SK = Object.fromEntries((D.kinds || []).map(k => [k.id, k]));

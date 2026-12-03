@@ -1,6 +1,6 @@
 {
   "generated": "2026-12-03",
-  "generated_at": "2026-12-03T11:23",
+  "generated_at": "2026-12-03T12:19",
   "incidents": [
     {
       "actor_count": "2+",
@@ -3701,7 +3701,7 @@
         "yes"
       ],
       "recent_from": "2024-01-01",
-      "where": "0.2/pipeline/run.py:1503"
+      "where": "0.2/pipeline/run.py:1379"
     },
     "queue": 1101,
     "queue_basis": {
@@ -17262,17 +17262,17 @@
       "label": "Prefilter"
     },
     {
-      "count": 652,
+      "count": 620,
       "detail": {
-        "proposals": 652
+        "proposals": 620
       },
       "id": "classify",
       "label": "Classify"
     },
     {
-      "count": 449,
+      "count": 481,
       "detail": {
-        "awaiting": 449
+        "awaiting": 481
       },
       "id": "review",
       "label": "Review"
