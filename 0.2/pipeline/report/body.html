@@ -5,7 +5,7 @@
 </div></div>
 
 <div class="wrap">
-  <p class="proposal">Click any label, number, bar or year to filter the incident table. <button type="button" class="chip" id="presumed" aria-pressed="true" title="Instances presumed by rule, I28 and I29 for an attack whose mechanism the source does not state: in or out of every count">Presumed instances: counted</button></p>
+  <p class="proposal">Click any label, number, bar or year to filter the incident table. <button type="button" class="chip" id="presumed" aria-pressed="true" title="I28 or I29, presumed by rule for an attack whose mechanism the source does not state: counted once, as its own row, or not at all">Presumed instances: counted</button></p>
 
   <header class="hero">
     <span class="lab">Evidence index of multi-agent AI risks · <span id="dates"></span></span>
@@ -43,7 +43,7 @@
   <section id="matrix">
     <details class="fold" open><summary><span class="lab">§2 · Instances</span>
     <h2>Which mechanisms show up, by failure mode.</h2></summary>
-    <p class="note">Rows are the <span id="ninst"></span> instances, in id order. Columns are the incident's failure mode. A cell counts incidents that carry both. Instances are assigned on their own and give an incident no failure mode or risk factor. Instances presumed by rule, I28 and I29 for an attack whose mechanism the source does not state, are counted unless switched off at the top of the page. Hover an instance to see where the paper discusses it.</p>
+    <p class="note">Rows are the <span id="ninst"></span> instances, in id order. Columns are the incident's failure mode. A cell counts incidents that carry both. Instances are assigned on their own and give an incident no failure mode or risk factor. An attack whose source does not state its mechanism is presumed I28 or I29, not known which: it is counted once, in its own row after I29, never under either, unless switched off at the top of the page. Hover an instance to see where the paper discusses it.</p>
     <div class="mxw"><table class="mx2" id="mx2"></table></div>
     <p class="cap"><b>Fig. 2</b> Two labels on one incident are a count, not a link. Rows are not grouped by failure mode or risk factor, so no cell reads as a link between the two. Red marks an instance with no incident. Instances marked <span class="mono">proposed</span> are not in the paper. This index added them because incidents showed behaviour the paper's Table 1 does not name.</p>
   </details></section>

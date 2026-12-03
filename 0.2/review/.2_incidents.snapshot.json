@@ -1,6 +1,6 @@
 {
  "sheet": "Decide incidents",
- "generated_on": "2026-12-02",
+ "generated_on": "2026-12-03",
  "columns": [
   "incident_scope_proposed",
   "failure_mode_proposed",
@@ -563,7 +563,7 @@
    "incident_title": "Bot accounts dominate Twitter's 'reopening America' discussion in 2020",
    "occurrence_date": "2020-05",
    "systems": "Twitter bot accounts",
-   "instances_presumed": "I28; I29",
+   "instances_presumed": "",
    "primary_url": "https://www.cmu.edu/news/stories/archives/2020/may/twitter-bot-campaign.html",
    "primary_source_kind": "press_release",
    "external_record_check": "departs",
