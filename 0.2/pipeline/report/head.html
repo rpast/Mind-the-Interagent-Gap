@@ -69,13 +69,13 @@ svg .mark { stroke: var(--accent); stroke-dasharray: 3 3; stroke-width: 1.2; }
 svg .marktx { fill: var(--accent); }
 h1 { font: 500 clamp(32px, 6vw, 52px)/1.08 var(--sans); letter-spacing: -.02em; margin: 14px 0 16px; text-wrap: balance; }
 .lede { max-width: 60ch; color: var(--ink-2); margin: 0; }
-.figs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); margin-top: 36px; }
+.figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); margin-top: 36px; }
 .figs > div { padding: 14px 14px 14px 0; display: grid; gap: 4px; }
 .figs > div + div { padding-left: 14px; border-left: 1px solid var(--rule); }
 .figs .v { font: 500 30px/1 var(--mono); font-variant-numeric: tabular-nums; }
 .figs .v small { font-size: 15px; color: var(--ink-2); }
 .figs .gap .v { color: var(--gap); }
-@media (max-width: 620px) { .figs { grid-template-columns: 1fr 1fr; } .figs > div:nth-child(3) { padding-left: 0; border-left: 0; } .figs > div:nth-child(n+3) { border-top: 1px solid var(--rule); } }
+@media (max-width: 620px) { .figs { grid-template-columns: 1fr; } .figs > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); } }
 
 section { padding-top: 64px; scroll-margin-top: 56px; }
 /* each report section folds: the § label and headline are the toggle */

@@ -101,7 +101,6 @@ const nAtk = inc.filter(x => ATTACK.includes(x.a)).length, atkNoFm = inc.filter(
 const nReal = inc.filter(x => x.e === "real_world").length;
 const nFmOf = id => inc.filter(x => x.fm === id).length;
 const SEC = ["I28", "I29", "I30", "I31", "I32", "I33"];
-const fmSeen = FMs.filter(f => inc.some(x => x.fm === f.id)).length;
 const fig = (key, v, of, l, sub, gap) => `<div class="${gap ? "gap" : ""}"><span class="v">${key ? hit(key, v) : v}${of ? `<small> / ${of}</small>` : ""}</span><span class="lab">${l}</span><span class="sub">${sub}</span></div>`;
 document.querySelectorAll(".nscreened").forEach(el => el.textContent = num(F.screened));
 document.querySelectorAll(".nrulesout").forEach(el => el.textContent = num(F.rules_out));
@@ -109,12 +108,10 @@ document.getElementById("lede").innerHTML = `Of ${num(F.screened)} records scree
   `${nAtk * 2 > inc.length ? "Most are attacks" : `${nAtk} are attacks`}; ${withFm} fit one of <a href="https://arxiv.org/abs/2502.14143">Hammond et al.</a>'s three failure modes.`;
 const fmSub = FMs.map(f => [f.id, nFmOf(f.id)]).sort((a, b) => b[1] - a[1]).map(([id, n]) => `${hit("fm:" + id, id)} ${n}`).join(" · ");
 function drawFigs() {
-const instSeen = inst.filter(i => nInst(i.id)).length;
 document.getElementById("figs").innerHTML =
   fig("", inc.length, num(F.screened), "In scope", `${hit("tier:real_world", nReal)} real world · ${inc.length - nReal} lab or synthetic`) +
   fig("atk:any", nAtk, inc.length, "Attacks", `${hit("atk:cyberattack", inc.filter(x => x.a === "cyberattack").length)} cyber · ${hit("atk:social_engineering", inc.filter(x => x.a === "social_engineering").length)} social engineering · ${atkNoFm} with no failure mode`) +
-  fig("hasfm:1", withFm, inc.length, "Have a failure mode", fmSub, fmSeen < FMs.length) +
-  fig("hasinst:1", instSeen, inst.length, "Instances observed", `<span class="gapt">${inst.length - instSeen} with no incident</span> · presumed ${withPresumed ? "counted" : "not counted"}`, instSeen < inst.length);
+  fig("hasfm:1", withFm, inc.length, "Have a failure mode", fmSub, true);
 }
 drawFigs();
 // findings: the numbers computed, the reading of them the analyst's
