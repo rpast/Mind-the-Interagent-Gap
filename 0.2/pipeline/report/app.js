@@ -1,13 +1,17 @@
 const {inc, risks, inst, src} = D;
-// An incident's instances: x.q quoted from the source, x.ip presumed by rule (I28 and I29 for
-// an attack run by a fleet of agents whose mechanism the source does not state). x.i is what
-// every count, filter and cell uses: both by default, the quoted ones only when switched off.
+// An incident's instances: x.q quoted from the source, x.ip presumed by rule for an attack run
+// by a fleet of agents whose mechanism the source does not state. The presumption is
+// "I28 or I29, not known which" (definitions.md, The presumed instances), so it counts once,
+// as its own row PRES, never as both I28 and I29. x.i is what every count, filter and cell
+// uses: the quoted ones, plus PRES by default; the quoted ones only when switched off.
+const PRES = {id: "I28|I29", n: "Swarm or Heterogeneous Attacks", r: "RF7", p: "presumed",
+  d: "Presumed by rule, not quoted: an attack run by a fleet of agents whose source does not say whether the number of agents or their mix did the work. It is I28 or I29, not known which, and is counted once, here, never under either."};
 let withPresumed = true;
 for (const x of inc) { x.q = x.i; x.ip = x.ip || []; }
-const setInstances = () => inc.forEach(x => { x.i = withPresumed ? [...new Set([...x.q, ...x.ip])].sort() : x.q; });
+const setInstances = () => inc.forEach(x => { x.i = withPresumed && x.ip.length ? [...x.q, PRES.id] : x.q; });
 setInstances();
 const BASIS = {quoted: ["from source", "Every instance is quoted from the source."],
-  presumed: ["presumed", "Presumed by rule, not quoted: an attack run by a fleet of agents whose mechanism the source does not state is given I28 and I29."],
+  presumed: ["presumed", "Presumed by rule, not quoted: an attack run by a fleet of agents whose mechanism the source does not state is I28 or I29, not known which."],
   both: ["both", "Some instances quoted from the source, others presumed by rule."],
   none: ["none", "No instance assigned."]};
 const basisOf = x => x.q.length && x.ip.length ? "both" : x.q.length ? "quoted" : x.ip.length ? "presumed" : "none";
@@ -29,11 +33,25 @@ const KIND = {cyberattack: ["cyberattack", "Agents used to break into, steal fro
 const RECORD = {matches: ["matches", "The external record the incident came from, AIID or the Agent Incident Registry, agrees with the primary source."],
   departs: ["departs", "The external record says something the primary source does not. Click to see what it gets wrong."],
   not_checked: ["not checked", "The external record was not compared with the primary source."]};
+// the gate facts shown as columns: [field, heading, what it says]; values are shown as read
+const GATE = [
+  ["ac", "Agents", "How many AI agents the incident involves, as decided on the incidents sheet. n+ means at least n."],
+  ["ik", "Interaction", "How the agents interact: communication, one acting on another, orchestration, a shared environment, none or unclear. As decided on the incidents sheet."],
+  ["env", "Environment", "Who controls the environment the agents act in: nobody, an operator, an experimenter, or unclear. Read by the model from the sources."],
+  ["co", "Cooperated", "Did the agents cooperate: yes, no or unclear. Read by the model from the sources."],
+  ["ce", "Cooperation expected", "Was their cooperation, or its absence, what their deployers expected: expected, unexpected or unclear. Read by the model from the sources."],
+  ["obj", "Objectives", "How the agents' objectives relate: identical, mixed, opposing or unclear. Read by the model from the sources."],
+  ["conf", "Model confidence in source", "Whether the source states the facts the model read, or the model inferred them: high only when the source states them; medium or low when the model read them between the lines. It says nothing about the quality of the evidence."],
+];
+const gv = v => v ? v.replace(/-/g, " ").replace(/_/g, " ") : "";
 const SK = Object.fromEntries((D.kinds || []).map(k => [k.id, k]));
 const skName = k => SK[k]?.n || (k ? k.replace(/_/g, " ") : "");
 const SHORT = {aiid: "AIID", air_enkrypt: "Agent Incident Registry", aivillage: "AI Village", lesswrong: "LessWrong"};
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
-const instOf = Object.fromEntries(inst.map(i => [i.id, i]));
+const instOf = Object.fromEntries([...inst, PRES].map(i => [i.id, i]));
+const instLabel = id => id === PRES.id ? "I28 or I29" : id;
+// the matrix's rows: the taxonomy's instances, and the presumption after I29 while it is counted
+const instRows = () => inst.flatMap(i => i.id === "I29" && withPresumed ? [i, PRES] : [i]);
 const riskOf = Object.fromEntries(risks.map(r => [r.id, r]));
 const FMs = risks.filter(r => r.k === "Failure mode"), RFs = risks.filter(r => r.k === "Risk factor");
 const nInst = id => inc.filter(x => x.i.includes(id)).length;
@@ -68,7 +86,7 @@ const DESC = {
   year: v => [`Event year ${v}`, "Incidents dated to this year. Studies are dated by publication."],
   v: v => [CHECKLBL[v], CHECK[v]],
   x: v => [`External record ${v}`, v === "departs" ? "Incidents whose external record (AIID, the Agent Incident Registry) says something the primary source does not." : v === "matches" ? "Incidents whose external record agrees with the primary source." : "Incidents whose external record was not compared with the primary source."],
-  atk: v => [v === "any" ? "Attacks" : v.replace("_", " "), v === "any" ? "Incidents where agents are used to attack a target: cyberattacks and social engineering. The harm is intended, so most carry no failure mode." : `Incidents of the attack kind ${v.replace("_", " ")}.`],
+  atk: v => [v === "any" ? "Attacks" : v.replace("_", " "), v === "any" ? "Incidents where agents are used to attack a target: cyberattacks and social engineering. The harm is intended. Most carry no failure mode." : `Incidents of the attack kind ${v.replace("_", " ")}.`],
   pk: v => [skName(v), SK[v]?.d || ""],
   hasfm: () => ["Has a failure mode", "Incidents with a failure mode derived by the Gate 2 tree."],
   hasinst: () => ["Has an instance", "Incidents with at least one instance assigned."],
@@ -100,8 +118,7 @@ const withFm = inc.filter(x => x.fm).length;
 const nAtk = inc.filter(x => ATTACK.includes(x.a)).length, atkNoFm = inc.filter(x => ATTACK.includes(x.a) && !x.fm).length;
 const nReal = inc.filter(x => x.e === "real_world").length;
 const nFmOf = id => inc.filter(x => x.fm === id).length;
-const SEC = ["I28", "I29", "I30", "I31", "I32", "I33"];
-const fmSeen = FMs.filter(f => inc.some(x => x.fm === f.id)).length;
+const SEC = ["I28", "I29", PRES.id, "I30", "I31", "I32", "I33"];
 const fig = (key, v, of, l, sub, gap) => `<div class="${gap ? "gap" : ""}"><span class="v">${key ? hit(key, v) : v}${of ? `<small> / ${of}</small>` : ""}</span><span class="lab">${l}</span><span class="sub">${sub}</span></div>`;
 document.querySelectorAll(".nscreened").forEach(el => el.textContent = num(F.screened));
 document.querySelectorAll(".nrulesout").forEach(el => el.textContent = num(F.rules_out));
@@ -109,12 +126,10 @@ document.getElementById("lede").innerHTML = `Of ${num(F.screened)} records scree
   `${nAtk * 2 > inc.length ? "Most are attacks" : `${nAtk} are attacks`}; ${withFm} fit one of <a href="https://arxiv.org/abs/2502.14143">Hammond et al.</a>'s three failure modes.`;
 const fmSub = FMs.map(f => [f.id, nFmOf(f.id)]).sort((a, b) => b[1] - a[1]).map(([id, n]) => `${hit("fm:" + id, id)} ${n}`).join(" · ");
 function drawFigs() {
-const instSeen = inst.filter(i => nInst(i.id)).length;
 document.getElementById("figs").innerHTML =
   fig("", inc.length, num(F.screened), "In scope", `${hit("tier:real_world", nReal)} real world · ${inc.length - nReal} lab or synthetic`) +
-  fig("atk:any", nAtk, inc.length, "Attacks", `${hit("atk:cyberattack", inc.filter(x => x.a === "cyberattack").length)} cyber · ${hit("atk:social_engineering", inc.filter(x => x.a === "social_engineering").length)} social engineering · ${atkNoFm} with no failure mode`) +
-  fig("hasfm:1", withFm, inc.length, "Have a failure mode", fmSub, fmSeen < FMs.length) +
-  fig("hasinst:1", instSeen, inst.length, "Instances observed", `<span class="gapt">${inst.length - instSeen} with no incident</span> · presumed ${withPresumed ? "counted" : "not counted"}`, instSeen < inst.length);
+  fig("atk:any", nAtk, inc.length, "Attacks", `${hit("atk:cyberattack", inc.filter(x => x.a === "cyberattack").length)} cyber · ${hit("atk:social_engineering", inc.filter(x => x.a === "social_engineering").length)} social engineering · ${hit("atk:any;fm:none", atkNoFm)} with no failure mode`) +
+  fig("hasfm:1", withFm, inc.length, "Have a failure mode", fmSub, true);
 }
 drawFigs();
 // findings: the numbers computed, the reading of them the analyst's
@@ -149,15 +164,15 @@ drawFmcap();
 const cols = [...FMs.map(f => ({id: f.id, n: f.n})), {id: "none", n: "No failure mode yet"}];
 const inCol = (x, c) => c.id === "none" ? !x.fm : x.fm === c.id;
 function drawMatrix() {
-const cmax = Math.max(...inst.flatMap(i => cols.map(c => inc.filter(x => inCol(x, c) && x.i.includes(i.id)).length)));
+const cmax = Math.max(...instRows().flatMap(i => cols.map(c => inc.filter(x => inCol(x, c) && x.i.includes(i.id)).length)));
 const dens = n => n === 0 ? "" : n >= Math.ceil(cmax * 2 / 3) ? "d3" : n >= Math.ceil(cmax / 3) ? "d2" : "d1";
 let mx = `<thead><tr><th colspan="2">Instance</th>${cols.map(c => `<th class="num">${hit("fm:" + c.id, c.id === "none" ? "None" : c.id)}</th>`).join("")}<th class="num">All</th></tr></thead>`;
 // one flat list in id order: grouping rows by the paper's FM/RF placement would cross RF blocks with FM columns
 const placed = i => i.p === "ours" ? `Proposed: not in the paper. Added by this index, placed under ${i.r} ${riskOf[i.r].n}` : `Discussed under ${i.r} ${riskOf[i.r].n} in the paper`;
 mx += `<tbody>`;
-for (const i of inst) {
+for (const i of instRows()) {
   const tot = nInst(i.id);
-  mx += `<tr class="${tot ? "" : "z"}"><td class="id">${i.id}</td><td class="nm" title="${esc(placed(i))}">${tot ? hit("inst:" + i.id, esc(i.n)) : esc(i.n)}${i.p === "ours" ? `<span class="ours">proposed</span>` : ""}</td>` +
+  mx += `<tr class="${tot ? "" : "z"}${i === PRES ? " pres" : ""}"><td class="id">${instLabel(i.id)}</td><td class="nm" title="${esc(i === PRES ? PRES.d : placed(i))}">${tot ? hit("inst:" + i.id, esc(i.n)) : esc(i.n)}${i.p === "ours" ? `<span class="ours">proposed</span>` : i === PRES ? `<span class="ours">presumed</span>` : ""}</td>` +
     cols.map(c => { const n = inc.filter(x => inCol(x, c) && x.i.includes(i.id)).length;
       return `<td class="num${n ? "" : " zero"}">${n ? hit(`inst:${i.id};fm:${c.id}`, n, dens(n)) : "<span>·</span>"}</td>`; }).join("") +
     `<td class="num tot">${tot ? hit("inst:" + i.id, tot) : "<span>0</span>"}</td></tr>`;
@@ -228,11 +243,14 @@ const COLS = [
   {id: "fm", label: "FM", sort: x => x.fm || "~", filter: "select",
     opts: [["any", "any failure mode"], ...FMs.map(f => [f.id, `${f.id} ${f.n}`]), ["none", "none"]], test: (x, q) => q === "any" ? !!x.fm : q === "none" ? !x.fm : x.fm === q},
   {id: "i", label: "Instances", sort: x => x.i.length ? x.i.join(" ") : "~", filter: "select",
-    opts: inst.filter(i => inc.some(x => x.q.includes(i.id) || x.ip.includes(i.id))).map(i => [i.id, `${i.id} ${i.n}`]).concat([["none", "none"]]), test: (x, q) => q === "none" ? !x.i.length : x.i.includes(q)},
+    opts: inst.filter(i => inc.some(x => x.q.includes(i.id))).map(i => [i.id, `${i.id} ${i.n}`]).concat([[PRES.id, `I28 or I29, presumed`], ["none", "none"]]), test: (x, q) => q === "none" ? !x.i.length : x.i.includes(q)},
   {id: "ib", label: "Instance basis", sort: x => Object.keys(BASIS).indexOf(basisOf(x)), filter: "select",
     opts: Object.keys(BASIS).filter(k => inc.some(x => basisOf(x) === k)).map(k => [k, BASIS[k][0]]), test: (x, q) => basisOf(x) === q},
   {id: "a", label: "Kind", sort: x => Object.keys(KIND).indexOf(x.a), filter: "select",
     opts: Object.keys(KIND).filter(k => inc.some(x => x.a === k)).map(k => [k, KIND[k][0]]), test: (x, q) => x.a === q},
+  ...GATE.map(([f, label]) => ({id: f, label, wrap: true, sort: x => x[f] || "~", filter: "select",
+    opts: [...new Set(inc.map(x => x[f]).filter(Boolean))].sort((a, b) => a.localeCompare(b, "en", {numeric: true})).map(v => [v, gv(v)]),
+    test: (x, q) => x[f] === q})),
   {id: "c", label: "Source", sort: x => SHORT[x.c] || x.c, filter: "select",
     opts: srcIds.map(s => [s, SHORT[s] || s]), test: (x, q) => x.c === q},
   {id: "v", label: "Check", sort: x => VRANK[x.v], filter: "select",
@@ -255,7 +273,7 @@ const recordCell = x => {
 const colq = {};
 let sortBy = "d", sortDir = -1;
 document.getElementById("thead").innerHTML =
-  `<tr>${COLS.map(c => `<th><button type="button" class="sort" data-s="${c.id}" id="s-${c.id}">${c.label}<span class="arr" aria-hidden="true"></span></button></th>`).join("")}</tr>` +
+  `<tr>${COLS.map(c => `<th${c.wrap ? ' class="w"' : ""}><button type="button" class="sort" data-s="${c.id}" id="s-${c.id}">${c.label}<span class="arr" aria-hidden="true"></span></button></th>`).join("")}</tr>` +
   `<tr class="fr">${COLS.map(c => `<th>${c.filter === "text"
     ? `<input type="search" id="q-${c.id}" data-q="${c.id}" placeholder="${c.id === "d" ? "2025" : "filter"}" aria-label="Filter ${c.label}">`
     : `<select id="q-${c.id}" data-q="${c.id}" aria-label="Filter ${c.label}"><option value="">all</option>${c.opts.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join("")}</select>`}</th>`).join("")}</tr>`;
@@ -264,10 +282,50 @@ thead.addEventListener("click", e => { const b = e.target.closest("button.sort")
   if (sortBy === b.dataset.s) sortDir = -sortDir; else { sortBy = b.dataset.s; sortDir = 1; } rows(); });
 thead.addEventListener("input", e => { const el = e.target.closest("[data-q]"); if (!el) return; colq[el.dataset.q] = el.value.trim(); rows(); fmChip(); });
 const colsActive = () => COLS.filter(c => colq[c.id]);
+// the rows the table shows, for the CSV download
+let shown = [];
+// the CSV: one row per incident shown, one fact per column, codes as in §6
+const CSV_COLS = [
+  ["mig_key", x => x.k], ["title", x => x.t], ["date", x => x.d], ["evidence_type", x => x.e],
+  ["failure_mode", x => x.fm || "none"], ["instances", x => x.i.filter(i => i !== PRES.id).join("; ") || "none"],
+  ["instances_presumed", x => x.ip.join("; ")], ["instance_basis", x => basisOf(x)],
+  ["attack_kind", x => x.a], ["agents", x => x.ac], ["interaction", x => x.ik],
+  ["environment", x => x.env], ["cooperated", x => x.co], ["cooperation_expected", x => x.ce],
+  ["objectives", x => x.obj], ["model_confidence_in_source", x => x.conf],
+  ["source", x => srcName(x.c)], ["url", x => x.u], ["checked_against", x => x.v],
+  ["check_note", x => x.n], ["source_kind", x => x.pk || "none"],
+  ["external_record_check", x => x.x], ["external_record_departure", x => x.xd],
+];
+const csvCell = v => {
+  let t = String(v ?? "");
+  if (/^[=+\-@\t\r]/.test(t)) t = "'" + t;          // never read as a formula
+  return /[",\n\r]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t;
+};
+const toCsv = list => "\ufeff" + [CSV_COLS.map(([h]) => h), ...list.map(x => CSV_COLS.map(([, f]) => f(x)))]
+  .map(r => r.map(csvCell).join(",")).join("\r\n") + "\r\n";
+// claude.ai saves through its downloads capability; a copy opened as a file, by a link
+let downloads;
+if (window.claude?.use) window.claude.use("downloads").then(d => (downloads = d)).catch(() => {});
+async function saveCsv(btn) {
+  const filename = `mind-the-interagent-gap-${D.version}-incidents.csv`, data = toCsv(shown);
+  const say = t => { btn.textContent = t; setTimeout(() => (btn.textContent = "Download CSV"), 2500); };
+  if (window.claude?.use) {
+    if (!downloads) { say("Download unavailable here"); return; }
+    try { await downloads.save({filename, data}); say("Saved"); }
+    catch (e) { say(e?.code === "declined" ? "Not saved" : e?.code === "host_unavailable"
+      ? "Open in a browser to save" : "Download unavailable here"); }
+    return;
+  }
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([data], {type: "text/csv"}));
+  a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
 function rows() {
   const sc = COLS.find(c => c.id === sortBy);
   const list = inc.filter(matches).filter(x => colsActive().every(c => c.test(x, c.filter === "text" ? colq[c.id].toLowerCase() : colq[c.id])))
     .sort((a, b) => { const p = sc.sort(a), q = sc.sort(b); return (p < q ? -1 : p > q ? 1 : 0) * sortDir || b.d.localeCompare(a.d); });
+  shown = list;
   thead.querySelectorAll("button.sort").forEach(b => { const on = b.dataset.s === sortBy;
     b.classList.toggle("on", on); b.querySelector(".arr").textContent = on ? (sortDir > 0 ? " ↑" : " ↓") : "";
     b.closest("th").setAttribute("aria-sort", on ? (sortDir > 0 ? "ascending" : "descending") : "none"); });
@@ -276,9 +334,10 @@ function rows() {
       <td>${tierMark(x.e)}${esc(x.t)}</td>
       <td class="m">${x.d}</td>
       <td class="m">${x.fm ? abbr(x.fm, riskOf[x.fm].n) : dash}</td>
-      <td class="m">${x.i.length ? x.i.map(i => abbr(i, instOf[i]?.n || i)).join("") : dash}</td>
+      <td class="m">${x.i.length ? x.i.map(i => abbr(instLabel(i), instOf[i]?.n || i)).join("") : dash}</td>
       <td class="m"><span title="${esc(BASIS[basisOf(x)][1])}">${BASIS[basisOf(x)][0]}</span></td>
       <td class="m"><span title="${esc(KIND[x.a]?.[1] || "")}">${esc(KIND[x.a]?.[0] || x.a || "")}</span></td>
+      ${GATE.map(([f]) => `<td class="m g">${x[f] ? esc(gv(x[f])) : dash}</td>`).join("")}
       <td class="m"><a href="${esc(x.u)}" title="${esc(srcName(x.c))}">${esc(SHORT[x.c] || x.c)} ↗</a></td>
       <td>${checkCell(x)}</td>
       <td class="m"><span title="${esc(SK[x.pk || "none"]?.d || "")}">${esc(skName(x.pk || "none"))}</span></td>
@@ -289,7 +348,8 @@ function rows() {
   if (colsActive().length) bits.push(colsActive().map(c => `${c.label}: ${esc(colq[c.id])}`).join(", "));
   requestAnimationFrame(syncBar);
   document.getElementById("tblstate").innerHTML = `Showing ${list.length} of ${inc.length}${bits.length ? " · " + bits.join(" · ") : ""}` +
-    (sel || colsActive().length ? ` <button type="button" class="chip" id="clear-tbl">Clear filters</button>` : "");
+    (sel || colsActive().length ? ` <button type="button" class="chip" id="clear-tbl">Clear filters</button>` : "") +
+    (list.length ? ` <button type="button" class="chip" id="csv-tbl" title="The ${list.length} incident(s) shown, as a CSV file">Download CSV</button>` : "");
 }
 
 // the table's scroll indicator: shown only when the table is wider than the page
@@ -346,7 +406,7 @@ function openDossier(k) {
   dlg.innerHTML = `<div class="d-head"><span class="lab">Dossier · ${esc(k)}</span>
       <button type="button" class="x" id="d-close" aria-label="Close the dossier" title="Close">×</button></div>
     <div class="d-body"><h2>${esc(x.t)}</h2><p class="d-facts mono">${facts.map(esc).join(" · ")}</p>
-      ${x.i.length ? `<p class="d-facts mono">Instances: ${x.i.map(i => abbr(i, instOf[i]?.n || i)).join(" ")} · ${BASIS[basisOf(x)][0]}</p>` : ""}
+      ${x.i.length ? `<p class="d-facts mono">Instances: ${x.i.map(i => abbr(instLabel(i), instOf[i]?.n || i)).join(" ")} · ${BASIS[basisOf(x)][0]}</p>` : ""}
       <div class="d-md">${D.dossiers[k]}</div></div>`;
   dlg.showModal();
   dlg.querySelector(".d-body").scrollTop = 0;
@@ -355,6 +415,8 @@ dlg.addEventListener("click", e => { if (e.target === dlg || e.target.closest("#
 document.addEventListener("click", e => {
   const dos = e.target.closest("button.dos");
   if (dos) { openDossier(dos.dataset.k); return; }
+  const csvb = e.target.closest("#csv-tbl");
+  if (csvb) { saveCsv(csvb); return; }
   if (e.target.closest("#clear-tbl")) { for (const k in colq) delete colq[k]; thead.querySelectorAll("[data-q]").forEach(el => el.value = ""); fmChip(); }
   if (e.target.closest("#p-close, #p-clear, #clear-tbl, #bf-x")) { sel = null; render(); return; }
   if (e.target.closest("#p-min")) { minimised = true; render(); document.getElementById("bf-open")?.focus(); return; }
@@ -374,11 +436,12 @@ const dd = (t, d) => `<dt>${t}</dt><dd>${d}</dd>`;
 const group = (title, items) => `<details class="sub"><summary><span class="lab">${title}</span><span class="cnt">${items.length}</span></summary><dl class="defs">${items.join("")}</dl></details>`;
 document.getElementById("defs").innerHTML =
   group("Columns", [
-    dd("Key", "MIG-nnnn, the index's own incident key. Given once, never changed or reused. Click it to open the incident's dossier: what happened, the mechanism, the agents, and what was checked."),
+    dd("Key", "MIG-nnnn, the index's own incident key. Given once, never changed or reused. Click it to open the incident's dossier: what happened, the mechanism, the agents and the sources."),
     dd("FM", "The incident's failure mode, derived by rule. Blank when the facts read do not settle it."),
     dd("Instances", "The mechanisms assigned to the incident, each quoted from the source. Each instance sits under the risk where the paper discusses it; that placement gives the incident no label. Includes the instances presumed by rule unless they are switched off at the top of the page."),
-    dd("Instance basis", "Where the incident's instances come from: from source, each quoted from the source; presumed, by rule, for an attack run by a fleet of agents whose mechanism the source does not state, I28 and I29; both; or none."),
+    dd("Instance basis", "Where the incident's instances come from: from source, each quoted from the source; presumed, by rule, for an attack run by a fleet of agents whose mechanism the source does not state, I28 or I29, not known which; both; or none."),
     dd("Kind", "Whether an adversary used the agents, or attacked them, and to what end: cyberattack, social engineering, or no attack. Set apart from scope and from the failure mode, which it does not change."),
+    ...GATE.map(([, label, d]) => dd(label, d)),
     dd("Source", "Link to the incident in its canonical source."),
     dd("Source kind", "The kind of source the incident rests on: the best one a person checked it against. A description, not a score."),
     dd("Record", "Whether the external record the incident came from, AIID or the Agent Incident Registry, agrees with the primary source: matches, departs or not checked. Click a departs to see what the record gets wrong.")]) +
@@ -389,7 +452,8 @@ document.getElementById("defs").innerHTML =
   group("Evidence type", TIERS.map(([t]) => dd(`${tierMark(t)}${t}`, TIERDEF[t]))) +
   group("Failure modes · Hammond et al. 2025", FMs.map(r => dd(r.id, `${esc(r.n)}. <span style="color:var(--ink-2)">${esc(r.d)}</span>`))) +
   group("Risk factors · Hammond et al. 2025 · not yet classified", RFs.map(r => dd(r.id, `${esc(r.n)}. <span style="color:var(--ink-2)">${esc(r.d)}</span>`))) +
-  group("Instances", inst.map(i => dd(i.id, `${esc(i.n)} <span class="mono" style="font-size:11px">· ${i.r}${i.p === "ours" ? " · proposed" : ""}</span>`)));
+  group("Instances", [...inst.map(i => dd(i.id, `${esc(i.n)} <span class="mono" style="font-size:11px">· ${i.r}${i.p === "ours" ? " · proposed" : ""}</span>`)),
+    dd("I28 or I29", `Presumed, not an instance of its own. ${esc(PRES.d)}`)]);
 
 // Folded report sections: a link to a section, or into one, opens it first.
 const openFor = hash => {

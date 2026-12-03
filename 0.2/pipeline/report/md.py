@@ -14,6 +14,17 @@ BOLD = re.compile(r"\*\*(.+?)\*\*")
 CODE = re.compile(r"`([^`]+)`")
 
 
+def without(body: str, *headings: str) -> str:
+    """The body without the named ## sections, heading and text, up to the next ##."""
+    out, skip = [], False
+    for line in body.splitlines():
+        if line.startswith("## "):
+            skip = line[3:].strip() in headings
+        if not skip:
+            out.append(line)
+    return "\n".join(out)
+
+
 def inline(text: str) -> str:
     out = escape(text, quote=False)
     out = CODE.sub(lambda m: f"<code>{m.group(1)}</code>", out)

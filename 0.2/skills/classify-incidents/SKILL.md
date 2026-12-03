@@ -92,10 +92,10 @@ python 0.2/pipeline/run.py derive
 
 It applies the rules to the newest `extract_gate` proposal of every record and writes the
 ledger's derive columns in `0.2/ledger/ledger.csv`: per record `rules_status`
-(`in_scope`, `out_of_scope` or `review`), `why_a_person`, `by_presumption`, the labels
-(`rules_multi_agent`, `rules_evidence_type`, `rules_failure_mode`,
-`rules_instances_presumed`) and `labels_settled`, `false` for a review item, so nothing
-reads them as settled. **Do not derive labels by hand**, never copy them into a
+(`in_scope`, `out_of_scope` or `review`), `rules_why_a_person`, `rules_by_presumption`,
+`scope_proposed` and the labels (`rules_evidence_type`, `rules_failure_mode`,
+`rules_instances_presumed`), which nothing reads as settled while `rules_status` is
+`review`. extract_gate's answers go into the `gate_*` columns, the reading's into `read_*`. **Do not derive labels by hand**, never copy them into a
 proposal, and never write the ledger yourself: only `run.py` writes it, and these
 columns are rewritten on every run.
 
@@ -158,28 +158,11 @@ Instances are descriptive. **Do not derive a failure mode or a risk factor from
 `instances.risk_id`, and do not cross-check the instances against the failure mode.** The
 two are assigned independently and are allowed to disagree.
 
-## Call 3 — harm domain and intent
-
-Only for incidents, after a person has decided scope. `python 0.2/pipeline/run.py harm-due`
-lists the incidents on sheet 2 (in scope or not yet decided) whose canonical record has no
-AIID MIT classification and no `classify_harm` proposal. AIID's MIT classification, where
-there is one, is the proposal; call 3 does not run on those.
-
-1. For each listed record, read the record from `0.2/records/<source_id>.jsonl` and its
-   context row from `0.2/context/<source_id>.jsonl`.
-2. Load `0.2/taxonomy/harm_domains.csv` and `0.2/taxonomy/intents.csv` in full into the
-   prompt context, and apply `0.2/prompts/classify_harm.v1.md`.
-3. Append to `0.2/proposals/classify_harm.<YYYY-MM-DD>.jsonl`, each row with `record_key`,
-   `prompt_id`, `prompt_version`, `model` and `run_date`.
-
-Harm domain and intent are not on any sheet: they are the input to the rule that
-proposes `attack_kind` (cyberattack, social_engineering, none, unclear), which a person
-decides on sheet 2.
-
-## Call 4 — actor count and interaction kind
+## Call 3 — actor count and interaction kind
 
 For every incident on sheet 2 with no `describe_incident` proposal: read its canonical
-record and context row as in call 3, load `0.2/taxonomy/interaction_kinds.csv`, apply
+record from `0.2/records/<source_id>.jsonl` and its context row from
+`0.2/context/<source_id>.jsonl`, load `0.2/taxonomy/interaction_kinds.csv`, apply
 `0.2/prompts/describe_incident.v1.md`, and append to
 `0.2/proposals/describe_incident.<YYYY-MM-DD>.jsonl` with the same five fields. The next
 `run.py review` puts `actor_count` and `interaction_kind` on sheet 2 as proposals; an

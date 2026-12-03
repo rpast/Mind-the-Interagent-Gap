@@ -33,7 +33,8 @@ decided_on, sheet_generated_on`. `proposed` is what the pipeline proposed, `deci
 the person wrote, `final` the value it settled on. They are append-only;
 the newest row per `mig_key` and label wins. The current values are also in the ledger
 (`../ledger/ledger.csv`): the record decisions in its `scope_*`, `duplicate_of_*` and
-`dossier_*` columns, the incident's in its incident columns.
+`dossier_*` columns, the incident's in its incident columns. A ledger `*_decision` column
+holds the log's `final`, the value settled on.
 
 The sheets are generated and, since 2026-11-30, committed with their snapshot and help, so
 they show in a file browser that hides ignored files. A sheet and its snapshot are
@@ -109,16 +110,14 @@ Seven labels, each with its proposal, the proposal's reason, and your decision:
 | `failure_mode` | FM1, FM2, FM3, none | the rules, from the Gate 2 tree |
 | `instances` | ids separated by `;`, or none | the `assign_instances` prompt |
 | `evidence_type` | real_world, synthetic, lab, theoretical | the rules |
-| `attack_kind` | cyberattack, social_engineering, none, unclear | a rule from the kind of harm (below) and extract_gate's security flag |
+| `attack_kind` | cyberattack, social_engineering, none, unclear | a rule from extract_gate's security flag (below) |
 | `actor_count` | a whole number, a lower bound such as `100+` (at least 100 agents), or unclear | the `describe_incident` prompt, else extract_gate |
 | `interaction_kind` | communication, one-acting-on-another, orchestration, shared-environment, none, unclear | the `describe_incident` prompt, else extract_gate |
 
 `attack_kind` sets cyberattacks and social engineering apart from incidents with no
-adversary. Its proposal rests on a harm domain and intent from the MIT AI Risk Repository:
-AIID's MIT classification when the incident has one, else the `classify_harm` prompt
-(`run.py harm-due` lists the incidents due). Neither is on the sheet or in the dossier
-since 2026-11-27: every incident here is multi-agent, so the MIT taxonomy does not set them
-apart on its own. All values: `../docs/taxonomy.md`.
+adversary. Its proposal is a rule on the ledger's `rules_is_attack`, whether extract_gate
+made the record a security record: not one is `none`; for one the rule proposes nothing,
+since it cannot tell a cyberattack from social engineering, and you decide. All values: `../docs/taxonomy.md`.
 
 A label you decided before shows its value in the decision column; change it to change the
 label. Column `ask` lists the labels with no decision yet. `failure_mode_proposed_names`

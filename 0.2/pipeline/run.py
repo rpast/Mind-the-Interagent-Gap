@@ -689,7 +689,6 @@ def ledger_load(backfill=False):
             "record_key": key, "source_id": sid, "source_key": source_key(sid, rid),
             "title": rec.get("title", ""), "date": rec.get("date", ""),
             "url": rec.get("url", ""), "loaded_on": first,
-            "fetched_at": rec.get("fetched_at", ""),
             "content_hash": rec.get("content_hash", ""),
             "external_ma_label": [label_text(l) for l in rec.get("external_labels") or []
                                   if l.get("field") == MA_FIELD]}
@@ -729,10 +728,10 @@ def read_queue():
 def reading_columns(pair, ctx):
     """A context row as the ledger's reading columns: depth, count, each fact's status."""
     facts = ctx.get("facts") or {}
-    return {"read_depth": best_depth(ctx), "agent_count": ctx.get("agent_count", ""),
-            **{f"{f}_status": (facts.get(f) or {}).get("status", "unread")
+    return {"read_depth": best_depth(ctx), "read_agent_count": ctx.get("agent_count", ""),
+            **{ledger.READ_STATUS[f]: (facts.get(f) or {}).get("status", "unread")
                for f in CONTEXT_FACTS},
-            "context_ref": f"context/{pair[0]}.jsonl"}
+            "read_ref": f"context/{pair[0]}.jsonl"}
 
 
 def derive_columns(gate, v, gate_ref=""):
@@ -741,16 +740,14 @@ def derive_columns(gate, v, gate_ref=""):
     labels = rules.labels_of(v)
     return {
         "gate_prompt": v.get("prompt", ""), "gate_run_date": v.get("run_date", ""),
-        **{f: gate.get(f) for f in ledger.GATE_FIELDS}, "gate_ref": gate_ref,
+        **{ledger.GATE[f]: gate.get(f) for f in ledger.GATE_FIELDS}, "gate_ref": gate_ref,
         "rules_version": v.get("rules_version", ""),
-        "is_attack": bool(gate) and rules.is_security(gate),
-        "presumption_fires": bool(gate) and rules.presumption_fires(gate),
-        "counterfactual": labels.get("counterfactual_resolved"),
-        "by_presumption": bool(v.get("by_presumption")),
-        "gate1": v.get("gate1", ""), "rules_status": v.get("status", ""),
-        "why_a_person": v.get("review_why") or [],
-        "labels_settled": "labels" in v,
-        "rules_multi_agent": labels.get("multi_agent"),
+        "rules_is_attack": bool(gate) and rules.is_security(gate),
+        "rules_presumption_fires": bool(gate) and rules.presumption_fires(gate),
+        "rules_counterfactual": labels.get("counterfactual_resolved"),
+        "rules_by_presumption": bool(v.get("by_presumption")),
+        "rules_gate1": v.get("gate1", ""), "rules_status": v.get("status", ""),
+        "rules_why_a_person": v.get("review_why") or [],
         "rules_evidence_type": labels.get("evidence_type"),
         "rules_failure_mode": labels.get("failure_mode"),
         "rules_instances_presumed": labels.get("instances_presumed") or [],
@@ -763,18 +760,20 @@ def derive_columns(gate, v, gate_ref=""):
 def verdict_of(key, r):
     """A ledger row's derive columns as the verdict derive.py returned."""
     sid, rid = split_key(key)
-    labels = {"multi_agent": ledger.as_bool(r["rules_multi_agent"]),
-              "counterfactual_resolved": r["counterfactual"] or None,
+    # the rules' multi_agent is what scope_proposed says; their labels are settled
+    # unless a person is asked (rules_status review)
+    labels = {"multi_agent": {"in": True, "out": False}.get(r["scope_proposed"]),
+              "counterfactual_resolved": r["rules_counterfactual"] or None,
               "evidence_type": r["rules_evidence_type"] or None,
               "failure_mode": r["rules_failure_mode"] or None,
               "instances_presumed": ledger.as_list(r["rules_instances_presumed"])}
     return {"record_key": key, "source_id": sid, "source_record_id": rid,
             "prompt": r["gate_prompt"], "run_date": r["gate_run_date"],
-            "status": r["rules_status"], "gate1": r["gate1"],
-            "review_why": ledger.as_list(r["why_a_person"]),
-            "by_presumption": r["by_presumption"] == "true",
+            "status": r["rules_status"], "gate1": r["rules_gate1"],
+            "review_why": ledger.as_list(r["rules_why_a_person"]),
+            "by_presumption": r["rules_by_presumption"] == "true",
             "rules_version": r["rules_version"],
-            ("labels" if r["labels_settled"] == "true" else "labels_if_confirmed"): labels}
+            ("labels" if r["rules_status"] != "review" else "labels_if_confirmed"): labels}
 
 
 # Reading a dossier into the ledger's incident columns: done once for every dossier when
@@ -844,7 +843,6 @@ def incident_columns(meta, body, row, inst_prop):
         "evidence_type": (row.get("rules_evidence_type", ""),
                           f"rules {row.get('rules_version')} from {row.get('gate_prompt')}"
                           if row.get("rules_status") else ""),
-        **mit_proposals(row),
     }
     out = {"incident_title": meta.get("title", ""),
            "occurrence_date": str(meta.get("occurrence_date") or ""),
@@ -859,7 +857,7 @@ def incident_columns(meta, body, row, inst_prop):
         if label_decided(label, meta):
             proposed, why = rules_prop.get(label, ("", ""))
             out.update({f"{label}_proposed": proposed, f"{label}_why": why,
-                        f"{label}_decision": value, f"{label}_final": value})
+                        f"{label}_decision": value})
         else:
             source = meta.get("failure_mode_source") or ""
             why = source if label == "failure_mode" and source.startswith("classifier:") \
@@ -951,102 +949,19 @@ def append_records(source_id, incoming):
     return added
 
 
-def harm_domains():
-    """The harm_domain ids, MIT AI Risk Repository subdomains (taxonomy/harm_domains.csv)."""
-    return [r["harm_domain"] for r in read_csv(TAXONOMY / "harm_domains.csv")]
+ATTACK_RULE = "attack_kind rule 2026-12-03"
 
 
-def intents():
-    """The intent values, MIT's causal taxonomy (taxonomy/intents.csv)."""
-    return [r["intent"] for r in read_csv(TAXONOMY / "intents.csv")]
-
-
-_MIT = {}
-
-
-def mit_classes():
-    """{AIID incident id: {"harm_domain": "4.2", "intent": "intentional"}} from the MIT
-    taxonomy classification AIID carries (raw/aiid/classifications.jsonl, namespace MIT):
-    the source of the harm_domain and intent proposals. Read from raw/ rather than the
-    records, so adding them changes no record's content hash."""
-    src = RAW / "aiid"
-    files = [src / "incidents.jsonl", src / "classifications.jsonl"]
-    stamp = tuple(p.stat().st_mtime_ns if p.exists() else 0 for p in files)
-    if _MIT.get("stamp") == stamp:
-        return _MIT["value"]
-    mongo = {i.get("_id"): str(i.get("incident_id")) for i in read_jsonl(files[0])}
-    out = {}
-    for c in read_jsonl(files[1]):
-        if c.get("namespace") != "MIT":
-            continue
-        got = {}
-        for attr in c.get("attributes") or []:
-            value = decode_value(attr.get("value_json"))
-            if not isinstance(value, str) or not value:
-                continue
-            if attr.get("short_name") == "Risk Subdomain":
-                m = re.match(r"(\d+\.\d+)\.?\s", value)
-                if m:
-                    got["harm_domain"] = m.group(1)
-            elif attr.get("short_name") == "Intent":
-                got["intent"] = value.strip().lower()
-        for inc in c.get("incidents") or []:
-            iid = mongo.get(inc.get("_id"))
-            if iid and got:
-                out.setdefault(iid, {}).update(got)
-    _MIT.update(stamp=stamp, value=out)
-    return out
-
-
-MIT_WHY = "AIID MIT classification"
-HARM_PROMPT = "classify_harm"
-HARM_DUE = "harm_due.jsonl"
-
-
-def harm_proposals(row):
-    """The classify_harm prompt's harm_domain and intent proposals for an incident's
-    canonical record: {label: (value, why)}. A value the taxonomy does not hold is left
-    out. AIID's MIT classification, when there is one, is preferred (mit_proposals)."""
-    if not row.get("record_key"):
-        return {}
-    prop = proposal_rows(HARM_PROMPT).get(split_key(row["record_key"]))
-    if not prop:
-        return {}
-    allowed = {"harm_domain": harm_domains(), "intent": intents()}
-    out = {}
-    for label in ("harm_domain", "intent"):
-        got = prop.get(label) or {}
-        value = str(got.get("value") or "").strip().lower() if label == "intent" \
-            else str(got.get("value") or "").strip()
-        if value in allowed[label]:
-            out[label] = (value, f"{HARM_PROMPT} {prop.get('prompt_version', '')}: "
-                                 f"{got.get('confidence', '')}; {got.get('why', '')}".strip())
-    return out
-
-
-ATTACK_RULE = "attack_kind rule 2026-11-27"
-SECURITY_ROLES = ("load_bearing", "incidental", "unreported")
-
-
-def attack_kind_rule(row, harm_domain, intent):
-    """attack_kind's proposal, (value, why), from the kind of harm (harm_domain, intent:
-    AIID's MIT classification or the classify_harm prompt) and from whether extract_gate
-    made the record a security record (multiplicity_role). ("", "") when nothing says."""
-    hd = harm_domain or ""
-    on = f"harm_domain {hd}" + (f", intent {intent}" if intent else "")
-    if hd in ("2.2", "4.2"):
-        return "cyberattack", f"{ATTACK_RULE}: {on}"
-    if hd in ("4.1", "4.3"):
-        return "social_engineering", f"{ATTACK_RULE}: {on}"
-    if hd == "2.1" and intent == "intentional":
-        return "cyberattack", f"{ATTACK_RULE}: {on}"
-    if intent == "unintentional":
-        return "none", f"{ATTACK_RULE}: {on}"
-    if row.get("multiplicity_role") in SECURITY_ROLES:
-        return "cyberattack", (f"{ATTACK_RULE}: a security record, multiplicity_role "
-                               f"{row['multiplicity_role']}" + (f"; {on}" if hd else ""))
-    if hd:
-        return "none", f"{ATTACK_RULE}: {on}"
+def attack_kind_rule(row):
+    """attack_kind's proposal, (value, why), from whether extract_gate made the record a
+    security record (derive.is_security, the ledger's rules_is_attack). Not one: none, no
+    adversary. One: a blank proposal, since the rules cannot tell a cyberattack from
+    social engineering; a person decides. ("", "") when the rules have not run."""
+    if row.get("rules_is_attack") == "false":
+        return "none", f"{ATTACK_RULE}: not a security record"
+    if row.get("rules_is_attack") == "true":
+        return "", (f"{ATTACK_RULE}: a security record; cyberattack or social "
+                    f"engineering is a person's call")
     return "", ""
 
 
@@ -1076,51 +991,12 @@ def describe_proposals(row):
                                  f"{got.get('confidence', '')}; {got.get('why', '')}".strip())
     gate = f"extract_gate {row.get('gate_prompt', '')}".strip()
     if "actor_count" not in out and row.get("gate_prompt"):
-        n = row.get("n_ai_agents", "")
+        n = row.get("gate_n_ai_agents", "")
         out["actor_count"] = (n if n.isdigit() else "unclear", f"{gate}: n_ai_agents "
                                                                 f"{n or 'not stated'}")
-    if "interaction_kind" not in out and row.get("interaction_kind") in INTERACTION_KINDS:
-        out["interaction_kind"] = (row["interaction_kind"], f"{gate}: interaction_kind")
+    if "interaction_kind" not in out and row.get("gate_interaction_kind") in INTERACTION_KINDS:
+        out["interaction_kind"] = (row["gate_interaction_kind"], f"{gate}: interaction_kind")
     return out
-
-
-def harm_due():
-    """The incidents sheet 2 lists (in scope or undecided) that have neither an AIID MIT
-    classification nor a classify_harm proposal for harm_domain or intent."""
-    have = proposal_rows(HARM_PROMPT)
-    out = []
-    for inc, r in sorted(decide.canonical_rows(THIS).items()):
-        if decide.incident_left(r):
-            continue
-        mit = mit_proposals(r)
-        missing = [label for label in ("harm_domain", "intent") if label not in mit]
-        if not missing or split_key(r["record_key"]) in have:
-            continue
-        sid, rid = split_key(r["record_key"])
-        out.append({"record_key": r["record_key"], "source_id": sid, "source_record_id": rid,
-                    "mig_key": inc, "title": r.get("incident_title", ""), "missing": missing})
-    return out
-
-
-def stage_harm_due():
-    rows = harm_due()
-    STATE.mkdir(parents=True, exist_ok=True)
-    write_jsonl(STATE / HARM_DUE, rows)
-    info(f"  ok    harm-due: {len(rows)} incident(s) with no AIID MIT classification and no "
-         f"{HARM_PROMPT} proposal -> {(STATE / HARM_DUE).relative_to(ROOT)}")
-    for r in rows:
-        info(f"          {r['mig_key']}  {r['record_key']:28s} {', '.join(r['missing'])}")
-    return rows
-
-
-def mit_proposals(row):
-    """The harm_domain and intent proposals for an incident from its canonical record's
-    ledger row: {label: (value, why)}; empty for a record AIID's MIT team did not class."""
-    if row.get("source_id") != MA_SOURCE:
-        return {}
-    got = mit_classes().get(str(row.get("source_key") or ""), {})
-    return {label: (got[label], f"{MIT_WHY} of AIID {row.get('source_key')}")
-            for label in ("harm_domain", "intent") if got.get(label)}
 
 
 def normalise_aiid():
@@ -2522,7 +2398,7 @@ def ledger_outcome(write=True):
             c = canon.get(inc, {})
             # only a decided scope puts an incident in the index or out of it
             decided = bool(c.get("incident_scope_decision"))
-            scope = c.get("incident_scope_final") if decided else ""
+            scope = c.get("incident_scope_decision", "")
             stage = {"in": "7 Incident: in the index", "out": "6 Incident: out of scope"}.get(
                 scope, "6 Incident: scope unclear")
             how = ("decided" if decided else
@@ -2541,10 +2417,10 @@ def ledger_outcome(write=True):
             "unclear": ("4 Person: decided unclear",
                         "A person decided the source was read and does not say."),
             "in": (("5 Person: decided in, no dossier", "Decided in, then given no dossier.")
-                   if r["dossier_final"] == "no" else
+                   if r["dossier_decision"] == "no" else
                    ("5 Person: decided in, awaiting duplicate_of",
                     "Decided in; new incident or an existing one is not decided yet.")),
-        }.get(r["scope_final"])
+        }.get(r["scope_decision"])
         if person:
             stage, why = person
         elif r["queued"] != "true":
@@ -2565,7 +2441,7 @@ def ledger_outcome(write=True):
             # the readiness rule, as the map applies it: a flagged record is never
             # dismissed on its record text alone (the flag rule)
             stage, why = "2 Reading: one agent or none", (
-                ("No AI agent acts in the event." if r["agent_count"] == "none"
+                ("No AI agent acts in the event." if r["read_agent_count"] == "none"
                  else "Only one AI agent acts in the event.")
                 + f" A multi-agent incident needs two or more ({r['read_depth']} reading).")
         elif not r["rules_status"] and pair[0] != MANUAL:
@@ -3752,7 +3628,7 @@ def check_ledger(records, problems, warnings):
     else:
         # the rules' labels too, not only the status: a new rules version may change a
         # label and keep the status
-        ruled = ["rules_version", "rules_status", "rules_multi_agent", "rules_evidence_type",
+        ruled = ["rules_version", "rules_status", "scope_proposed", "rules_evidence_type",
                  "rules_failure_mode"]
         differ = []
         for pair, gate in gates.items():
@@ -3901,9 +3777,6 @@ def check_dossier(path, meta, body, env):
     if str(meta.get("attack_kind") or "") not in ["", *ATTACK_KINDS]:
         problems.append(f"{rel}: attack_kind {meta.get('attack_kind')!r} is not one of "
                         f"{', '.join(ATTACK_KINDS)}")
-    if str(meta.get("intent") or "") not in ["", *intents()]:
-        problems.append(f"{rel}: intent {meta.get('intent')!r} is not one of "
-                        f"{', '.join(intents())}")
     if meta.get("checked_against") not in CHECKED_AGAINST:
         problems.append(f"{rel}: checked_against {meta.get('checked_against')!r} "
                         f"not in {CHECKED_AGAINST}")
@@ -4184,7 +4057,7 @@ def taxonomy_doc():
         "# Taxonomy: every code and what it means",
         "",
         f"Every code a label uses, in one place: failure modes, risk factors, instances, "
-        f"evidence types, attack kinds, interaction kinds, harm domains, intent, and the "
+        f"evidence types, attack kinds, interaction kinds, and the "
         f"links between "
         f"failure modes and risk "
         f"factors. Made by "
@@ -4249,46 +4122,14 @@ def taxonomy_doc():
         "The label `attack_kind` on sheet 2: whether an adversary used the agents, or "
         "attacked them, and to what end. It sets cyberattacks and social engineering apart "
         "from the incidents with no adversary; it changes neither scope nor the failure "
-        "mode. Proposed by rule (`run.attack_kind_rule`) from the incident's harm domain "
-        "and intent (below) and from whether extract_gate made its record a security "
-        "record: 2.2 or 4.2 is `cyberattack`, 4.1 or 4.3 `social_engineering`, 2.1 with "
-        "intent `intentional` `cyberattack`; else intent `unintentional` is `none`, a "
-        "security record `cyberattack`, any other harm domain `none`.",
+        "mode. Proposed by rule (`run.attack_kind_rule`) from whether extract_gate made "
+        "its record a security record (the ledger's `rules_is_attack`): not one is "
+        "`none`; for one the rule proposes nothing, since it cannot tell a cyberattack "
+        "from social engineering, and a person decides.",
         "",
         md_table(["id", "name", "definition"],
                  [[r["attack_kind"], r["display_name"], r["definition"]]
                   for r in read_csv(TAXONOMY / "attack_kinds.csv")]),
-        "",
-        "## Harm domains",
-        "",
-        "Not a label on any sheet since 2026-11-27: every incident here is multi-agent, so "
-        "the MIT taxonomy does not tell them apart on its own. A harm domain is proposed "
-        "for each incident as the input to attack_kind's proposal. The subdomains of the "
-        "MIT AI Risk Repository's domain taxonomy (airisk.mit.edu). From the MIT "
-        "classification AIID carries, when the incident has one, else by the "
-        "classify_harm prompt (`run.py harm-due` lists the incidents due). `provenance` "
-        "`airisk_mit_edu`: the name verbatim from https://airisk.mit.edu/risks, checked on "
-        "2026-11-27 (AIID's copy words some names differently; the ids are the same).",
-        "",
-        "`description` is the opening of MIT's description, quoted; the page has the rest.",
-        "",
-        md_table(["id", "name", "description", "domain", "provenance"],
-                 [[r["harm_domain"], r["name"], r["description"],
-                   f"{r['domain']} {r['domain_name']}",
-                   r["provenance"]] for r in read_csv(TAXONOMY / "harm_domains.csv")]),
-        "",
-        "## Intent",
-        "",
-        "Not a label on any sheet since 2026-11-27; an input to attack_kind's proposal, "
-        "as the harm domain is. From the MIT AI Risk Repository's causal taxonomy. "
-        "Definitions verbatim from https://airisk.mit.edu/risks, checked on 2026-11-27. "
-        "Proposed from AIID's MIT classification, or else by the classify_harm prompt. "
-        "It does not enter Gate 1 "
-        "([definitions.md](definitions.md#intent-does-not-enter-gate-1)).",
-        "",
-        md_table(["id", "name", "definition"],
-                 [[r["intent"], r["name"], r["definition"]]
-                  for r in read_csv(TAXONOMY / "intents.csv")]),
         "",
         "## Interaction kinds",
         "",
@@ -4391,6 +4232,12 @@ def report_data():
                 x=r["external_record_check"] or "not_checked",
                 xd=r["external_record_departure"],
                 ip=ledger.as_list(r["instances_presumed"]),
+                # the incident's agent count and interaction, as decided on sheet 2; the
+                # rest is what extract_gate read in the canonical record's sources
+                ac=eff(r, "actor_count"), ik=eff(r, "interaction_kind"),
+                env=r["gate_environment_controlled_by"], co=r["gate_cooperation_occurred"],
+                ce=r["gate_cooperation_expected"], obj=r["gate_objective_relation"],
+                conf=r["gate_confidence"],
                 c=r["source_id"], s=sorted(sources[r["incident_key"]]), u=r["url"])
            for r in sorted(rows.values(),
                            key=lambda r: (str(r["occurrence_date"]), r["incident_key"]))
@@ -4409,14 +4256,16 @@ def report_data():
     # the kinds of source an incident may rest on, in the vocabulary's order
     kinds = [dict(id=r["source_kind"], n=r["display_name"], d=r["definition"])
              for r in read_csv(TAXONOMY / "source_kinds.csv")]
-    # each indexed incident's dossier body, as HTML, for the reader to open from the table
+    # each indexed incident's dossier body, as HTML, for the reader to open from the table;
+    # ## Verification notes is the project's own working record and stays out of the report
     sys.path.insert(0, str(REPORT_PARTS))
     import md as report_md  # noqa: E402
     dossiers = {}
     for x in inc:
         path = dossier_path(x["k"])
         if path.exists():
-            dossiers[x["k"]] = report_md.to_html(read_dossier(path)[1])
+            dossiers[x["k"]] = report_md.to_html(
+                report_md.without(read_dossier(path)[1], "Verification notes"))
     state = json.loads(state_path.read_text(encoding="utf-8"))
     aiid_raw = RAW / "aiid"
     return dict(inc=inc, risks=risks, inst=inst, src=src, kinds=kinds, funnel=funnel,
@@ -5170,8 +5019,6 @@ def main():
                                        "the existing incident it duplicates, or new")
     dd.add_argument("--measure", action="store_true",
                     help="report how the rules do on the incidents the curator merged")
-    sub.add_parser("harm-due", help="list the incidents on sheet 2 with no AIID MIT "
-                   "classification and no classify_harm proposal")
     sub.add_parser("instances-due", help="list the records a person put in scope "
                                          "that have no risk-instance proposal")
     sub.add_parser("review", help="read the filled review sheets in 0.2/review/, log the "
@@ -5231,8 +5078,6 @@ def main():
         stage_sheets(tuple(args.only) if args.only else ("records", "incidents"))
     elif args.cmd == "instances-due":
         stage_instances_due()
-    elif args.cmd == "harm-due":
-        stage_harm_due()
     elif args.cmd == "index":
         stage_index()
     elif args.cmd == "viz":

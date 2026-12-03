@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-02",
-  "generated_at": "2026-12-02T21:47",
+  "generated": "2026-12-03",
+  "generated_at": "2026-12-03T12:19",
   "incidents": [
     {
       "actor_count": "2+",
@@ -103,7 +103,7 @@
       "failure_mode": "",
       "first_seen": "2026-11-23",
       "instances": "I30",
-      "instances_presumed": "I28;I29",
+      "instances_presumed": "",
       "interaction_kind": "orchestration",
       "last_verified": "2026-11-30",
       "mig_key": "MIG-0030",
@@ -3701,7 +3701,7 @@
         "yes"
       ],
       "recent_from": "2024-01-01",
-      "where": "0.2/pipeline/run.py:1503"
+      "where": "0.2/pipeline/run.py:1379"
     },
     "queue": 1101,
     "queue_basis": {
@@ -17262,17 +17262,17 @@
       "label": "Prefilter"
     },
     {
-      "count": 652,
+      "count": 620,
       "detail": {
-        "proposals": 652
+        "proposals": 620
       },
       "id": "classify",
       "label": "Classify"
     },
     {
-      "count": 449,
+      "count": 481,
       "detail": {
-        "awaiting": 449
+        "awaiting": 481
       },
       "id": "review",
       "label": "Review"

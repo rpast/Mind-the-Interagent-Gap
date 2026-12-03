@@ -148,11 +148,11 @@ has no meaning.
 
 **The derived verdict.** The ledger's derive columns, on every record with an
 `extract_gate` proposal (until 0.2, `state/verdicts.jsonl`): `rules_status` (`in_scope`,
-`out_of_scope` or `review`), `gate1` (`in`, `out`, `review`, or `curator` for a manual
-record), `why_a_person`, `by_presumption`, `rules_version`, and the labels
-(`rules_multi_agent`, `rules_evidence_type`, `rules_failure_mode`,
-`rules_instances_presumed`). `labels_settled` is `false` for a review item: its labels hold
-only if a person confirms the facts, so nothing reads them as settled. They are never an
+`out_of_scope` or `review`), `rules_gate1` (`in`, `out`, `review`, or `curator` for a
+manual record), `rules_why_a_person`, `rules_by_presumption`, `rules_version`,
+`scope_proposed`, and the labels (`rules_evidence_type`, `rules_failure_mode`,
+`rules_instances_presumed`). A review item's labels hold only if a person confirms the
+facts, so nothing reads them as settled. They are never an
 authority: they become proposals, and a person decides scope on `0.2/review/1_records.csv`
 and the incident's labels on `0.2/review/2_incidents.csv`.
 
