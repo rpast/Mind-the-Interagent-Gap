@@ -134,8 +134,13 @@ def main():
     classifier_run = None
     if gate_run.exists():
         rows = [json.loads(l) for l in gate_run.open(encoding="utf-8") if l.strip()]
-        verdicts = sorted((r["gold_id"], derive.derive(r)) for r in rows
-                          if r.get("gold_id") in truth)
+        # the reading's agent count, for the rules' count check, as run.py derive gives it
+        context = pipeline.load_context()
+        verdicts = sorted((r["gold_id"], derive.derive(
+            r, reading=pipeline.reading_count(
+                context, (r.get("source_id"), str(r.get("source_record_id"))))))
+            for r in rows if r.get("gold_id") in truth)
+        versions = sorted({r.get("prompt_version") or "?" for r in rows})
         pairs = [(derive.labels_of(v)["multi_agent"] is True, truth[g]) for g, v in verdicts]
         settled = [(derive.labels_of(v)["multi_agent"] is True, truth[g])
                    for g, v in verdicts if v["status"] != "review"]
@@ -147,7 +152,7 @@ def main():
         rel = (gate_run.relative_to(TREE.parent) if gate_run.is_relative_to(TREE.parent)
                else gate_run)
         out["classifier"] = score(
-            pairs, f"4. CLASSIFIER - extract_gate.v3 on gold, labels by derive.py "
+            pairs, f"4. CLASSIFIER - extract_gate.{'/'.join(versions)} on gold, labels by derive.py "
                    f"(rules {derive.RULES_VERSION})",
             f"{rel}. All rows, review items scored on the labels the rules would give "
             f"if a person confirmed the facts. Wrong: {', '.join(wrong) or 'none'}.")

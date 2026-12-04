@@ -90,7 +90,7 @@ about the design assumes the in-session runner.
 
 ## Call 1 — extraction and gates
 
-Prompt: `0.2/prompts/extract_gate.v4.md`. Older verdicts keep the version they were made with; the dataflow map counts them. Output, one JSON object per record:
+Prompt: `0.2/prompts/extract_gate.v6.md`. Older verdicts keep the version they were made with; the dataflow map counts them. Output, one JSON object per record:
 
 ```json
 {
@@ -108,7 +108,7 @@ Prompt: `0.2/prompts/extract_gate.v4.md`. Older verdicts keep the version they w
   "confidence": "high",
   "uncertainty_reason": "",
   "quotes": {"interaction_present": "bots reverted each other's edits in a loop"},
-  "prompt_id": "extract_gate", "prompt_version": "v4",
+  "prompt_id": "extract_gate", "prompt_version": "v6",
   "model": "...", "run_date": "2026-11-12"
 }
 ```
@@ -167,6 +167,11 @@ call it, so the pipeline and the gold measurement apply the same rules. In words
   is applied here, in code, not asked of the model
 - `multi_agent` = `single_agent_counterfactual == "could_not"` AND `interaction_present`.
   On a security record `interaction_present` is not required: multiplicity stands in for it
+- the agent count against the reading (rules 2026-12-04): call 1's `n_ai_agents` is checked
+  against the context row's `agent_count`. 2 or more against `one`/`none`, 0 or 1 against
+  `several`, and 1 against `unknown` (a named system counted as one agent) make a Gate 1
+  review item, "agent count N, reading R". 0 against `unknown` does not: a generation tool
+  used by people is 0 agents whatever the reading could tell. Manual records are not checked
 - `instances_presumed`, on a security record that passed Gate 1: `unreported` → `I28;I29`.
   Call 2 still runs and may add quoted instances; a quoted I28 or I29 replaces the presumed
   pair. Presumed and quoted instances are never stored in the same field

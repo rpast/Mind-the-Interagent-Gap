@@ -13,11 +13,12 @@ Start at the top. The first two are enough to work with; the rest are reference.
 | 7 | [aiid_background.md](aiid_background.md) | what AIID is, its namespaces, why the prefilter queues every recent record | 10 min |
 | 8 | [gold_set.md](gold_set.md) | how the evaluation set was built and how the ceiling is computed | 10 min |
 | 9 | [gate1_accuracy.md](gate1_accuracy.md) | the measured figures for the classifier and the older predictors | 5 min |
+| 10 | [multi_agent_frameworks.md](multi_agent_frameworks.md) | for the write-up: what we assume about attacks made with a multi-agent tool such as ARTEX, and what is not shown | 3 min |
 
 Outside this folder:
 
 - `0.2/pipeline/derive.py`: the labelling rules. Where any doc disagrees with it, it wins.
-- `0.2/prompts/`: the prompts the model follows (`enrich_context.v2`, `extract_gate.v4`,
+- `0.2/prompts/`: the prompts the model follows (`enrich_context.v2`, `extract_gate.v6`,
   `assign_instances.v2`).
 - `0.2/skills/classify-incidents/SKILL.md`: what `/classify-incidents` does, step by step.
   Claude Code finds it through the link `.claude/skills/classify-incidents`.

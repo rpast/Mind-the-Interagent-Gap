@@ -77,7 +77,7 @@ type only, see above):
 1. Read the full record from `0.2/records/<source_id>.jsonl` **and its context row** from
    `0.2/context/<source_id>.jsonl`. Judge from both. A fact the context row marks `unread`
    may not be answered; a fact it marks `not_stated` is answered `unclear`.
-2. Apply `0.2/prompts/extract_gate.v4.md` to each record. Follow that prompt exactly — it
+2. Apply `0.2/prompts/extract_gate.v6.md` to each record. Follow that prompt exactly — it
    is the versioned artifact, not a summary of one.
 3. Append one JSON object per record to
    `0.2/proposals/extract_gate.<YYYY-MM-DD>.jsonl`, adding `record_key`, `prompt_id`,
@@ -127,7 +127,9 @@ that file disagree, the file is what runs. A security record is one whose
 review item. Two exceptions, both on security records: `interaction_present` is not a
 review reason there, and an `unclear` counterfactual that the presumption resolved is not
 one either. Gate 2 fields count only on a record in scope, and only where they decide the
-branch. An in-scope record whose evidence type cannot be derived is a review item too.
+branch. An in-scope record whose evidence type cannot be derived is a review item too. So is
+one whose `n_ai_agents` contradicts its reading's `agent_count` (2 or more against `one` or
+`none`, 0 or 1 against `several`, 1 against `unknown`).
 
 ## Call 2 — assign instances
 

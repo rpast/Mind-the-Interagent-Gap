@@ -5,6 +5,73 @@ Regenerate before citing. Methodology and how to read them: `0.2/docs/gold_set.m
 
 *Note, 2026-11-17: the prefilter's arms were replaced by `basis` and `flags`. "Keyword arm" and "any arm" in the sections below are the figures as measured on 2026-11-16; read them as the `keyword` flag and queue membership.*
 
+## 2026-12-04: extract_gate.v6 on Opus, rules 2026-12-04
+
+`extract_gate.v6` gives `multiplicity_role: unreported` only where several agents took part:
+the record or its context row says so, or the tool is ARTEX. v5 also gave it to any attack
+with one AI tool of unknown build, and the attack presumption then proposed those `in`.
+
+Run on `claude-opus-5-5`, blind, on the inputs of the v5 run below. Files in
+`0.2/out/calibration/`: `extract_gate_v6_gold_20261204.jsonl`, `.score.txt`,
+`gate1_accuracy_v6_20261204.json`.
+
+| run | n | TP | FP | FN | TN | precision | recall | settled without review |
+|---|---|---|---|---|---|---|---|---|
+| v5 Opus | 55 | 21 | 3 | 1 | 30 | 87.5% | 95.5% | 9 |
+| **v6 Opus** | 55 | 19 | **2** | 3 | 31 | **90.5%** | 86.4% | **21** |
+
+**One false positive fewer.** G-060, the gold row of the shape v6 was written for.
+
+**Two true positives lost, both review items.** G-012 is not an attack; v5 got it right by
+calling it one, and v4 missed it as v6 does. On G-047 v6 still answers `unreported`, but the
+counterfactual came out `could` where v4 and v5 said `unclear`. v6 does not change that
+question, but one run cannot tell its effect from run-to-run variation.
+
+**The 21 rows settled without review are all correct** (8 TP, 13 TN).
+
+**Records decided on sheet 1 on 2026-12-04.** The gold set has almost no attack with a single
+AI tool, so v6 was also run on 20 of the 21 records decided that day
+(`extract_gate_v6_decided_20261204.jsonl`). Of the 15 decided `out`, v5 proposed 13 `in` and
+v6 none. The five ARTEX records stay proposed `in`: two were decided `in`, three `unclear`.
+This shows that the fix does what it was written for. It is not a measure of accuracy: v6 was
+written after these records showed the error, and Claude proposed the decisions.
+
+## 2026-12-04: extract_gate.v5 on Opus, rules 2026-12-04
+
+`extract_gate.v5` stops counting a named agentic system as one agent: a tool or framework
+whose insides the record does not describe is `n_ai_agents` null, and a number needs a
+quote. Why: on 2026-12-03 v4 gave 1 to three intrusion records naming the tool ARTEX
+(aiid:1834, 1856, 1868) although the source pass had read the count as `unknown`, and with 1
+their `multiplicity_role` went `not_applicable`. Rules 2026-12-04 add the count check
+(`derive.count_conflict`): a count that contradicts the reading's `agent_count` is a review
+item. `score_gate1.py` now gives the rules the reading, as `run.py derive` does.
+
+Run on `claude-opus-5-5`, blind, over the 58 gold rows, each with its record and its newest
+context row. Files in `0.2/out/calibration/`: `extract_gate_v5_gold_20261204.jsonl`,
+`.score.txt`, `gate1_accuracy_v5_20261204.json`.
+
+| run | n | TP | FP | FN | TN | precision | recall | settled without review |
+|---|---|---|---|---|---|---|---|---|
+| v4 Opus, rules 2026-12-04 | 55 | 20 | 2 | 2 | 31 | 90.9% | 90.9% | 15 |
+| **v5 Opus, rules 2026-12-04** | 55 | **21** | **3** | **1** | 30 | 87.5% | **95.5%** | **9** |
+
+**No true positive lost.** G-012 moves from FN to TP: v5 reads it as an attack with an
+uncounted number of agents (`unreported`). G-060 moves from TN to FP by presumption: the
+record names "agentic AI techniques" in an intrusion, v5 leaves the count null and answers
+`unreported`, and the presumption fires. It is a review item (confidence low), not settled.
+
+**The targeted case closes.** G-005 is the gold row of this shape: v4 gave 1 and
+`not_applicable` against a reading of `unknown`; v5 gives null and `unreported`, and the
+model's `could` keeps it out. On the v4 run the count check flags G-005 alone; on the v5 run
+it flags nothing. On the 2026-12-03 proposals it flags five records (aiid:1834, 1850, 1852,
+1856, 1868).
+
+**Fewer rows settle.** 15 → 9: nine rows v4 settled are review items under v5, and three
+others now settle. Of the nine, seven have `interaction_present` null where v4 answered false
+(the context row has interaction `unread` or `not_stated`), and five dropped from `high` to
+`medium` confidence. The v5 text does not ask for either, but one run of each version cannot
+tell its effect from run-to-run variation.
+
 ## 2026-11-19: extract_gate.v4 on Opus
 
 `extract_gate.v4` counts agents rather than AI systems: a generation tool used by people is

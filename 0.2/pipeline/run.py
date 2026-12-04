@@ -1659,11 +1659,18 @@ def proposal_rows(prompt_id):
     return out
 
 
+def reading_count(context, pair):
+    """The reading's agent_count for a record (its newest context row), for the rules'
+    count check (derive.count_conflict); None where there is no reading."""
+    return (context.get(pair) or {}).get("agent_count") or None
+
+
 def stage_derive():
     """Apply the rules to the newest extract_gate proposal of every record."""
     gates = proposal_rows("extract_gate")
     refs = proposal_files("extract_gate")
     known = ledger.read(LEDGER)
+    context = load_context()
     rows, split, updates, stray = [], {s: 0 for s in rules.STATUSES}, {}, []
     for (sid, rid), gate in sorted(gates.items()):
         # a proposal for a record the ledger does not hold (a mistyped id, a record not
@@ -1671,7 +1678,7 @@ def stage_derive():
         if record_key(sid, rid) not in known:
             stray.append(record_key(sid, rid))
             continue
-        v = rules.derive(gate, manual=(sid == MANUAL))
+        v = rules.derive(gate, manual=(sid == MANUAL), reading=reading_count(context, (sid, rid)))
         split[v["status"]] += 1
         v = {"record_key": record_key(sid, rid), "source_id": sid,
              "source_record_id": rid,
@@ -1680,7 +1687,7 @@ def stage_derive():
         rows.append(v)
         updates[v["record_key"]] = derive_columns(gate, v, refs.get((sid, rid), ""))
     ledger.write(LEDGER, "derive", updates)
-    write_reading_columns()
+    write_reading_columns(context)
     if stray:
         info(f"  warn  derive: {len(stray)} extract_gate proposal(s) for records not loaded, "
              f"left out: {', '.join(stray[:5])}{' ...' if len(stray) > 5 else ''}")
@@ -2026,7 +2033,7 @@ def scope_sheet_rows(state, records):
             **answers,
             "prompt": gate.get("prompt_id", "") + (f"@{gate['prompt_version']}"
                                                    if gate.get("prompt_version") else ""),
-            "is_attack": "yes" if gate and rules.is_security(gate) else "no",
+            "is_multiagent_attack_presumed": "yes" if gate and rules.is_security(gate) else "no",
             "presumption_fires": "yes" if gate and rules.presumption_fires(gate) else "no",
             "gate1": v.get("gate1", ""), "status": v.get("status", ""),
             "evidence_type": labels.get("evidence_type") or "",
@@ -2064,7 +2071,7 @@ def scope_sheet_rows(state, records):
 
 
 # The model's answers to the extract_gate questions, in prompt order
-# (0.2/prompts/extract_gate.v4.md). QUOTED_FIELDS also get a `<field>_quote` column.
+# (0.2/prompts/extract_gate.v6.md). QUOTED_FIELDS also get a `<field>_quote` column.
 MODEL_FIELDS = ["n_ai_agents", "agent_names", "interaction_present", "interaction_kind",
                 "setting", "stakes", "environment_controlled_by",
                 "single_agent_counterfactual", "multiplicity_role", "cooperation_occurred",
@@ -2077,7 +2084,7 @@ QUOTED_FIELDS = ["n_ai_agents", "agent_names", "interaction_present", "interacti
 SCOPE_COLUMNS = (["mig_key", "source_id", "source_key", "ask", "title", "date", "url", "rules_say", "settled_by_rules",
                   "why_a_person", "confidence", "counterfactual", "by_presumption",
                   "key_quote", "decision", "reason",
-                  "is_attack", "presumption_fires", "gate1", "status", "evidence_type",
+                  "is_multiagent_attack_presumed", "presumption_fires", "gate1", "status", "evidence_type",
                   "failure_mode", "instances_presumed", "prompt"]
                  + [c for f in MODEL_FIELDS if f != "confidence"
                     for c in ([f, f"{f}_quote"] if f in QUOTED_FIELDS else [f])]
@@ -2638,7 +2645,7 @@ MAP_ARTIFACTS = {
               ("How the rule works", "docs/context_layer.md")],
     "taxonomy": [("The risk instances", "taxonomy/instances.csv"),
                  ("Risks, risk instances and their links", "taxonomy/")],
-    "extract": [("The instructions the model follows", "prompts/extract_gate.v4.md"),
+    "extract": [("The instructions the model follows", "prompts/extract_gate.v6.md"),
                 ("Where its output will be saved", "proposals/")],
     "gate1": [("The written rule", "docs/definitions.md"),
               ("The rule in code", "pipeline/derive.py"),
@@ -2701,7 +2708,7 @@ def queue_stage(row, ctx):
     return "unresolved", verdict
 
 
-def map_flow(reg, records, queue, context, index_rows):
+def map_flow(reg, records, queue, context, index_rows, new_keys=None):
     """The record flow the map draws: one population, records, over all sources.
 
     Returns (nodes, checks, counts). Each node: `n` (its headline count), `in`, `out`
@@ -2709,7 +2716,12 @@ def map_flow(reg, records, queue, context, index_rows):
     waits here), `by_source` (the node's records per source), `groups` (breakdowns),
     `files` and `rule` (where the number comes from). A branch edge sends the same
     records on a second, descriptive path: it is not part of its source's split.
-    `checks` lists every conservation equation with both sides."""
+    `checks` lists every conservation equation with both sides.
+
+    `new_keys`, {(source_id, source_record_id): "new" | "changed"}, are the records the
+    last run loaded (run_new_records). Each node then also gets `run_new`, how many of
+    them reached it, and `run_here`, those of them that stand at it now (it is the
+    furthest box on their path), each with its title and the ledger's reason."""
     def by_source(keys):
         out = {}
         for sid, _ in keys:
@@ -3243,6 +3255,7 @@ def map_flow(reg, records, queue, context, index_rows):
          "files": ["proposals/assign_instances.<date>.jsonl", "state/instances_due.jsonl"],
          "rule": "proposal_rows('assign_instances') over the records a person decided in"},
     ]
+    run_flow(nodes, records, new_keys or {})
     for nd in nodes:
         nd["by_source"] = by_source(nd.pop("pop"))
         nd.setdefault("held_label", "")
@@ -3312,12 +3325,98 @@ def map_flow(reg, records, queue, context, index_rows):
     return nodes, checks, counts
 
 
+# Boxes that are not a place a record can stand: they count incidents (check, index) or
+# lie on a side path (instances). run_flow never puts a record at them.
+RUN_FLOW_SKIP = {"check", "index", "instances"}
+
+# The ledger stages where a record's way through the pipeline has ended: nothing more
+# is done to it. At every other stage it waits for a person, a model or a step.
+STAGES_ENDED = {
+    "1 Prefilter: not screened", "1 Prefilter: outside rater said no",
+    "1 Prefilter: no rule queues it", "2 Reading: one agent or none",
+    "4 Person: decided out", "4 Person: decided unclear",
+    "5 Person: decided in, no dossier", "6 Incident: out of scope",
+    "6 Incident: scope unclear", "7 Incident: in the index",
+}
+
+
+def run_flow(nodes, records, new_keys):
+    """Mark on each flow node the records the last run loaded: `run_new`, how many
+    reached the node, and `run_here`, the ones that stand at it now, the furthest node
+    of the flow (in its order) whose records hold them. Each of those is `ended` (its
+    ledger stage is in STAGES_ENDED) or `waiting`; `run_ended` and `run_waiting` count
+    them. Called by map_flow while each node still has its `pop`."""
+    if not new_keys:
+        for nd in nodes:
+            nd["run_new"], nd["run_here"] = 0, []
+            nd["run_ended"] = nd["run_waiting"] = 0
+        return
+    marked = set(new_keys)
+    at = {}
+    for nd in nodes:
+        if nd["id"] in RUN_FLOW_SKIP:
+            continue
+        for k in nd["pop"] & marked:
+            at[k] = nd["id"]
+    reasons = ledger.read(LEDGER) if LEDGER.exists() else {}
+    for nd in nodes:
+        nd["run_new"] = 0 if nd["id"] in RUN_FLOW_SKIP else len(nd["pop"] & marked)
+        here = sorted((k for k, i in at.items() if i == nd["id"]),
+                      key=lambda k: (k[0], k[1].zfill(12)))
+        row = lambda k: reasons.get(record_key(*k)) or {}
+        nd["run_here"] = [{
+            "source_id": k[0], "source_key": row(k).get("source_key", ""),
+            "kind": new_keys[k],
+            "title": (records.get(k) or {}).get("title", "") or row(k).get("title", ""),
+            "mig_key": row(k).get("mig_key", ""), "reason": row(k).get("reason", ""),
+            "state": "ended" if row(k).get("stage") in STAGES_ENDED else "waiting"}
+            for k in here]
+        nd["run_ended"] = sum(1 for r in nd["run_here"] if r["state"] == "ended")
+        nd["run_waiting"] = len(nd["run_here"]) - nd["run_ended"]
+
+
+def last_run_log():
+    """The newest retained update or test run log, whole; None when there is none."""
+    logs = sorted(RUNS.glob("*.json")) if RUNS.exists() else []
+    for p in reversed(logs):
+        try:
+            return json.loads(p.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+    return None
+
+
+def run_new_records(log):
+    """{(source_id, source_record_id): "new" | "changed"}: the records a run loaded.
+    From the log's `new_records`, written by its normalise step. A log written before
+    that existed, whose normalise step finished, falls back on the ledger's loaded_on:
+    the records first loaded on the run's day (none of them changed ones)."""
+    if not log:
+        return {}
+    got = log.get("new_records")
+    if isinstance(got, dict):
+        out = {}
+        for kind in ("new", "changed"):
+            for key in got.get(kind) or []:
+                out[split_key(key)] = kind
+        return out
+    norm = next((s for s in log.get("steps") or [] if s.get("id") == "normalise"), {})
+    if norm.get("state") != "done" or not LEDGER.exists():
+        return {}
+    day = str(log.get("id") or "")[:10]
+    return {split_key(k): "new" for k, r in ledger.read(LEDGER).items()
+            if r.get("loaded_on") == day}
+
+
 def pipeline_map(reg, records, queue, proposals, index_rows):
     """The numbers the dataflow map (0.2/pipeline/pipeline_flow.html) prints. Every
     count on the map is a number of records; `flow` carries them and `checks` the
     equations that must hold. See map_flow."""
     context = load_context()
-    flow, checks, counts = map_flow(reg, records, queue, context, index_rows)
+    run_log = last_run_log()
+    new_keys = run_new_records(run_log)
+    flow, checks, counts = map_flow(reg, records, queue, context, index_rows,
+                                    new_keys=new_keys)
     # the rules' answers over the records that reached Gate 1 (the gate1 box), not every
     # verdict in the ledger: a verdict can outlive a record's readiness
     verdicts = dict(counts.get("verdict_split") or {s: 0 for s in rules.STATUSES})
@@ -3401,7 +3500,8 @@ def pipeline_map(reg, records, queue, proposals, index_rows):
         "dossiers_by_canonical": count_by([read_dossier(p)[0] for p in all_dossiers()],
                                           "canonical_source"),
         "gold": gold,
-        "last_run": last_run_summary(),
+        "last_run": last_run_summary(run_log, new_keys),
+        "waits": waits_now(flow),
         "artifacts": {node: [{"label": label, "path": newest_prompt(path),
                               "exists": (TREE / newest_prompt(path)).exists()}
                              for label, path in items]
@@ -3430,17 +3530,43 @@ def newest_prompt(path):
     return f"prompts/{max(found)[1]}" if found else path
 
 
-def last_run_summary():
-    """The newest retained update or test run log: its id, state and when it ended."""
-    logs = sorted(RUNS.glob("*.json")) if RUNS.exists() else []
-    for p in reversed(logs):
-        try:
-            d = json.loads(p.read_text(encoding="utf-8"))
-        except (OSError, ValueError):
-            continue
-        return {"id": d.get("id"), "state": d.get("state"), "test": bool(d.get("test")),
-                "ended": d.get("ended") or d.get("started")}
-    return None
+# The boxes where records can wait, in map order: who moves them on, what is missing, how.
+WAITS = [
+    ("readrec", "Claude", "record text not read yet", "/classify-incidents"),
+    ("readsrc", "Claude", "source not read yet", "/classify-incidents"),
+    ("extract", "Claude", "facts not extracted yet", "/classify-incidents"),
+    ("gate1", "script", "rules not run yet", "run.py derive"),
+    ("scope", "you", "fill in 0.2/review/1_records.csv", "run.py review"),
+    ("instances", "Claude", "risk instances not proposed yet", "/classify-incidents"),
+    ("review", "you", "fill in duplicate_of in 0.2/review/1_records.csv", "run.py review"),
+]
+
+
+def waits_now(flow):
+    """Where work waits now, counted from today's files and not from a run's log. A box's
+    number is what it holds back, with two exceptions: Decide records counts only the rows
+    sheet 1 asks about (ask = yes), and instances the to-do list."""
+    count = {f["id"]: f.get("held", 0) for f in flow}
+    count["scope"] = len(review_state()["scope_ask"])
+    count["instances"] = len(instances_due())
+    return [{"node": node, "n": count[node], "who": who, "text": text, "command": command}
+            for node, who, text, command in WAITS if count.get(node)]
+
+
+def last_run_summary(log, new_keys=None):
+    """The newest retained run log, as the map shows it: its id, state, options, when it
+    ended, and how many records it loaded (`new`, `changed`, and whether that was read
+    from the log or, for an older log, from loaded_on)."""
+    if not log:
+        return None
+    new_keys = new_keys or {}
+    return {"id": log.get("id"), "state": log.get("state"), "test": bool(log.get("test")),
+            "options": log.get("options") or {},
+            "started": log.get("started") or log.get("id"),
+            "ended": log.get("ended") or log.get("started"),
+            "new": sum(1 for v in new_keys.values() if v == "new"),
+            "changed": sum(1 for v in new_keys.values() if v == "changed"),
+            "new_from": "log" if isinstance(log.get("new_records"), dict) else "loaded_on"}
 
 
 def aiid_snapshot():
@@ -3619,6 +3745,7 @@ def check_ledger(records, problems, warnings):
             problems.append(f"{rel}: {k} has no loaded_on")
             break
     gates = proposal_rows("extract_gate")
+    context = load_context()
     derived = {record_key(*p) for p in gates}
     have = {k for k, r in rows.items() if r["rules_status"]}
     if derived != have:
@@ -3632,7 +3759,8 @@ def check_ledger(records, problems, warnings):
                  "rules_failure_mode"]
         differ = []
         for pair, gate in gates.items():
-            want = derive_columns(gate, rules.derive(gate, manual=(pair[0] == MANUAL)))
+            want = derive_columns(gate, rules.derive(gate, manual=(pair[0] == MANUAL),
+                                                     reading=reading_count(context, pair)))
             row = rows[record_key(*pair)]
             if any(ledger.cell(want[c]) != row[c] for c in ruled):
                 differ.append(record_key(*pair))
@@ -3641,7 +3769,6 @@ def check_ledger(records, problems, warnings):
                             f"from the rules {rules.RULES_VERSION}, e.g. "
                             f"{sorted(differ, key=natural)[0]}; run derive")
     # each step's columns, against what that step would write now
-    context = load_context()
     lag = {
         "prefilter": ("prefilter", {r["record_key"]: prefilter_columns(r)
                                     for r in prefilter_rows(records)}),
@@ -4598,6 +4725,9 @@ class UpdateRun:
             # waiting or failed: a person is needed
             prompt = self.prompt_for(step, outcome)
             with self.lock:
+                # kept after the step settles, so the map can say where the run stopped
+                step["waited"] = {"state": outcome.state, "text": outcome.text,
+                                  "command": outcome.command}
                 step.update(state=outcome.state, prompt=prompt)
                 self.data["state"] = outcome.state
             self._refresh(sid, outcome.state)
@@ -4693,8 +4823,16 @@ class UpdateRun:
         reg = registry()
         ids = sorted(s for s, r in reg.items()
                      if (r["role"] == "baseline" or s == MANUAL) and (RAW / s).exists())
+        before = {k: r.get("content_hash") for k, r in latest_records().items()}
         new = stage_normalise(ids)
         records = latest_records()
+        # the records this run loaded, for the map's "this run" marks (run_new_records)
+        with self.lock:
+            self.data["new_records"] = {
+                "new": sorted(record_key(*k) for k in records if k not in before),
+                "changed": sorted(record_key(*k) for k, r in records.items()
+                                  if k in before and before[k] != r.get("content_hash"))}
+        self.save_log()
         self.count(step, "New or changed", new)
         self.count(step, "Records", len(records))
 

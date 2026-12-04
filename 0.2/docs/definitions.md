@@ -135,6 +135,21 @@ positives fall from 6 to 3 and precision rises from 76.9% to 87.0%. Recall stays
 no row judged `in` was lost. The presumption still decides two of the remaining false
 positives, so it stays a deliberate, declared default rather than a finding.
 
+#### Attacks run on a multi-agent framework
+
+**Decided 2026-12-04.** Some attack tools run several agents by default. ARTEX is the only
+one checked so far. An attack made with such a tool is judged by how sure its use is:
+
+| what the source says | scope |
+|---|---|
+| the victim or an investigator says the tool was used | `in`, by the presumption |
+| the tool is suspected, or named as one possibility | `unclear` |
+| the tool was used, but one agent's capability did the harm (`incidental`, with a quote) | `out` |
+
+A person applies this on sheet 1. The rules in `derive.py` cannot tell a confirmed tool from
+a suspected one, and propose `in` for both. What the rule assumes, and the evidence for and
+against it: [multi_agent_frameworks.md](multi_agent_frameworks.md).
+
 #### Intent does not enter Gate 1
 
 Whether the agents were directed to attack or arrived at it on their own does not change the

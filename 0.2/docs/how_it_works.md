@@ -341,7 +341,7 @@ Solid line: script. Dashed: model. Thick: fixed rule. Dotted: person.
 | prefilter | script | `records/`, dossier sources | ledger: prefilter columns | `run.py prefilter` |
 | read | model, `enrich_context.v2` | queue, records, the web source | `context/<source>.jsonl` | `/classify-incidents` step 0 |
 | readiness | script | context, queue, dossiers | `state/readiness.jsonl` | `run.py readiness` |
-| call 1 | model, `extract_gate.v4` | record and context row | `proposals/extract_gate.<date>.jsonl` | `/classify-incidents` |
+| call 1 | model, `extract_gate.v6` | record and context row | `proposals/extract_gate.<date>.jsonl` | `/classify-incidents` |
 | derive | fixed rule, `derive.py` | newest `extract_gate` proposals | ledger: derive columns | `run.py derive` |
 | instances-due | script | dossiers, verdicts, instance proposals | `state/instances_due.jsonl` | `run.py instances-due` |
 | call 2 | model, `assign_instances.v2` | record, context, `taxonomy/instances.csv` | `proposals/assign_instances.<date>.jsonl` | `/classify-incidents` |

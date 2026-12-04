@@ -77,7 +77,7 @@ const PRED = {
   hasinst: () => x => x.i.length > 0,
 };
 const DESC = {
-  fm: v => v === "none" ? ["No failure mode yet", "The facts read so far do not settle the Gate 2 tree."] : [`${v} ${riskOf[v].n}`, riskOf[v].d],
+  fm: v => v === "none" ? ["No failure mode", "The facts read so far do not settle the Gate 2 tree."] : [`${v} ${riskOf[v].n}`, riskOf[v].d],
   tier: v => [tierName(v), TIERDEF[v]],
   inst: v => [`${v} ${instOf[v].n}`, `${instOf[v].d} The paper discusses it under ${instOf[v].r} ${riskOf[instOf[v].r].n}.`],
   src: v => [srcName(v), "Every incident this source reports."],
@@ -122,8 +122,7 @@ const SEC = ["I28", "I29", PRES.id, "I30", "I31", "I32", "I33"];
 const fig = (key, v, of, l, sub, gap) => `<div class="${gap ? "gap" : ""}"><span class="v">${key ? hit(key, v) : v}${of ? `<small> / ${of}</small>` : ""}</span><span class="lab">${l}</span><span class="sub">${sub}</span></div>`;
 document.querySelectorAll(".nscreened").forEach(el => el.textContent = num(F.screened));
 document.querySelectorAll(".nrulesout").forEach(el => el.textContent = num(F.rules_out));
-document.getElementById("lede").innerHTML = `Of ${num(F.screened)} records screened, ${inc.length} show harm from AI agents acting on each other. ` +
-  `${nAtk * 2 > inc.length ? "Most are attacks" : `${nAtk} are attacks`}; ${withFm} fit one of <a href="https://arxiv.org/abs/2502.14143">Hammond et al.</a>'s three failure modes.`;
+document.getElementById("lede").innerHTML = `Of ${num(F.screened)} records, ${inc.length} fell into the index as posing multi-agent risks.`;
 const fmSub = FMs.map(f => [f.id, nFmOf(f.id)]).sort((a, b) => b[1] - a[1]).map(([id, n]) => `${hit("fm:" + id, id)} ${n}`).join(" · ");
 function drawFigs() {
 document.getElementById("figs").innerHTML =
@@ -149,7 +148,7 @@ document.getElementById("quality").innerHTML = `<b>Checked against</b> the prima
 
 // §1 failure modes, by the derived failure mode only
 document.getElementById("key").innerHTML = TIERS.map(([t, l]) => hit("tier:" + t, `<i class="sw t-${t}"></i>${l}`, "keyitem")).join("");
-const fmRows = [...FMs.map(f => ({id: f.id, n: f.n, u: inc.filter(x => x.fm === f.id)})), {id: "none", n: "No failure mode yet", u: inc.filter(x => !x.fm)}];
+const fmRows = [...FMs.map(f => ({id: f.id, n: f.n, u: inc.filter(x => x.fm === f.id)})), {id: "none", n: "No failure mode", u: inc.filter(x => !x.fm)}];
 const max = Math.max(...fmRows.map(r => r.u.length));
 document.getElementById("riskrows").innerHTML = fmRows.map(r => {
   const bars = TIERS.map(([t]) => { const n = r.u.filter(x => x.e === t).length;
@@ -161,7 +160,7 @@ const drawFmcap = () => document.getElementById("fmcap").innerHTML = `<b>Fig. 1<
 drawFmcap();
 
 // §2 instance x failure-mode matrix
-const cols = [...FMs.map(f => ({id: f.id, n: f.n})), {id: "none", n: "No failure mode yet"}];
+const cols = [...FMs.map(f => ({id: f.id, n: f.n})), {id: "none", n: "No failure mode"}];
 const inCol = (x, c) => c.id === "none" ? !x.fm : x.fm === c.id;
 function drawMatrix() {
 const cmax = Math.max(...instRows().flatMap(i => cols.map(c => inc.filter(x => inCol(x, c) && x.i.includes(i.id)).length)));
