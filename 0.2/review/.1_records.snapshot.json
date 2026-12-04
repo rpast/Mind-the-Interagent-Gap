@@ -8,6 +8,30 @@
   "ask"
  ],
  "rows": {
+  "MIG-0444": {
+   "scope_proposed": "out",
+   "duplicate_of_proposed": "MIG-0047",
+   "scope_decision": "",
+   "ask": "yes"
+  },
+  "MIG-0449": {
+   "scope_proposed": "out",
+   "duplicate_of_proposed": "new",
+   "scope_decision": "",
+   "ask": "yes"
+  },
+  "MIG-0451": {
+   "scope_proposed": "out",
+   "duplicate_of_proposed": "new",
+   "scope_decision": "",
+   "ask": "yes"
+  },
+  "MIG-0452": {
+   "scope_proposed": "out",
+   "duplicate_of_proposed": "new",
+   "scope_decision": "",
+   "ask": "yes"
+  },
   "MIG-0059": {
    "scope_proposed": "out",
    "duplicate_of_proposed": "new",
@@ -1767,6 +1791,36 @@
    "ask": "check"
   },
   "MIG-0443": {
+   "scope_proposed": "out",
+   "duplicate_of_proposed": "new",
+   "scope_decision": "",
+   "ask": "check"
+  },
+  "MIG-0445": {
+   "scope_proposed": "out",
+   "duplicate_of_proposed": "new",
+   "scope_decision": "",
+   "ask": "check"
+  },
+  "MIG-0446": {
+   "scope_proposed": "out",
+   "duplicate_of_proposed": "new",
+   "scope_decision": "",
+   "ask": "check"
+  },
+  "MIG-0447": {
+   "scope_proposed": "out",
+   "duplicate_of_proposed": "new",
+   "scope_decision": "",
+   "ask": "check"
+  },
+  "MIG-0448": {
+   "scope_proposed": "out",
+   "duplicate_of_proposed": "new",
+   "scope_decision": "",
+   "ask": "check"
+  },
+  "MIG-0450": {
    "scope_proposed": "out",
    "duplicate_of_proposed": "new",
    "scope_decision": "",

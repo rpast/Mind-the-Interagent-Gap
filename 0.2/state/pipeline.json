@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-03",
-  "generated_at": "2026-12-03T12:19",
+  "generated": "2026-12-04",
+  "generated_at": "2026-12-04T00:04",
   "incidents": [
     {
       "actor_count": "2+",
@@ -1600,9 +1600,9 @@
   ],
   "map": {
     "aiid_snapshot": {
-      "fetched": "2026-11-15",
+      "fetched": "2026-12-03",
       "present": true,
-      "records": 1817
+      "records": 1857
     },
     "artifacts": {
       "check": [
@@ -1909,15 +1909,15 @@
     "checks": [
       {
         "eq": "fetch: in = out + ends here + waiting",
-        "lhs": 1844,
+        "lhs": 1884,
         "ok": true,
-        "rhs": 1844
+        "rhs": 1884
       },
       {
         "eq": "fetch: by source adds up",
-        "lhs": 1844,
+        "lhs": 1884,
         "ok": true,
-        "rhs": 1844
+        "rhs": 1884
       },
       {
         "eq": "manual: in = out + ends here + waiting",
@@ -1933,219 +1933,219 @@
       },
       {
         "eq": "normalise: in = sum of the edges into it",
-        "lhs": 1844,
+        "lhs": 1884,
         "ok": true,
-        "rhs": 1844
+        "rhs": 1884
       },
       {
         "eq": "normalise: in = out + ends here + waiting",
-        "lhs": 1844,
+        "lhs": 1884,
         "ok": true,
-        "rhs": 1844
+        "rhs": 1884
       },
       {
         "eq": "normalise: by source adds up",
-        "lhs": 1844,
+        "lhs": 1884,
         "ok": true,
-        "rhs": 1844
+        "rhs": 1884
       },
       {
         "eq": "prefilter: in = sum of the edges into it",
-        "lhs": 1844,
+        "lhs": 1884,
         "ok": true,
-        "rhs": 1844
+        "rhs": 1884
       },
       {
         "eq": "prefilter: in = out + ends here + waiting",
-        "lhs": 1844,
+        "lhs": 1884,
         "ok": true,
-        "rhs": 1844
+        "rhs": 1884
       },
       {
         "eq": "prefilter: by source adds up",
-        "lhs": 1844,
+        "lhs": 1884,
         "ok": true,
-        "rhs": 1844
+        "rhs": 1884
       },
       {
         "eq": "readrec: in = sum of the edges into it",
-        "lhs": 1101,
+        "lhs": 1132,
         "ok": true,
-        "rhs": 1101
+        "rhs": 1132
       },
       {
         "eq": "readrec: in = out + ends here + waiting",
-        "lhs": 1101,
+        "lhs": 1132,
         "ok": true,
-        "rhs": 1101
+        "rhs": 1132
       },
       {
         "eq": "readrec: by source adds up",
-        "lhs": 1101,
+        "lhs": 1132,
         "ok": true,
-        "rhs": 1101
+        "rhs": 1132
       },
       {
         "eq": "readsrc: in = sum of the edges into it",
-        "lhs": 477,
+        "lhs": 484,
         "ok": true,
-        "rhs": 477
+        "rhs": 484
       },
       {
         "eq": "readsrc: in = out + ends here + waiting",
-        "lhs": 477,
+        "lhs": 484,
         "ok": true,
-        "rhs": 477
+        "rhs": 484
       },
       {
         "eq": "readsrc: by source adds up",
-        "lhs": 477,
+        "lhs": 484,
         "ok": true,
-        "rhs": 477
+        "rhs": 484
       },
       {
         "eq": "outscope: in = sum of the edges into it",
-        "lhs": 711,
+        "lhs": 736,
         "ok": true,
-        "rhs": 711
+        "rhs": 736
       },
       {
         "eq": "outscope: in = out + ends here + waiting",
-        "lhs": 711,
+        "lhs": 736,
         "ok": true,
-        "rhs": 711
+        "rhs": 736
       },
       {
         "eq": "outscope: by source adds up",
-        "lhs": 711,
+        "lhs": 736,
         "ok": true,
-        "rhs": 711
+        "rhs": 736
       },
       {
         "eq": "ready: in = sum of the edges into it",
-        "lhs": 390,
+        "lhs": 395,
         "ok": true,
-        "rhs": 390
+        "rhs": 395
       },
       {
         "eq": "ready: in = out + ends here + waiting",
-        "lhs": 390,
+        "lhs": 395,
         "ok": true,
-        "rhs": 390
+        "rhs": 395
       },
       {
         "eq": "ready: by source adds up",
-        "lhs": 390,
+        "lhs": 395,
         "ok": true,
-        "rhs": 390
+        "rhs": 395
       },
       {
         "eq": "extract: in = sum of the edges into it",
-        "lhs": 390,
+        "lhs": 395,
         "ok": true,
-        "rhs": 390
+        "rhs": 395
       },
       {
         "eq": "extract: in = out + ends here + waiting",
-        "lhs": 390,
+        "lhs": 395,
         "ok": true,
-        "rhs": 390
+        "rhs": 395
       },
       {
         "eq": "extract: by source adds up",
-        "lhs": 390,
+        "lhs": 395,
         "ok": true,
-        "rhs": 390
+        "rhs": 395
       },
       {
         "eq": "gate1: in = sum of the edges into it",
-        "lhs": 390,
+        "lhs": 395,
         "ok": true,
-        "rhs": 390
+        "rhs": 395
       },
       {
         "eq": "gate1: in = out + ends here + waiting",
-        "lhs": 390,
+        "lhs": 395,
         "ok": true,
-        "rhs": 390
+        "rhs": 395
       },
       {
         "eq": "gate1: by source adds up",
-        "lhs": 390,
+        "lhs": 395,
         "ok": true,
-        "rhs": 390
+        "rhs": 395
       },
       {
         "eq": "evtype: in = sum of the edges into it",
-        "lhs": 390,
+        "lhs": 395,
         "ok": true,
-        "rhs": 390
+        "rhs": 395
       },
       {
         "eq": "evtype: in = out + ends here + waiting",
-        "lhs": 390,
+        "lhs": 395,
         "ok": true,
-        "rhs": 390
+        "rhs": 395
       },
       {
         "eq": "evtype: by source adds up",
-        "lhs": 390,
+        "lhs": 395,
         "ok": true,
-        "rhs": 390
+        "rhs": 395
       },
       {
         "eq": "gate2: in = sum of the edges into it",
-        "lhs": 390,
+        "lhs": 395,
         "ok": true,
-        "rhs": 390
+        "rhs": 395
       },
       {
         "eq": "gate2: in = out + ends here + waiting",
-        "lhs": 390,
+        "lhs": 395,
         "ok": true,
-        "rhs": 390
+        "rhs": 395
       },
       {
         "eq": "gate2: by source adds up",
-        "lhs": 390,
+        "lhs": 395,
         "ok": true,
-        "rhs": 390
+        "rhs": 395
       },
       {
         "eq": "scope: in = sum of the edges into it",
-        "lhs": 390,
+        "lhs": 395,
         "ok": true,
-        "rhs": 390
+        "rhs": 395
       },
       {
         "eq": "scope: in = out + ends here + waiting",
-        "lhs": 390,
+        "lhs": 395,
         "ok": true,
-        "rhs": 390
+        "rhs": 395
       },
       {
         "eq": "scope: by source adds up",
-        "lhs": 390,
+        "lhs": 395,
         "ok": true,
-        "rhs": 390
+        "rhs": 395
       },
       {
         "eq": "review: in = sum of the edges into it",
-        "lhs": 7,
+        "lhs": 3,
         "ok": true,
-        "rhs": 7
+        "rhs": 3
       },
       {
         "eq": "review: in = out + ends here + waiting",
-        "lhs": 7,
+        "lhs": 3,
         "ok": true,
-        "rhs": 7
+        "rhs": 3
       },
       {
         "eq": "review: by source adds up",
-        "lhs": 7,
+        "lhs": 3,
         "ok": true,
-        "rhs": 7
+        "rhs": 3
       },
       {
         "eq": "dossiers: in = sum of the edges into it",
@@ -2203,75 +2203,75 @@
       },
       {
         "eq": "instances: in = sum of the edges into it",
-        "lhs": 7,
+        "lhs": 3,
         "ok": true,
-        "rhs": 7
+        "rhs": 3
       },
       {
         "eq": "instances: in = out + ends here + waiting",
-        "lhs": 7,
+        "lhs": 3,
         "ok": true,
-        "rhs": 7
+        "rhs": 3
       },
       {
         "eq": "instances: by source adds up",
-        "lhs": 7,
+        "lhs": 3,
         "ok": true,
-        "rhs": 7
+        "rhs": 3
       },
       {
         "eq": "records = already in a dossier + queued + not queued",
-        "lhs": 1844,
+        "lhs": 1884,
         "ok": true,
-        "rhs": 1844
+        "rhs": 1884
       },
       {
         "eq": "queued = sent to reading + added by hand",
-        "lhs": 1101,
+        "lhs": 1132,
         "ok": true,
-        "rhs": 1101
+        "rhs": 1132
       },
       {
         "eq": "read the record = read + not read yet",
-        "lhs": 1101,
+        "lhs": 1132,
         "ok": true,
-        "rhs": 1101
+        "rhs": 1132
       },
       {
         "eq": "derived = in scope + out of scope + needs a person",
-        "lhs": 390,
+        "lhs": 395,
         "ok": true,
-        "rhs": 390
+        "rhs": 395
       },
       {
         "eq": "derived = decided in + decided out + unclear + already in a dossier + left to decide",
-        "lhs": 390,
+        "lhs": 395,
         "ok": true,
-        "rhs": 390
+        "rhs": 395
       },
       {
         "eq": "left to decide = undecided rows on the decide-scope sheet",
-        "lhs": 294,
+        "lhs": 303,
         "ok": true,
-        "rhs": 294
+        "rhs": 303
       },
       {
         "eq": "decided in = in an incident + no dossier + awaiting duplicate_of",
-        "lhs": 7,
+        "lhs": 3,
         "ok": true,
-        "rhs": 7
+        "rhs": 3
       },
       {
         "eq": "ledger: every loaded record has one stage",
-        "lhs": 1844,
+        "lhs": 1884,
         "ok": true,
-        "rhs": 1844
+        "rhs": 1884
       },
       {
         "eq": "ledger: one agent or none = out of scope on the map",
-        "lhs": 711,
+        "lhs": 736,
         "ok": true,
-        "rhs": 711
+        "rhs": 736
       },
       {
         "eq": "ledger: incidents in the index = incidents in scope on the map",
@@ -2281,9 +2281,9 @@
       },
       {
         "eq": "in scope = proposed + already listed + waiting",
-        "lhs": 50,
+        "lhs": 49,
         "ok": true,
-        "rhs": 50
+        "rhs": 49
       },
       {
         "eq": "dossier verdicts add up",
@@ -2337,7 +2337,7 @@
     "flow": [
       {
         "by_source": {
-          "aiid": 1817,
+          "aiid": 1857,
           "air_enkrypt": 15,
           "aivillage": 7,
           "lesswrong": 5
@@ -2352,7 +2352,7 @@
             "rows": [
               {
                 "label": "aiid",
-                "n": 1817,
+                "n": 1857,
                 "tech": "records/aiid.jsonl"
               },
               {
@@ -2378,7 +2378,7 @@
             "rows": [
               {
                 "label": "Dated 2024-01-01 or later: queued as candidates",
-                "n": 1072,
+                "n": 1103,
                 "tech": "queue_basis recent in ledger/ledger.csv"
               },
               {
@@ -2393,12 +2393,12 @@
               },
               {
                 "label": "Already in a dossier: a dossier lists it as a source",
-                "n": 59,
+                "n": 63,
                 "tech": "dossier_source_refs()"
               },
               {
                 "label": "Not looked at: before 2024 and not on the frozen list",
-                "n": 680,
+                "n": 685,
                 "tech": "AIID, dated before 2024-01-01, not queued in ledger/ledger.csv"
               }
             ],
@@ -2408,18 +2408,22 @@
         "held": 0,
         "held_label": "",
         "id": "fetch",
-        "in": 1844,
-        "n": 1844,
+        "in": 1884,
+        "n": 1884,
         "origin": true,
         "out": [
           {
             "branch": false,
             "label": "records collected",
-            "n": 1844,
+            "n": 1884,
             "to": "normalise"
           }
         ],
         "rule": "records of every source but manual: latest_records(). Looked at: AIID dated 2024-01-01 or later, or on registry/frozen_pre2024.csv",
+        "run_ended": 0,
+        "run_here": [],
+        "run_new": 40,
+        "run_waiting": 0,
         "stop": []
       },
       {
@@ -2444,11 +2448,15 @@
           }
         ],
         "rule": "records with source_id manual or meta.manual",
+        "run_ended": 0,
+        "run_here": [],
+        "run_new": 0,
+        "run_waiting": 0,
         "stop": []
       },
       {
         "by_source": {
-          "aiid": 1817,
+          "aiid": 1857,
           "air_enkrypt": 15,
           "aivillage": 7,
           "lesswrong": 5
@@ -2460,22 +2468,26 @@
         "held": 0,
         "held_label": "",
         "id": "normalise",
-        "in": 1844,
-        "n": 1844,
+        "in": 1884,
+        "n": 1884,
         "out": [
           {
             "branch": false,
             "label": "records",
-            "n": 1844,
+            "n": 1884,
             "to": "prefilter"
           }
         ],
         "rule": "newest version of every (source_id, source_record_id): latest_records()",
+        "run_ended": 0,
+        "run_here": [],
+        "run_new": 40,
+        "run_waiting": 0,
         "stop": []
       },
       {
         "by_source": {
-          "aiid": 1817,
+          "aiid": 1857,
           "air_enkrypt": 15,
           "aivillage": 7,
           "lesswrong": 5
@@ -2490,7 +2502,7 @@
             "rows": [
               {
                 "label": "aiid",
-                "n": 1101,
+                "n": 1132,
                 "tech": "ledger/ledger.csv"
               }
             ],
@@ -2500,17 +2512,17 @@
             "rows": [
               {
                 "label": "Already in a dossier: a dossier lists it as a source",
-                "n": 59,
+                "n": 63,
                 "tech": "dossier_source_refs() and not queued in ledger/ledger.csv"
               },
               {
                 "label": "Queued as a candidate",
-                "n": 1101,
+                "n": 1132,
                 "tech": "queued true in ledger/ledger.csv"
               },
               {
                 "label": "Not queued: before 2024 and not on the frozen list, or an outside rater said not multi-agent",
-                "n": 684,
+                "n": 689,
                 "tech": "neither in the queue nor behind a dossier"
               }
             ],
@@ -2521,7 +2533,7 @@
             "rows": [
               {
                 "label": "Recent: an AIID record dated 2024-01-01 or later that no outside rater answered no on",
-                "n": 1072,
+                "n": 1103,
                 "tech": "basis recent"
               },
               {
@@ -2542,22 +2554,22 @@
             "rows": [
               {
                 "label": "Tagged multi-agent by someone else",
-                "n": 25,
+                "n": 24,
                 "tech": "flag label"
               },
               {
                 "label": "Matched a keyword",
-                "n": 46,
+                "n": 45,
                 "tech": "flag keyword"
               },
               {
                 "label": "Flagged by a tag or a keyword: never dismissed on the record text alone",
-                "n": 71,
+                "n": 69,
                 "tech": "is_flagged(flags): flags is not empty"
               },
               {
                 "label": "Not flagged",
-                "n": 1030,
+                "n": 1063,
                 "tech": ""
               }
             ],
@@ -2567,19 +2579,19 @@
         "held": 0,
         "held_label": "",
         "id": "prefilter",
-        "in": 1844,
-        "n": 1101,
+        "in": 1884,
+        "n": 1132,
         "out": [
           {
             "branch": false,
             "label": "already in a dossier",
-            "n": 59,
+            "n": 63,
             "to": "dossiers"
           },
           {
             "branch": false,
             "label": "candidates",
-            "n": 1101,
+            "n": 1132,
             "to": "readrec"
           },
           {
@@ -2590,10 +2602,60 @@
           }
         ],
         "rule": "stage_prefilter(): queued = recent AIID, frozen pre-2024 or manual; flagged = an outside label or a keyword; records behind a dossier are left out",
+        "run_ended": 5,
+        "run_here": [
+          {
+            "kind": "new",
+            "mig_key": "",
+            "reason": "Dated before 2024 and not on the frozen pre-2024 list, so the pipeline never screened it.",
+            "source_id": "aiid",
+            "source_key": "1845",
+            "state": "ended",
+            "title": "Valencian International University Reportedly Required AI Facial Recognition for Online Exams in Spain Without a Viable Alternative"
+          },
+          {
+            "kind": "new",
+            "mig_key": "",
+            "reason": "Dated before 2024 and not on the frozen pre-2024 list, so the pipeline never screened it.",
+            "source_id": "aiid",
+            "source_key": "1857",
+            "state": "ended",
+            "title": "Massachusetts Reportedly Revoked a Driver's License After a False Facial Recognition Flag"
+          },
+          {
+            "kind": "new",
+            "mig_key": "",
+            "reason": "Dated before 2024 and not on the frozen pre-2024 list, so the pipeline never screened it.",
+            "source_id": "aiid",
+            "source_key": "1863",
+            "state": "ended",
+            "title": "Police Reportedly Detained a Filmmaker After a Purported Facial Recognition Mismatch in Odintsovo, Russia"
+          },
+          {
+            "kind": "new",
+            "mig_key": "",
+            "reason": "Dated before 2024 and not on the frozen pre-2024 list, so the pipeline never screened it.",
+            "source_id": "aiid",
+            "source_key": "1864",
+            "state": "ended",
+            "title": "Police Reported to Have Wrongfully Arrested a Bricklayer in Piauí, Brazil, After a Facial Recognition Search"
+          },
+          {
+            "kind": "new",
+            "mig_key": "",
+            "reason": "Dated before 2024 and not on the frozen pre-2024 list, so the pipeline never screened it.",
+            "source_id": "aiid",
+            "source_key": "1866",
+            "state": "ended",
+            "title": "HP Webcam Reportedly Failed to Track a Black User’s Face in Waller, Texas"
+          }
+        ],
+        "run_new": 40,
+        "run_waiting": 0,
         "stop": [
           {
             "label": "not looked at: before 2024 and not on the frozen list (see Fetch)",
-            "n": 680
+            "n": 685
           },
           {
             "label": "an outside rater said not multi-agent (see Fetch)",
@@ -2603,7 +2665,7 @@
       },
       {
         "by_source": {
-          "aiid": 1101
+          "aiid": 1132
         },
         "files": [
           "context/<source>.jsonl",
@@ -2614,7 +2676,7 @@
             "rows": [
               {
                 "label": "Read: there is a reading",
-                "n": 1101,
+                "n": 1132,
                 "tech": "a row in context/<source>.jsonl"
               },
               {
@@ -2629,12 +2691,12 @@
             "rows": [
               {
                 "label": "Out of scope: one agent or none, and not flagged",
-                "n": 624,
+                "n": 648,
                 "tech": "out_of_scope(readiness()) at depth record"
               },
               {
                 "label": "Sent on: several agents, cannot tell, or flagged",
-                "n": 477,
+                "n": 484,
                 "tech": "every other read record, including those already read deeper"
               }
             ],
@@ -2644,28 +2706,32 @@
         "held": 0,
         "held_label": "not read yet",
         "id": "readrec",
-        "in": 1101,
-        "n": 1101,
+        "in": 1132,
+        "n": 1132,
         "out": [
           {
             "branch": false,
             "label": "screened out on the record text",
-            "n": 624,
+            "n": 648,
             "to": "outscope"
           },
           {
             "branch": false,
             "label": "sent on to the source",
-            "n": 477,
+            "n": 484,
             "to": "readsrc"
           }
         ],
         "rule": "queued records, not added by hand; read = has a context row",
+        "run_ended": 0,
+        "run_here": [],
+        "run_new": 35,
+        "run_waiting": 0,
         "stop": []
       },
       {
         "by_source": {
-          "aiid": 477
+          "aiid": 484
         },
         "files": [
           "context/<source>.jsonl"
@@ -2675,17 +2741,17 @@
             "rows": [
               {
                 "label": "the database's own page, read in full; the article it cites not read",
-                "n": 383,
+                "n": 384,
                 "tech": "secondary"
               },
               {
                 "label": "the original source, read in part",
-                "n": 11,
+                "n": 15,
                 "tech": "primary_partial"
               },
               {
                 "label": "the original source, read in full",
-                "n": 83,
+                "n": 85,
                 "tech": "primary_full"
               }
             ],
@@ -2700,38 +2766,52 @@
               },
               {
                 "label": "Read deeper, but a needed fact is still unread",
-                "n": 0,
+                "n": 1,
                 "tech": "readiness() scope not_ready at depth above record"
               }
             ],
             "title": "Waiting here"
           }
         ],
-        "held": 0,
+        "held": 1,
         "held_label": "waiting for a source reading",
         "id": "readsrc",
-        "in": 477,
-        "n": 477,
+        "in": 484,
+        "n": 484,
         "out": [
           {
             "branch": false,
             "label": "screened out on the source",
-            "n": 87,
+            "n": 88,
             "to": "outscope"
           },
           {
             "branch": false,
             "label": "ready for the questions",
-            "n": 390,
+            "n": 395,
             "to": "ready"
           }
         ],
         "rule": "best_depth() above record: secondary, curator, primary_partial or primary_full",
+        "run_ended": 0,
+        "run_here": [
+          {
+            "kind": "new",
+            "mig_key": "",
+            "reason": "Queued, but its reading is not complete: unread: interaction, multiplicity.",
+            "source_id": "aiid",
+            "source_key": "1847",
+            "state": "waiting",
+            "title": "EU Commission Reportedly Targeted in Cyberattack Involving AI Tool ARTEX"
+          }
+        ],
+        "run_new": 11,
+        "run_waiting": 1,
         "stop": []
       },
       {
         "by_source": {
-          "aiid": 711
+          "aiid": 736
         },
         "files": [
           "context/<source>.jsonl",
@@ -2742,17 +2822,17 @@
             "rows": [
               {
                 "label": "No agent, on the record text",
-                "n": 55,
+                "n": 57,
                 "tech": "agent_count none, depth record"
               },
               {
                 "label": "One agent, on the record text",
-                "n": 569,
+                "n": 591,
                 "tech": "agent_count one, depth record"
               },
               {
                 "label": "No agent, confirmed from a source",
-                "n": 10,
+                "n": 11,
                 "tech": "agent_count none, depth above record"
               },
               {
@@ -2767,20 +2847,250 @@
         "held": 0,
         "held_label": "",
         "id": "outscope",
-        "in": 711,
-        "n": 711,
+        "in": 736,
+        "n": 736,
         "out": [],
         "rule": "out_of_scope(readiness()): agents stated, agent_count one or none",
+        "run_ended": 25,
+        "run_here": [
+          {
+            "kind": "new",
+            "mig_key": "",
+            "reason": "Only one AI agent acts in the event. A multi-agent incident needs two or more (record reading).",
+            "source_id": "aiid",
+            "source_key": "1829",
+            "state": "ended",
+            "title": "Arizona Court Releases DUI Suspect After AI-Assisted Police Report Raises Probable-Cause Questions"
+          },
+          {
+            "kind": "new",
+            "mig_key": "",
+            "reason": "Only one AI agent acts in the event. A multi-agent incident needs two or more (record reading).",
+            "source_id": "aiid",
+            "source_key": "1830",
+            "state": "ended",
+            "title": "Purportedly AI-Generated Impersonation of Actor Ioan Gruffudd Allegedly Convinced a Fan They Had a Romantic Relationship"
+          },
+          {
+            "kind": "new",
+            "mig_key": "",
+            "reason": "Only one AI agent acts in the event. A multi-agent incident needs two or more (record reading).",
+            "source_id": "aiid",
+            "source_key": "1831",
+            "state": "ended",
+            "title": "Bus Passengers Reportedly Injured After Starship Delivery Robot Entered a Crossing Against a Red Light in Tallinn, Estonia"
+          },
+          {
+            "kind": "new",
+            "mig_key": "",
+            "reason": "Only one AI agent acts in the event. A multi-agent incident needs two or more (record reading).",
+            "source_id": "aiid",
+            "source_key": "1832",
+            "state": "ended",
+            "title": "Autonomous Shuttle Operated by Grab Reportedly Nearly Struck a Schoolgirl at a Crossing in Punggol, Singapore"
+          },
+          {
+            "kind": "new",
+            "mig_key": "",
+            "reason": "Only one AI agent acts in the event. A multi-agent incident needs two or more (record reading).",
+            "source_id": "aiid",
+            "source_key": "1833",
+            "state": "ended",
+            "title": "Pennsylvania Health System Allegedly Recorded Patient Visits with Abridge AI Scribe Without Informed Consent"
+          },
+          {
+            "kind": "new",
+            "mig_key": "",
+            "reason": "Only one AI agent acts in the event. A multi-agent incident needs two or more (record reading).",
+            "source_id": "aiid",
+            "source_key": "1837",
+            "state": "ended",
+            "title": "Google Search AI Mode Reportedly Attributed Another Person's Criminal Conviction to a German Physician"
+          },
+          {
+            "kind": "new",
+            "mig_key": "",
+            "reason": "Only one AI agent acts in the event. A multi-agent incident needs two or more (record reading).",
+            "source_id": "aiid",
+            "source_key": "1838",
+            "state": "ended",
+            "title": "Google AI Overviews Alleged to Have Falsely Linked Two German Publishers to Fraud Schemes"
+          },
+          {
+            "kind": "new",
+            "mig_key": "",
+            "reason": "Only one AI agent acts in the event. A multi-agent incident needs two or more (record reading).",
+            "source_id": "aiid",
+            "source_key": "1839",
+            "state": "ended",
+            "title": "Berlin Appeals Court Reportedly Had to Check Suspect Citations in Apparently AI-Assisted Family Law Filings"
+          },
+          {
+            "kind": "new",
+            "mig_key": "",
+            "reason": "Only one AI agent acts in the event. A multi-agent incident needs two or more (record reading).",
+            "source_id": "aiid",
+            "source_key": "1840",
+            "state": "ended",
+            "title": "German Family Court Reportedly Had to Check False Citations in a Filing with Apparently AI-Generated Legal Claims"
+          },
+          {
+            "kind": "new",
+            "mig_key": "",
+            "reason": "Only one AI agent acts in the event. A multi-agent incident needs two or more (record reading).",
+            "source_id": "aiid",
+            "source_key": "1841",
+            "state": "ended",
+            "title": "Grok Chatbot Reportedly Posted a False Claim on X That German Advocacy Group Campact Received Substantial Federal Funding"
+          },
+          {
+            "kind": "new",
+            "mig_key": "",
+            "reason": "Only one AI agent acts in the event. A multi-agent incident needs two or more (record reading).",
+            "source_id": "aiid",
+            "source_key": "1842",
+            "state": "ended",
+            "title": "Swiss Mobile Brand Gomo's Chatbot Reportedly Gave Wrong Roaming Advice Before a Teenager Received an Unexpected Bill"
+          },
+          {
+            "kind": "new",
+            "mig_key": "",
+            "reason": "Only one AI agent acts in the event. A multi-agent incident needs two or more (record reading).",
+            "source_id": "aiid",
+            "source_key": "1843",
+            "state": "ended",
+            "title": "Retiree in Germany Reportedly Lost at Least €150,000 in Investment Scam Involving a Purported AI Imitation of Economist Hans-Werner Sinn's Voice"
+          },
+          {
+            "kind": "new",
+            "mig_key": "",
+            "reason": "Only one AI agent acts in the event. A multi-agent incident needs two or more (record reading).",
+            "source_id": "aiid",
+            "source_key": "1844",
+            "state": "ended",
+            "title": "German Financial Firm Reportedly Gave Inadequate Explanations for Automated Credit Card Denials"
+          },
+          {
+            "kind": "new",
+            "mig_key": "",
+            "reason": "Only one AI agent acts in the event. A multi-agent incident needs two or more (record reading).",
+            "source_id": "aiid",
+            "source_key": "1846",
+            "state": "ended",
+            "title": "Credentials Saved by Anthropic's Claude Code AI Coding Assistant Reportedly Appeared in Public Repositories"
+          },
+          {
+            "kind": "new",
+            "mig_key": "",
+            "reason": "No AI agent acts in the event. A multi-agent incident needs two or more (record reading).",
+            "source_id": "aiid",
+            "source_key": "1848",
+            "state": "ended",
+            "title": "Dayton Children's Hospital in Ohio Allegedly Disclosed AI Scribe Recordings of Pediatric Visits Without Consent"
+          },
+          {
+            "kind": "new",
+            "mig_key": "",
+            "reason": "Only one AI agent acts in the event. A multi-agent incident needs two or more (record reading).",
+            "source_id": "aiid",
+            "source_key": "1849",
+            "state": "ended",
+            "title": "Ford Electrician in Louisville, Kentucky, Reportedly Fired After an Alleged AI Theft Alert at a Self-Checkout Kiosk"
+          },
+          {
+            "kind": "new",
+            "mig_key": "",
+            "reason": "Only one AI agent acts in the event. A multi-agent incident needs two or more (record reading).",
+            "source_id": "aiid",
+            "source_key": "1851",
+            "state": "ended",
+            "title": "Amazon's Autonomous Delivery Drone Reportedly Struck a Cable and Damaged a Garage in Huntington Woods, Michigan"
+          },
+          {
+            "kind": "new",
+            "mig_key": "",
+            "reason": "Only one AI agent acts in the event. A multi-agent incident needs two or more (record reading).",
+            "source_id": "aiid",
+            "source_key": "1853",
+            "state": "ended",
+            "title": "Driverless Waymo Taxi Reportedly Stopped on Trolley Tracks and Backed Through a Crossing Gate in San Diego, California"
+          },
+          {
+            "kind": "new",
+            "mig_key": "",
+            "reason": "No AI agent acts in the event. A multi-agent incident needs two or more (record reading).",
+            "source_id": "aiid",
+            "source_key": "1854",
+            "state": "ended",
+            "title": "European Court of Human Rights Reportedly Barred Romanian Lawyer for Two Years After Purportedly AI-Assisted Submissions Cited Nonexistent Cases"
+          },
+          {
+            "kind": "new",
+            "mig_key": "",
+            "reason": "Only one AI agent acts in the event. A multi-agent incident needs two or more (record reading).",
+            "source_id": "aiid",
+            "source_key": "1855",
+            "state": "ended",
+            "title": "Port St. Lucie, Florida, Man Reportedly Used AI-Cloned Voice of Streamer N3ON in $260,000 Cryptocurrency Fraud"
+          },
+          {
+            "kind": "new",
+            "mig_key": "",
+            "reason": "Only one AI agent acts in the event. A multi-agent incident needs two or more (record reading).",
+            "source_id": "aiid",
+            "source_key": "1858",
+            "state": "ended",
+            "title": "Purportedly AI-Generated Videos Are Alleged to Have Falsely Linked Georgian Blogger Tornike Razmadze to Drug Dealing"
+          },
+          {
+            "kind": "new",
+            "mig_key": "",
+            "reason": "Only one AI agent acts in the event. A multi-agent incident needs two or more (record reading).",
+            "source_id": "aiid",
+            "source_key": "1859",
+            "state": "ended",
+            "title": "Adelphi University in New York Reportedly Disciplined a Student After Turnitin's AI Detector Flagged His Essay"
+          },
+          {
+            "kind": "new",
+            "mig_key": "",
+            "reason": "Only one AI agent acts in the event. A multi-agent incident needs two or more (record reading).",
+            "source_id": "aiid",
+            "source_key": "1862",
+            "state": "ended",
+            "title": "Purported Deepfake Investment Video Reportedly Cost a Retiree in Salzburg State, Austria, €60,000"
+          },
+          {
+            "kind": "new",
+            "mig_key": "",
+            "reason": "Only one AI agent acts in the event. A multi-agent incident needs two or more (record reading).",
+            "source_id": "aiid",
+            "source_key": "1865",
+            "state": "ended",
+            "title": "TikTok Account Allegedly Used AI to Imitate Japanese Voice Actor Kenjiro Tsuda"
+          },
+          {
+            "kind": "new",
+            "mig_key": "",
+            "reason": "No AI agent acts in the event. A multi-agent incident needs two or more (primary_full reading).",
+            "source_id": "aiid",
+            "source_key": "1867",
+            "state": "ended",
+            "title": "Character.ai Chatbot Service Reported to Have Inadequately Protected Minors' Data in Italy, Regulator Found"
+          }
+        ],
+        "run_new": 25,
+        "run_waiting": 0,
         "stop": [
           {
             "label": "screened out: one agent or none",
-            "n": 711
+            "n": 736
           }
         ]
       },
       {
         "by_source": {
-          "aiid": 390
+          "aiid": 395
         },
         "files": [
           "state/readiness.jsonl"
@@ -2790,12 +3100,12 @@
             "rows": [
               {
                 "label": "Original source read in full",
-                "n": 45,
+                "n": 46,
                 "tech": "scope ready"
               },
               {
                 "label": "Facts from a partial or secondary reading",
-                "n": 345,
+                "n": 349,
                 "tech": "scope provisional"
               },
               {
@@ -2810,22 +3120,26 @@
         "held": 0,
         "held_label": "",
         "id": "ready",
-        "in": 390,
-        "n": 390,
+        "in": 395,
+        "n": 395,
         "out": [
           {
             "branch": false,
             "label": "ready for the questions",
-            "n": 390,
+            "n": 395,
             "to": "extract"
           }
         ],
         "rule": "readiness() scope ready or provisional, not out of scope",
+        "run_ended": 0,
+        "run_here": [],
+        "run_new": 9,
+        "run_waiting": 0,
         "stop": []
       },
       {
         "by_source": {
-          "aiid": 390
+          "aiid": 395
         },
         "files": [
           "proposals/extract_gate.<date>.jsonl"
@@ -2840,12 +3154,12 @@
               },
               {
                 "label": "low",
-                "n": 55,
+                "n": 58,
                 "tech": "confidence low"
               },
               {
                 "label": "medium",
-                "n": 227,
+                "n": 229,
                 "tech": "confidence medium"
               }
             ],
@@ -2855,22 +3169,26 @@
         "held": 0,
         "held_label": "no facts extracted yet",
         "id": "extract",
-        "in": 390,
-        "n": 390,
+        "in": 395,
+        "n": 395,
         "out": [
           {
             "branch": false,
             "label": "facts extracted",
-            "n": 390,
+            "n": 395,
             "to": "gate1"
           }
         ],
         "rule": "distinct ready records with an extract_gate proposal: proposal_rows('extract_gate')",
+        "run_ended": 0,
+        "run_here": [],
+        "run_new": 9,
+        "run_waiting": 0,
         "stop": []
       },
       {
         "by_source": {
-          "aiid": 390
+          "aiid": 395
         },
         "files": [
           "ledger/ledger.csv",
@@ -2882,17 +3200,17 @@
             "rows": [
               {
                 "label": "In: more than one agent was needed",
-                "n": 17,
+                "n": 15,
                 "tech": "gate1 in"
               },
               {
                 "label": "Out: one agent could have done it, or the agents did not act on each other",
-                "n": 276,
+                "n": 275,
                 "tech": "gate1 out"
               },
               {
                 "label": "Unclear: a fact Gate 1 turns on is unclear",
-                "n": 97,
+                "n": 105,
                 "tech": "gate1 review"
               }
             ],
@@ -2908,7 +3226,7 @@
               },
               {
                 "label": "Needs a person; would be in by the presumption if confirmed",
-                "n": 14,
+                "n": 13,
                 "tech": "status review, by_presumption true"
               }
             ],
@@ -2919,12 +3237,12 @@
             "rows": [
               {
                 "label": "extract_gate@v3",
-                "n": 78,
+                "n": 75,
                 "tech": "verdict prompt"
               },
               {
                 "label": "extract_gate@v4",
-                "n": 312,
+                "n": 320,
                 "tech": "verdict prompt"
               }
             ],
@@ -2934,22 +3252,26 @@
         "held": 0,
         "held_label": "derive not run on it yet",
         "id": "gate1",
-        "in": 390,
-        "n": 390,
+        "in": 395,
+        "n": 395,
         "out": [
           {
             "branch": false,
             "label": "Gate 1's answers",
-            "n": 390,
+            "n": 395,
             "to": "evtype"
           }
         ],
         "rule": "ledger/ledger.csv column gate1, rules 2026-11-16",
+        "run_ended": 0,
+        "run_here": [],
+        "run_new": 9,
+        "run_waiting": 0,
         "stop": []
       },
       {
         "by_source": {
-          "aiid": 390
+          "aiid": 395
         },
         "files": [
           "ledger/ledger.csv",
@@ -2971,7 +3293,7 @@
               },
               {
                 "label": "Real world",
-                "n": 371,
+                "n": 376,
                 "tech": "evidence_type real_world"
               },
               {
@@ -2986,22 +3308,26 @@
         "held": 0,
         "held_label": "",
         "id": "evtype",
-        "in": 390,
-        "n": 390,
+        "in": 395,
+        "n": 395,
         "out": [
           {
             "branch": false,
             "label": "with an evidence type, or none",
-            "n": 390,
+            "n": 395,
             "to": "gate2"
           }
         ],
         "rule": "labels_of(verdict).evidence_type over the records Gate 1 answered",
+        "run_ended": 0,
+        "run_here": [],
+        "run_new": 9,
+        "run_waiting": 0,
         "stop": []
       },
       {
         "by_source": {
-          "aiid": 390
+          "aiid": 395
         },
         "files": [
           "ledger/ledger.csv",
@@ -3018,12 +3344,12 @@
               },
               {
                 "label": "None of the three",
-                "n": 16,
+                "n": 14,
                 "tech": "failure_mode none"
               },
               {
                 "label": "Not asked: Gate 1 did not let it in",
-                "n": 373,
+                "n": 380,
                 "tech": "multi_agent not true"
               }
             ],
@@ -3044,7 +3370,7 @@
               },
               {
                 "label": "No answer from the rules: needs a person",
-                "n": 287,
+                "n": 292,
                 "tech": "status review"
               }
             ],
@@ -3055,17 +3381,17 @@
             "rows": [
               {
                 "label": "The model was not highly confident",
-                "n": 282,
+                "n": 287,
                 "tech": "review_why confidence not high"
               },
               {
                 "label": "Gate 1: unclear whether the agents acted on each other",
-                "n": 92,
+                "n": 101,
                 "tech": "review_why interaction_present"
               },
               {
                 "label": "Gate 1: unclear whether one agent could have done it",
-                "n": 38,
+                "n": 37,
                 "tech": "review_why single_agent_counterfactual"
               },
               {
@@ -3075,7 +3401,7 @@
               },
               {
                 "label": "Gate 2: unclear how their goals relate",
-                "n": 12,
+                "n": 11,
                 "tech": "review_why objective_relation"
               },
               {
@@ -3090,22 +3416,26 @@
         "held": 0,
         "held_label": "",
         "id": "gate2",
-        "in": 390,
-        "n": 390,
+        "in": 395,
+        "n": 395,
         "out": [
           {
             "branch": false,
             "label": "the rules' answers",
-            "n": 390,
+            "n": 395,
             "to": "scope"
           }
         ],
         "rule": "labels_of(verdict).failure_mode and status, rules 2026-11-16",
+        "run_ended": 0,
+        "run_here": [],
+        "run_new": 9,
+        "run_waiting": 0,
         "stop": []
       },
       {
         "by_source": {
-          "aiid": 390
+          "aiid": 395
         },
         "files": [
           "review/1_records.csv",
@@ -3118,7 +3448,7 @@
             "rows": [
               {
                 "label": "The rules said in: a person decided in",
-                "n": 5,
+                "n": 3,
                 "tech": "rules_say in; in"
               },
               {
@@ -3132,11 +3462,6 @@
                 "tech": "rules_say in; unclear"
               },
               {
-                "label": "The rules said out: a person decided in",
-                "n": 2,
-                "tech": "rules_say out; in"
-              },
-              {
                 "label": "The rules said out: a person decided out",
                 "n": 73,
                 "tech": "rules_say out; out"
@@ -3148,7 +3473,7 @@
               },
               {
                 "label": "The rules said out: still to decide",
-                "n": 294,
+                "n": 303,
                 "tech": "rules_say out; left"
               }
             ],
@@ -3168,7 +3493,7 @@
               },
               {
                 "label": "No answer from the rules: needs a person",
-                "n": 287,
+                "n": 292,
                 "tech": "status review"
               }
             ],
@@ -3178,12 +3503,12 @@
             "rows": [
               {
                 "label": "Rows on the sheet left to decide",
-                "n": 294,
+                "n": 303,
                 "tech": "review/1_records.csv"
               },
               {
                 "label": "Of those, asking for your judgement",
-                "n": 0,
+                "n": 4,
                 "tech": "ask = yes: the rules would put it in, or confidence is low"
               },
               {
@@ -3195,16 +3520,16 @@
             "title": "The sheet"
           }
         ],
-        "held": 294,
+        "held": 303,
         "held_label": "left to decide",
         "id": "scope",
-        "in": 390,
-        "n": 390,
+        "in": 395,
+        "n": 395,
         "out": [
           {
             "branch": false,
             "label": "decided in",
-            "n": 7,
+            "n": 3,
             "to": "instances"
           },
           {
@@ -3215,6 +3540,92 @@
           }
         ],
         "rule": "records with a derived label; decided = the newest scope row of review/record_decisions_log.csv (a hand-added record counts as decided in); run.py review reads the sheet",
+        "run_ended": 0,
+        "run_here": [
+          {
+            "kind": "new",
+            "mig_key": "MIG-0444",
+            "reason": "The facts show fewer than two AI agents (1), so no agents interacted.",
+            "source_id": "aiid",
+            "source_key": "1834",
+            "state": "waiting",
+            "title": "UK Domain Registrar 123 Reg Reported Customer Data Exposure in Cyberattack Involving ARTEX AI Tool"
+          },
+          {
+            "kind": "new",
+            "mig_key": "MIG-0445",
+            "reason": "The rules say out: one capable agent could have produced this outcome.",
+            "source_id": "aiid",
+            "source_key": "1835",
+            "state": "waiting",
+            "title": "Driverless Waymo Taxis Reportedly Stalled and Blocked Traffic on Flooded Streets in San Francisco"
+          },
+          {
+            "kind": "new",
+            "mig_key": "MIG-0446",
+            "reason": "The facts show fewer than two AI agents (0), so no agents interacted.",
+            "source_id": "aiid",
+            "source_key": "1836",
+            "state": "waiting",
+            "title": "U.S. National Security Agency's Classified Network Disrupted During Patching Reportedly Prompted by AI-Assisted Security Research"
+          },
+          {
+            "kind": "new",
+            "mig_key": "MIG-0447",
+            "reason": "The facts show fewer than two AI agents (1), so no agents interacted.",
+            "source_id": "aiid",
+            "source_key": "1850",
+            "state": "waiting",
+            "title": "Meta's AI Assistant Muse Reportedly Accessed an Employee's Private Message on the Signal Messaging App"
+          },
+          {
+            "kind": "new",
+            "mig_key": "MIG-0448",
+            "reason": "The facts show fewer than two AI agents (1), so no agents interacted.",
+            "source_id": "aiid",
+            "source_key": "1852",
+            "state": "waiting",
+            "title": "AI Coding Agent Reportedly Exposed a Credential Used to Download Stored Customer Prompts at Model Host Together AI"
+          },
+          {
+            "kind": "new",
+            "mig_key": "MIG-0449",
+            "reason": "The facts show fewer than two AI agents (1), so no agents interacted.",
+            "source_id": "aiid",
+            "source_key": "1856",
+            "state": "waiting",
+            "title": "AI Security-Testing Tool ARTEX Suspected in Breach of U.S. Intelligence Agencies' Unclassified Network"
+          },
+          {
+            "kind": "new",
+            "mig_key": "MIG-0450",
+            "reason": "The rules say out: one capable agent could have produced this outcome.",
+            "source_id": "aiid",
+            "source_key": "1860",
+            "state": "waiting",
+            "title": "FDA Cited Michigan Drugmaker for Unreviewed AI-Written Records and Shipping Drugs Without Process Validation"
+          },
+          {
+            "kind": "new",
+            "mig_key": "MIG-0451",
+            "reason": "The facts show fewer than two AI agents (0), so no agents interacted.",
+            "source_id": "aiid",
+            "source_key": "1861",
+            "state": "waiting",
+            "title": "Purportedly AI-Driven Phishing Campaign Reportedly Compromised Georgetown University Accounts in Washington, D.C."
+          },
+          {
+            "kind": "new",
+            "mig_key": "MIG-0452",
+            "reason": "The facts show fewer than two AI agents (1), so no agents interacted.",
+            "source_id": "aiid",
+            "source_key": "1868",
+            "state": "waiting",
+            "title": "Suspected AI-Assisted Hack of U.S. SAT Administrator College Board Reportedly Exposed Account Data and Disrupted Financial Aid Applications"
+          }
+        ],
+        "run_new": 9,
+        "run_waiting": 9,
         "stop": [
           {
             "label": "decided out by a person",
@@ -3228,7 +3639,7 @@
       },
       {
         "by_source": {
-          "aiid": 7
+          "aiid": 3
         },
         "files": [
           "review/1_records.csv",
@@ -3240,12 +3651,12 @@
             "rows": [
               {
                 "label": "Decided in by a person",
-                "n": 7,
+                "n": 3,
                 "tech": "newest scope decision in"
               },
               {
                 "label": "In an incident: a dossier lists the record",
-                "n": 4,
+                "n": 0,
                 "tech": "duplicate_of new, or an incident's MIG key"
               },
               {
@@ -3265,17 +3676,21 @@
         "held": 0,
         "held_label": "awaiting duplicate_of",
         "id": "review",
-        "in": 7,
-        "n": 7,
+        "in": 3,
+        "n": 3,
         "out": [
           {
             "branch": false,
             "label": "to an incident: a new dossier, or joined to one",
-            "n": 4,
+            "n": 0,
             "to": "dossiers"
           }
         ],
         "rule": "records a person decided in; duplicate_of new makes the dossier, a MIG key joins the record to that incident; run.py review reads the sheet",
+        "run_ended": 0,
+        "run_here": [],
+        "run_new": 0,
+        "run_waiting": 0,
         "stop": [
           {
             "label": "no dossier: a person said no",
@@ -3379,7 +3794,7 @@
               },
               {
                 "label": "Risk instances proposed",
-                "n": 43,
+                "n": 45,
                 "tech": "assign_instances proposal"
               },
               {
@@ -3389,7 +3804,7 @@
               },
               {
                 "label": "None yet",
-                "n": 2,
+                "n": 0,
                 "tech": "neither"
               }
             ],
@@ -3410,6 +3825,10 @@
           }
         ],
         "rule": "records listed in a dossier's sources, counted once per incident; their labels and facts live in the ledger and are decided on sheet 2",
+        "run_ended": 0,
+        "run_here": [],
+        "run_new": 0,
+        "run_waiting": 0,
         "stop": [
           {
             "label": "merged: another source's report of an incident already counted",
@@ -3443,6 +3862,10 @@
         ],
         "per": "incidents",
         "rule": "run.py check validates every dossier",
+        "run_ended": 0,
+        "run_here": [],
+        "run_new": 0,
+        "run_waiting": 0,
         "stop": []
       },
       {
@@ -3482,7 +3905,7 @@
             "rows": [
               {
                 "label": "1 Prefilter: not screened",
-                "n": 680,
+                "n": 685,
                 "tech": "ledger stage"
               },
               {
@@ -3492,12 +3915,17 @@
               },
               {
                 "label": "2 Reading: one agent or none",
-                "n": 711,
+                "n": 736,
+                "tech": "ledger stage"
+              },
+              {
+                "label": "2 Reading: not yet judged",
+                "n": 1,
                 "tech": "ledger stage"
               },
               {
                 "label": "3 Rules: out, not decided by a person",
-                "n": 294,
+                "n": 303,
                 "tech": "ledger stage"
               },
               {
@@ -3542,6 +3970,10 @@
         "out": [],
         "per": "incidents",
         "rule": "index_rows(): one row per dossier; ledger_outcome(): every record's stage",
+        "run_ended": 0,
+        "run_here": [],
+        "run_new": 0,
+        "run_waiting": 0,
         "stop": [
           {
             "label": "in scope: shown in the report",
@@ -3555,7 +3987,7 @@
       },
       {
         "by_source": {
-          "aiid": 7
+          "aiid": 3
         },
         "files": [
           "proposals/assign_instances.<date>.jsonl",
@@ -3566,7 +3998,7 @@
             "rows": [
               {
                 "label": "Decided in on the records sheet",
-                "n": 7,
+                "n": 3,
                 "tech": "review/record_decisions_log.csv scope in"
               },
               {
@@ -3576,12 +4008,12 @@
               },
               {
                 "label": "The dossier already lists them",
-                "n": 1,
+                "n": 0,
                 "tech": "dossier instances"
               },
               {
                 "label": "None proposed yet",
-                "n": 3,
+                "n": 0,
                 "tech": "neither"
               }
             ],
@@ -3591,7 +4023,7 @@
             "rows": [
               {
                 "label": "Rows in the to-do list, dossiers included (one per dossier, not per record)",
-                "n": 2,
+                "n": 0,
                 "tech": "state/instances_due.jsonl"
               }
             ],
@@ -3601,55 +4033,59 @@
         "held": 0,
         "held_label": "",
         "id": "instances",
-        "in": 7,
-        "n": 4,
+        "in": 3,
+        "n": 3,
         "out": [
           {
             "branch": false,
             "label": "to the duplicate_of decision",
-            "n": 7,
+            "n": 3,
             "to": "review"
           }
         ],
         "rule": "proposal_rows('assign_instances') over the records a person decided in",
+        "run_ended": 0,
+        "run_here": [],
+        "run_new": 0,
+        "run_waiting": 0,
         "stop": []
       }
     ],
     "flow_counts": {
-      "derived": 390,
+      "derived": 395,
       "dossier_records": 63,
-      "extracted": 390,
-      "in_dossier_already": 59,
-      "in_scope": 50,
+      "extracted": 395,
+      "in_dossier_already": 63,
+      "in_scope": 49,
       "incidents": 55,
       "incidents_in_scope": 38,
-      "instance_records": 46,
-      "not_queued": 684,
-      "out_of_scope": 711,
+      "instance_records": 48,
+      "not_queued": 689,
+      "out_of_scope": 736,
       "promoted_early": 0,
-      "queued": 1101,
-      "read_record": 1101,
-      "read_source": 477,
-      "ready": 390,
-      "records": 1844,
+      "queued": 1132,
+      "read_record": 1132,
+      "read_source": 484,
+      "ready": 395,
+      "records": 1884,
       "review_left": 0,
       "review_not_promoted": 3,
-      "review_promoted": 4,
-      "scope_decided_in": 7,
+      "review_promoted": 0,
+      "scope_decided_in": 3,
       "scope_decided_out": 84,
       "scope_decided_unclear": 5,
-      "scope_left": 294,
+      "scope_left": 303,
       "verdict_prompts": {
-        "extract_gate@v3": 78,
-        "extract_gate@v4": 312
+        "extract_gate@v3": 75,
+        "extract_gate@v4": 320
       },
       "verdict_split": {
         "in_scope": 0,
         "out_of_scope": 103,
-        "review": 287
+        "review": 292
       }
     },
-    "gate_proposals": 442,
+    "gate_proposals": 451,
     "gold": {
       "ceiling": 0.8260869565217391,
       "ceiling_n": 23,
@@ -3668,17 +4104,48 @@
       "rows": 58,
       "unclear": 3
     },
-    "instance_proposals": 55,
+    "instance_proposals": 57,
     "instances": 35,
     "instances_by_provenance": {
       "hammond_table_1": 33,
       "ours": 2
     },
-    "instances_due": 2,
+    "instances_due": 0,
     "last_run": {
-      "ended": "2026-11-27T19:59:31",
-      "id": "2026-11-27T19:46:20",
+      "changed": 0,
+      "ended": "2026-12-03T20:24:35",
+      "id": "2026-12-03T20:06:11",
+      "new": 40,
+      "new_from": "loaded_on",
+      "options": {
+        "discover": false,
+        "manual_dir": "",
+        "refetch": true
+      },
+      "started": "2026-12-03T20:06:11",
       "state": "done",
+      "stops": [
+        {
+          "answer": "skip",
+          "command": "",
+          "nodes": [
+            "readsrc"
+          ],
+          "state": "waiting",
+          "step": "read",
+          "text": "No reading yet: 35",
+          "title": "Read"
+        },
+        {
+          "answer": "skip",
+          "command": "/classify-incidents",
+          "nodes": [],
+          "state": "waiting",
+          "step": "review",
+          "text": "2 × assign instances (/classify-incidents, call 2)",
+          "title": "Review"
+        }
+      ],
       "test": false
     },
     "manual": 0,
@@ -3703,18 +4170,18 @@
       "recent_from": "2024-01-01",
       "where": "0.2/pipeline/run.py:1379"
     },
-    "queue": 1101,
+    "queue": 1132,
     "queue_basis": {
       "frozen": 29,
-      "recent": 1072
+      "recent": 1103
     },
     "queue_flags": {
-      "keyword": 46,
-      "label": 25
+      "keyword": 45,
+      "label": 24
     },
-    "records": 1844,
+    "records": 1884,
     "records_by_source": {
-      "aiid": 1817,
+      "aiid": 1857,
       "air_enkrypt": 15,
       "aivillage": 7,
       "lesswrong": 5
@@ -3728,14 +4195,14 @@
     "sources_unbuilt": 4,
     "sources_with_records": 4,
     "verdict_prompts": {
-      "extract_gate@v3": 78,
-      "extract_gate@v4": 312
+      "extract_gate@v3": 75,
+      "extract_gate@v4": 320
     },
-    "verdict_rows_all": 442,
+    "verdict_rows_all": 451,
     "verdicts": {
       "in_scope": 0,
       "out_of_scope": 103,
-      "review": 287
+      "review": 292
     },
     "verdicts_rules": "2026-11-16"
   },
@@ -9109,18 +9576,6 @@
     },
     {
       "basis": "recent",
-      "date": "2026-04-27",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b",
-      "label_values": "",
-      "record_key": "aiid:1470",
-      "source_id": "aiid",
-      "source_record_id": "1470",
-      "title": "DisMech AI Curation Agent Reportedly Completed GitHub Issue Intended as New Contributor's Learning Task",
-      "url": "https://incidentdatabase.ai/cite/1470"
-    },
-    {
-      "basis": "recent",
       "date": "2026-03-18",
       "flags": "",
       "keyword_terms": "",
@@ -10090,18 +10545,6 @@
       "source_record_id": "1555",
       "title": "Reportedly AI-Assisted Boies Schiller Brief in Bixler v. Church of Scientology Allegedly Contained Material Citation Errors and a Nonexistent Case",
       "url": "https://incidentdatabase.ai/cite/1555"
-    },
-    {
-      "basis": "recent",
-      "date": "2026-05-04",
-      "flags": "label",
-      "keyword_terms": "",
-      "label_values": "navigator=Multi-agent",
-      "record_key": "aiid:1556",
-      "source_id": "aiid",
-      "source_record_id": "1556",
-      "title": "X User Reportedly Used Morse Code Prompt to Induce Grok-Linked Trading Bot to Transfer $200,000 in Tokens",
-      "url": "https://incidentdatabase.ai/cite/1556"
     },
     {
       "basis": "recent",
@@ -12829,18 +13272,6 @@
     },
     {
       "basis": "recent",
-      "date": "2026-11-04",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b;coordinat(?:e|ion|ing)",
-      "label_values": "",
-      "record_key": "aiid:1815",
-      "source_id": "aiid",
-      "source_record_id": "1815",
-      "title": "Attacker Reportedly Used BOSSAI AI Agents to Extract Emergency Dispatch Records in Taipei, Taiwan",
-      "url": "https://incidentdatabase.ai/cite/1815"
-    },
-    {
-      "basis": "recent",
       "date": "2025-01-09",
       "flags": "",
       "keyword_terms": "",
@@ -12982,6 +13413,426 @@
       "source_record_id": "1827",
       "title": "Autonomous Haul Truck Reportedly Went Down an Embankment After Communications Loss at Copper Mine in Antofagasta, Chile",
       "url": "https://incidentdatabase.ai/cite/1827"
+    },
+    {
+      "basis": "recent",
+      "date": "2026-10-29",
+      "flags": "",
+      "keyword_terms": "",
+      "label_values": "",
+      "record_key": "aiid:1829",
+      "source_id": "aiid",
+      "source_record_id": "1829",
+      "title": "Arizona Court Releases DUI Suspect After AI-Assisted Police Report Raises Probable-Cause Questions",
+      "url": "https://incidentdatabase.ai/cite/1829"
+    },
+    {
+      "basis": "recent",
+      "date": "2026-11-08",
+      "flags": "",
+      "keyword_terms": "",
+      "label_values": "",
+      "record_key": "aiid:1830",
+      "source_id": "aiid",
+      "source_record_id": "1830",
+      "title": "Purportedly AI-Generated Impersonation of Actor Ioan Gruffudd Allegedly Convinced a Fan They Had a Romantic Relationship",
+      "url": "https://incidentdatabase.ai/cite/1830"
+    },
+    {
+      "basis": "recent",
+      "date": "2026-10-26",
+      "flags": "",
+      "keyword_terms": "",
+      "label_values": "",
+      "record_key": "aiid:1831",
+      "source_id": "aiid",
+      "source_record_id": "1831",
+      "title": "Bus Passengers Reportedly Injured After Starship Delivery Robot Entered a Crossing Against a Red Light in Tallinn, Estonia",
+      "url": "https://incidentdatabase.ai/cite/1831"
+    },
+    {
+      "basis": "recent",
+      "date": "2026-11-05",
+      "flags": "",
+      "keyword_terms": "",
+      "label_values": "",
+      "record_key": "aiid:1832",
+      "source_id": "aiid",
+      "source_record_id": "1832",
+      "title": "Autonomous Shuttle Operated by Grab Reportedly Nearly Struck a Schoolgirl at a Crossing in Punggol, Singapore",
+      "url": "https://incidentdatabase.ai/cite/1832"
+    },
+    {
+      "basis": "recent",
+      "date": "2024-10-29",
+      "flags": "",
+      "keyword_terms": "",
+      "label_values": "",
+      "record_key": "aiid:1833",
+      "source_id": "aiid",
+      "source_record_id": "1833",
+      "title": "Pennsylvania Health System Allegedly Recorded Patient Visits with Abridge AI Scribe Without Informed Consent",
+      "url": "https://incidentdatabase.ai/cite/1833"
+    },
+    {
+      "basis": "recent",
+      "date": "2026-09-18",
+      "flags": "",
+      "keyword_terms": "",
+      "label_values": "",
+      "record_key": "aiid:1834",
+      "source_id": "aiid",
+      "source_record_id": "1834",
+      "title": "UK Domain Registrar 123 Reg Reported Customer Data Exposure in Cyberattack Involving ARTEX AI Tool",
+      "url": "https://incidentdatabase.ai/cite/1834"
+    },
+    {
+      "basis": "recent",
+      "date": "2026-11-18",
+      "flags": "",
+      "keyword_terms": "",
+      "label_values": "",
+      "record_key": "aiid:1835",
+      "source_id": "aiid",
+      "source_record_id": "1835",
+      "title": "Driverless Waymo Taxis Reportedly Stalled and Blocked Traffic on Flooded Streets in San Francisco",
+      "url": "https://incidentdatabase.ai/cite/1835"
+    },
+    {
+      "basis": "recent",
+      "date": "2026-11-17",
+      "flags": "",
+      "keyword_terms": "",
+      "label_values": "",
+      "record_key": "aiid:1836",
+      "source_id": "aiid",
+      "source_record_id": "1836",
+      "title": "U.S. National Security Agency's Classified Network Disrupted During Patching Reportedly Prompted by AI-Assisted Security Research",
+      "url": "https://incidentdatabase.ai/cite/1836"
+    },
+    {
+      "basis": "recent",
+      "date": "2026-08-28",
+      "flags": "",
+      "keyword_terms": "",
+      "label_values": "",
+      "record_key": "aiid:1837",
+      "source_id": "aiid",
+      "source_record_id": "1837",
+      "title": "Google Search AI Mode Reportedly Attributed Another Person's Criminal Conviction to a German Physician",
+      "url": "https://incidentdatabase.ai/cite/1837"
+    },
+    {
+      "basis": "recent",
+      "date": "2026-01-20",
+      "flags": "",
+      "keyword_terms": "",
+      "label_values": "",
+      "record_key": "aiid:1838",
+      "source_id": "aiid",
+      "source_record_id": "1838",
+      "title": "Google AI Overviews Alleged to Have Falsely Linked Two German Publishers to Fraud Schemes",
+      "url": "https://incidentdatabase.ai/cite/1838"
+    },
+    {
+      "basis": "recent",
+      "date": "2025-11-20",
+      "flags": "",
+      "keyword_terms": "",
+      "label_values": "",
+      "record_key": "aiid:1839",
+      "source_id": "aiid",
+      "source_record_id": "1839",
+      "title": "Berlin Appeals Court Reportedly Had to Check Suspect Citations in Apparently AI-Assisted Family Law Filings",
+      "url": "https://incidentdatabase.ai/cite/1839"
+    },
+    {
+      "basis": "recent",
+      "date": "2025-06-30",
+      "flags": "",
+      "keyword_terms": "",
+      "label_values": "",
+      "record_key": "aiid:1840",
+      "source_id": "aiid",
+      "source_record_id": "1840",
+      "title": "German Family Court Reportedly Had to Check False Citations in a Filing with Apparently AI-Generated Legal Claims",
+      "url": "https://incidentdatabase.ai/cite/1840"
+    },
+    {
+      "basis": "recent",
+      "date": "2025-08-06",
+      "flags": "",
+      "keyword_terms": "",
+      "label_values": "",
+      "record_key": "aiid:1841",
+      "source_id": "aiid",
+      "source_record_id": "1841",
+      "title": "Grok Chatbot Reportedly Posted a False Claim on X That German Advocacy Group Campact Received Substantial Federal Funding",
+      "url": "https://incidentdatabase.ai/cite/1841"
+    },
+    {
+      "basis": "recent",
+      "date": "2025-05-26",
+      "flags": "",
+      "keyword_terms": "",
+      "label_values": "",
+      "record_key": "aiid:1842",
+      "source_id": "aiid",
+      "source_record_id": "1842",
+      "title": "Swiss Mobile Brand Gomo's Chatbot Reportedly Gave Wrong Roaming Advice Before a Teenager Received an Unexpected Bill",
+      "url": "https://incidentdatabase.ai/cite/1842"
+    },
+    {
+      "basis": "recent",
+      "date": "2026-06-01",
+      "flags": "",
+      "keyword_terms": "",
+      "label_values": "",
+      "record_key": "aiid:1843",
+      "source_id": "aiid",
+      "source_record_id": "1843",
+      "title": "Retiree in Germany Reportedly Lost at Least €150,000 in Investment Scam Involving a Purported AI Imitation of Economist Hans-Werner Sinn's Voice",
+      "url": "https://incidentdatabase.ai/cite/1843"
+    },
+    {
+      "basis": "recent",
+      "date": "2025-09-30",
+      "flags": "",
+      "keyword_terms": "",
+      "label_values": "",
+      "record_key": "aiid:1844",
+      "source_id": "aiid",
+      "source_record_id": "1844",
+      "title": "German Financial Firm Reportedly Gave Inadequate Explanations for Automated Credit Card Denials",
+      "url": "https://incidentdatabase.ai/cite/1844"
+    },
+    {
+      "basis": "recent",
+      "date": "2026-11-02",
+      "flags": "",
+      "keyword_terms": "",
+      "label_values": "",
+      "record_key": "aiid:1846",
+      "source_id": "aiid",
+      "source_record_id": "1846",
+      "title": "Credentials Saved by Anthropic's Claude Code AI Coding Assistant Reportedly Appeared in Public Repositories",
+      "url": "https://incidentdatabase.ai/cite/1846"
+    },
+    {
+      "basis": "recent",
+      "date": "2026-10-22",
+      "flags": "",
+      "keyword_terms": "",
+      "label_values": "",
+      "record_key": "aiid:1847",
+      "source_id": "aiid",
+      "source_record_id": "1847",
+      "title": "EU Commission Reportedly Targeted in Cyberattack Involving AI Tool ARTEX",
+      "url": "https://incidentdatabase.ai/cite/1847"
+    },
+    {
+      "basis": "recent",
+      "date": "2026-11-20",
+      "flags": "",
+      "keyword_terms": "",
+      "label_values": "",
+      "record_key": "aiid:1848",
+      "source_id": "aiid",
+      "source_record_id": "1848",
+      "title": "Dayton Children's Hospital in Ohio Allegedly Disclosed AI Scribe Recordings of Pediatric Visits Without Consent",
+      "url": "https://incidentdatabase.ai/cite/1848"
+    },
+    {
+      "basis": "recent",
+      "date": "2026-05-16",
+      "flags": "",
+      "keyword_terms": "",
+      "label_values": "",
+      "record_key": "aiid:1849",
+      "source_id": "aiid",
+      "source_record_id": "1849",
+      "title": "Ford Electrician in Louisville, Kentucky, Reportedly Fired After an Alleged AI Theft Alert at a Self-Checkout Kiosk",
+      "url": "https://incidentdatabase.ai/cite/1849"
+    },
+    {
+      "basis": "recent",
+      "date": "2026-11-18",
+      "flags": "",
+      "keyword_terms": "",
+      "label_values": "",
+      "record_key": "aiid:1850",
+      "source_id": "aiid",
+      "source_record_id": "1850",
+      "title": "Meta's AI Assistant Muse Reportedly Accessed an Employee's Private Message on the Signal Messaging App",
+      "url": "https://incidentdatabase.ai/cite/1850"
+    },
+    {
+      "basis": "recent",
+      "date": "2026-11-20",
+      "flags": "",
+      "keyword_terms": "",
+      "label_values": "",
+      "record_key": "aiid:1851",
+      "source_id": "aiid",
+      "source_record_id": "1851",
+      "title": "Amazon's Autonomous Delivery Drone Reportedly Struck a Cable and Damaged a Garage in Huntington Woods, Michigan",
+      "url": "https://incidentdatabase.ai/cite/1851"
+    },
+    {
+      "basis": "recent",
+      "date": "2026-11-21",
+      "flags": "",
+      "keyword_terms": "",
+      "label_values": "",
+      "record_key": "aiid:1852",
+      "source_id": "aiid",
+      "source_record_id": "1852",
+      "title": "AI Coding Agent Reportedly Exposed a Credential Used to Download Stored Customer Prompts at Model Host Together AI",
+      "url": "https://incidentdatabase.ai/cite/1852"
+    },
+    {
+      "basis": "recent",
+      "date": "2026-11-16",
+      "flags": "",
+      "keyword_terms": "",
+      "label_values": "",
+      "record_key": "aiid:1853",
+      "source_id": "aiid",
+      "source_record_id": "1853",
+      "title": "Driverless Waymo Taxi Reportedly Stopped on Trolley Tracks and Backed Through a Crossing Gate in San Diego, California",
+      "url": "https://incidentdatabase.ai/cite/1853"
+    },
+    {
+      "basis": "recent",
+      "date": "2026-11-13",
+      "flags": "",
+      "keyword_terms": "",
+      "label_values": "",
+      "record_key": "aiid:1854",
+      "source_id": "aiid",
+      "source_record_id": "1854",
+      "title": "European Court of Human Rights Reportedly Barred Romanian Lawyer for Two Years After Purportedly AI-Assisted Submissions Cited Nonexistent Cases",
+      "url": "https://incidentdatabase.ai/cite/1854"
+    },
+    {
+      "basis": "recent",
+      "date": "2026-04-09",
+      "flags": "",
+      "keyword_terms": "",
+      "label_values": "",
+      "record_key": "aiid:1855",
+      "source_id": "aiid",
+      "source_record_id": "1855",
+      "title": "Port St. Lucie, Florida, Man Reportedly Used AI-Cloned Voice of Streamer N3ON in $260,000 Cryptocurrency Fraud",
+      "url": "https://incidentdatabase.ai/cite/1855"
+    },
+    {
+      "basis": "recent",
+      "date": "2026-11-24",
+      "flags": "",
+      "keyword_terms": "",
+      "label_values": "",
+      "record_key": "aiid:1856",
+      "source_id": "aiid",
+      "source_record_id": "1856",
+      "title": "AI Security-Testing Tool ARTEX Suspected in Breach of U.S. Intelligence Agencies' Unclassified Network",
+      "url": "https://incidentdatabase.ai/cite/1856"
+    },
+    {
+      "basis": "recent",
+      "date": "2026-11-21",
+      "flags": "",
+      "keyword_terms": "",
+      "label_values": "",
+      "record_key": "aiid:1858",
+      "source_id": "aiid",
+      "source_record_id": "1858",
+      "title": "Purportedly AI-Generated Videos Are Alleged to Have Falsely Linked Georgian Blogger Tornike Razmadze to Drug Dealing",
+      "url": "https://incidentdatabase.ai/cite/1858"
+    },
+    {
+      "basis": "recent",
+      "date": "2024-11-20",
+      "flags": "",
+      "keyword_terms": "",
+      "label_values": "",
+      "record_key": "aiid:1859",
+      "source_id": "aiid",
+      "source_record_id": "1859",
+      "title": "Adelphi University in New York Reportedly Disciplined a Student After Turnitin's AI Detector Flagged His Essay",
+      "url": "https://incidentdatabase.ai/cite/1859"
+    },
+    {
+      "basis": "recent",
+      "date": "2025-10-28",
+      "flags": "keyword",
+      "keyword_terms": "\\bagents\\b",
+      "label_values": "",
+      "record_key": "aiid:1860",
+      "source_id": "aiid",
+      "source_record_id": "1860",
+      "title": "FDA Cited Michigan Drugmaker for Unreviewed AI-Written Records and Shipping Drugs Without Process Validation",
+      "url": "https://incidentdatabase.ai/cite/1860"
+    },
+    {
+      "basis": "recent",
+      "date": "2026-12-02",
+      "flags": "",
+      "keyword_terms": "",
+      "label_values": "",
+      "record_key": "aiid:1861",
+      "source_id": "aiid",
+      "source_record_id": "1861",
+      "title": "Purportedly AI-Driven Phishing Campaign Reportedly Compromised Georgetown University Accounts in Washington, D.C.",
+      "url": "https://incidentdatabase.ai/cite/1861"
+    },
+    {
+      "basis": "recent",
+      "date": "2026-12-02",
+      "flags": "",
+      "keyword_terms": "",
+      "label_values": "",
+      "record_key": "aiid:1862",
+      "source_id": "aiid",
+      "source_record_id": "1862",
+      "title": "Purported Deepfake Investment Video Reportedly Cost a Retiree in Salzburg State, Austria, €60,000",
+      "url": "https://incidentdatabase.ai/cite/1862"
+    },
+    {
+      "basis": "recent",
+      "date": "2024-07-01",
+      "flags": "",
+      "keyword_terms": "",
+      "label_values": "",
+      "record_key": "aiid:1865",
+      "source_id": "aiid",
+      "source_record_id": "1865",
+      "title": "TikTok Account Allegedly Used AI to Imitate Japanese Voice Actor Kenjiro Tsuda",
+      "url": "https://incidentdatabase.ai/cite/1865"
+    },
+    {
+      "basis": "recent",
+      "date": "2024-04-08",
+      "flags": "",
+      "keyword_terms": "",
+      "label_values": "",
+      "record_key": "aiid:1867",
+      "source_id": "aiid",
+      "source_record_id": "1867",
+      "title": "Character.ai Chatbot Service Reported to Have Inadequately Protected Minors' Data in Italy, Regulator Found",
+      "url": "https://incidentdatabase.ai/cite/1867"
+    },
+    {
+      "basis": "recent",
+      "date": "2026-11-26",
+      "flags": "",
+      "keyword_terms": "",
+      "label_values": "",
+      "record_key": "aiid:1868",
+      "source_id": "aiid",
+      "source_record_id": "1868",
+      "title": "Suspected AI-Assisted Hack of U.S. SAT Administrator College Board Reportedly Exposed Account Data and Disrupted Financial Aid Applications",
+      "url": "https://incidentdatabase.ai/cite/1868"
     },
     {
       "basis": "frozen",
@@ -15721,18 +16572,6 @@
     },
     {
       "basis": "recent",
-      "date": "2024-12-27",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "aiid:881",
-      "source_id": "aiid",
-      "source_record_id": "881",
-      "title": "Waymo Robotaxi Allegedly Collides With Serve Robotics Delivery Bot in Los Angeles",
-      "url": "https://incidentdatabase.ai/cite/881"
-    },
-    {
-      "basis": "recent",
       "date": "2024-12-29",
       "flags": "",
       "keyword_terms": "",
@@ -17230,9 +18069,9 @@
       "label": "Sources"
     },
     {
-      "count": 1844,
+      "count": 1884,
       "detail": {
-        "aiid": 1817,
+        "aiid": 1857,
         "air_enkrypt": 15,
         "aivillage": 7,
         "lesswrong": 5
@@ -17251,28 +18090,28 @@
       "label": "Discover"
     },
     {
-      "count": 1101,
+      "count": 1132,
       "detail": {
-        "flagged keyword": 46,
-        "flagged label": 25,
+        "flagged keyword": 45,
+        "flagged label": 24,
         "frozen": 29,
-        "recent": 1072
+        "recent": 1103
       },
       "id": "prefilter",
       "label": "Prefilter"
     },
     {
-      "count": 620,
+      "count": 633,
       "detail": {
-        "proposals": 620
+        "proposals": 633
       },
       "id": "classify",
       "label": "Classify"
     },
     {
-      "count": 481,
+      "count": 499,
       "detail": {
-        "awaiting": 481
+        "awaiting": 499
       },
       "id": "review",
       "label": "Review"
