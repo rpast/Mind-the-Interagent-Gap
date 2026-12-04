@@ -2701,7 +2701,7 @@ def queue_stage(row, ctx):
     return "unresolved", verdict
 
 
-def map_flow(reg, records, queue, context, index_rows):
+def map_flow(reg, records, queue, context, index_rows, new_keys=None):
     """The record flow the map draws: one population, records, over all sources.
 
     Returns (nodes, checks, counts). Each node: `n` (its headline count), `in`, `out`
@@ -2709,7 +2709,12 @@ def map_flow(reg, records, queue, context, index_rows):
     waits here), `by_source` (the node's records per source), `groups` (breakdowns),
     `files` and `rule` (where the number comes from). A branch edge sends the same
     records on a second, descriptive path: it is not part of its source's split.
-    `checks` lists every conservation equation with both sides."""
+    `checks` lists every conservation equation with both sides.
+
+    `new_keys`, {(source_id, source_record_id): "new" | "changed"}, are the records the
+    last run loaded (run_new_records). Each node then also gets `run_new`, how many of
+    them reached it, and `run_here`, those of them that stand at it now (it is the
+    furthest box on their path), each with its title and the ledger's reason."""
     def by_source(keys):
         out = {}
         for sid, _ in keys:
@@ -3243,6 +3248,7 @@ def map_flow(reg, records, queue, context, index_rows):
          "files": ["proposals/assign_instances.<date>.jsonl", "state/instances_due.jsonl"],
          "rule": "proposal_rows('assign_instances') over the records a person decided in"},
     ]
+    run_flow(nodes, records, new_keys or {})
     for nd in nodes:
         nd["by_source"] = by_source(nd.pop("pop"))
         nd.setdefault("held_label", "")
@@ -3312,12 +3318,98 @@ def map_flow(reg, records, queue, context, index_rows):
     return nodes, checks, counts
 
 
+# Boxes that are not a place a record can stand: they count incidents (check, index) or
+# lie on a side path (instances). run_flow never puts a record at them.
+RUN_FLOW_SKIP = {"check", "index", "instances"}
+
+# The ledger stages where a record's way through the pipeline has ended: nothing more
+# is done to it. At every other stage it waits for a person, a model or a step.
+STAGES_ENDED = {
+    "1 Prefilter: not screened", "1 Prefilter: outside rater said no",
+    "1 Prefilter: no rule queues it", "2 Reading: one agent or none",
+    "4 Person: decided out", "4 Person: decided unclear",
+    "5 Person: decided in, no dossier", "6 Incident: out of scope",
+    "6 Incident: scope unclear", "7 Incident: in the index",
+}
+
+
+def run_flow(nodes, records, new_keys):
+    """Mark on each flow node the records the last run loaded: `run_new`, how many
+    reached the node, and `run_here`, the ones that stand at it now, the furthest node
+    of the flow (in its order) whose records hold them. Each of those is `ended` (its
+    ledger stage is in STAGES_ENDED) or `waiting`; `run_ended` and `run_waiting` count
+    them. Called by map_flow while each node still has its `pop`."""
+    if not new_keys:
+        for nd in nodes:
+            nd["run_new"], nd["run_here"] = 0, []
+            nd["run_ended"] = nd["run_waiting"] = 0
+        return
+    marked = set(new_keys)
+    at = {}
+    for nd in nodes:
+        if nd["id"] in RUN_FLOW_SKIP:
+            continue
+        for k in nd["pop"] & marked:
+            at[k] = nd["id"]
+    reasons = ledger.read(LEDGER) if LEDGER.exists() else {}
+    for nd in nodes:
+        nd["run_new"] = 0 if nd["id"] in RUN_FLOW_SKIP else len(nd["pop"] & marked)
+        here = sorted((k for k, i in at.items() if i == nd["id"]),
+                      key=lambda k: (k[0], k[1].zfill(12)))
+        row = lambda k: reasons.get(record_key(*k)) or {}
+        nd["run_here"] = [{
+            "source_id": k[0], "source_key": row(k).get("source_key", ""),
+            "kind": new_keys[k],
+            "title": (records.get(k) or {}).get("title", "") or row(k).get("title", ""),
+            "mig_key": row(k).get("mig_key", ""), "reason": row(k).get("reason", ""),
+            "state": "ended" if row(k).get("stage") in STAGES_ENDED else "waiting"}
+            for k in here]
+        nd["run_ended"] = sum(1 for r in nd["run_here"] if r["state"] == "ended")
+        nd["run_waiting"] = len(nd["run_here"]) - nd["run_ended"]
+
+
+def last_run_log():
+    """The newest retained update or test run log, whole; None when there is none."""
+    logs = sorted(RUNS.glob("*.json")) if RUNS.exists() else []
+    for p in reversed(logs):
+        try:
+            return json.loads(p.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+    return None
+
+
+def run_new_records(log):
+    """{(source_id, source_record_id): "new" | "changed"}: the records a run loaded.
+    From the log's `new_records`, written by its normalise step. A log written before
+    that existed, whose normalise step finished, falls back on the ledger's loaded_on:
+    the records first loaded on the run's day (none of them changed ones)."""
+    if not log:
+        return {}
+    got = log.get("new_records")
+    if isinstance(got, dict):
+        out = {}
+        for kind in ("new", "changed"):
+            for key in got.get(kind) or []:
+                out[split_key(key)] = kind
+        return out
+    norm = next((s for s in log.get("steps") or [] if s.get("id") == "normalise"), {})
+    if norm.get("state") != "done" or not LEDGER.exists():
+        return {}
+    day = str(log.get("id") or "")[:10]
+    return {split_key(k): "new" for k, r in ledger.read(LEDGER).items()
+            if r.get("loaded_on") == day}
+
+
 def pipeline_map(reg, records, queue, proposals, index_rows):
     """The numbers the dataflow map (0.2/pipeline/pipeline_flow.html) prints. Every
     count on the map is a number of records; `flow` carries them and `checks` the
     equations that must hold. See map_flow."""
     context = load_context()
-    flow, checks, counts = map_flow(reg, records, queue, context, index_rows)
+    run_log = last_run_log()
+    new_keys = run_new_records(run_log)
+    flow, checks, counts = map_flow(reg, records, queue, context, index_rows,
+                                    new_keys=new_keys)
     # the rules' answers over the records that reached Gate 1 (the gate1 box), not every
     # verdict in the ledger: a verdict can outlive a record's readiness
     verdicts = dict(counts.get("verdict_split") or {s: 0 for s in rules.STATUSES})
@@ -3401,7 +3493,7 @@ def pipeline_map(reg, records, queue, proposals, index_rows):
         "dossiers_by_canonical": count_by([read_dossier(p)[0] for p in all_dossiers()],
                                           "canonical_source"),
         "gold": gold,
-        "last_run": last_run_summary(),
+        "last_run": last_run_summary(run_log, flow, new_keys),
         "artifacts": {node: [{"label": label, "path": newest_prompt(path),
                               "exists": (TREE / newest_prompt(path)).exists()}
                              for label, path in items]
@@ -3430,17 +3522,70 @@ def newest_prompt(path):
     return f"prompts/{max(found)[1]}" if found else path
 
 
-def last_run_summary():
-    """The newest retained update or test run log: its id, state and when it ended."""
-    logs = sorted(RUNS.glob("*.json")) if RUNS.exists() else []
-    for p in reversed(logs):
-        try:
-            d = json.loads(p.read_text(encoding="utf-8"))
-        except (OSError, ValueError):
+def stop_text_from_log(step):
+    """(text, command) for a step of a log written before steps kept `waited`: its to-do
+    and FAIL lines, one per kind with how many, record keys left out; failing those, its
+    first count."""
+    seen = {}
+    for line in step.get("log") or []:
+        parts = line.split(None, 1)
+        if len(parts) == 2 and parts[0] in ("todo", "FAIL"):
+            what = re.sub(r"\s+to [a-z_]+:\S+", "", parts[1]).strip()
+            seen[what] = seen.get(what, 0) + 1
+    if seen:
+        text = "; ".join((f"{n} × {w}" if n > 1 else w) for w, n in seen.items())
+    else:
+        text = "; ".join(f"{label}: {n}" for label, n in (step.get("counts") or [])[:1])
+    m = re.search(r"/[a-z][a-z-]+", text)
+    return text, (m.group(0) if m else "")
+
+
+def last_run_summary(log, flow=(), new_keys=None):
+    """The newest retained run log, as the map shows it: its id, state, options and when
+    it ended; how many records it loaded (`new`, `changed`, and whether that was read
+    from the log or, for an older log, from loaded_on); and `stops`, every step it
+    stopped at, in step order: the step waited for a person or a model, or failed.
+    Each stop names the boxes where records now wait for it (`nodes`), what the step
+    said, and the command that moves it on."""
+    if not log:
+        return None
+    new_keys = new_keys or {}
+    held = {f["id"]: f.get("held", 0) for f in flow}
+    stops = []
+    trace = log.get("trace") or []
+    for s in log.get("steps") or []:
+        waited = s.get("waited") or {}
+        events = {e.get("event") for e in trace if e.get("step") == s.get("id")}
+        # a step that waited, was answered `continue` and then ran through is not a stop
+        if s.get("state") == "done" or not (
+                waited or s.get("state") == "failed" or events & {"waiting", "failed"}):
             continue
-        return {"id": d.get("id"), "state": d.get("state"), "test": bool(d.get("test")),
-                "ended": d.get("ended") or d.get("started")}
-    return None
+        text, command = waited.get("text") or "", waited.get("command") or ""
+        if not text:
+            text, command = stop_text_from_log(s)
+        boxes = [b for b in s.get("nodes") or [] if b in held]
+        if s.get("id") == "review":
+            # Review waits on sheet 1 (run.py review) or on instances (/classify-incidents):
+            # its command says which; records merely left on sheet 1 are not why it stopped
+            boxes = (["scope"] if "run.py review" in command else []) + \
+                    (["instances"] if instances_due() else [])
+        waiting = [b for b in boxes if held.get(b) or b == "instances"]
+        stops.append({
+            "step": s.get("id"), "title": s.get("title"),
+            "state": "failed" if s.get("state") == "failed" else "waiting",
+            "answer": next((e["event"].split(":", 1)[1] for e in reversed(trace)
+                            if e.get("step") == s.get("id")
+                            and str(e.get("event", "")).startswith("answered:")), ""),
+            "text": text, "command": command,
+            "nodes": waiting or boxes[:1]})
+    return {"id": log.get("id"), "state": log.get("state"), "test": bool(log.get("test")),
+            "options": log.get("options") or {},
+            "started": log.get("started") or log.get("id"),
+            "ended": log.get("ended") or log.get("started"),
+            "new": sum(1 for v in new_keys.values() if v == "new"),
+            "changed": sum(1 for v in new_keys.values() if v == "changed"),
+            "new_from": "log" if isinstance(log.get("new_records"), dict) else "loaded_on",
+            "stops": stops}
 
 
 def aiid_snapshot():
@@ -4598,6 +4743,9 @@ class UpdateRun:
             # waiting or failed: a person is needed
             prompt = self.prompt_for(step, outcome)
             with self.lock:
+                # kept after the step settles, so the map can say where the run stopped
+                step["waited"] = {"state": outcome.state, "text": outcome.text,
+                                  "command": outcome.command}
                 step.update(state=outcome.state, prompt=prompt)
                 self.data["state"] = outcome.state
             self._refresh(sid, outcome.state)
@@ -4693,8 +4841,16 @@ class UpdateRun:
         reg = registry()
         ids = sorted(s for s, r in reg.items()
                      if (r["role"] == "baseline" or s == MANUAL) and (RAW / s).exists())
+        before = {k: r.get("content_hash") for k, r in latest_records().items()}
         new = stage_normalise(ids)
         records = latest_records()
+        # the records this run loaded, for the map's "this run" marks (run_new_records)
+        with self.lock:
+            self.data["new_records"] = {
+                "new": sorted(record_key(*k) for k in records if k not in before),
+                "changed": sorted(record_key(*k) for k, r in records.items()
+                                  if k in before and before[k] != r.get("content_hash"))}
+        self.save_log()
         self.count(step, "New or changed", new)
         self.count(step, "Records", len(records))
 
