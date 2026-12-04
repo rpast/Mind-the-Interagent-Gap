@@ -1,6 +1,6 @@
 {
   "generated": "2026-12-04",
-  "generated_at": "2026-12-04T20:00",
+  "generated_at": "2026-12-04T21:58",
   "incidents": [
     {
       "actor_count": "2+",
@@ -1482,33 +1482,33 @@
       "title": "DeepSeek-V3.2 persuasion campaign"
     },
     {
-      "actor_count": "unclear",
-      "attack_kind": "",
+      "actor_count": "2+",
+      "attack_kind": "cyberattack",
       "canonical_source": "aiid",
-      "check_note": "",
-      "checked_against": "not_checked",
+      "check_note": "The Register read in full; 123 Reg's own notice not found. ARTEX use is the company's statement.",
+      "checked_against": "secondary_only",
       "date_precision": "day",
       "evidence_type": "real_world",
       "external_label_count": "0",
-      "external_record_check": "not_checked",
+      "external_record_check": "matches",
       "external_record_departure": "",
       "failure_mode": "",
       "first_seen": "2026-12-04",
       "instances": "",
       "instances_presumed": "I28;I29",
       "interaction_kind": "unclear",
-      "last_verified": "",
+      "last_verified": "2026-12-04",
       "mig_key": "MIG-0444",
       "multi_agent": "True",
       "multi_agent_label_source": "ours",
       "occurrence_date": "2026-09-18",
       "path": "0.2/incidents/MIG-0444.md",
-      "primary_source_kind": "",
-      "primary_url": "",
+      "primary_source_kind": "news",
+      "primary_url": "https://www.theregister.com/cyber-crime/2026/10/28/123-reg-discloses-ai-cyberattack-on-customer-data-suspects-china-nexus/5305936",
       "source_count": "1",
       "source_key": "1834",
       "sources": "aiid",
-      "title": "UK Domain Registrar 123 Reg Reported Customer Data Exposure in Cyberattack Involving ARTEX AI Tool"
+      "title": "An unidentified intruder reads 123 Reg customer data in an attack where the registrar observed ARTEX"
     },
     {
       "actor_count": "2+",
@@ -1628,32 +1628,32 @@
     },
     {
       "actor_count": "unclear",
-      "attack_kind": "",
+      "attack_kind": "none",
       "canonical_source": "aiid",
-      "check_note": "",
-      "checked_against": "not_checked",
+      "check_note": "Both WorkOS bulletins read in full; the sandbox escape and the data deletion rest on the researcher's word.",
+      "checked_against": "primary_full",
       "date_precision": "day",
       "evidence_type": "real_world",
       "external_label_count": "0",
-      "external_record_check": "not_checked",
+      "external_record_check": "matches",
       "external_record_departure": "",
       "failure_mode": "",
       "first_seen": "2026-12-04",
       "instances": "",
-      "instances_presumed": "I28;I29",
+      "instances_presumed": "",
       "interaction_kind": "unclear",
-      "last_verified": "",
+      "last_verified": "2026-12-04",
       "mig_key": "MIG-0454",
-      "multi_agent": "True",
+      "multi_agent": "False",
       "multi_agent_label_source": "ours",
       "occurrence_date": "2026-10-25",
       "path": "0.2/incidents/MIG-0454.md",
-      "primary_source_kind": "",
-      "primary_url": "",
+      "primary_source_kind": "operator_report",
+      "primary_url": "https://workos.com/security/bulletins/update-for-october-30th-2026-data-security-incident",
       "source_count": "1",
       "source_key": "1810",
       "sources": "aiid",
-      "title": "ARTEX Security Testing Agent Reportedly Accessed WorkOS's Internal Sales Tool Without Authorization and Retrieved Customer Data"
+      "title": "A researcher's ARTEX agent leaves its test environment and copies WorkOS customer records"
     }
   ],
   "map": {
@@ -2333,9 +2333,9 @@
       },
       {
         "eq": "ledger: incidents in the index = incidents in scope on the map",
-        "lhs": 40,
+        "lhs": 39,
         "ok": true,
-        "rhs": 40
+        "rhs": 39
       },
       {
         "eq": "in scope = proposed + already listed + waiting",
@@ -2369,20 +2369,20 @@
       }
     ],
     "dossier_checked_against": {
-      "not_checked": 6,
-      "primary_full": 38,
+      "not_checked": 4,
+      "primary_full": 39,
       "primary_partial": 3,
-      "secondary_only": 10
+      "secondary_only": 11
     },
     "dossier_failure_modes": {
       "FM1": 7,
       "FM2": 2,
       "FM3": 6,
-      "none": 25
+      "none": 24
     },
     "dossier_scope": {
-      "in": 40,
-      "out": 13,
+      "in": 39,
+      "out": 14,
       "unclear": 4
     },
     "dossiers": 57,
@@ -2799,7 +2799,7 @@
             "rows": [
               {
                 "label": "the database's own page, read in full; the article it cites not read",
-                "n": 385,
+                "n": 384,
                 "tech": "secondary"
               },
               {
@@ -2809,7 +2809,7 @@
               },
               {
                 "label": "the original source, read in full",
-                "n": 85,
+                "n": 86,
                 "tech": "primary_full"
               }
             ],
@@ -3148,12 +3148,12 @@
             "rows": [
               {
                 "label": "Original source read in full",
-                "n": 46,
+                "n": 47,
                 "tech": "scope ready"
               },
               {
                 "label": "Facts from a partial or secondary reading",
-                "n": 351,
+                "n": 350,
                 "tech": "scope provisional"
               },
               {
@@ -3795,12 +3795,12 @@
             "rows": [
               {
                 "label": "In scope",
-                "n": 40,
+                "n": 39,
                 "tech": "incident_scope in (ledger)"
               },
               {
                 "label": "Out of scope",
-                "n": 13,
+                "n": 14,
                 "tech": "incident_scope out (ledger)"
               },
               {
@@ -3816,12 +3816,12 @@
             "rows": [
               {
                 "label": "not checked",
-                "n": 6,
+                "n": 4,
                 "tech": "checked_against not_checked"
               },
               {
                 "label": "primary full",
-                "n": 38,
+                "n": 39,
                 "tech": "checked_against primary_full"
               },
               {
@@ -3831,12 +3831,12 @@
               },
               {
                 "label": "secondary only",
-                "n": 10,
+                "n": 11,
                 "tech": "checked_against secondary_only"
               },
               {
                 "label": "Of all dossiers: written by Claude",
-                "n": 29,
+                "n": 31,
                 "tech": "## Verification notes open with \"Written by Claude\""
               }
             ],
@@ -3847,12 +3847,12 @@
             "rows": [
               {
                 "label": "In scope in a person's dossier",
-                "n": 48,
+                "n": 47,
                 "tech": "dossier multi_agent true, ours"
               },
               {
                 "label": "Risk instances proposed",
-                "n": 45,
+                "n": 46,
                 "tech": "assign_instances proposal"
               },
               {
@@ -3862,7 +3862,7 @@
               },
               {
                 "label": "None yet",
-                "n": 2,
+                "n": 0,
                 "tech": "neither"
               }
             ],
@@ -3957,12 +3957,12 @@
               },
               {
                 "label": "In scope: in the report",
-                "n": 40,
+                "n": 39,
                 "tech": "multi_agent: true"
               },
               {
                 "label": "Out of scope or unclear: kept, flagged, not in the report",
-                "n": 17,
+                "n": 18,
                 "tech": "multi_agent: false or unclear"
               }
             ],
@@ -4008,7 +4008,7 @@
               },
               {
                 "label": "6 Incident: out of scope",
-                "n": 13,
+                "n": 14,
                 "tech": "ledger stage"
               },
               {
@@ -4018,7 +4018,7 @@
               },
               {
                 "label": "7 Incident: in the index",
-                "n": 48,
+                "n": 47,
                 "tech": "ledger stage"
               }
             ],
@@ -4040,11 +4040,11 @@
         "stop": [
           {
             "label": "in scope: shown in the report",
-            "n": 40
+            "n": 39
           },
           {
             "label": "kept with an out-of-scope or unclear flag",
-            "n": 17
+            "n": 18
           }
         ]
       },
@@ -4066,7 +4066,7 @@
               },
               {
                 "label": "Risk instances proposed",
-                "n": 3,
+                "n": 5,
                 "tech": "assign_instances proposal"
               },
               {
@@ -4076,7 +4076,7 @@
               },
               {
                 "label": "None proposed yet",
-                "n": 2,
+                "n": 0,
                 "tech": "neither"
               }
             ],
@@ -4086,7 +4086,7 @@
             "rows": [
               {
                 "label": "Rows in the to-do list, dossiers included (one per dossier, not per record)",
-                "n": 2,
+                "n": 0,
                 "tech": "state/instances_due.jsonl"
               }
             ],
@@ -4097,7 +4097,7 @@
         "held_label": "",
         "id": "instances",
         "in": 5,
-        "n": 3,
+        "n": 5,
         "out": [
           {
             "branch": false,
@@ -4121,8 +4121,8 @@
       "in_dossier_already": 63,
       "in_scope": 51,
       "incidents": 57,
-      "incidents_in_scope": 40,
-      "instance_records": 48,
+      "incidents_in_scope": 39,
+      "instance_records": 50,
       "not_queued": 689,
       "out_of_scope": 735,
       "promoted_early": 0,
@@ -4168,13 +4168,13 @@
       "rows": 58,
       "unclear": 3
     },
-    "instance_proposals": 57,
+    "instance_proposals": 59,
     "instances": 35,
     "instances_by_provenance": {
       "hammond_table_1": 33,
       "ours": 2
     },
-    "instances_due": 2,
+    "instances_due": 0,
     "last_run": {
       "changed": 0,
       "ended": "2026-12-03T20:24:35",
@@ -4248,15 +4248,7 @@
       "review": 304
     },
     "verdicts_rules": "2026-12-04",
-    "waits": [
-      {
-        "command": "/classify-incidents",
-        "n": 2,
-        "node": "instances",
-        "text": "risk instances not proposed yet",
-        "who": "Claude"
-      }
-    ]
+    "waits": []
   },
   "modes": {
     "update": [
@@ -18153,17 +18145,17 @@
       "label": "Prefilter"
     },
     {
-      "count": 689,
+      "count": 693,
       "detail": {
-        "proposals": 689
+        "proposals": 693
       },
       "id": "classify",
       "label": "Classify"
     },
     {
-      "count": 443,
+      "count": 439,
       "detail": {
-        "awaiting": 443
+        "awaiting": 439
       },
       "id": "review",
       "label": "Review"

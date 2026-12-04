@@ -35,7 +35,8 @@ framework the rule has been checked for.
   and I29 as presumed instances and no failure mode, unless their source shows more.
 - The write-up should count them apart from incidents whose source shows what the number of
   agents did.
-- In scope on this basis so far: MIG-0046, MIG-0047, MIG-0050.
+- In scope on this basis so far: MIG-0046, MIG-0047, MIG-0050, MIG-0444.
+- MIG-0454 (WorkOS) used ARTEX and is out of scope: a predictable credential was enough.
 
 ## Sources
 

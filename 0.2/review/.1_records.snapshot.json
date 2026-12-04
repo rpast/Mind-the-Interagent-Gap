@@ -2396,6 +2396,12 @@
    "scope_decision": "out",
    "ask": "incident"
   },
+  "MIG-0454": {
+   "scope_proposed": "in",
+   "duplicate_of_proposed": "MIG-0454",
+   "scope_decision": "out",
+   "ask": "incident"
+  },
   "MIG-0442": {
    "scope_proposed": "in",
    "duplicate_of_proposed": "new",
