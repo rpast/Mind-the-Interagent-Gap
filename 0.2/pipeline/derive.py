@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The rules that turn call 1's extracted facts into labels. The single authority.
 
-Call 1 (`0.2/prompts/extract_gate.v5.md`) extracts facts and answers the two gate
+Call 1 (`0.2/prompts/extract_gate.v6.md`) extracts facts and answers the two gate
 questions; it does not decide labels. This module decides them, by rule, the same way
 every time. `run.py derive` applies it to every extract_gate proposal and writes the
 result to the derive columns of 0.2/ledger/ledger.csv; `0.2/gold/score_gate1.py`

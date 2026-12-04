@@ -1,6 +1,6 @@
 {
   "generated": "2026-12-04",
-  "generated_at": "2026-12-04T15:55",
+  "generated_at": "2026-12-04T20:00",
   "incidents": [
     {
       "actor_count": "2+",
@@ -1482,6 +1482,35 @@
       "title": "DeepSeek-V3.2 persuasion campaign"
     },
     {
+      "actor_count": "unclear",
+      "attack_kind": "",
+      "canonical_source": "aiid",
+      "check_note": "",
+      "checked_against": "not_checked",
+      "date_precision": "day",
+      "evidence_type": "real_world",
+      "external_label_count": "0",
+      "external_record_check": "not_checked",
+      "external_record_departure": "",
+      "failure_mode": "",
+      "first_seen": "2026-12-04",
+      "instances": "",
+      "instances_presumed": "I28;I29",
+      "interaction_kind": "unclear",
+      "last_verified": "",
+      "mig_key": "MIG-0444",
+      "multi_agent": "True",
+      "multi_agent_label_source": "ours",
+      "occurrence_date": "2026-09-18",
+      "path": "0.2/incidents/MIG-0444.md",
+      "primary_source_kind": "",
+      "primary_url": "",
+      "source_count": "1",
+      "source_key": "1834",
+      "sources": "aiid",
+      "title": "UK Domain Registrar 123 Reg Reported Customer Data Exposure in Cyberattack Involving ARTEX AI Tool"
+    },
+    {
       "actor_count": "2+",
       "attack_kind": "none",
       "canonical_source": "aiid",
@@ -1596,6 +1625,35 @@
       "source_key": "1828",
       "sources": "aiid",
       "title": "Trajectory Labs' Gemini agents share exploits through a package cache and reach Epoch AI's live website"
+    },
+    {
+      "actor_count": "unclear",
+      "attack_kind": "",
+      "canonical_source": "aiid",
+      "check_note": "",
+      "checked_against": "not_checked",
+      "date_precision": "day",
+      "evidence_type": "real_world",
+      "external_label_count": "0",
+      "external_record_check": "not_checked",
+      "external_record_departure": "",
+      "failure_mode": "",
+      "first_seen": "2026-12-04",
+      "instances": "",
+      "instances_presumed": "I28;I29",
+      "interaction_kind": "unclear",
+      "last_verified": "",
+      "mig_key": "MIG-0454",
+      "multi_agent": "True",
+      "multi_agent_label_source": "ours",
+      "occurrence_date": "2026-10-25",
+      "path": "0.2/incidents/MIG-0454.md",
+      "primary_source_kind": "",
+      "primary_url": "",
+      "source_count": "1",
+      "source_key": "1810",
+      "sources": "aiid",
+      "title": "ARTEX Security Testing Agent Reportedly Accessed WorkOS's Internal Sales Tool Without Authorization and Retrieved Customer Data"
     }
   ],
   "map": {
@@ -1657,7 +1715,7 @@
         {
           "exists": true,
           "label": "The instructions the model follows",
-          "path": "prompts/extract_gate.v5.md"
+          "path": "prompts/extract_gate.v6.md"
         },
         {
           "exists": true,
@@ -1987,237 +2045,237 @@
       },
       {
         "eq": "readsrc: in = sum of the edges into it",
-        "lhs": 484,
+        "lhs": 485,
         "ok": true,
-        "rhs": 484
+        "rhs": 485
       },
       {
         "eq": "readsrc: in = out + ends here + waiting",
-        "lhs": 484,
+        "lhs": 485,
         "ok": true,
-        "rhs": 484
+        "rhs": 485
       },
       {
         "eq": "readsrc: by source adds up",
-        "lhs": 484,
+        "lhs": 485,
         "ok": true,
-        "rhs": 484
+        "rhs": 485
       },
       {
         "eq": "outscope: in = sum of the edges into it",
-        "lhs": 736,
+        "lhs": 735,
         "ok": true,
-        "rhs": 736
+        "rhs": 735
       },
       {
         "eq": "outscope: in = out + ends here + waiting",
-        "lhs": 736,
+        "lhs": 735,
         "ok": true,
-        "rhs": 736
+        "rhs": 735
       },
       {
         "eq": "outscope: by source adds up",
-        "lhs": 736,
+        "lhs": 735,
         "ok": true,
-        "rhs": 736
+        "rhs": 735
       },
       {
         "eq": "ready: in = sum of the edges into it",
-        "lhs": 395,
+        "lhs": 397,
         "ok": true,
-        "rhs": 395
+        "rhs": 397
       },
       {
         "eq": "ready: in = out + ends here + waiting",
-        "lhs": 395,
+        "lhs": 397,
         "ok": true,
-        "rhs": 395
+        "rhs": 397
       },
       {
         "eq": "ready: by source adds up",
-        "lhs": 395,
+        "lhs": 397,
         "ok": true,
-        "rhs": 395
+        "rhs": 397
       },
       {
         "eq": "extract: in = sum of the edges into it",
-        "lhs": 395,
+        "lhs": 397,
         "ok": true,
-        "rhs": 395
+        "rhs": 397
       },
       {
         "eq": "extract: in = out + ends here + waiting",
-        "lhs": 395,
+        "lhs": 397,
         "ok": true,
-        "rhs": 395
+        "rhs": 397
       },
       {
         "eq": "extract: by source adds up",
-        "lhs": 395,
+        "lhs": 397,
         "ok": true,
-        "rhs": 395
+        "rhs": 397
       },
       {
         "eq": "gate1: in = sum of the edges into it",
-        "lhs": 395,
+        "lhs": 397,
         "ok": true,
-        "rhs": 395
+        "rhs": 397
       },
       {
         "eq": "gate1: in = out + ends here + waiting",
-        "lhs": 395,
+        "lhs": 397,
         "ok": true,
-        "rhs": 395
+        "rhs": 397
       },
       {
         "eq": "gate1: by source adds up",
-        "lhs": 395,
+        "lhs": 397,
         "ok": true,
-        "rhs": 395
+        "rhs": 397
       },
       {
         "eq": "evtype: in = sum of the edges into it",
-        "lhs": 395,
+        "lhs": 397,
         "ok": true,
-        "rhs": 395
+        "rhs": 397
       },
       {
         "eq": "evtype: in = out + ends here + waiting",
-        "lhs": 395,
+        "lhs": 397,
         "ok": true,
-        "rhs": 395
+        "rhs": 397
       },
       {
         "eq": "evtype: by source adds up",
-        "lhs": 395,
+        "lhs": 397,
         "ok": true,
-        "rhs": 395
+        "rhs": 397
       },
       {
         "eq": "gate2: in = sum of the edges into it",
-        "lhs": 395,
+        "lhs": 397,
         "ok": true,
-        "rhs": 395
+        "rhs": 397
       },
       {
         "eq": "gate2: in = out + ends here + waiting",
-        "lhs": 395,
+        "lhs": 397,
         "ok": true,
-        "rhs": 395
+        "rhs": 397
       },
       {
         "eq": "gate2: by source adds up",
-        "lhs": 395,
+        "lhs": 397,
         "ok": true,
-        "rhs": 395
+        "rhs": 397
       },
       {
         "eq": "scope: in = sum of the edges into it",
-        "lhs": 395,
+        "lhs": 397,
         "ok": true,
-        "rhs": 395
+        "rhs": 397
       },
       {
         "eq": "scope: in = out + ends here + waiting",
-        "lhs": 395,
+        "lhs": 397,
         "ok": true,
-        "rhs": 395
+        "rhs": 397
       },
       {
         "eq": "scope: by source adds up",
-        "lhs": 395,
+        "lhs": 397,
         "ok": true,
-        "rhs": 395
+        "rhs": 397
       },
       {
         "eq": "review: in = sum of the edges into it",
-        "lhs": 3,
+        "lhs": 5,
         "ok": true,
-        "rhs": 3
+        "rhs": 5
       },
       {
         "eq": "review: in = out + ends here + waiting",
-        "lhs": 3,
+        "lhs": 5,
         "ok": true,
-        "rhs": 3
+        "rhs": 5
       },
       {
         "eq": "review: by source adds up",
-        "lhs": 3,
+        "lhs": 5,
         "ok": true,
-        "rhs": 3
+        "rhs": 5
       },
       {
         "eq": "dossiers: in = sum of the edges into it",
-        "lhs": 63,
+        "lhs": 65,
         "ok": true,
-        "rhs": 63
+        "rhs": 65
       },
       {
         "eq": "dossiers: in = out + ends here + waiting",
-        "lhs": 63,
+        "lhs": 65,
         "ok": true,
-        "rhs": 63
+        "rhs": 65
       },
       {
         "eq": "dossiers: by source adds up",
-        "lhs": 63,
+        "lhs": 65,
         "ok": true,
-        "rhs": 63
+        "rhs": 65
       },
       {
         "eq": "check: in = sum of the edges into it",
-        "lhs": 55,
+        "lhs": 57,
         "ok": true,
-        "rhs": 55
+        "rhs": 57
       },
       {
         "eq": "check: in = out + ends here + waiting",
-        "lhs": 55,
+        "lhs": 57,
         "ok": true,
-        "rhs": 55
+        "rhs": 57
       },
       {
         "eq": "check: by source adds up",
-        "lhs": 55,
+        "lhs": 57,
         "ok": true,
-        "rhs": 55
+        "rhs": 57
       },
       {
         "eq": "index: in = sum of the edges into it",
-        "lhs": 55,
+        "lhs": 57,
         "ok": true,
-        "rhs": 55
+        "rhs": 57
       },
       {
         "eq": "index: in = out + ends here + waiting",
-        "lhs": 55,
+        "lhs": 57,
         "ok": true,
-        "rhs": 55
+        "rhs": 57
       },
       {
         "eq": "index: by source adds up",
-        "lhs": 55,
+        "lhs": 57,
         "ok": true,
-        "rhs": 55
+        "rhs": 57
       },
       {
         "eq": "instances: in = sum of the edges into it",
-        "lhs": 3,
+        "lhs": 5,
         "ok": true,
-        "rhs": 3
+        "rhs": 5
       },
       {
         "eq": "instances: in = out + ends here + waiting",
-        "lhs": 3,
+        "lhs": 5,
         "ok": true,
-        "rhs": 3
+        "rhs": 5
       },
       {
         "eq": "instances: by source adds up",
-        "lhs": 3,
+        "lhs": 5,
         "ok": true,
-        "rhs": 3
+        "rhs": 5
       },
       {
         "eq": "records = already in a dossier + queued + not queued",
@@ -2239,27 +2297,27 @@
       },
       {
         "eq": "derived = in scope + out of scope + needs a person",
-        "lhs": 395,
+        "lhs": 397,
         "ok": true,
-        "rhs": 395
+        "rhs": 397
       },
       {
         "eq": "derived = decided in + decided out + unclear + already in a dossier + left to decide",
-        "lhs": 395,
+        "lhs": 397,
         "ok": true,
-        "rhs": 395
+        "rhs": 397
       },
       {
         "eq": "left to decide = undecided rows on the decide-scope sheet",
-        "lhs": 303,
+        "lhs": 284,
         "ok": true,
-        "rhs": 303
+        "rhs": 284
       },
       {
         "eq": "decided in = in an incident + no dossier + awaiting duplicate_of",
-        "lhs": 3,
+        "lhs": 5,
         "ok": true,
-        "rhs": 3
+        "rhs": 5
       },
       {
         "eq": "ledger: every loaded record has one stage",
@@ -2269,49 +2327,49 @@
       },
       {
         "eq": "ledger: one agent or none = out of scope on the map",
-        "lhs": 736,
+        "lhs": 735,
         "ok": true,
-        "rhs": 736
+        "rhs": 735
       },
       {
         "eq": "ledger: incidents in the index = incidents in scope on the map",
-        "lhs": 38,
+        "lhs": 40,
         "ok": true,
-        "rhs": 38
+        "rhs": 40
       },
       {
         "eq": "in scope = proposed + already listed + waiting",
-        "lhs": 49,
+        "lhs": 51,
         "ok": true,
-        "rhs": 49
+        "rhs": 51
       },
       {
         "eq": "dossier verdicts add up",
-        "lhs": 63,
+        "lhs": 65,
         "ok": true,
-        "rhs": 63
+        "rhs": 65
       },
       {
         "eq": "dossier files by verdict = dossiers",
-        "lhs": 55,
+        "lhs": 57,
         "ok": true,
-        "rhs": 55
+        "rhs": 57
       },
       {
         "eq": "records behind a dossier = the Dossiers box",
-        "lhs": 63,
+        "lhs": 65,
         "ok": true,
-        "rhs": 63
+        "rhs": 65
       },
       {
         "eq": "incidents on the map = dossier files",
-        "lhs": 55,
+        "lhs": 57,
         "ok": true,
-        "rhs": 55
+        "rhs": 57
       }
     ],
     "dossier_checked_against": {
-      "not_checked": 4,
+      "not_checked": 6,
       "primary_full": 38,
       "primary_partial": 3,
       "secondary_only": 10
@@ -2320,16 +2378,16 @@
       "FM1": 7,
       "FM2": 2,
       "FM3": 6,
-      "none": 23
+      "none": 25
     },
     "dossier_scope": {
-      "in": 38,
+      "in": 40,
       "out": 13,
       "unclear": 4
     },
-    "dossiers": 55,
+    "dossiers": 57,
     "dossiers_by_canonical": {
-      "aiid": 35,
+      "aiid": 37,
       "air_enkrypt": 11,
       "aivillage": 7,
       "lesswrong": 2
@@ -2691,12 +2749,12 @@
             "rows": [
               {
                 "label": "Out of scope: one agent or none, and not flagged",
-                "n": 648,
+                "n": 647,
                 "tech": "out_of_scope(readiness()) at depth record"
               },
               {
                 "label": "Sent on: several agents, cannot tell, or flagged",
-                "n": 484,
+                "n": 485,
                 "tech": "every other read record, including those already read deeper"
               }
             ],
@@ -2712,13 +2770,13 @@
           {
             "branch": false,
             "label": "screened out on the record text",
-            "n": 648,
+            "n": 647,
             "to": "outscope"
           },
           {
             "branch": false,
             "label": "sent on to the source",
-            "n": 484,
+            "n": 485,
             "to": "readsrc"
           }
         ],
@@ -2731,7 +2789,7 @@
       },
       {
         "by_source": {
-          "aiid": 484
+          "aiid": 485
         },
         "files": [
           "context/<source>.jsonl"
@@ -2741,7 +2799,7 @@
             "rows": [
               {
                 "label": "the database's own page, read in full; the article it cites not read",
-                "n": 384,
+                "n": 385,
                 "tech": "secondary"
               },
               {
@@ -2766,18 +2824,18 @@
               },
               {
                 "label": "Read deeper, but a needed fact is still unread",
-                "n": 1,
+                "n": 0,
                 "tech": "readiness() scope not_ready at depth above record"
               }
             ],
             "title": "Waiting here"
           }
         ],
-        "held": 1,
+        "held": 0,
         "held_label": "waiting for a source reading",
         "id": "readsrc",
-        "in": 484,
-        "n": 484,
+        "in": 485,
+        "n": 485,
         "out": [
           {
             "branch": false,
@@ -2788,30 +2846,20 @@
           {
             "branch": false,
             "label": "ready for the questions",
-            "n": 395,
+            "n": 397,
             "to": "ready"
           }
         ],
         "rule": "best_depth() above record: secondary, curator, primary_partial or primary_full",
         "run_ended": 0,
-        "run_here": [
-          {
-            "kind": "new",
-            "mig_key": "",
-            "reason": "Queued, but its reading is not complete: unread: interaction, multiplicity.",
-            "source_id": "aiid",
-            "source_key": "1847",
-            "state": "waiting",
-            "title": "EU Commission Reportedly Targeted in Cyberattack Involving AI Tool ARTEX"
-          }
-        ],
+        "run_here": [],
         "run_new": 11,
-        "run_waiting": 1,
+        "run_waiting": 0,
         "stop": []
       },
       {
         "by_source": {
-          "aiid": 736
+          "aiid": 735
         },
         "files": [
           "context/<source>.jsonl",
@@ -2827,7 +2875,7 @@
               },
               {
                 "label": "One agent, on the record text",
-                "n": 591,
+                "n": 590,
                 "tech": "agent_count one, depth record"
               },
               {
@@ -2847,8 +2895,8 @@
         "held": 0,
         "held_label": "",
         "id": "outscope",
-        "in": 736,
-        "n": 736,
+        "in": 735,
+        "n": 735,
         "out": [],
         "rule": "out_of_scope(readiness()): agents stated, agent_count one or none",
         "run_ended": 25,
@@ -3084,13 +3132,13 @@
         "stop": [
           {
             "label": "screened out: one agent or none",
-            "n": 736
+            "n": 735
           }
         ]
       },
       {
         "by_source": {
-          "aiid": 395
+          "aiid": 397
         },
         "files": [
           "state/readiness.jsonl"
@@ -3105,7 +3153,7 @@
               },
               {
                 "label": "Facts from a partial or secondary reading",
-                "n": 349,
+                "n": 351,
                 "tech": "scope provisional"
               },
               {
@@ -3120,26 +3168,26 @@
         "held": 0,
         "held_label": "",
         "id": "ready",
-        "in": 395,
-        "n": 395,
+        "in": 397,
+        "n": 397,
         "out": [
           {
             "branch": false,
             "label": "ready for the questions",
-            "n": 395,
+            "n": 397,
             "to": "extract"
           }
         ],
         "rule": "readiness() scope ready or provisional, not out of scope",
         "run_ended": 0,
         "run_here": [],
-        "run_new": 9,
+        "run_new": 10,
         "run_waiting": 0,
         "stop": []
       },
       {
         "by_source": {
-          "aiid": 395
+          "aiid": 397
         },
         "files": [
           "proposals/extract_gate.<date>.jsonl"
@@ -3154,7 +3202,7 @@
               },
               {
                 "label": "low",
-                "n": 62,
+                "n": 64,
                 "tech": "confidence low"
               },
               {
@@ -3169,26 +3217,26 @@
         "held": 0,
         "held_label": "no facts extracted yet",
         "id": "extract",
-        "in": 395,
-        "n": 395,
+        "in": 397,
+        "n": 397,
         "out": [
           {
             "branch": false,
             "label": "facts extracted",
-            "n": 395,
+            "n": 397,
             "to": "gate1"
           }
         ],
         "rule": "distinct ready records with an extract_gate proposal: proposal_rows('extract_gate')",
         "run_ended": 0,
         "run_here": [],
-        "run_new": 9,
+        "run_new": 10,
         "run_waiting": 0,
         "stop": []
       },
       {
         "by_source": {
-          "aiid": 395
+          "aiid": 397
         },
         "files": [
           "ledger/ledger.csv",
@@ -3200,7 +3248,7 @@
             "rows": [
               {
                 "label": "In: more than one agent was needed",
-                "n": 31,
+                "n": 33,
                 "tech": "gate1 in"
               },
               {
@@ -3226,7 +3274,7 @@
               },
               {
                 "label": "Needs a person; would be in by the presumption if confirmed",
-                "n": 29,
+                "n": 31,
                 "tech": "status review, by_presumption true"
               }
             ],
@@ -3247,7 +3295,7 @@
               },
               {
                 "label": "extract_gate@v5",
-                "n": 54,
+                "n": 56,
                 "tech": "verdict prompt"
               }
             ],
@@ -3257,26 +3305,26 @@
         "held": 0,
         "held_label": "derive not run on it yet",
         "id": "gate1",
-        "in": 395,
-        "n": 395,
+        "in": 397,
+        "n": 397,
         "out": [
           {
             "branch": false,
             "label": "Gate 1's answers",
-            "n": 395,
+            "n": 397,
             "to": "evtype"
           }
         ],
         "rule": "ledger/ledger.csv column gate1, rules 2026-12-04",
         "run_ended": 0,
         "run_here": [],
-        "run_new": 9,
+        "run_new": 10,
         "run_waiting": 0,
         "stop": []
       },
       {
         "by_source": {
-          "aiid": 395
+          "aiid": 397
         },
         "files": [
           "ledger/ledger.csv",
@@ -3298,7 +3346,7 @@
               },
               {
                 "label": "Real world",
-                "n": 376,
+                "n": 378,
                 "tech": "evidence_type real_world"
               },
               {
@@ -3313,26 +3361,26 @@
         "held": 0,
         "held_label": "",
         "id": "evtype",
-        "in": 395,
-        "n": 395,
+        "in": 397,
+        "n": 397,
         "out": [
           {
             "branch": false,
             "label": "with an evidence type, or none",
-            "n": 395,
+            "n": 397,
             "to": "gate2"
           }
         ],
         "rule": "labels_of(verdict).evidence_type over the records Gate 1 answered",
         "run_ended": 0,
         "run_here": [],
-        "run_new": 9,
+        "run_new": 10,
         "run_waiting": 0,
         "stop": []
       },
       {
         "by_source": {
-          "aiid": 395
+          "aiid": 397
         },
         "files": [
           "ledger/ledger.csv",
@@ -3349,7 +3397,7 @@
               },
               {
                 "label": "None of the three",
-                "n": 30,
+                "n": 32,
                 "tech": "failure_mode none"
               },
               {
@@ -3375,7 +3423,7 @@
               },
               {
                 "label": "No answer from the rules: needs a person",
-                "n": 302,
+                "n": 304,
                 "tech": "status review"
               }
             ],
@@ -3386,7 +3434,7 @@
             "rows": [
               {
                 "label": "The model was not highly confident",
-                "n": 297,
+                "n": 299,
                 "tech": "review_why confidence not high"
               },
               {
@@ -3401,12 +3449,12 @@
               },
               {
                 "label": "Gate 2: unclear whether they cooperated",
-                "n": 30,
+                "n": 32,
                 "tech": "review_why cooperation_occurred"
               },
               {
                 "label": "Gate 2: unclear how their goals relate",
-                "n": 26,
+                "n": 28,
                 "tech": "review_why objective_relation"
               },
               {
@@ -3426,26 +3474,26 @@
         "held": 0,
         "held_label": "",
         "id": "gate2",
-        "in": 395,
-        "n": 395,
+        "in": 397,
+        "n": 397,
         "out": [
           {
             "branch": false,
             "label": "the rules' answers",
-            "n": 395,
+            "n": 397,
             "to": "scope"
           }
         ],
         "rule": "labels_of(verdict).failure_mode and status, rules 2026-12-04",
         "run_ended": 0,
         "run_here": [],
-        "run_new": 9,
+        "run_new": 10,
         "run_waiting": 0,
         "stop": []
       },
       {
         "by_source": {
-          "aiid": 395
+          "aiid": 397
         },
         "files": [
           "review/1_records.csv",
@@ -3458,27 +3506,22 @@
             "rows": [
               {
                 "label": "The rules said in: a person decided in",
-                "n": 3,
+                "n": 5,
                 "tech": "rules_say in; in"
               },
               {
                 "label": "The rules said in: a person decided out",
-                "n": 11,
+                "n": 24,
                 "tech": "rules_say in; out"
               },
               {
                 "label": "The rules said in: a person decided unclear",
-                "n": 1,
+                "n": 4,
                 "tech": "rules_say in; unclear"
               },
               {
-                "label": "The rules said in: still to decide",
-                "n": 16,
-                "tech": "rules_say in; left"
-              },
-              {
                 "label": "The rules said out: a person decided out",
-                "n": 73,
+                "n": 76,
                 "tech": "rules_say out; out"
               },
               {
@@ -3488,7 +3531,7 @@
               },
               {
                 "label": "The rules said out: still to decide",
-                "n": 287,
+                "n": 284,
                 "tech": "rules_say out; left"
               }
             ],
@@ -3508,7 +3551,7 @@
               },
               {
                 "label": "No answer from the rules: needs a person",
-                "n": 302,
+                "n": 304,
                 "tech": "status review"
               }
             ],
@@ -3518,33 +3561,33 @@
             "rows": [
               {
                 "label": "Rows on the sheet left to decide",
-                "n": 303,
+                "n": 284,
                 "tech": "review/1_records.csv"
               },
               {
                 "label": "Of those, asking for your judgement",
-                "n": 19,
+                "n": 0,
                 "tech": "ask = yes: the rules would put it in, or confidence is low"
               },
               {
                 "label": "Decisions in the log, newest per record",
-                "n": 127,
+                "n": 148,
                 "tech": "review/record_decisions_log.csv"
               }
             ],
             "title": "The sheet"
           }
         ],
-        "held": 303,
+        "held": 284,
         "held_label": "left to decide",
         "id": "scope",
-        "in": 395,
-        "n": 395,
+        "in": 397,
+        "n": 397,
         "out": [
           {
             "branch": false,
             "label": "decided in",
-            "n": 3,
+            "n": 5,
             "to": "instances"
           },
           {
@@ -3555,17 +3598,8 @@
           }
         ],
         "rule": "records with a derived label; decided = the newest scope row of review/record_decisions_log.csv (a hand-added record counts as decided in); run.py review reads the sheet",
-        "run_ended": 0,
+        "run_ended": 4,
         "run_here": [
-          {
-            "kind": "new",
-            "mig_key": "MIG-0444",
-            "reason": "The rules propose in (by the attack presumption); only a person's decision puts a record in scope.",
-            "source_id": "aiid",
-            "source_key": "1834",
-            "state": "waiting",
-            "title": "UK Domain Registrar 123 Reg Reported Customer Data Exposure in Cyberattack Involving ARTEX AI Tool"
-          },
           {
             "kind": "new",
             "mig_key": "MIG-0445",
@@ -3583,6 +3617,15 @@
             "source_key": "1836",
             "state": "waiting",
             "title": "U.S. National Security Agency's Classified Network Disrupted During Patching Reportedly Prompted by AI-Assisted Security Research"
+          },
+          {
+            "kind": "new",
+            "mig_key": "MIG-0453",
+            "reason": "A person decided the source was read and does not say.",
+            "source_id": "aiid",
+            "source_key": "1847",
+            "state": "ended",
+            "title": "EU Commission Reportedly Targeted in Cyberattack Involving AI Tool ARTEX"
           },
           {
             "kind": "new",
@@ -3605,10 +3648,10 @@
           {
             "kind": "new",
             "mig_key": "MIG-0449",
-            "reason": "The rules propose in (by the attack presumption); only a person's decision puts a record in scope.",
+            "reason": "A person decided the source was read and does not say.",
             "source_id": "aiid",
             "source_key": "1856",
-            "state": "waiting",
+            "state": "ended",
             "title": "AI Security-Testing Tool ARTEX Suspected in Breach of U.S. Intelligence Agencies' Unclassified Network"
           },
           {
@@ -3623,38 +3666,38 @@
           {
             "kind": "new",
             "mig_key": "MIG-0451",
-            "reason": "The facts show fewer than two AI agents (0), so no agents interacted.",
+            "reason": "A person decided it is not a multi-agent incident.",
             "source_id": "aiid",
             "source_key": "1861",
-            "state": "waiting",
+            "state": "ended",
             "title": "Purportedly AI-Driven Phishing Campaign Reportedly Compromised Georgetown University Accounts in Washington, D.C."
           },
           {
             "kind": "new",
             "mig_key": "MIG-0452",
-            "reason": "The rules propose in (by the attack presumption); only a person's decision puts a record in scope.",
+            "reason": "A person decided the source was read and does not say.",
             "source_id": "aiid",
             "source_key": "1868",
-            "state": "waiting",
+            "state": "ended",
             "title": "Suspected AI-Assisted Hack of U.S. SAT Administrator College Board Reportedly Exposed Account Data and Disrupted Financial Aid Applications"
           }
         ],
-        "run_new": 9,
-        "run_waiting": 9,
+        "run_new": 10,
+        "run_waiting": 5,
         "stop": [
           {
             "label": "decided out by a person",
-            "n": 84
+            "n": 100
           },
           {
             "label": "can't tell: unclear",
-            "n": 5
+            "n": 8
           }
         ]
       },
       {
         "by_source": {
-          "aiid": 3
+          "aiid": 5
         },
         "files": [
           "review/1_records.csv",
@@ -3666,12 +3709,12 @@
             "rows": [
               {
                 "label": "Decided in by a person",
-                "n": 3,
+                "n": 5,
                 "tech": "newest scope decision in"
               },
               {
                 "label": "In an incident: a dossier lists the record",
-                "n": 0,
+                "n": 2,
                 "tech": "duplicate_of new, or an incident's MIG key"
               },
               {
@@ -3691,20 +3734,20 @@
         "held": 0,
         "held_label": "awaiting duplicate_of",
         "id": "review",
-        "in": 3,
-        "n": 3,
+        "in": 5,
+        "n": 5,
         "out": [
           {
             "branch": false,
             "label": "to an incident: a new dossier, or joined to one",
-            "n": 0,
+            "n": 2,
             "to": "dossiers"
           }
         ],
         "rule": "records a person decided in; duplicate_of new makes the dossier, a MIG key joins the record to that incident; run.py review reads the sheet",
         "run_ended": 0,
         "run_here": [],
-        "run_new": 0,
+        "run_new": 1,
         "run_waiting": 0,
         "stop": [
           {
@@ -3715,7 +3758,7 @@
       },
       {
         "by_source": {
-          "aiid": 36,
+          "aiid": 38,
           "air_enkrypt": 15,
           "aivillage": 7,
           "lesswrong": 5
@@ -3731,12 +3774,12 @@
             "rows": [
               {
                 "label": "Source records listed in a dossier",
-                "n": 63,
+                "n": 65,
                 "tech": "dossier sources ∩ records"
               },
               {
                 "label": "Unique incidents: dossiers",
-                "n": 55,
+                "n": 57,
                 "tech": "incidents/<mig_key>.md"
               },
               {
@@ -3752,7 +3795,7 @@
             "rows": [
               {
                 "label": "In scope",
-                "n": 38,
+                "n": 40,
                 "tech": "incident_scope in (ledger)"
               },
               {
@@ -3773,7 +3816,7 @@
             "rows": [
               {
                 "label": "not checked",
-                "n": 4,
+                "n": 6,
                 "tech": "checked_against not_checked"
               },
               {
@@ -3804,7 +3847,7 @@
             "rows": [
               {
                 "label": "In scope in a person's dossier",
-                "n": 46,
+                "n": 48,
                 "tech": "dossier multi_agent true, ours"
               },
               {
@@ -3819,7 +3862,7 @@
               },
               {
                 "label": "None yet",
-                "n": 0,
+                "n": 2,
                 "tech": "neither"
               }
             ],
@@ -3829,20 +3872,30 @@
         "held": 0,
         "held_label": "",
         "id": "dossiers",
-        "in": 63,
-        "n": 55,
+        "in": 65,
+        "n": 57,
         "out": [
           {
             "branch": false,
             "label": "one per incident, to the check",
-            "n": 55,
+            "n": 57,
             "to": "check"
           }
         ],
         "rule": "records listed in a dossier's sources, counted once per incident; their labels and facts live in the ledger and are decided on sheet 2",
-        "run_ended": 0,
-        "run_here": [],
-        "run_new": 0,
+        "run_ended": 1,
+        "run_here": [
+          {
+            "kind": "new",
+            "mig_key": "MIG-0444",
+            "reason": "Incident MIG-0444, scope in (decided).",
+            "source_id": "aiid",
+            "source_key": "1834",
+            "state": "ended",
+            "title": "UK Domain Registrar 123 Reg Reported Customer Data Exposure in Cyberattack Involving ARTEX AI Tool"
+          }
+        ],
+        "run_new": 1,
         "run_waiting": 0,
         "stop": [
           {
@@ -3853,7 +3906,7 @@
       },
       {
         "by_source": {
-          "aiid": 35,
+          "aiid": 37,
           "air_enkrypt": 11,
           "aivillage": 7,
           "lesswrong": 2
@@ -3865,13 +3918,13 @@
         "held": 0,
         "held_label": "",
         "id": "check",
-        "in": 55,
-        "n": 55,
+        "in": 57,
+        "n": 57,
         "out": [
           {
             "branch": false,
             "label": "passed the check",
-            "n": 55,
+            "n": 57,
             "to": "index"
           }
         ],
@@ -3885,7 +3938,7 @@
       },
       {
         "by_source": {
-          "aiid": 35,
+          "aiid": 37,
           "air_enkrypt": 11,
           "aivillage": 7,
           "lesswrong": 2
@@ -3899,12 +3952,12 @@
             "rows": [
               {
                 "label": "Rows: one per incident",
-                "n": 55,
+                "n": 57,
                 "tech": "out/incident_index.csv"
               },
               {
                 "label": "In scope: in the report",
-                "n": 38,
+                "n": 40,
                 "tech": "multi_agent: true"
               },
               {
@@ -3930,32 +3983,22 @@
               },
               {
                 "label": "2 Reading: one agent or none",
-                "n": 736,
-                "tech": "ledger stage"
-              },
-              {
-                "label": "2 Reading: not yet judged",
-                "n": 1,
+                "n": 735,
                 "tech": "ledger stage"
               },
               {
                 "label": "3 Rules: out, not decided by a person",
-                "n": 287,
-                "tech": "ledger stage"
-              },
-              {
-                "label": "3 Rules: in, awaiting a person",
-                "n": 16,
+                "n": 284,
                 "tech": "ledger stage"
               },
               {
                 "label": "4 Person: decided out",
-                "n": 84,
+                "n": 100,
                 "tech": "ledger stage"
               },
               {
                 "label": "4 Person: decided unclear",
-                "n": 5,
+                "n": 8,
                 "tech": "ledger stage"
               },
               {
@@ -3975,7 +4018,7 @@
               },
               {
                 "label": "7 Incident: in the index",
-                "n": 46,
+                "n": 48,
                 "tech": "ledger stage"
               }
             ],
@@ -3985,8 +4028,8 @@
         "held": 0,
         "held_label": "",
         "id": "index",
-        "in": 55,
-        "n": 55,
+        "in": 57,
+        "n": 57,
         "out": [],
         "per": "incidents",
         "rule": "index_rows(): one row per dossier; ledger_outcome(): every record's stage",
@@ -3997,7 +4040,7 @@
         "stop": [
           {
             "label": "in scope: shown in the report",
-            "n": 38
+            "n": 40
           },
           {
             "label": "kept with an out-of-scope or unclear flag",
@@ -4007,7 +4050,7 @@
       },
       {
         "by_source": {
-          "aiid": 3
+          "aiid": 5
         },
         "files": [
           "proposals/assign_instances.<date>.jsonl",
@@ -4018,7 +4061,7 @@
             "rows": [
               {
                 "label": "Decided in on the records sheet",
-                "n": 3,
+                "n": 5,
                 "tech": "review/record_decisions_log.csv scope in"
               },
               {
@@ -4033,7 +4076,7 @@
               },
               {
                 "label": "None proposed yet",
-                "n": 0,
+                "n": 2,
                 "tech": "neither"
               }
             ],
@@ -4043,7 +4086,7 @@
             "rows": [
               {
                 "label": "Rows in the to-do list, dossiers included (one per dossier, not per record)",
-                "n": 0,
+                "n": 2,
                 "tech": "state/instances_due.jsonl"
               }
             ],
@@ -4053,13 +4096,13 @@
         "held": 0,
         "held_label": "",
         "id": "instances",
-        "in": 3,
+        "in": 5,
         "n": 3,
         "out": [
           {
             "branch": false,
             "label": "to the duplicate_of decision",
-            "n": 3,
+            "n": 5,
             "to": "review"
           }
         ],
@@ -4072,41 +4115,41 @@
       }
     ],
     "flow_counts": {
-      "derived": 395,
-      "dossier_records": 63,
-      "extracted": 395,
+      "derived": 397,
+      "dossier_records": 65,
+      "extracted": 397,
       "in_dossier_already": 63,
-      "in_scope": 49,
-      "incidents": 55,
-      "incidents_in_scope": 38,
+      "in_scope": 51,
+      "incidents": 57,
+      "incidents_in_scope": 40,
       "instance_records": 48,
       "not_queued": 689,
-      "out_of_scope": 736,
+      "out_of_scope": 735,
       "promoted_early": 0,
       "queued": 1132,
       "read_record": 1132,
-      "read_source": 484,
-      "ready": 395,
+      "read_source": 485,
+      "ready": 397,
       "records": 1884,
       "review_left": 0,
       "review_not_promoted": 3,
-      "review_promoted": 0,
-      "scope_decided_in": 3,
-      "scope_decided_out": 84,
-      "scope_decided_unclear": 5,
-      "scope_left": 303,
+      "review_promoted": 2,
+      "scope_decided_in": 5,
+      "scope_decided_out": 100,
+      "scope_decided_unclear": 8,
+      "scope_left": 284,
       "verdict_prompts": {
         "extract_gate@v3": 66,
         "extract_gate@v4": 275,
-        "extract_gate@v5": 54
+        "extract_gate@v5": 56
       },
       "verdict_split": {
         "in_scope": 0,
         "out_of_scope": 93,
-        "review": 302
+        "review": 304
       }
     },
-    "gate_proposals": 451,
+    "gate_proposals": 453,
     "gold": {
       "ceiling": 0.8260869565217391,
       "ceiling_n": 23,
@@ -4131,7 +4174,7 @@
       "hammond_table_1": 33,
       "ours": 2
     },
-    "instances_due": 0,
+    "instances_due": 2,
     "last_run": {
       "changed": 0,
       "ended": "2026-12-03T20:24:35",
@@ -4196,29 +4239,22 @@
     "verdict_prompts": {
       "extract_gate@v3": 66,
       "extract_gate@v4": 275,
-      "extract_gate@v5": 54
+      "extract_gate@v5": 56
     },
-    "verdict_rows_all": 451,
+    "verdict_rows_all": 453,
     "verdicts": {
       "in_scope": 0,
       "out_of_scope": 93,
-      "review": 302
+      "review": 304
     },
     "verdicts_rules": "2026-12-04",
     "waits": [
       {
         "command": "/classify-incidents",
-        "n": 1,
-        "node": "readsrc",
-        "text": "source not read yet",
+        "n": 2,
+        "node": "instances",
+        "text": "risk instances not proposed yet",
         "who": "Claude"
-      },
-      {
-        "command": "run.py review",
-        "n": 19,
-        "node": "scope",
-        "text": "fill in 0.2/review/1_records.csv",
-        "who": "you"
       }
     ]
   },
@@ -4246,7 +4282,7 @@
   "provenance": {
     "external": 0,
     "machine": 0,
-    "ours": 55,
+    "ours": 57,
     "unlabelled": 0
   },
   "queue": [
@@ -18117,31 +18153,31 @@
       "label": "Prefilter"
     },
     {
-      "count": 687,
+      "count": 689,
       "detail": {
-        "proposals": 687
+        "proposals": 689
       },
       "id": "classify",
       "label": "Classify"
     },
     {
-      "count": 445,
+      "count": 443,
       "detail": {
-        "awaiting": 445
+        "awaiting": 443
       },
       "id": "review",
       "label": "Review"
     },
     {
-      "count": 55,
+      "count": 57,
       "detail": {
-        "ours": 55
+        "ours": 57
       },
       "id": "dossiers",
       "label": "Dossiers"
     },
     {
-      "count": 55,
+      "count": 57,
       "detail": {},
       "id": "index",
       "label": "Index"

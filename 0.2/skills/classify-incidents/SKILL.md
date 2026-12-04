@@ -77,7 +77,7 @@ type only, see above):
 1. Read the full record from `0.2/records/<source_id>.jsonl` **and its context row** from
    `0.2/context/<source_id>.jsonl`. Judge from both. A fact the context row marks `unread`
    may not be answered; a fact it marks `not_stated` is answered `unclear`.
-2. Apply `0.2/prompts/extract_gate.v5.md` to each record. Follow that prompt exactly — it
+2. Apply `0.2/prompts/extract_gate.v6.md` to each record. Follow that prompt exactly — it
    is the versioned artifact, not a summary of one.
 3. Append one JSON object per record to
    `0.2/proposals/extract_gate.<YYYY-MM-DD>.jsonl`, adding `record_key`, `prompt_id`,

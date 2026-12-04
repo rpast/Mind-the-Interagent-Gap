@@ -1,0 +1,39 @@
+========================================================================
+GATE 1 ACCURACY
+========================================================================
+
+Gold rows: 58   scorable: 55   excluded as unclear: 3 (G-007, G-025, G-031)
+Truth: {'in': 22, 'out': 33, 'unclear': 3}
+
+1. CEILING - the index's own earlier hand-curation
+  Every row was added to the index as a multi-agent incident, then re-decided from the primary sources.
+  n= 23   TP= 19 FP=  4 FN=  0 TN=  0
+  precision  82.6%
+  recall, accuracy and F1 are omitted: this stratum holds only asserted
+  positives, so there is nothing to have missed and nothing to reject.
+
+2. AIID CSETv1 'Multiple AI Interaction' - independent human annotators
+  All were yes/maybe, so again a precision-only test on their positives.
+  n=  5   TP=  1 FP=  4 FN=  0 TN=  0
+  precision  20.0%
+  recall, accuracy and F1 are omitted: this stratum holds only asserted
+  positives, so there is nothing to have missed and nothing to reject.
+
+3. Keyword prefilter arm
+  DO NOT QUOTE THESE. Every queue_boundary row tripped this arm by definition, so the predictor is the sampling frame and its precision here is just that stratum's base rate. 29 scorable rows have no queue row at all.
+  n= 26   TP=  0 FP= 13 FN=  0 TN= 13
+  precision   0.0%   recall    n/a   accuracy  50.0%   F1    n/a
+
+4. CLASSIFIER - extract_gate.v6 on gold, labels by derive.py (rules 2026-12-04)
+  0.2/out/calibration/extract_gate_v6_gold_20261204.jsonl. All rows, review items scored on the labels the rules would give if a person confirmed the facts. Wrong: G-002 FP by presumption, G-011 FN, G-012 FN, G-014 FP, G-047 FN.
+  n= 55   TP= 19 FP=  2 FN=  3 TN= 31
+  precision  90.5%   recall  86.4%   accuracy  90.9%   F1  88.4%
+
+4b. CLASSIFIER - only the rows the rules settle without review
+  34 of 55 rows are review items and are left out here.
+  n= 21   TP=  8 FP=  0 FN=  0 TN= 13
+  precision 100.0%   recall 100.0%   accuracy 100.0%   F1 100.0%
+
+========================================================================
+Read 0.2/docs/gold_set.md before quoting any of these.
+wrote 0.2/out/calibration/gate1_accuracy_v6_20261204.json

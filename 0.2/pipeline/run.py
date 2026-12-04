@@ -2071,7 +2071,7 @@ def scope_sheet_rows(state, records):
 
 
 # The model's answers to the extract_gate questions, in prompt order
-# (0.2/prompts/extract_gate.v5.md). QUOTED_FIELDS also get a `<field>_quote` column.
+# (0.2/prompts/extract_gate.v6.md). QUOTED_FIELDS also get a `<field>_quote` column.
 MODEL_FIELDS = ["n_ai_agents", "agent_names", "interaction_present", "interaction_kind",
                 "setting", "stakes", "environment_controlled_by",
                 "single_agent_counterfactual", "multiplicity_role", "cooperation_occurred",
@@ -2645,7 +2645,7 @@ MAP_ARTIFACTS = {
               ("How the rule works", "docs/context_layer.md")],
     "taxonomy": [("The risk instances", "taxonomy/instances.csv"),
                  ("Risks, risk instances and their links", "taxonomy/")],
-    "extract": [("The instructions the model follows", "prompts/extract_gate.v5.md"),
+    "extract": [("The instructions the model follows", "prompts/extract_gate.v6.md"),
                 ("Where its output will be saved", "proposals/")],
     "gate1": [("The written rule", "docs/definitions.md"),
               ("The rule in code", "pipeline/derive.py"),

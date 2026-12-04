@@ -191,3 +191,26 @@ MIG-0428,reason,,Spot check 2026-12-02: out confirmed. One AI-generated threaten
 MIG-0431,reason,,"Spot check 2026-12-02: sample of 10 of the 47 agreed out, seed 20261202; out confirmed. One OpenAI agent reached the Medicare portal; Transluce's swarm link shows writing to a shared wiki, no agent acting on another. Primary read in full earlier.","Spot check 2026-12-02: sample of 10 of the 47 agreed out, seed 20261202; out confirmed. One OpenAI agent reached the Medicare portal; Transluce's swarm link shows writing to a shared wiki, no agent acting on another. Primary read in full earlier.","Spot check 2026-12-02: sample of 10 of the 47 agreed out, seed 20261202; out confirmed. One OpenAI agent reached the Medicare portal; Transluce's swarm link shows writing to a shared wiki, no agent acting on another. Primary read in full earlier.",2026-12-02,2026-11-30
 MIG-0441,scope,in,in,in,"Spot check 2026-12-02: in, was out. Acronis: an attack by a mesh of 12 AI agents, 9 active; no direct agent-to-agent channel, but on the security branch interaction is not needed, and 'Neither IDE breached a target on its own'.",2026-12-02,2026-11-30
 MIG-0441,duplicate_of,new,new,new,"Spot check 2026-12-02: in, was out. Acronis: an attack by a mesh of 12 AI agents, 9 active; no direct agent-to-agent channel, but on the security branch interaction is not needed, and 'Neither IDE breached a target on its own'.",2026-12-02,2026-11-30
+MIG-0079,scope,out,out,out,"Indexing of books written with AI; no agents acting together. Proposed by Claude, agreed by the curator 2026-12-04.",2026-12-04,2026-12-04
+MIG-0171,scope,in,out,out,"A surveillance system used by people; no agents acting together shown. Proposed by Claude, agreed by the curator 2026-12-04.",2026-12-04,2026-12-04
+MIG-0177,scope,in,out,out,"An employee downloaded malware; no agents acting together shown. Proposed by Claude, agreed by the curator 2026-12-04.",2026-12-04,2026-12-04
+MIG-0192,scope,out,out,out,"One article from a news site that uses AI; no agents acting together. Proposed by Claude, agreed by the curator 2026-12-04.",2026-12-04,2026-12-04
+MIG-0206,scope,in,out,out,"People made phishing pages with one tool. Proposed by Claude, agreed by the curator 2026-12-04.",2026-12-04,2026-12-04
+MIG-0272,scope,in,out,out,"A person injected commands into one assistant. Proposed by Claude, agreed by the curator 2026-12-04.",2026-12-04,2026-12-04
+MIG-0293,scope,in,out,out,"Malware asked one model for commands. Proposed by Claude, agreed by the curator 2026-12-04.",2026-12-04,2026-12-04
+MIG-0351,scope,in,out,out,"One program sent the spam; how many bots ran is not known. The least certain of these decisions. Proposed by Claude, agreed by the curator 2026-12-04.",2026-12-04,2026-12-04
+MIG-0374,scope,in,out,out,"A person used Claude; no agents acting together shown. Proposed by Claude, agreed by the curator 2026-12-04.",2026-12-04,2026-12-04
+MIG-0390,scope,in,out,out,"Hidden commands aimed at one tool, and blocked. Proposed by Claude, agreed by the curator 2026-12-04.",2026-12-04,2026-12-04
+MIG-0403,scope,in,out,out,"The report describes one agent. Proposed by Claude, agreed by the curator 2026-12-04.",2026-12-04,2026-12-04
+MIG-0420,scope,in,out,out,"One model got out of its test. Proposed by Claude, agreed by the curator 2026-12-04.",2026-12-04,2026-12-04
+MIG-0422,scope,in,out,out,"A person directed one agent. Proposed by Claude, agreed by the curator 2026-12-04.",2026-12-04,2026-12-04
+MIG-0429,scope,in,out,out,"The authority speaks of one agent. Proposed by Claude, agreed by the curator 2026-12-04.",2026-12-04,2026-12-04
+MIG-0454,scope,in,in,in,"WorkOS confirms ARTEX, a multi-agent framework, was used; known from the AIID page only. A different victim from MIG-0048. Proposed by Claude, agreed by the curator 2026-12-04.",2026-12-04,2026-12-04
+MIG-0454,duplicate_of,MIG-0048,new,new,"WorkOS confirms ARTEX, a multi-agent framework, was used; known from the AIID page only. A different victim from MIG-0048. Proposed by Claude, agreed by the curator 2026-12-04.",2026-12-04,2026-12-04
+MIG-0442,scope,in,out,out,"The hackers used one internal AI tool. Proposed by Claude, agreed by the curator 2026-12-04.",2026-12-04,2026-12-04
+MIG-0444,scope,in,in,in,"123 Reg says ARTEX, a multi-agent framework, was used; a different victim from MIG-0047. Proposed by Claude, agreed by the curator 2026-12-04.",2026-12-04,2026-12-04
+MIG-0444,duplicate_of,MIG-0047,new,new,"123 Reg says ARTEX, a multi-agent framework, was used; a different victim from MIG-0047. Proposed by Claude, agreed by the curator 2026-12-04.",2026-12-04,2026-12-04
+MIG-0453,scope,in,unclear,unclear,"ARTEX is only suspected. Proposed by Claude, agreed by the curator 2026-12-04.",2026-12-04,2026-12-04
+MIG-0449,scope,in,unclear,unclear,"ARTEX is only suspected. Proposed by Claude, agreed by the curator 2026-12-04.",2026-12-04,2026-12-04
+MIG-0451,scope,out,out,out,"Mass phishing; no agents shown. Proposed by Claude, agreed by the curator 2026-12-04.",2026-12-04,2026-12-04
+MIG-0452,scope,in,unclear,unclear,"ARTEX is only suspected. Proposed by Claude, agreed by the curator 2026-12-04.",2026-12-04,2026-12-04

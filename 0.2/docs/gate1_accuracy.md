@@ -5,6 +5,37 @@ Regenerate before citing. Methodology and how to read them: `0.2/docs/gold_set.m
 
 *Note, 2026-11-17: the prefilter's arms were replaced by `basis` and `flags`. "Keyword arm" and "any arm" in the sections below are the figures as measured on 2026-11-16; read them as the `keyword` flag and queue membership.*
 
+## 2026-12-04: extract_gate.v6 on Opus, rules 2026-12-04
+
+`extract_gate.v6` gives `multiplicity_role: unreported` only where several agents took part:
+the record or its context row says so, or the tool is ARTEX. v5 also gave it to any attack
+with one AI tool of unknown build, and the attack presumption then proposed those `in`.
+
+Run on `claude-opus-5-5`, blind, on the inputs of the v5 run below. Files in
+`0.2/out/calibration/`: `extract_gate_v6_gold_20261204.jsonl`, `.score.txt`,
+`gate1_accuracy_v6_20261204.json`.
+
+| run | n | TP | FP | FN | TN | precision | recall | settled without review |
+|---|---|---|---|---|---|---|---|---|
+| v5 Opus | 55 | 21 | 3 | 1 | 30 | 87.5% | 95.5% | 9 |
+| **v6 Opus** | 55 | 19 | **2** | 3 | 31 | **90.5%** | 86.4% | **21** |
+
+**One false positive fewer.** G-060, the gold row of the shape v6 was written for.
+
+**Two true positives lost, both review items.** G-012 is not an attack; v5 got it right by
+calling it one, and v4 missed it as v6 does. On G-047 v6 still answers `unreported`, but the
+counterfactual came out `could` where v4 and v5 said `unclear`. v6 does not change that
+question, but one run cannot tell its effect from run-to-run variation.
+
+**The 21 rows settled without review are all correct** (8 TP, 13 TN).
+
+**Records decided on sheet 1 on 2026-12-04.** The gold set has almost no attack with a single
+AI tool, so v6 was also run on 20 of the 21 records decided that day
+(`extract_gate_v6_decided_20261204.jsonl`). Of the 15 decided `out`, v5 proposed 13 `in` and
+v6 none. The five ARTEX records stay proposed `in`: two were decided `in`, three `unclear`.
+This shows that the fix does what it was written for. It is not a measure of accuracy: v6 was
+written after these records showed the error, and Claude proposed the decisions.
+
 ## 2026-12-04: extract_gate.v5 on Opus, rules 2026-12-04
 
 `extract_gate.v5` stops counting a named agentic system as one agent: a tool or framework

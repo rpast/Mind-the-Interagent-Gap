@@ -90,7 +90,7 @@ about the design assumes the in-session runner.
 
 ## Call 1 — extraction and gates
 
-Prompt: `0.2/prompts/extract_gate.v5.md`. Older verdicts keep the version they were made with; the dataflow map counts them. Output, one JSON object per record:
+Prompt: `0.2/prompts/extract_gate.v6.md`. Older verdicts keep the version they were made with; the dataflow map counts them. Output, one JSON object per record:
 
 ```json
 {
@@ -108,7 +108,7 @@ Prompt: `0.2/prompts/extract_gate.v5.md`. Older verdicts keep the version they w
   "confidence": "high",
   "uncertainty_reason": "",
   "quotes": {"interaction_present": "bots reverted each other's edits in a loop"},
-  "prompt_id": "extract_gate", "prompt_version": "v5",
+  "prompt_id": "extract_gate", "prompt_version": "v6",
   "model": "...", "run_date": "2026-11-12"
 }
 ```
