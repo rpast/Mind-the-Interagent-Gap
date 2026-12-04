@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The rules that turn call 1's extracted facts into labels. The single authority.
 
-Call 1 (`0.2/prompts/extract_gate.v4.md`) extracts facts and answers the two gate
+Call 1 (`0.2/prompts/extract_gate.v5.md`) extracts facts and answers the two gate
 questions; it does not decide labels. This module decides them, by rule, the same way
 every time. `run.py derive` applies it to every extract_gate proposal and writes the
 result to the derive columns of 0.2/ledger/ledger.csv; `0.2/gold/score_gate1.py`
@@ -20,7 +20,9 @@ import sys
 # Bump when a rule changes, so a verdict says which rules made it.
 # 2026-11-16: the attack presumption no longer fires on a record that shows fewer than
 # two AI agents, or where the model answered the counterfactual `could`.
-RULES_VERSION = "2026-11-16"
+# 2026-12-04: an agent count that contradicts the reading's (context row `agent_count`) is a
+# review item.
+RULES_VERSION = "2026-12-04"
 
 UNCLEAR = ("unclear", None)
 NOT_SECURITY = ("not_applicable", None)
@@ -119,6 +121,22 @@ def failure_mode(row):
     return {"identical": "FM1", "mixed": "FM2"}.get(row.get("objective_relation"))
 
 
+def count_conflict(row, reading):
+    """Call 1's `n_ai_agents` against the reading's `agent_count` (none, one, several,
+    unknown). They conflict when the reading says one or none and call 1 counts two or
+    more; when the reading says several and call 1 counts 0 or 1; and when the reading
+    says unknown and call 1 counts exactly 1, the count of a named system rather than of
+    its agents. 0 against unknown is no conflict: a generation tool used by people is 0
+    agents whatever the reading could tell. Returns the review reason, or ""."""
+    n = agent_count(row)
+    if n is None or not reading:
+        return ""
+    if (reading in ("none", "one") and n >= 2) or (reading == "several" and n <= 1) \
+            or (reading == "unknown" and n == 1):
+        return f"agent count {n}, reading {reading}"
+    return ""
+
+
 def gate1_unclear(row):
     """Gate 1 fields the model left unclear. Any of them routes to review, with two
     exceptions on a security record: `interaction_present` is not a review reason
@@ -152,7 +170,7 @@ def gate2_unclear(row):
 
 # --------------------------------------------------------------------- derive
 
-def derive(row, manual=None):
+def derive(row, manual=None, reading=None):
     """Labels for one extract_gate row, by rule.
 
     Returns:
@@ -167,6 +185,8 @@ def derive(row, manual=None):
 
     A manual record (`manual`, default: source_id == "manual") is in scope on the
     curator's word: no Gate 1 verdict is derived and `multi_agent` stays null.
+    `reading` is the record's context-row `agent_count`; a count call 1 gave that
+    contradicts it is a Gate 1 review reason (count_conflict). None skips the check.
     """
     if manual is None:
         manual = row.get("source_id") == "manual" \
@@ -182,6 +202,9 @@ def derive(row, manual=None):
         cf, presumed = resolve_counterfactual(row)
         ma = multi_agent(row, cf)
         g1 = gate1_unclear(row)
+        conflict = count_conflict(row, reading)
+        if conflict:
+            g1 = g1 + [conflict]
         why += g1
         gate1 = "review" if g1 else ("in" if ma else "out")
         in_scope = ma
@@ -228,8 +251,8 @@ def _row(**kw):
 def selftest():
     cases = []
 
-    def case(name, row, manual=None, **want):
-        got = derive(row, manual=manual)
+    def case(name, row, manual=None, reading=None, **want):
+        got = derive(row, manual=manual, reading=reading)
         lab = labels_of(got)
         flat = {**got, **lab}
         bad = {k: (v, flat.get(k)) for k, v in want.items() if flat.get(k) != v}
@@ -354,6 +377,29 @@ def selftest():
     case("manual: Gate 2 still routes",
          _row(source_id="manual", objective_relation="unclear", confidence="medium"),
          status="review", review_why=["confidence medium", "objective_relation"])
+
+    # the agent count against the reading's
+    attack1 = dict(n_ai_agents=1, multiplicity_role="not_applicable",
+                   single_agent_counterfactual="could", interaction_present=False)
+    case("count: 1 against unknown, a named system counted as one agent",
+         _row(**attack1), reading="unknown",
+         status="review", gate1="review", review_why=["agent count 1, reading unknown"])
+    case("count: the same row with no reading settles out",
+         _row(**attack1), status="out_of_scope", gate1="out", review_why=[])
+    case("count: 0 against unknown is no conflict",
+         _row(**{**attack1, "n_ai_agents": 0}), reading="unknown",
+         status="out_of_scope", review_why=[])
+    case("count: 1 against several",
+         _row(**attack1), reading="several", review_why=["agent count 1, reading several"])
+    case("count: 3 against one", _row(n_ai_agents=3), reading="one",
+         status="review", review_why=["agent count 3, reading one"])
+    case("count: 2 against several agrees", _row(), reading="several",
+         status="in_scope", review_why=[])
+    case("count: null against several, nothing to compare", _row(n_ai_agents=None),
+         reading="several", status="in_scope", review_why=[])
+    case("count: manual records are not checked",
+         _row(source_id="manual", n_ai_agents=1), reading="several",
+         status="in_scope", review_why=[])
 
     failed = [(n, b) for n, b in cases if b]
     for name, bad in cases:

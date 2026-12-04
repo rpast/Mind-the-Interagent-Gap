@@ -17,7 +17,7 @@ Start at the top. The first two are enough to work with; the rest are reference.
 Outside this folder:
 
 - `0.2/pipeline/derive.py`: the labelling rules. Where any doc disagrees with it, it wins.
-- `0.2/prompts/`: the prompts the model follows (`enrich_context.v2`, `extract_gate.v4`,
+- `0.2/prompts/`: the prompts the model follows (`enrich_context.v2`, `extract_gate.v5`,
   `assign_instances.v2`).
 - `0.2/skills/classify-incidents/SKILL.md`: what `/classify-incidents` does, step by step.
   Claude Code finds it through the link `.claude/skills/classify-incidents`.

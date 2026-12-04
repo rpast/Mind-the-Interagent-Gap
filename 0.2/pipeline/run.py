@@ -1659,11 +1659,18 @@ def proposal_rows(prompt_id):
     return out
 
 
+def reading_count(context, pair):
+    """The reading's agent_count for a record (its newest context row), for the rules'
+    count check (derive.count_conflict); None where there is no reading."""
+    return (context.get(pair) or {}).get("agent_count") or None
+
+
 def stage_derive():
     """Apply the rules to the newest extract_gate proposal of every record."""
     gates = proposal_rows("extract_gate")
     refs = proposal_files("extract_gate")
     known = ledger.read(LEDGER)
+    context = load_context()
     rows, split, updates, stray = [], {s: 0 for s in rules.STATUSES}, {}, []
     for (sid, rid), gate in sorted(gates.items()):
         # a proposal for a record the ledger does not hold (a mistyped id, a record not
@@ -1671,7 +1678,7 @@ def stage_derive():
         if record_key(sid, rid) not in known:
             stray.append(record_key(sid, rid))
             continue
-        v = rules.derive(gate, manual=(sid == MANUAL))
+        v = rules.derive(gate, manual=(sid == MANUAL), reading=reading_count(context, (sid, rid)))
         split[v["status"]] += 1
         v = {"record_key": record_key(sid, rid), "source_id": sid,
              "source_record_id": rid,
@@ -1680,7 +1687,7 @@ def stage_derive():
         rows.append(v)
         updates[v["record_key"]] = derive_columns(gate, v, refs.get((sid, rid), ""))
     ledger.write(LEDGER, "derive", updates)
-    write_reading_columns()
+    write_reading_columns(context)
     if stray:
         info(f"  warn  derive: {len(stray)} extract_gate proposal(s) for records not loaded, "
              f"left out: {', '.join(stray[:5])}{' ...' if len(stray) > 5 else ''}")
@@ -2026,7 +2033,7 @@ def scope_sheet_rows(state, records):
             **answers,
             "prompt": gate.get("prompt_id", "") + (f"@{gate['prompt_version']}"
                                                    if gate.get("prompt_version") else ""),
-            "is_attack": "yes" if gate and rules.is_security(gate) else "no",
+            "is_multiagent_attack_presumed": "yes" if gate and rules.is_security(gate) else "no",
             "presumption_fires": "yes" if gate and rules.presumption_fires(gate) else "no",
             "gate1": v.get("gate1", ""), "status": v.get("status", ""),
             "evidence_type": labels.get("evidence_type") or "",
@@ -2064,7 +2071,7 @@ def scope_sheet_rows(state, records):
 
 
 # The model's answers to the extract_gate questions, in prompt order
-# (0.2/prompts/extract_gate.v4.md). QUOTED_FIELDS also get a `<field>_quote` column.
+# (0.2/prompts/extract_gate.v5.md). QUOTED_FIELDS also get a `<field>_quote` column.
 MODEL_FIELDS = ["n_ai_agents", "agent_names", "interaction_present", "interaction_kind",
                 "setting", "stakes", "environment_controlled_by",
                 "single_agent_counterfactual", "multiplicity_role", "cooperation_occurred",
@@ -2077,7 +2084,7 @@ QUOTED_FIELDS = ["n_ai_agents", "agent_names", "interaction_present", "interacti
 SCOPE_COLUMNS = (["mig_key", "source_id", "source_key", "ask", "title", "date", "url", "rules_say", "settled_by_rules",
                   "why_a_person", "confidence", "counterfactual", "by_presumption",
                   "key_quote", "decision", "reason",
-                  "is_attack", "presumption_fires", "gate1", "status", "evidence_type",
+                  "is_multiagent_attack_presumed", "presumption_fires", "gate1", "status", "evidence_type",
                   "failure_mode", "instances_presumed", "prompt"]
                  + [c for f in MODEL_FIELDS if f != "confidence"
                     for c in ([f, f"{f}_quote"] if f in QUOTED_FIELDS else [f])]
@@ -2638,7 +2645,7 @@ MAP_ARTIFACTS = {
               ("How the rule works", "docs/context_layer.md")],
     "taxonomy": [("The risk instances", "taxonomy/instances.csv"),
                  ("Risks, risk instances and their links", "taxonomy/")],
-    "extract": [("The instructions the model follows", "prompts/extract_gate.v4.md"),
+    "extract": [("The instructions the model follows", "prompts/extract_gate.v5.md"),
                 ("Where its output will be saved", "proposals/")],
     "gate1": [("The written rule", "docs/definitions.md"),
               ("The rule in code", "pipeline/derive.py"),
@@ -3493,7 +3500,8 @@ def pipeline_map(reg, records, queue, proposals, index_rows):
         "dossiers_by_canonical": count_by([read_dossier(p)[0] for p in all_dossiers()],
                                           "canonical_source"),
         "gold": gold,
-        "last_run": last_run_summary(run_log, flow, new_keys),
+        "last_run": last_run_summary(run_log, new_keys),
+        "waits": waits_now(flow),
         "artifacts": {node: [{"label": label, "path": newest_prompt(path),
                               "exists": (TREE / newest_prompt(path)).exists()}
                              for label, path in items]
@@ -3522,70 +3530,43 @@ def newest_prompt(path):
     return f"prompts/{max(found)[1]}" if found else path
 
 
-def stop_text_from_log(step):
-    """(text, command) for a step of a log written before steps kept `waited`: its to-do
-    and FAIL lines, one per kind with how many, record keys left out; failing those, its
-    first count."""
-    seen = {}
-    for line in step.get("log") or []:
-        parts = line.split(None, 1)
-        if len(parts) == 2 and parts[0] in ("todo", "FAIL"):
-            what = re.sub(r"\s+to [a-z_]+:\S+", "", parts[1]).strip()
-            seen[what] = seen.get(what, 0) + 1
-    if seen:
-        text = "; ".join((f"{n} × {w}" if n > 1 else w) for w, n in seen.items())
-    else:
-        text = "; ".join(f"{label}: {n}" for label, n in (step.get("counts") or [])[:1])
-    m = re.search(r"/[a-z][a-z-]+", text)
-    return text, (m.group(0) if m else "")
+# The boxes where records can wait, in map order: who moves them on, what is missing, how.
+WAITS = [
+    ("readrec", "Claude", "record text not read yet", "/classify-incidents"),
+    ("readsrc", "Claude", "source not read yet", "/classify-incidents"),
+    ("extract", "Claude", "facts not extracted yet", "/classify-incidents"),
+    ("gate1", "script", "rules not run yet", "run.py derive"),
+    ("scope", "you", "fill in 0.2/review/1_records.csv", "run.py review"),
+    ("instances", "Claude", "risk instances not proposed yet", "/classify-incidents"),
+    ("review", "you", "fill in duplicate_of in 0.2/review/1_records.csv", "run.py review"),
+]
 
 
-def last_run_summary(log, flow=(), new_keys=None):
-    """The newest retained run log, as the map shows it: its id, state, options and when
-    it ended; how many records it loaded (`new`, `changed`, and whether that was read
-    from the log or, for an older log, from loaded_on); and `stops`, every step it
-    stopped at, in step order: the step waited for a person or a model, or failed.
-    Each stop names the boxes where records now wait for it (`nodes`), what the step
-    said, and the command that moves it on."""
+def waits_now(flow):
+    """Where work waits now, counted from today's files and not from a run's log. A box's
+    number is what it holds back, with two exceptions: Decide records counts only the rows
+    sheet 1 asks about (ask = yes), and instances the to-do list."""
+    count = {f["id"]: f.get("held", 0) for f in flow}
+    count["scope"] = len(review_state()["scope_ask"])
+    count["instances"] = len(instances_due())
+    return [{"node": node, "n": count[node], "who": who, "text": text, "command": command}
+            for node, who, text, command in WAITS if count.get(node)]
+
+
+def last_run_summary(log, new_keys=None):
+    """The newest retained run log, as the map shows it: its id, state, options, when it
+    ended, and how many records it loaded (`new`, `changed`, and whether that was read
+    from the log or, for an older log, from loaded_on)."""
     if not log:
         return None
     new_keys = new_keys or {}
-    held = {f["id"]: f.get("held", 0) for f in flow}
-    stops = []
-    trace = log.get("trace") or []
-    for s in log.get("steps") or []:
-        waited = s.get("waited") or {}
-        events = {e.get("event") for e in trace if e.get("step") == s.get("id")}
-        # a step that waited, was answered `continue` and then ran through is not a stop
-        if s.get("state") == "done" or not (
-                waited or s.get("state") == "failed" or events & {"waiting", "failed"}):
-            continue
-        text, command = waited.get("text") or "", waited.get("command") or ""
-        if not text:
-            text, command = stop_text_from_log(s)
-        boxes = [b for b in s.get("nodes") or [] if b in held]
-        if s.get("id") == "review":
-            # Review waits on sheet 1 (run.py review) or on instances (/classify-incidents):
-            # its command says which; records merely left on sheet 1 are not why it stopped
-            boxes = (["scope"] if "run.py review" in command else []) + \
-                    (["instances"] if instances_due() else [])
-        waiting = [b for b in boxes if held.get(b) or b == "instances"]
-        stops.append({
-            "step": s.get("id"), "title": s.get("title"),
-            "state": "failed" if s.get("state") == "failed" else "waiting",
-            "answer": next((e["event"].split(":", 1)[1] for e in reversed(trace)
-                            if e.get("step") == s.get("id")
-                            and str(e.get("event", "")).startswith("answered:")), ""),
-            "text": text, "command": command,
-            "nodes": waiting or boxes[:1]})
     return {"id": log.get("id"), "state": log.get("state"), "test": bool(log.get("test")),
             "options": log.get("options") or {},
             "started": log.get("started") or log.get("id"),
             "ended": log.get("ended") or log.get("started"),
             "new": sum(1 for v in new_keys.values() if v == "new"),
             "changed": sum(1 for v in new_keys.values() if v == "changed"),
-            "new_from": "log" if isinstance(log.get("new_records"), dict) else "loaded_on",
-            "stops": stops}
+            "new_from": "log" if isinstance(log.get("new_records"), dict) else "loaded_on"}
 
 
 def aiid_snapshot():
@@ -3764,6 +3745,7 @@ def check_ledger(records, problems, warnings):
             problems.append(f"{rel}: {k} has no loaded_on")
             break
     gates = proposal_rows("extract_gate")
+    context = load_context()
     derived = {record_key(*p) for p in gates}
     have = {k for k, r in rows.items() if r["rules_status"]}
     if derived != have:
@@ -3777,7 +3759,8 @@ def check_ledger(records, problems, warnings):
                  "rules_failure_mode"]
         differ = []
         for pair, gate in gates.items():
-            want = derive_columns(gate, rules.derive(gate, manual=(pair[0] == MANUAL)))
+            want = derive_columns(gate, rules.derive(gate, manual=(pair[0] == MANUAL),
+                                                     reading=reading_count(context, pair)))
             row = rows[record_key(*pair)]
             if any(ledger.cell(want[c]) != row[c] for c in ruled):
                 differ.append(record_key(*pair))
@@ -3786,7 +3769,6 @@ def check_ledger(records, problems, warnings):
                             f"from the rules {rules.RULES_VERSION}, e.g. "
                             f"{sorted(differ, key=natural)[0]}; run derive")
     # each step's columns, against what that step would write now
-    context = load_context()
     lag = {
         "prefilter": ("prefilter", {r["record_key"]: prefilter_columns(r)
                                     for r in prefilter_rows(records)}),

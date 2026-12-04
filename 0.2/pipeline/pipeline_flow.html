@@ -197,7 +197,7 @@ code, .mono { font-family: "Monaco", "DejaVu Sans Mono", monospace; font-size: 1
   font-size: 9px; font-weight: bold; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap;
   background: var(--hl); color: var(--hl-ink); border: 1px solid var(--ink); padding: 0 4px;
 }
-.node.runnew .nw { display: block; }
+.node.runnew .nw, .node.runstop .nw { display: block; }
 .node.runnew { border-color: var(--hl); box-shadow: 2px 2px 0 var(--ink), 0 0 0 2px var(--hl); }
 .node.runstop { outline: 4px solid var(--hl); outline-offset: 3px; z-index: 2; }
 .node.runstop .nb { background: repeating-linear-gradient(-45deg, transparent 0 6px, var(--hl) 6px 8px); }
@@ -536,7 +536,7 @@ body[data-tab="docs"] .main, body[data-tab="docs"] .maponly { display: none !imp
 <section class="win" id="patchwin" aria-label="Pipeline patch">
   <header><span class="t" id="wintitle">Pipeline</span><span class="testmark" id="wintest" hidden title="The tags on the boxes come from the test run.">Test run on show</span></header>
   <div id="mapinfo" role="status"></div>
-  <div id="runbar" role="status" aria-label="The last run: what it loaded and where it stopped" hidden></div>
+  <div id="runbar" role="status" aria-label="What waits now, and what the last run loaded" hidden></div>
   <div id="flowwarn" role="alert" hidden></div>
   <div id="scroller">
     <div id="sizer">
@@ -564,9 +564,9 @@ body[data-tab="docs"] .main, body[data-tab="docs"] .maponly { display: none !imp
         <span class="lgline"><b class="tag">Fixed rule</b> a rule in code: no judgement</span>
         <span class="lgline"><b class="tag">Person</b> somebody reads and decides</span>
         <span class="lgline"><b class="tag">Document</b> a file people write</span>
-        <span class="lgsub">The last run, in colour</span>
+        <span class="lgsub">In colour: waiting now, and the last run</span>
         <span class="sw newsw">+</span><span>Records the last run loaded reached this box; of those standing at it now, “waiting”: more work to do, “ended”: their way ends here</span>
-        <span class="sw stopsw"></span><span>The last run stopped here: records wait for you or for a model</span>
+        <span class="sw stopsw"></span><span>Striped: work waits here now; the tag says how much, and for whom</span>
         <span class="lgsub">Tags during an update</span>
         <span class="lgline"><span class="pill inv">your turn</span> the run waits for you: the panel says what to do</span>
         <span class="lgline"><span class="pill">pending</span> <span class="pill">running</span> <span class="pill">done</span> not started, going, finished</span>
@@ -1523,14 +1523,9 @@ function breakdown(nd, h) {
 
 // ------------------------------------------------- the last run, in colour
 // From map.last_run and each flow box's run_new / run_here (run.py last_run_summary,
-// run_flow): the records the last run loaded, the box each now stands at, and the
-// steps the run stopped at. Painted after every map change.
+// run_flow): the records the last run loaded and the box each now stands at. With it,
+// map.waits: the boxes where work waits now. Painted after every map change.
 const when = s => String(s || "").replace("T", " ").slice(0, 16);
-const firstSentence = s => { const t = String(s || "").trim(), m = t.match(/^.*?[.!?](\s|$)/); return m ? m[0].trim() : t; };
-function runLabel(lr) {
-  const o = O(lr.options);
-  return (lr.test ? "test run" : "update") + (o.refetch ? " --refetch" : "") + (o.discover ? " --discover" : "") + (o.manual_dir ? " --manual " + o.manual_dir : "");
-}
 function goTo(id, text) {
   const b = el("button", "go", text); b.type = "button";
   b.onclick = () => { const nd = byId[id]; if (!nd) return; openSheet(nd); nd.el.scrollIntoView({ block: "nearest", inline: "nearest" }); };
@@ -1543,62 +1538,46 @@ function hereText(f, lead) {
   const parts = [w ? n(w) + " waiting" : "", e ? n(e) + " ended" : ""].filter(Boolean);
   return parts.length ? lead + parts.join(" · ") : "";
 }
+// "19 wait for you": what waits at a box now (run.py waits_now), whichever run loaded it
+const waits = () => (Array.isArray(M.waits) ? M.waits : []).filter(w => w && byId[w.node]);
+const waitText = w => n(w.n) + (w.n === 1 ? " waits for " : " wait for ") + w.who;
 function paintLastRun() {
-  const lr = O(M.last_run), bar = document.getElementById("runbar");
+  const lr = O(M.last_run), bar = document.getElementById("runbar"), now = {};
+  waits().forEach(w => { now[w.node] = w; });
   const flows = {}; (Array.isArray(M.flow) ? M.flow : []).forEach(f => { if (f && f.id) flows[f.id] = f; });
-  const stops = (Array.isArray(lr.stops) ? lr.stops : []).filter(Boolean);
-  const stopAt = new Set(); stops.forEach(s => (s.nodes || []).forEach(id => stopAt.add(id)));
   NODES.forEach(nd => {
-    const f = O(flows[nd.id]), nw = Number(f.run_new || 0);
+    const f = O(flows[nd.id]), nw = Number(f.run_new || 0), w = now[nd.id];
     nd.el.classList.toggle("runnew", nw > 0);
-    nd.el.querySelector(".nw").textContent = nw ? "+" + n(nw) + " new" + hereText(f, " · ") : "";
-    nd.el.classList.toggle("runstop", stopAt.has(nd.id));
+    nd.el.classList.toggle("runstop", !!w);
+    // a waiting box says only what waits: the last run's share is in its sheet
+    nd.el.querySelector(".nw").textContent = w ? waitText(w) : nw ? "+" + n(nw) + " new" + hereText(f, " · ") : "";
   });
-  bar.textContent = ""; bar.hidden = !lr.id;
-  if (!lr.id) return;
+  bar.textContent = ""; bar.hidden = false;
   const seg = (label, ...parts) => { const s = el("span", "seg"); s.appendChild(el("b", "", label + " "));
     parts.forEach(p => s.appendChild(typeof p === "string" ? document.createTextNode(p) : p)); bar.appendChild(s); return s; };
-  seg(lr.test ? "Last test run" : "Last run", when(lr.started) + " → " + when(lr.ended) + " · ", el("code", "", runLabel(lr)), " · " + (lr.state || "state unknown"));
-  // what it loaded, and the box each of those records stands at now
-  const at = (Array.isArray(M.flow) ? M.flow : []).filter(f => f && (f.run_here || []).length);
-  const loaded = n(lr.new || 0) + " new" + (lr.changed ? ", " + n(lr.changed) + " changed" : "") + " record" + ((lr.new || 0) + (lr.changed || 0) === 1 ? "" : "s");
-  const ls = seg("Loaded", loaded);
-  if (at.length) {
-    ls.appendChild(document.createTextNode(", now at: "));
-    const spots = [];
-    at.forEach(f => { if (f.run_waiting) spots.push([f.id, n(f.run_waiting) + " waiting at "]); if (f.run_ended) spots.push([f.id, n(f.run_ended) + " ended at "]); });
-    spots.forEach(([id, t], i) => { if (i) ls.appendChild(document.createTextNode(", ")); ls.appendChild(document.createTextNode(t)); ls.appendChild(goTo(id, titleOf(id))); });
-  }
-  if (lr.new_from === "loaded_on") ls.appendChild(el("span", "why", " (from the ledger's loaded_on: this run's log predates per-run marks)"));
-  // where it stopped
-  const ss = seg("Stopped at");
-  if (!stops.length) ss.appendChild(document.createTextNode(lr.state === "done" ? "nothing: every step ran through" : "—"));
-  stops.forEach((s, i) => {
-    if (i) ss.appendChild(document.createTextNode(" · "));
-    const ids = (s.nodes || []).filter(id => byId[id]);
-    if (ids.length) ids.forEach((id, j) => { if (j) ss.appendChild(document.createTextNode(" + ")); ss.appendChild(goTo(id, titleOf(id))); });
-    else ss.appendChild(el("b", "", s.title || s.step));
-    const held = ids.map(id => O(flows[id]).held || 0).reduce((a, b) => a + b, 0);
-    ss.appendChild(document.createTextNode((s.state === "failed" ? " (failed)" : "") + ": " + (held ? n(held) + " waiting. " : "") + firstSentence(s.text)));
-    const cmd = s.command || (ids.length && byId[ids[0]].cmd && isCmd(byId[ids[0]].cmd) ? byId[ids[0]].cmd : "");
-    if (cmd) { ss.appendChild(document.createTextNode(" Next: ")); ss.appendChild(el("code", "", cmd)); }
+  const ws = seg("Waiting now:");
+  if (!waits().length) ws.appendChild(document.createTextNode("nothing"));
+  waits().forEach((w, i) => {
+    if (i) ws.appendChild(document.createTextNode(" · "));
+    ws.appendChild(goTo(w.node, titleOf(w.node)));
+    ws.appendChild(document.createTextNode(": " + waitText(w) + " (" + w.text + ", then "));
+    ws.appendChild(el("code", "", w.command)); ws.appendChild(document.createTextNode(")"));
   });
+  if (!lr.id) return;
+  seg(lr.test ? "Last test run" : "Last run", when(lr.ended) + ", " + (lr.state || "state unknown") + ": loaded " + n(lr.new || 0) + " new" + (lr.changed ? ", " + n(lr.changed) + " changed" : ""));
 }
 // the last run's part of a box's sheet: what it brought here, and whether it stopped here
 function runSection(nd) {
-  const lr = O(M.last_run); if (!lr.id) return null;
-  const f = O(flowOf(nd.id)), nw = Number(f.run_new || 0), here = Array.isArray(f.run_here) ? f.run_here : [];
-  const stops = (Array.isArray(lr.stops) ? lr.stops : []).filter(s => s && (s.nodes || []).includes(nd.id));
-  if (!nw && !stops.length) return null;
+  const lr = O(M.last_run), w = waits().find(x => x.node === nd.id);
+  const f = O(flowOf(nd.id)), nw = lr.id ? Number(f.run_new || 0) : 0, here = Array.isArray(f.run_here) ? f.run_here : [];
+  if (!nw && !w) return null;
   const box = el("div", "runbox");
-  box.appendChild(el("h3", "", (lr.test ? "The last test run, " : "The last run, ") + when(lr.started)));
-  stops.forEach(s => {
-    const p = el("p"); p.appendChild(el("span", "pill hl", s.state === "failed" ? "failed here" : "stopped here"));
-    p.appendChild(document.createTextNode(" " + (s.title || s.step) + (s.answer ? " (answered: " + s.answer + ")" : "") + ". " + String(s.text || "")));
-    box.appendChild(p);
-    const cmd = s.command || (isCmd(nd.cmd) ? nd.cmd : "");
-    if (cmd) { const c = el("p"); c.appendChild(document.createTextNode("Next: ")); c.appendChild(el("code", "", cmd)); box.appendChild(c); }
-  });
+  if (w) {
+    box.appendChild(el("h3", "", "Waiting now"));
+    const p = el("p"); p.appendChild(el("span", "pill hl", waitText(w))); p.appendChild(document.createTextNode(" " + w.text + ", then "));
+    p.appendChild(el("code", "", w.command)); box.appendChild(p);
+  }
+  if (nw) box.appendChild(el("h3", "", (lr.test ? "The last test run, " : "The last run, ") + when(lr.started)));
   if (nw) box.appendChild(el("p", "", n(nw) + " of the records it loaded reached this box" + (here.length ? "; of them" + hereText(f, " ") + " here." : ", and went on from here.")));
   [["waiting", "Waiting here: more work to do on them"], ["ended", "Ended here: nothing more is done to them"]].forEach(([state, head]) => {
     const list = here.filter(r => (r.state || "waiting") === state); if (!list.length) return;

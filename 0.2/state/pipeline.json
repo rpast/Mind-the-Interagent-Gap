@@ -1,6 +1,6 @@
 {
   "generated": "2026-12-04",
-  "generated_at": "2026-12-04T00:04",
+  "generated_at": "2026-12-04T15:55",
   "incidents": [
     {
       "actor_count": "2+",
@@ -1657,7 +1657,7 @@
         {
           "exists": true,
           "label": "The instructions the model follows",
-          "path": "prompts/extract_gate.v4.md"
+          "path": "prompts/extract_gate.v5.md"
         },
         {
           "exists": true,
@@ -3149,17 +3149,17 @@
             "rows": [
               {
                 "label": "high",
-                "n": 108,
+                "n": 98,
                 "tech": "confidence high"
               },
               {
                 "label": "low",
-                "n": 58,
+                "n": 62,
                 "tech": "confidence low"
               },
               {
                 "label": "medium",
-                "n": 229,
+                "n": 235,
                 "tech": "confidence medium"
               }
             ],
@@ -3200,17 +3200,17 @@
             "rows": [
               {
                 "label": "In: more than one agent was needed",
-                "n": 15,
+                "n": 31,
                 "tech": "gate1 in"
               },
               {
                 "label": "Out: one agent could have done it, or the agents did not act on each other",
-                "n": 275,
+                "n": 231,
                 "tech": "gate1 out"
               },
               {
                 "label": "Unclear: a fact Gate 1 turns on is unclear",
-                "n": 105,
+                "n": 133,
                 "tech": "gate1 review"
               }
             ],
@@ -3226,7 +3226,7 @@
               },
               {
                 "label": "Needs a person; would be in by the presumption if confirmed",
-                "n": 13,
+                "n": 29,
                 "tech": "status review, by_presumption true"
               }
             ],
@@ -3237,12 +3237,17 @@
             "rows": [
               {
                 "label": "extract_gate@v3",
-                "n": 75,
+                "n": 66,
                 "tech": "verdict prompt"
               },
               {
                 "label": "extract_gate@v4",
-                "n": 320,
+                "n": 275,
+                "tech": "verdict prompt"
+              },
+              {
+                "label": "extract_gate@v5",
+                "n": 54,
                 "tech": "verdict prompt"
               }
             ],
@@ -3262,7 +3267,7 @@
             "to": "evtype"
           }
         ],
-        "rule": "ledger/ledger.csv column gate1, rules 2026-11-16",
+        "rule": "ledger/ledger.csv column gate1, rules 2026-12-04",
         "run_ended": 0,
         "run_here": [],
         "run_new": 9,
@@ -3344,12 +3349,12 @@
               },
               {
                 "label": "None of the three",
-                "n": 14,
+                "n": 30,
                 "tech": "failure_mode none"
               },
               {
                 "label": "Not asked: Gate 1 did not let it in",
-                "n": 380,
+                "n": 364,
                 "tech": "multi_agent not true"
               }
             ],
@@ -3365,12 +3370,12 @@
               },
               {
                 "label": "The rules' answer: out (settled by the rules)",
-                "n": 103,
+                "n": 93,
                 "tech": "status out_of_scope"
               },
               {
                 "label": "No answer from the rules: needs a person",
-                "n": 292,
+                "n": 302,
                 "tech": "status review"
               }
             ],
@@ -3381,28 +3386,33 @@
             "rows": [
               {
                 "label": "The model was not highly confident",
-                "n": 287,
+                "n": 297,
                 "tech": "review_why confidence not high"
               },
               {
                 "label": "Gate 1: unclear whether the agents acted on each other",
-                "n": 101,
+                "n": 127,
                 "tech": "review_why interaction_present"
               },
               {
                 "label": "Gate 1: unclear whether one agent could have done it",
-                "n": 37,
+                "n": 47,
                 "tech": "review_why single_agent_counterfactual"
               },
               {
                 "label": "Gate 2: unclear whether they cooperated",
-                "n": 14,
+                "n": 30,
                 "tech": "review_why cooperation_occurred"
               },
               {
                 "label": "Gate 2: unclear how their goals relate",
-                "n": 11,
+                "n": 26,
                 "tech": "review_why objective_relation"
+              },
+              {
+                "label": "agent count 1, reading unknown",
+                "n": 4,
+                "tech": "review_why agent count 1, reading unknown"
               },
               {
                 "label": "Evidence type: the facts do not settle it",
@@ -3426,7 +3436,7 @@
             "to": "scope"
           }
         ],
-        "rule": "labels_of(verdict).failure_mode and status, rules 2026-11-16",
+        "rule": "labels_of(verdict).failure_mode and status, rules 2026-12-04",
         "run_ended": 0,
         "run_here": [],
         "run_new": 9,
@@ -3462,6 +3472,11 @@
                 "tech": "rules_say in; unclear"
               },
               {
+                "label": "The rules said in: still to decide",
+                "n": 16,
+                "tech": "rules_say in; left"
+              },
+              {
                 "label": "The rules said out: a person decided out",
                 "n": 73,
                 "tech": "rules_say out; out"
@@ -3473,7 +3488,7 @@
               },
               {
                 "label": "The rules said out: still to decide",
-                "n": 303,
+                "n": 287,
                 "tech": "rules_say out; left"
               }
             ],
@@ -3488,12 +3503,12 @@
               },
               {
                 "label": "The rules' answer: out (settled by the rules)",
-                "n": 103,
+                "n": 93,
                 "tech": "status out_of_scope"
               },
               {
                 "label": "No answer from the rules: needs a person",
-                "n": 292,
+                "n": 302,
                 "tech": "status review"
               }
             ],
@@ -3508,7 +3523,7 @@
               },
               {
                 "label": "Of those, asking for your judgement",
-                "n": 4,
+                "n": 19,
                 "tech": "ask = yes: the rules would put it in, or confidence is low"
               },
               {
@@ -3545,7 +3560,7 @@
           {
             "kind": "new",
             "mig_key": "MIG-0444",
-            "reason": "The facts show fewer than two AI agents (1), so no agents interacted.",
+            "reason": "The rules propose in (by the attack presumption); only a person's decision puts a record in scope.",
             "source_id": "aiid",
             "source_key": "1834",
             "state": "waiting",
@@ -3572,7 +3587,7 @@
           {
             "kind": "new",
             "mig_key": "MIG-0447",
-            "reason": "The facts show fewer than two AI agents (1), so no agents interacted.",
+            "reason": "The rules say out: one capable agent could have produced this outcome.",
             "source_id": "aiid",
             "source_key": "1850",
             "state": "waiting",
@@ -3581,7 +3596,7 @@
           {
             "kind": "new",
             "mig_key": "MIG-0448",
-            "reason": "The facts show fewer than two AI agents (1), so no agents interacted.",
+            "reason": "The rules say out: the harm turned on one agent's capability.",
             "source_id": "aiid",
             "source_key": "1852",
             "state": "waiting",
@@ -3590,7 +3605,7 @@
           {
             "kind": "new",
             "mig_key": "MIG-0449",
-            "reason": "The facts show fewer than two AI agents (1), so no agents interacted.",
+            "reason": "The rules propose in (by the attack presumption); only a person's decision puts a record in scope.",
             "source_id": "aiid",
             "source_key": "1856",
             "state": "waiting",
@@ -3617,7 +3632,7 @@
           {
             "kind": "new",
             "mig_key": "MIG-0452",
-            "reason": "The facts show fewer than two AI agents (1), so no agents interacted.",
+            "reason": "The rules propose in (by the attack presumption); only a person's decision puts a record in scope.",
             "source_id": "aiid",
             "source_key": "1868",
             "state": "waiting",
@@ -3925,7 +3940,12 @@
               },
               {
                 "label": "3 Rules: out, not decided by a person",
-                "n": 303,
+                "n": 287,
+                "tech": "ledger stage"
+              },
+              {
+                "label": "3 Rules: in, awaiting a person",
+                "n": 16,
                 "tech": "ledger stage"
               },
               {
@@ -4076,13 +4096,14 @@
       "scope_decided_unclear": 5,
       "scope_left": 303,
       "verdict_prompts": {
-        "extract_gate@v3": 75,
-        "extract_gate@v4": 320
+        "extract_gate@v3": 66,
+        "extract_gate@v4": 275,
+        "extract_gate@v5": 54
       },
       "verdict_split": {
         "in_scope": 0,
-        "out_of_scope": 103,
-        "review": 292
+        "out_of_scope": 93,
+        "review": 302
       }
     },
     "gate_proposals": 451,
@@ -4124,28 +4145,6 @@
       },
       "started": "2026-12-03T20:06:11",
       "state": "done",
-      "stops": [
-        {
-          "answer": "skip",
-          "command": "",
-          "nodes": [
-            "readsrc"
-          ],
-          "state": "waiting",
-          "step": "read",
-          "text": "No reading yet: 35",
-          "title": "Read"
-        },
-        {
-          "answer": "skip",
-          "command": "/classify-incidents",
-          "nodes": [],
-          "state": "waiting",
-          "step": "review",
-          "text": "2 × assign instances (/classify-incidents, call 2)",
-          "title": "Review"
-        }
-      ],
       "test": false
     },
     "manual": 0,
@@ -4195,16 +4194,33 @@
     "sources_unbuilt": 4,
     "sources_with_records": 4,
     "verdict_prompts": {
-      "extract_gate@v3": 75,
-      "extract_gate@v4": 320
+      "extract_gate@v3": 66,
+      "extract_gate@v4": 275,
+      "extract_gate@v5": 54
     },
     "verdict_rows_all": 451,
     "verdicts": {
       "in_scope": 0,
-      "out_of_scope": 103,
-      "review": 292
+      "out_of_scope": 93,
+      "review": 302
     },
-    "verdicts_rules": "2026-11-16"
+    "verdicts_rules": "2026-12-04",
+    "waits": [
+      {
+        "command": "/classify-incidents",
+        "n": 1,
+        "node": "readsrc",
+        "text": "source not read yet",
+        "who": "Claude"
+      },
+      {
+        "command": "run.py review",
+        "n": 19,
+        "node": "scope",
+        "text": "fill in 0.2/review/1_records.csv",
+        "who": "you"
+      }
+    ]
   },
   "modes": {
     "update": [
@@ -18101,17 +18117,17 @@
       "label": "Prefilter"
     },
     {
-      "count": 633,
+      "count": 687,
       "detail": {
-        "proposals": 633
+        "proposals": 687
       },
       "id": "classify",
       "label": "Classify"
     },
     {
-      "count": 499,
+      "count": 445,
       "detail": {
-        "awaiting": 499
+        "awaiting": 445
       },
       "id": "review",
       "label": "Review"
