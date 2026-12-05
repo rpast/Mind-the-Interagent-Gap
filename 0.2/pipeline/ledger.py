@@ -40,7 +40,7 @@ RULES = ["rules_version", "rules_is_attack", "rules_presumption_fires",
 
 # the labels a person decides on sheet 2, each with proposed, why and decision columns
 INCIDENT_LABELS = ["incident_scope", "failure_mode", "instances", "evidence_type",
-                   "attack_kind", "actor_count", "interaction_kind"]
+                   "attack_kind", "actor_count", "interaction_kind", "risk_factors"]
 
 # owner -> its columns, in pipeline order. The file's columns are these, in this order.
 # A *_decision column holds the value decided (the log keeps what the person typed, such
@@ -68,7 +68,8 @@ OWNERS = {
                   "external_record_departure"]
                  + [f"{label}_{part}" for label in INCIDENT_LABELS
                     for part in ("proposed", "why", "decision")]
-                 + ["instances_presumed", "checked_against", "check_note", "last_verified"],
+                 + ["instances_presumed", "risk_factors_presumed", "checked_against",
+                    "check_note", "last_verified"],
     # where every record ended, and why (run.py ledger_outcome, at index)
     "outcome": ["in_index", "stage", "reason"],
 }

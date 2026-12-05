@@ -793,6 +793,8 @@ def label_token(label, meta):
         return meta.get("failure_mode") or "none"
     if label == "instances":
         return meta.get("instances") or "none"
+    if label == "risk_factors":
+        return meta.get("risk_factors") or ""
     if label in ("evidence_type", "attack_kind", "actor_count", "interaction_kind"):
         return str(meta.get(label) or "")
     return ""
@@ -997,6 +999,38 @@ def describe_proposals(row):
     if "interaction_kind" not in out and row.get("gate_interaction_kind") in INTERACTION_KINDS:
         out["interaction_kind"] = (row["gate_interaction_kind"], f"{gate}: interaction_kind")
     return out
+
+
+RISK_FACTOR_PROMPT = "assess_risk_factors"
+
+
+def risk_factor_proposals(incident_key):
+    """The risk_factors proposal for an incident: {label: (value, why)}, from the newest
+    assess_risk_factors row for it (rows are keyed by mig_key; a later row in the files
+    replaces an earlier one). The value holds the factors with a property that
+    contributed; the why also names the possible ones. Empty when no row exists."""
+    row = None
+    for path in sorted(PROPOSALS.glob(f"{RISK_FACTOR_PROMPT}.*.jsonl")) if PROPOSALS.exists() else []:
+        for r in read_jsonl(path):
+            if r.get("mig_key") == incident_key:
+                row = r
+    if row is None:
+        return {}
+    by = {"contributed": {}, "possible": {}}
+    for f in row.get("findings") or []:
+        pid = str(f.get("property_id", ""))
+        if f.get("verdict") in by and re.fullmatch(r"RF\d[a-z]", pid):
+            by[f["verdict"]].setdefault(pid[:3], []).append(pid)
+    for rf in by["contributed"]:
+        by["possible"].pop(rf, None)
+
+    def said(d):
+        return ", ".join(f"{rf} ({', '.join(sorted(ps))})" for rf, ps in sorted(d.items())) \
+            or "none"
+    value = "; ".join(sorted(by["contributed"])) or "none"
+    why = (f"{RISK_FACTOR_PROMPT} {row.get('prompt_version', '')}: contributed "
+           f"{said(by['contributed'])}; possible {said(by['possible'])}")
+    return {"risk_factors": (value, why)}
 
 
 def normalise_aiid():
@@ -2532,6 +2566,8 @@ def index_rows():
             "failure_mode": meta.get("failure_mode") or "",
             "instances": ";".join(meta.get("instances") or []),
             "instances_presumed": ";".join(meta.get("instances_presumed") or []),
+            "risk_factors": ";".join(meta.get("risk_factors") or []),
+            "risk_factors_presumed": ";".join(meta.get("risk_factors_presumed") or []),
             "checked_against": meta.get("checked_against", ""),
             "check_note": meta.get("check_note") or "",
             "primary_source_kind": meta.get("primary_source_kind") or "",
@@ -3884,6 +3920,15 @@ def check_dossier(path, meta, body, env):
     if meta.get("interaction_kind") not in INTERACTION_KINDS:
         problems.append(f"{rel}: interaction_kind "
                         f"{meta.get('interaction_kind')!r} not in {INTERACTION_KINDS}")
+    rf_ids = {r["risk_id"] for r in read_csv(TAXONOMY / "risks.csv")
+              if r["risk_id"].startswith("RF")}
+    for field in ("risk_factors", "risk_factors_presumed"):
+        bad = [x for x in meta.get(field) or [] if x not in rf_ids]
+        if bad:
+            problems.append(f"{rel}: {field} {bad} are not risk factor ids")
+    both = set(meta.get("risk_factors") or []) & set(meta.get("risk_factors_presumed") or [])
+    if both:
+        problems.append(f"{rel}: {sorted(both)} both decided and presumed")
     ac = str(meta.get("actor_count", ""))
     if not (ac.isdigit() or ACTOR_AT_LEAST.match(ac) or ac == "unclear"):
         problems.append(f"{rel}: actor_count {meta.get('actor_count')!r} is not a whole "
