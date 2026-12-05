@@ -1043,7 +1043,6 @@ INCIDENT_HELP = [
     "input_reason goes into the incident's scope basis; input_verification_note is added "
     "to ## Verification notes with the date. Raising checked_against sets last_verified "
     "to today unless you set it.",
-    "ask lists the labels with no decision yet.",
     "A row that would break a dossier rule (run.py check) is not written. An edit to a value "
     "or a decision that changed after the sheet was written is refused. A refused row "
     "keeps what you typed on the fresh sheet, so you can correct it.",
@@ -1059,7 +1058,7 @@ NAMED_DECISION = ()
 
 
 def sheet2_columns():
-    cols = ["mig_key", "title", "needs_you", "url", "ask"]
+    cols = ["mig_key", "title", "needs_you", "url"]
     for label in LABELS:
         cols.append(f"{label}_proposed")
         if label in NAMED:
@@ -1114,8 +1113,7 @@ def incident_rows(rm):
         srcs[m.get("mig_key")] = (m.get("sources") or [{}])[0].get("url", "")
     names = taxonomy_names(rm)
     for inc, r in sorted(canonical_rows(rm).items()):
-        row = {"mig_key": inc, "title": r["incident_title"], "url": srcs.get(inc, ""),
-               "ask": "; ".join(l for l in LABELS if not r[f"{l}_decision"])}
+        row = {"mig_key": inc, "title": r["incident_title"], "url": srcs.get(inc, "")}
         if incident_left(r):
             continue        # out or unclear: not in the index; its record is on sheet 1
         row["needs_you"] = needs_you(rm, inc, r)

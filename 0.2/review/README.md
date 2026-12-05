@@ -120,7 +120,8 @@ made the record a security record: not one is `none`; for one the rule proposes 
 since it cannot tell a cyberattack from social engineering, and you decide. All values: `../docs/taxonomy.md`.
 
 A label you decided before shows its value in the decision column; change it to change the
-label. Column `ask` lists the labels with no decision yet. `failure_mode_proposed_names`
+label. Column `needs_you` names what on the row wants your judgement; blank, every open
+proposal can be agreed as it stands. `failure_mode_proposed_names`
 and `instances_proposed_names` repeat the proposal with each id's name (`I28 Swarm
 Attacks`), for reading only; their decision takes ids. An instance id retired from the
 taxonomy (`../taxonomy/instances_retired.csv`) leaves every proposal; a decision that held
