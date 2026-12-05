@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-04",
-  "generated_at": "2026-12-04T21:58",
+  "generated": "2026-12-05",
+  "generated_at": "2026-12-05T15:19",
   "incidents": [
     {
       "actor_count": "2+",
@@ -948,7 +948,7 @@
       "interaction_kind": "one-acting-on-another",
       "last_verified": "2026-12-02",
       "mig_key": "MIG-0382",
-      "multi_agent": "True",
+      "multi_agent": "False",
       "multi_agent_label_source": "ours",
       "occurrence_date": "2026-04-27",
       "path": "0.2/incidents/MIG-0382.md",
@@ -2333,15 +2333,15 @@
       },
       {
         "eq": "ledger: incidents in the index = incidents in scope on the map",
-        "lhs": 39,
+        "lhs": 38,
         "ok": true,
-        "rhs": 39
+        "rhs": 38
       },
       {
         "eq": "in scope = proposed + already listed + waiting",
-        "lhs": 51,
+        "lhs": 50,
         "ok": true,
-        "rhs": 51
+        "rhs": 50
       },
       {
         "eq": "dossier verdicts add up",
@@ -2375,14 +2375,14 @@
       "secondary_only": 11
     },
     "dossier_failure_modes": {
-      "FM1": 7,
+      "FM1": 6,
       "FM2": 2,
       "FM3": 6,
       "none": 24
     },
     "dossier_scope": {
-      "in": 39,
-      "out": 14,
+      "in": 38,
+      "out": 15,
       "unclear": 4
     },
     "dossiers": 57,
@@ -3795,12 +3795,12 @@
             "rows": [
               {
                 "label": "In scope",
-                "n": 39,
+                "n": 38,
                 "tech": "incident_scope in (ledger)"
               },
               {
                 "label": "Out of scope",
-                "n": 14,
+                "n": 15,
                 "tech": "incident_scope out (ledger)"
               },
               {
@@ -3847,12 +3847,12 @@
             "rows": [
               {
                 "label": "In scope in a person's dossier",
-                "n": 47,
+                "n": 46,
                 "tech": "dossier multi_agent true, ours"
               },
               {
                 "label": "Risk instances proposed",
-                "n": 46,
+                "n": 45,
                 "tech": "assign_instances proposal"
               },
               {
@@ -3957,12 +3957,12 @@
               },
               {
                 "label": "In scope: in the report",
-                "n": 39,
+                "n": 38,
                 "tech": "multi_agent: true"
               },
               {
                 "label": "Out of scope or unclear: kept, flagged, not in the report",
-                "n": 18,
+                "n": 19,
                 "tech": "multi_agent: false or unclear"
               }
             ],
@@ -4008,7 +4008,7 @@
               },
               {
                 "label": "6 Incident: out of scope",
-                "n": 14,
+                "n": 15,
                 "tech": "ledger stage"
               },
               {
@@ -4018,7 +4018,7 @@
               },
               {
                 "label": "7 Incident: in the index",
-                "n": 47,
+                "n": 46,
                 "tech": "ledger stage"
               }
             ],
@@ -4040,11 +4040,11 @@
         "stop": [
           {
             "label": "in scope: shown in the report",
-            "n": 39
+            "n": 38
           },
           {
             "label": "kept with an out-of-scope or unclear flag",
-            "n": 18
+            "n": 19
           }
         ]
       },
@@ -4119,10 +4119,10 @@
       "dossier_records": 65,
       "extracted": 397,
       "in_dossier_already": 63,
-      "in_scope": 51,
+      "in_scope": 50,
       "incidents": 57,
-      "incidents_in_scope": 39,
-      "instance_records": 50,
+      "incidents_in_scope": 38,
+      "instance_records": 49,
       "not_queued": 689,
       "out_of_scope": 735,
       "promoted_early": 0,
@@ -18145,17 +18145,17 @@
       "label": "Prefilter"
     },
     {
-      "count": 693,
+      "count": 749,
       "detail": {
-        "proposals": 693
+        "proposals": 749
       },
       "id": "classify",
       "label": "Classify"
     },
     {
-      "count": 439,
+      "count": 383,
       "detail": {
-        "awaiting": 439
+        "awaiting": 383
       },
       "id": "review",
       "label": "Review"

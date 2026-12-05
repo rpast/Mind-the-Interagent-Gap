@@ -1,6 +1,6 @@
 {
  "sheet": "Decide incidents",
- "generated_on": "2026-12-04",
+ "generated_on": "2026-12-05",
  "columns": [
   "incident_scope_proposed",
   "failure_mode_proposed",
@@ -1000,33 +1000,6 @@
    "primary_source_kind": "operator_report",
    "external_record_check": "matches",
    "external_record_departure": ""
-  },
-  "MIG-0382": {
-   "incident_scope_proposed": "out",
-   "failure_mode_proposed": "none",
-   "instances_proposed": "none",
-   "evidence_type_proposed": "real_world",
-   "attack_kind_proposed": "none",
-   "actor_count_proposed": "2",
-   "interaction_kind_proposed": "communication",
-   "incident_scope_decision": "in",
-   "failure_mode_decision": "FM1",
-   "instances_decision": "none",
-   "evidence_type_decision": "real_world",
-   "attack_kind_decision": "none",
-   "actor_count_decision": "2",
-   "interaction_kind_decision": "one-acting-on-another",
-   "checked_against": "primary_full",
-   "check_note": "GitHub issues #1800 and #1808 read in full; whether the summarization bot is an LLM is not stated.",
-   "last_verified": "2026-12-02",
-   "incident_title": "DisMech's summarization bot hands a good-first-issue to dragon-ai-agent, which takes it before the newcomer can",
-   "occurrence_date": "2026-04-27",
-   "systems": "dismech summarization assistant; dragon-ai-agent",
-   "instances_presumed": "",
-   "primary_url": "https://github.com/monarch-initiative/dismech/issues/1808",
-   "primary_source_kind": "operator_report",
-   "external_record_check": "departs",
-   "external_record_departure": "Its title says the agent completed the newcomer's task; the April pickup was a skeleton PR, closed, and the entry that closed the issue came in June after the newcomer said an agent could take it."
   },
   "MIG-0441": {
    "incident_scope_proposed": "in",
