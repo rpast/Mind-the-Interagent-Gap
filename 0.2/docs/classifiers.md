@@ -218,8 +218,10 @@ rather than two-word names.
 
 Output is the instance ids and their quotes, nothing else. The call does **not** emit a
 failure mode, a risk factor, or an opinion about either: those come from call 1 and from a
-later step, and deriving them from `instances.risk_id` would manufacture agreement between
-two judgements that are supposed to be independent.
+later step. Deriving the failure mode from `instances.risk_id` would manufacture agreement
+between two judgements that are supposed to be independent. Risk factors are different
+(curator, 2026-12-05): the risk factor step takes the factors of an incident's instances as
+candidates and tests each for contribution (`0.2/docs/definitions.md` § Instances).
 
 An empty instance list is a legitimate answer. So is a list of instances on a record whose
 failure mode is null.
