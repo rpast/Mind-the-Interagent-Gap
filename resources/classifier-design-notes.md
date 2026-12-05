@@ -39,6 +39,8 @@ Captured decisions and proposals for classifying incidents against Hammond et al
 - Each RF instance sits under one risk factor in the paper; that link is the authors'.
 - An incident's instances (quoted or presumed) name candidate risk factors. The classifier tests each candidate for contribution and may add factors no instance pointed to.
 - Presumed I28/I29 give a presumed RF7.
+- An attack in scope keeps RF7, presumed where the text shows no RF7 property. An attack without RF7 needs another FM or an instance leading to another RF, decided by a person.
+- An exploit shared through a common place is RF2c, not RF7d.
 
 ## Decision: two classifiers (2026-11-10)
 

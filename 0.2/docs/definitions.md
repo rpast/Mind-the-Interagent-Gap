@@ -342,6 +342,12 @@ where a specific property of it contributed to the harm
 A factor reached only through presumed instances (I28, I29 on an attack whose multiplicity
 is unreported) is itself presumed.
 
+**An attack keeps RF7** (curator, 2026-12-05). An incident in scope as a multi-agent attack
+carries RF7: quoted where the text shows an RF7 property, presumed where it does not. The
+risk factor step cannot drop it. An attack without RF7 would need another failure mode or an
+instance that leads to another risk factor; that is a person's decision on sheet 2, never
+the classifier's.
+
 **What instances are for.** They are the finer-grained description underneath a label: a
 layer that says *which* kind of miscoordination, *which* kind of security failure. Assigning
 them is a step in its own right, and useful before any risk is assigned at all — they are
