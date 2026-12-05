@@ -1224,7 +1224,10 @@ def read_incidents_sheet(rm):
              if k[1] in NOTES}
 
     def refuse(inc, c):
-        refused[inc] = {k: v for k, v in c.items() if v}
+        # what was typed, a cell emptied included: one that differs from the snapshot
+        snap = snapshot.get(inc) or {}
+        refused[inc] = {k: v for k, v in c.items()
+                        if v or (k in snap and snap[k] != v)}
 
     for r in rows:
         inc, c = r["id"], r["cells"]
@@ -1310,6 +1313,15 @@ def read_incidents_sheet(rm):
             continue
         path = rm.dossier_path(inc)
         meta, body = rm.read_dossier(path)
+        # the rule follows the row's new attack_kind and risk factors: RF7 decided takes
+        # the presumed RF7 away, before the dossier rules are checked
+        new["risk_factors_presumed"] = presumed_risk_factors(new)
+        # a quoted I28 or I29 replaces the presumed pair (definitions.md, Instances)
+        if {"I28", "I29"} & set(ledger.as_list(effective(new, "instances"))) \
+                and new.get("instances_presumed"):
+            entries.append({"label": "instances_presumed", "proposed": new["instances_presumed"],
+                            "decision": "", "final": ""})
+            new["instances_presumed"] = ""
         new_meta = frontmatter_from(rm, meta, new)
         # a scope that changed is written into the basis; an ok to the scope it had is not
         scope_now = next((e["final"] for e in entries if e["label"] == "incident_scope"
