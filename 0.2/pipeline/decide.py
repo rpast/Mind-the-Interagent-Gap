@@ -986,6 +986,11 @@ INCIDENT_HELP = [
     "Only incidents that are in scope, or not yet decided, are listed. Decide one out or "
     "unclear and it leaves this sheet on the next run: its record shows on sheet 1 (ask "
     "= incident), where its scope can be changed back to in.",
+    "needs_you: start here. It names what on the row wants your judgement: a label with "
+    "no proposal, or risk factors that rest on less than a quoted contribution (an "
+    "instance's factor the classifier did not find, factors found only possible). RF7 "
+    "presumed on an attack is the rule's answer and asks nothing by itself. A blank needs_you means every open proposal can be agreed as "
+    "it stands: write ok, or the proposed value, in its decision cell.",
     "Fill in only the columns whose name starts with input_; every other column is for "
     "reading. For each label - incident_scope, failure_mode, instances, evidence_type, "
     "attack_kind, actor_count, interaction_kind - the proposal (`*_proposed`), its "
@@ -1054,7 +1059,7 @@ NAMED_DECISION = ()
 
 
 def sheet2_columns():
-    cols = ["mig_key", "title", "url", "ask"]
+    cols = ["mig_key", "title", "needs_you", "url", "ask"]
     for label in LABELS:
         cols.append(f"{label}_proposed")
         if label in NAMED:
@@ -1086,6 +1091,20 @@ def shown_decision(label, r, names):
     return with_names(v, names) if label in NAMED_DECISION else v
 
 
+def needs_you(rm, inc, r):
+    """What on this row wants a person's judgement, in short phrases; blank when every
+    open label has a proposal that can be agreed as it stands (write ok or the value).
+    An open label with no proposal, and risk factors resting on less than quoted
+    contributions (rm.risk_factor_attention), are named."""
+    out = [f"{label}: no proposal" for label in LABELS
+           if not r[f"{label}_decision"] and not r[f"{label}_proposed"]]
+    if not r["risk_factors_decision"]:
+        said = rm.risk_factor_attention(inc)
+        if said:
+            out.append(f"risk_factors: {'; '.join(said)}")
+    return " | ".join(out)
+
+
 def incident_rows(rm):
     out = []
     srcs = {}
@@ -1098,6 +1117,7 @@ def incident_rows(rm):
                "ask": "; ".join(l for l in LABELS if not r[f"{l}_decision"])}
         if incident_left(r):
             continue        # out or unclear: not in the index; its record is on sheet 1
+        row["needs_you"] = needs_you(rm, inc, r)
         for label in LABELS:
             row[f"{label}_proposed"] = r[f"{label}_proposed"]
             if label in NAMED:

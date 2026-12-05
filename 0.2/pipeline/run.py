@@ -1004,18 +1004,20 @@ def describe_proposals(row):
 RISK_FACTOR_PROMPT = "assess_risk_factors"
 
 
-def risk_factor_proposals(incident_key):
-    """The risk_factors proposal for an incident: {label: (value, why)}, from the newest
-    assess_risk_factors row for it (rows are keyed by mig_key; a later row in the files
-    replaces an earlier one). The value holds the factors with a property that
-    contributed; the why also names the possible ones. Empty when no row exists."""
+def risk_factor_row(incident_key):
+    """The newest assess_risk_factors row for an incident, or None. Rows are keyed by
+    mig_key; a later row in the files replaces an earlier one."""
     row = None
     for path in sorted(PROPOSALS.glob(f"{RISK_FACTOR_PROMPT}.*.jsonl")) if PROPOSALS.exists() else []:
         for r in read_jsonl(path):
             if r.get("mig_key") == incident_key:
                 row = r
-    if row is None:
-        return {}
+    return row
+
+
+def risk_factor_findings(row):
+    """{'contributed': {RF: [property ids]}, 'possible': {...}}; a factor with a
+    contributing property is not also listed as possible."""
     by = {"contributed": {}, "possible": {}}
     for f in row.get("findings") or []:
         pid = str(f.get("property_id", ""))
@@ -1023,6 +1025,35 @@ def risk_factor_proposals(incident_key):
             by[f["verdict"]].setdefault(pid[:3], []).append(pid)
     for rf in by["contributed"]:
         by["possible"].pop(rf, None)
+    return by
+
+
+def risk_factor_attention(incident_key):
+    """Why a person must look at an incident's risk factors, as short phrases; empty when
+    the proposal stands on quoted contributions alone. RF7 presumed on an attack is the
+    rule's answer (definitions.md, An attack keeps RF7), so it alone asks nothing."""
+    row = risk_factor_row(incident_key)
+    if row is None:
+        return ["no risk factor assessment"]
+    by = risk_factor_findings(row)
+    out = []
+    missed = sorted({f"{c['risk_id']} ({c['instance']})" for c in row.get("candidates_given") or []
+                     if c.get("kind") == "quoted" and c.get("risk_id") not in by["contributed"]})
+    if missed:
+        out.append(f"instance's factor not found: {', '.join(missed)}")
+    if by["possible"]:
+        out.append(f"possible only: {', '.join(sorted(by['possible']))}")
+    return out
+
+
+def risk_factor_proposals(incident_key):
+    """The risk_factors proposal for an incident: {label: (value, why)}, from its newest
+    assess_risk_factors row. The value holds the factors with a property that
+    contributed; the why also names the possible ones. Empty when no row exists."""
+    row = risk_factor_row(incident_key)
+    if row is None:
+        return {}
+    by = risk_factor_findings(row)
 
     def said(d):
         return ", ".join(f"{rf} ({', '.join(sorted(ps))})" for rf, ps in sorted(d.items())) \
