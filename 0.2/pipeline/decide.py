@@ -1099,7 +1099,8 @@ def needs_you(rm, inc, r):
     out = [f"{label}: no proposal" for label in LABELS
            if not r[f"{label}_decision"] and not r[f"{label}_proposed"]]
     if not r["risk_factors_decision"]:
-        said = rm.risk_factor_attention(inc)
+        insts = [i for i in ledger.as_list(effective(r, "instances")) if i != "none"]
+        said = rm.risk_factor_attention(inc, insts)
         if said:
             out.append(f"risk_factors: {'; '.join(said)}")
     return " | ".join(out)

@@ -274,7 +274,7 @@
    "risk_factors_proposed": "RF2",
    "incident_scope_decision": "in",
    "failure_mode_decision": "FM3",
-   "instances_decision": "I35; I28",
+   "instances_decision": "I35",
    "evidence_type_decision": "real_world",
    "attack_kind_decision": "none",
    "actor_count_decision": "3700+",

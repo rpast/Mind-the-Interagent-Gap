@@ -1028,17 +1028,25 @@ def risk_factor_findings(row):
     return by
 
 
-def risk_factor_attention(incident_key):
+def risk_factor_attention(incident_key, instances=None):
     """Why a person must look at an incident's risk factors, as short phrases; empty when
     the proposal stands on quoted contributions alone. RF7 presumed on an attack is the
-    rule's answer (definitions.md, An attack keeps RF7), so it alone asks nothing."""
+    rule's answer (definitions.md, An attack keeps RF7), so it alone asks nothing.
+    `instances`, the incident's instances as they stand now, names the candidates; without
+    it, the candidates the assessment was given. An instance dropped since the assessment
+    then asks nothing."""
     row = risk_factor_row(incident_key)
     if row is None:
         return ["no risk factor assessment"]
     by = risk_factor_findings(row)
     out = []
-    missed = sorted({f"{c['risk_id']} ({c['instance']})" for c in row.get("candidates_given") or []
-                     if c.get("kind") == "quoted" and c.get("risk_id") not in by["contributed"]})
+    if instances is None:
+        cands = [(c.get("risk_id"), c.get("instance")) for c in row.get("candidates_given") or []
+                 if c.get("kind") == "quoted"]
+    else:
+        rid = {r["instance_id"]: r["risk_id"] for r in read_csv(TAXONOMY / "instances.csv")}
+        cands = [(rid[i], i) for i in instances if rid.get(i, "").startswith("RF")]
+    missed = sorted({f"{r} ({i})" for r, i in cands if r not in by["contributed"]})
     if missed:
         out.append(f"instance's factor not found: {', '.join(missed)}")
     if by["possible"]:
