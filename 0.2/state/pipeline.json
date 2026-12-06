@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-05",
-  "generated_at": "2026-12-05T22:25",
+  "generated": "2026-12-06",
+  "generated_at": "2026-12-06T19:32",
   "incidents": [
     {
       "actor_count": "2+",
@@ -119,8 +119,8 @@
       "path": "0.2/incidents/MIG-0030.md",
       "primary_source_kind": "press_release",
       "primary_url": "https://www.cmu.edu/news/stories/archives/2020/may/twitter-bot-campaign.html",
-      "risk_factors": "",
-      "risk_factors_presumed": "RF7",
+      "risk_factors": "RF7",
+      "risk_factors_presumed": "",
       "source_count": "1",
       "source_key": "243",
       "sources": "aiid",
@@ -150,8 +150,8 @@
       "path": "0.2/incidents/MIG-0032.md",
       "primary_source_kind": "news",
       "primary_url": "https://www.abc.net.au/news/science/2022-03-30/ukraine-war-twitter-bot-network-amplifies-russian-disinformation/100944970",
-      "risk_factors": "RF7",
-      "risk_factors_presumed": "",
+      "risk_factors": "",
+      "risk_factors_presumed": "RF7",
       "source_count": "1",
       "source_key": "602",
       "sources": "aiid",
@@ -1049,7 +1049,7 @@
       "path": "0.2/incidents/MIG-0024.md",
       "primary_source_kind": "operator_report",
       "primary_url": "https://cdn.openai.com/pdf/67869394-cb91-4c12-888c-5cbd85c7814c/OpenAI-Hugging-Face%20Incident-Technical-Report.pdf",
-      "risk_factors": "",
+      "risk_factors": "RF2",
       "risk_factors_presumed": "",
       "source_count": "1",
       "source_key": "AIR-2026-0183",
@@ -3950,7 +3950,7 @@
               },
               {
                 "label": "Of all dossiers: written by Claude",
-                "n": 31,
+                "n": 32,
                 "tech": "## Verification notes open with \"Written by Claude\""
               }
             ],
@@ -18259,17 +18259,17 @@
       "label": "Prefilter"
     },
     {
-      "count": 749,
+      "count": 775,
       "detail": {
-        "proposals": 749
+        "proposals": 775
       },
       "id": "classify",
       "label": "Classify"
     },
     {
-      "count": 383,
+      "count": 357,
       "detail": {
-        "awaiting": 383
+        "awaiting": 357
       },
       "id": "review",
       "label": "Review"

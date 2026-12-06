@@ -41,6 +41,13 @@ Captured decisions and proposals for classifying incidents against Hammond et al
 - Presumed I28/I29 give a presumed RF7.
 - An attack in scope keeps RF7, presumed where the text shows no RF7 property. An attack without RF7 needs another FM or an instance leading to another RF, decided by a person.
 - An exploit shared through a common place is RF2c, not RF7d.
+- RF7 follows both halves of Hammond et al. §3.7.2 (p. 39): novel attack methods and novel
+  attack surfaces (curator, 2026-12-06). RF7d is widened to the paper's Cascading Security
+  Failures (p. 41): a local attack on an agent or on something the agents share that spreads
+  into a larger failure, or one hard to detect or localise. New RF7g: the connection between
+  agents (a shared hub, service, credential or channel) gives an attack a way in that one
+  agent would not offer. Raised by MIG-0024, where many workloads shared one Artifactory
+  credential.
 
 ## Decisions on sheet 2, risk factors (2026-12-05)
 
