@@ -42,6 +42,30 @@ Captured decisions and proposals for classifying incidents against Hammond et al
 - An attack in scope keeps RF7, presumed where the text shows no RF7 property. An attack without RF7 needs another FM or an instance leading to another RF, decided by a person.
 - An exploit shared through a common place is RF2c, not RF7d.
 
+## Decisions on sheet 2, risk factors (2026-12-05)
+
+- Scale is enough for I28: many accounts or agents acting in parallel in an attack give a
+  decided I28 even when the source names no defence that fell to the count (MIG-0017,
+  MIG-0019, MIG-0020).
+- An intrusion by agents nobody directed is still a cyberattack (MIG-0017, MIG-0020).
+- An I28 with no attack does not hold: MIG-0016 lost it (no attack in collusion.wiki).
+- RF3 may stand with no RF3 instance: a disposition reinforced by RL is RF3a, but neither
+  I15 (no competition shown) nor I16 (human data not named) fits it (MIG-0020, from the
+  OpenAI report pp. 20-23).
+- The classifier misses factors when it lacks the primary source: MIG-0020's RF3 was in the
+  OpenAI report, which its inputs did not hold.
+
+## State of the risk-factor review (2026-12-06)
+
+- Branch `development/risk-factor-classifier`. 38 incidents in the index.
+- Decided risk factors: MIG-0017, MIG-0019, MIG-0020. MIG-0016 has its instances decided
+  (I35), its risk factors not.
+- Open on sheet 2: 35 rows. 23 have a blank `needs_you` and take `ok` as they stand (the
+  curator's call). 12 need a look: MIG-0021, 0024, 0030, 0034, 0035, 0038, 0040, 0042,
+  0045, 0050, 0053, 0441.
+- Raised earlier and still open: MIG-0045's attack_kind may be wrong.
+- Not started: risk factors in the report; calibration on the curator's decisions.
+
 ## Decision: two classifiers (2026-11-10)
 
 - Classifier 1: failure modes (FMs) only.
