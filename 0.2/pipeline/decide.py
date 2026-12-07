@@ -987,7 +987,7 @@ INCIDENT_HELP = [
     "unclear and it leaves this sheet on the next run: its record shows on sheet 1 (ask "
     "= incident), where its scope can be changed back to in.",
     "needs_you: start here. It names what on the row wants your judgement: a label with "
-    "no proposal, or risk factors that rest on less than a quoted contribution (an "
+    "no proposal, or risk factors that rest on less than a quoted finding (an "
     "instance's factor the classifier did not find, factors found only possible). RF7 "
     "presumed on an attack is the rule's answer and asks nothing by itself. A blank needs_you means every open proposal can be agreed as "
     "it stands: write ok, or the proposed value, in its decision cell.",
@@ -1008,8 +1008,10 @@ INCIDENT_HELP = [
     "orchestration, shared-environment, none or unclear. Both proposed by the "
     "describe_incident prompt, else from extract_gate. All values: 0.2/docs/taxonomy.md.",
     "risk_factors: RF ids separated by ';' (0.2/taxonomy/risks.csv), or none. Proposed by "
-    "the assess_risk_factors prompt: the factors with a property that contributed to the "
-    "harm, quoted; risk_factors_why also lists the possible ones. An instance's factor is a "
+    "the assess_risk_factors prompt: the factors with a property the text shows happening, "
+    "quoted, whether or not it is shown to have led to the harm (curator, 2026-12-06); "
+    "risk_factors_why says which contributed and which only occurred, and lists the "
+    "possible ones. An instance's factor is a "
     "candidate, never the answer (definitions.md, Instances). risk_factors_presumed, for "
     "reading: RF7 on an attack (attack_kind cyberattack or social_engineering) whose "
     "risk_factors do not hold it; it goes when RF7 is decided in.",

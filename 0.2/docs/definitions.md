@@ -333,12 +333,18 @@ Each instance does sit under exactly one risk in the repository, because that is
 paper presents them. That column records where the paper discusses the pattern. It never
 routes to a failure mode.
 
-**Instances propose risk factors; the contribution test decides** (curator, 2026-12-05). Each
+**Instances propose risk factors; the text decides** (curator, 2026-12-05). Each
 risk factor instance is a subsection of that factor in the paper, so the link from instance
 to factor is the authors', not one inferred here. An incident's instances, quoted or
-presumed, name the factors the risk factor step must test. That step keeps a factor only
-where a specific property of it contributed to the harm
+presumed, name the factors the risk factor step must test. That step keeps a factor where
+the text shows a specific property of it happening in the incident
 (`0.2/taxonomy/risk_factor_properties.csv`), and it may find a factor no instance pointed to.
+
+**A factor that occurred is recorded** (curator, 2026-12-06). A property shown happening is
+recorded whether or not the text shows it led to the harm: an attempt counts, and so does a
+mechanism at work whose effect was not measured. Whether it contributed is said in the
+proposal's why (`contributed` or `occurred`), not by leaving the factor out. A feature of
+the setup that is not shown at work is not recorded: presence alone says nothing.
 A factor reached only through presumed instances (I28, I29 on an attack whose multiplicity
 is unreported) is itself presumed.
 

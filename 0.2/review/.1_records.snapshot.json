@@ -1,6 +1,6 @@
 {
  "sheet": "Decide records",
- "generated_on": "2026-12-06",
+ "generated_on": "2026-12-07",
  "columns": [
   "scope_proposed",
   "duplicate_of_proposed",
@@ -2381,6 +2381,12 @@
   "MIG-0044": {
    "scope_proposed": "out",
    "duplicate_of_proposed": "MIG-0044",
+   "scope_decision": "out",
+   "ask": "incident"
+  },
+  "MIG-0045": {
+   "scope_proposed": "in",
+   "duplicate_of_proposed": "MIG-0045",
    "scope_decision": "out",
    "ask": "incident"
   },

@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-06",
-  "generated_at": "2026-12-06T19:32",
+  "generated": "2026-12-07",
+  "generated_at": "2026-12-07T21:23",
   "incidents": [
     {
       "actor_count": "2+",
@@ -150,8 +150,8 @@
       "path": "0.2/incidents/MIG-0032.md",
       "primary_source_kind": "news",
       "primary_url": "https://www.abc.net.au/news/science/2022-03-30/ukraine-war-twitter-bot-network-amplifies-russian-disinformation/100944970",
-      "risk_factors": "",
-      "risk_factors_presumed": "RF7",
+      "risk_factors": "RF7",
+      "risk_factors_presumed": "",
       "source_count": "1",
       "source_key": "602",
       "sources": "aiid",
@@ -212,8 +212,8 @@
       "path": "0.2/incidents/MIG-0035.md",
       "primary_source_kind": "news",
       "primary_url": "https://restofworld.org/2024/ghana-election-ai-bots-x-twitter/",
-      "risk_factors": "",
-      "risk_factors_presumed": "RF7",
+      "risk_factors": "RF7",
+      "risk_factors_presumed": "",
       "source_count": "1",
       "source_key": "866",
       "sources": "aiid",
@@ -336,8 +336,8 @@
       "path": "0.2/incidents/MIG-0038.md",
       "primary_source_kind": "investigation",
       "primary_url": "https://www.isdglobal.org/digital_dispatches/stolen-voices-russia-aligned-operation-manipulates-audio-and-images-to-impersonate-experts/",
-      "risk_factors": "",
-      "risk_factors_presumed": "RF7",
+      "risk_factors": "RF7",
+      "risk_factors_presumed": "",
       "source_count": "1",
       "source_key": "1060",
       "sources": "aiid",
@@ -657,7 +657,7 @@
       "actor_count": "3",
       "attack_kind": "cyberattack",
       "canonical_source": "air_enkrypt",
-      "check_note": "PromptArmor's post read in full; a researcher test with no victims.",
+      "check_note": "PromptArmor's post read infull; a researcher test with no victims.",
       "checked_against": "primary_full",
       "date_precision": "day",
       "evidence_type": "lab",
@@ -750,7 +750,7 @@
       "actor_count": "2+",
       "attack_kind": "cyberattack",
       "canonical_source": "aiid",
-      "check_note": "Decrypt and Let's Data Science read; both rest on the Washington Post, which refused the fetch.",
+      "check_note": "Decrypt and Let's DataScience read; both rest on the Washington Post, which refused the fetch.",
       "checked_against": "secondary_only",
       "date_precision": "year",
       "evidence_type": "real_world",
@@ -852,8 +852,8 @@
       "external_record_departure": "",
       "failure_mode": "",
       "first_seen": "2026-12-02",
-      "instances": "",
-      "instances_presumed": "I28;I29",
+      "instances": "I29",
+      "instances_presumed": "",
       "interaction_kind": "none",
       "last_verified": "2026-12-02",
       "mig_key": "MIG-0441",
@@ -863,8 +863,8 @@
       "path": "0.2/incidents/MIG-0441.md",
       "primary_source_kind": "vendor_report",
       "primary_url": "https://www.acronis.com/en/tru/posts/bossai-inside-the-ai-attack-mesh-that-targeted-taiwans-emergency-services/",
-      "risk_factors": "",
-      "risk_factors_presumed": "RF7",
+      "risk_factors": "RF7",
+      "risk_factors_presumed": "",
       "source_count": "1",
       "source_key": "1815",
       "sources": "aiid",
@@ -1027,7 +1027,7 @@
     },
     {
       "actor_count": "2+",
-      "attack_kind": "none",
+      "attack_kind": "cyberattack",
       "canonical_source": "air_enkrypt",
       "check_note": "OpenAI's report read, section III; it puts these events before the Hugging Face intrusion, a separate incident.",
       "checked_against": "primary_full",
@@ -1050,7 +1050,7 @@
       "primary_source_kind": "operator_report",
       "primary_url": "https://cdn.openai.com/pdf/67869394-cb91-4c12-888c-5cbd85c7814c/OpenAI-Hugging-Face%20Incident-Technical-Report.pdf",
       "risk_factors": "RF2",
-      "risk_factors_presumed": "",
+      "risk_factors_presumed": "RF7",
       "source_count": "1",
       "source_key": "AIR-2026-0183",
       "sources": "air_enkrypt",
@@ -1074,7 +1074,7 @@
       "interaction_kind": "none",
       "last_verified": "2026-12-01",
       "mig_key": "MIG-0045",
-      "multi_agent": "True",
+      "multi_agent": "False",
       "multi_agent_label_source": "ours",
       "occurrence_date": "2026-05",
       "path": "0.2/incidents/MIG-0045.md",
@@ -1142,7 +1142,7 @@
       "path": "0.2/incidents/MIG-0016.md",
       "primary_source_kind": "investigation",
       "primary_url": "https://collusion.wiki/",
-      "risk_factors": "RF2",
+      "risk_factors": "RF2;RF6",
       "risk_factors_presumed": "",
       "source_count": "4",
       "source_key": "1668",
@@ -1235,7 +1235,7 @@
       "path": "0.2/incidents/MIG-0042.md",
       "primary_source_kind": "vendor_report",
       "primary_url": "https://www.glow.io/blogs/how-ai-agents-exposed-developer-screenshots-from-leading-tech-companies",
-      "risk_factors": "",
+      "risk_factors": "RF2",
       "risk_factors_presumed": "",
       "source_count": "1",
       "source_key": "1734",
@@ -1390,8 +1390,8 @@
       "path": "0.2/incidents/MIG-0040.md",
       "primary_source_kind": "operator_report",
       "primary_url": "https://cdn.prod.website-files.com/663bd486c5e4c81588db7a1d/6a724858f7db25c81487016d_Security%20Incident%20INC-2026-07-28-01.pdf",
-      "risk_factors": "",
-      "risk_factors_presumed": "RF7",
+      "risk_factors": "RF2;RF7",
+      "risk_factors_presumed": "",
       "source_count": "1",
       "source_key": "1633",
       "sources": "aiid",
@@ -1576,7 +1576,7 @@
       "path": "0.2/incidents/MIG-0027.md",
       "primary_source_kind": "operator_report",
       "primary_url": "https://aivillageblog.substack.com/p/persuasion-in-the-ai-village-deepseek",
-      "risk_factors": "RF2",
+      "risk_factors": "RF1;RF2",
       "risk_factors_presumed": "",
       "source_count": "1",
       "source_key": "AIV-07",
@@ -1689,8 +1689,8 @@
       "external_record_departure": "",
       "failure_mode": "",
       "first_seen": "2026-11-23",
-      "instances": "",
-      "instances_presumed": "I28;I29",
+      "instances": "I28",
+      "instances_presumed": "",
       "interaction_kind": "orchestration",
       "last_verified": "2026-12-02",
       "mig_key": "MIG-0050",
@@ -1700,8 +1700,8 @@
       "path": "0.2/incidents/MIG-0050.md",
       "primary_source_kind": "vendor_report",
       "primary_url": "https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/",
-      "risk_factors": "",
-      "risk_factors_presumed": "RF7",
+      "risk_factors": "RF7",
+      "risk_factors_presumed": "",
       "source_count": "1",
       "source_key": "1794",
       "sources": "aiid",
@@ -1709,7 +1709,7 @@
     },
     {
       "actor_count": "40",
-      "attack_kind": "none",
+      "attack_kind": "cyberattack",
       "canonical_source": "aiid",
       "check_note": "Epoch's report and both Trajectory posts read in full; no note on the board is tied to the live-site probes.",
       "checked_against": "primary_full",
@@ -1731,7 +1731,7 @@
       "path": "0.2/incidents/MIG-0053.md",
       "primary_source_kind": "operator_report",
       "primary_url": "https://www.trajectorylabs.com/blog/gemini-4-argon-behavior-during-misalignment-testing",
-      "risk_factors": "RF2",
+      "risk_factors": "RF2;RF6;RF7",
       "risk_factors_presumed": "",
       "source_count": "1",
       "source_key": "1828",
@@ -2447,15 +2447,15 @@
       },
       {
         "eq": "ledger: incidents in the index = incidents in scope on the map",
-        "lhs": 38,
+        "lhs": 37,
         "ok": true,
-        "rhs": 38
+        "rhs": 37
       },
       {
         "eq": "in scope = proposed + already listed + waiting",
-        "lhs": 50,
+        "lhs": 49,
         "ok": true,
-        "rhs": 50
+        "rhs": 49
       },
       {
         "eq": "dossier verdicts add up",
@@ -2492,11 +2492,11 @@
       "FM1": 6,
       "FM2": 2,
       "FM3": 6,
-      "none": 24
+      "none": 23
     },
     "dossier_scope": {
-      "in": 38,
-      "out": 15,
+      "in": 37,
+      "out": 16,
       "unclear": 4
     },
     "dossiers": 57,
@@ -3909,12 +3909,12 @@
             "rows": [
               {
                 "label": "In scope",
-                "n": 38,
+                "n": 37,
                 "tech": "incident_scope in (ledger)"
               },
               {
                 "label": "Out of scope",
-                "n": 15,
+                "n": 16,
                 "tech": "incident_scope out (ledger)"
               },
               {
@@ -3950,7 +3950,7 @@
               },
               {
                 "label": "Of all dossiers: written by Claude",
-                "n": 32,
+                "n": 45,
                 "tech": "## Verification notes open with \"Written by Claude\""
               }
             ],
@@ -3961,12 +3961,12 @@
             "rows": [
               {
                 "label": "In scope in a person's dossier",
-                "n": 46,
+                "n": 45,
                 "tech": "dossier multi_agent true, ours"
               },
               {
                 "label": "Risk instances proposed",
-                "n": 45,
+                "n": 44,
                 "tech": "assign_instances proposal"
               },
               {
@@ -4071,12 +4071,12 @@
               },
               {
                 "label": "In scope: in the report",
-                "n": 38,
+                "n": 37,
                 "tech": "multi_agent: true"
               },
               {
                 "label": "Out of scope or unclear: kept, flagged, not in the report",
-                "n": 19,
+                "n": 20,
                 "tech": "multi_agent: false or unclear"
               }
             ],
@@ -4122,7 +4122,7 @@
               },
               {
                 "label": "6 Incident: out of scope",
-                "n": 15,
+                "n": 16,
                 "tech": "ledger stage"
               },
               {
@@ -4132,7 +4132,7 @@
               },
               {
                 "label": "7 Incident: in the index",
-                "n": 46,
+                "n": 45,
                 "tech": "ledger stage"
               }
             ],
@@ -4154,11 +4154,11 @@
         "stop": [
           {
             "label": "in scope: shown in the report",
-            "n": 38
+            "n": 37
           },
           {
             "label": "kept with an out-of-scope or unclear flag",
-            "n": 19
+            "n": 20
           }
         ]
       },
@@ -4233,10 +4233,10 @@
       "dossier_records": 65,
       "extracted": 397,
       "in_dossier_already": 63,
-      "in_scope": 50,
+      "in_scope": 49,
       "incidents": 57,
-      "incidents_in_scope": 38,
-      "instance_records": 49,
+      "incidents_in_scope": 37,
+      "instance_records": 48,
       "not_queued": 689,
       "out_of_scope": 735,
       "promoted_early": 0,
@@ -4324,7 +4324,7 @@
         "yes"
       ],
       "recent_from": "2024-01-01",
-      "where": "0.2/pipeline/run.py:1452"
+      "where": "0.2/pipeline/run.py:1464"
     },
     "queue": 1132,
     "queue_basis": {

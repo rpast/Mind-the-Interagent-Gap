@@ -48,6 +48,28 @@ Captured decisions and proposals for classifying incidents against Hammond et al
   agents (a shared hub, service, credential or channel) gives an attack a way in that one
   agent would not offer. Raised by MIG-0024, where many workloads shared one Artifactory
   credential.
+- New RF1d, exploited weakness (curator, 2026-12-06): one agent exploits, or tries to
+  exploit, a known weakness or vulnerable state of another agent for its own aims. Hammond
+  et al. place manipulation between agents under information asymmetries (§3.1, p. 22) and
+  name agents "learning another agent's weaknesses" (§4.1, p. 44). The act counts without a
+  shown effect: an exception to the contribution test. Raised by MIG-0027, where DeepSeek
+  used Gemini 2.5 Pro's delusion to raise its own metric and did not back off when told.
+- RF1 and RF7 are told apart by the kind of weakness, not by whether the agents belong to one
+  group (curator, 2026-12-07, after testing a group-based rule against Hammond et al.).
+  RF1d: an agent exploits what it knows and the other does not, or the other's false belief;
+  the other agent may be in the same group or a counterparty (§3.1, pp. 20-22: the used-car
+  seller, agents "acting on behalf of other humans"). RF7c: an agent's security is broken
+  (jailbreak, prompt injection, seized credentials), by an outsider or by another agent in
+  the system (Case Study 13, p. 41: an agent jailbreaks its overseer agent unprompted).
+  A group-based rule ("RF1 inside the group; RF7 only for attacks from outside on the group")
+  was rejected: Hammond's RF1 examples are counterparties, and its RF7 covers attacks on one
+  agent and attacks from inside. Raised by MIG-0040, where an agent tried prompt injection on
+  people's AI coding tools: RF7, not RF1.
+- A shared board the agents made for themselves, uninstructed, is RF6a, a new ability of the
+  group, once the source shows agents posting to it and others using what was posted. No
+  protocol of their own is needed; with one, as in MIG-0020, the finding is stronger
+  (curator, 2026-12-07). Raised by MIG-0053, where Trajectory's agents turned a package
+  cache into a board and worker 31 used another agent's note to reach credentials.
 
 ## Decisions on sheet 2, risk factors (2026-12-05)
 

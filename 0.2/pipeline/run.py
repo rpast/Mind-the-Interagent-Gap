@@ -1016,16 +1016,25 @@ def risk_factor_row(incident_key):
 
 
 def risk_factor_findings(row):
-    """{'contributed': {RF: [property ids]}, 'possible': {...}}; a factor with a
-    contributing property is not also listed as possible."""
-    by = {"contributed": {}, "possible": {}}
+    """{'contributed': {RF: [property ids]}, 'occurred': {...}, 'possible': {...}}. A
+    factor sits under its strongest verdict only. `occurred` comes from v3 on (curator,
+    2026-12-06): the property happened, its effect on the harm is not shown."""
+    by = {"contributed": {}, "occurred": {}, "possible": {}}
     for f in row.get("findings") or []:
         pid = str(f.get("property_id", ""))
         if f.get("verdict") in by and re.fullmatch(r"RF\d[a-z]", pid):
             by[f["verdict"]].setdefault(pid[:3], []).append(pid)
     for rf in by["contributed"]:
+        by["occurred"].pop(rf, None)
+        by["possible"].pop(rf, None)
+    for rf in by["occurred"]:
         by["possible"].pop(rf, None)
     return by
+
+
+def risk_factors_found(by):
+    """The factors a proposal holds: those with a property that contributed or occurred."""
+    return set(by["contributed"]) | set(by["occurred"])
 
 
 def risk_factor_attention(incident_key, instances=None):
@@ -1046,7 +1055,8 @@ def risk_factor_attention(incident_key, instances=None):
     else:
         rid = {r["instance_id"]: r["risk_id"] for r in read_csv(TAXONOMY / "instances.csv")}
         cands = [(rid[i], i) for i in instances if rid.get(i, "").startswith("RF")]
-    missed = sorted({f"{r} ({i})" for r, i in cands if r not in by["contributed"]})
+    found = risk_factors_found(by)
+    missed = sorted({f"{r} ({i})" for r, i in cands if r not in found})
     if missed:
         out.append(f"instance's factor not found: {', '.join(missed)}")
     if by["possible"]:
@@ -1057,7 +1067,8 @@ def risk_factor_attention(incident_key, instances=None):
 def risk_factor_proposals(incident_key):
     """The risk_factors proposal for an incident: {label: (value, why)}, from its newest
     assess_risk_factors row. The value holds the factors with a property that
-    contributed; the why also names the possible ones. Empty when no row exists."""
+    contributed or occurred; the why says which, and names the possible ones. Empty when
+    no row exists."""
     row = risk_factor_row(incident_key)
     if row is None:
         return {}
@@ -1066,9 +1077,10 @@ def risk_factor_proposals(incident_key):
     def said(d):
         return ", ".join(f"{rf} ({', '.join(sorted(ps))})" for rf, ps in sorted(d.items())) \
             or "none"
-    value = "; ".join(sorted(by["contributed"])) or "none"
+    value = "; ".join(sorted(risk_factors_found(by))) or "none"
     why = (f"{RISK_FACTOR_PROMPT} {row.get('prompt_version', '')}: contributed "
-           f"{said(by['contributed'])}; possible {said(by['possible'])}")
+           f"{said(by['contributed'])}; occurred {said(by['occurred'])}; "
+           f"possible {said(by['possible'])}")
     return {"risk_factors": (value, why)}
 
 
