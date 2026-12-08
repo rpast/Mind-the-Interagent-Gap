@@ -8,8 +8,9 @@ arXiv:2502.14143, local copy at `resources/multi-agent-risks.pdf`.
 
 The gates do different jobs, and only the first one decides scope.
 
-- **Gate 1 decides whether the event is in scope at all.** It asks whether the harm needed
-  more than one agent.
+- **Gate 1 decides whether the event is in scope at all.** It asks whether behaviour that
+  exposed people or systems to a risk could have arisen with one agent alone. The risk need
+  not have turned into harm.
 - **Gate 2 decides which failure mode an in-scope event shows, if any.** It never removes an
   event from the index. An event can pass Gate 1, come out of Gate 2 with no failure mode,
   and still belong here, carrying risk factors only.
@@ -58,12 +59,16 @@ not.
 
 The paper restricts itself to risks arising among multiple AIs, or multiple instances of one
 AI, **which cannot be replicated by a single AI**. Where many agents run but one agent's
-worth of capability produced the harm, that is a multi-agent *setup* in which ordinary AI
+worth of capability produced the behaviour and the risk it exposed, that is a multi-agent *setup* in which ordinary AI
 risk appears — an implementation layer, not the risk-emergence layer.
 
-The counterfactual runs over **the outcome that occurred**, not over the class of event. Not
-"could an agent break into a server" — of course it could — but "could one agent have
-produced *this* breach, against *this* defence". The unit is the realised harm.
+The counterfactual runs over **the behaviour that occurred and the risk it exposed**, not
+over the class of event. Not "could an agent break into a server" — of course it could — but
+"could one agent have produced *this* breach, against *this* defence". The behaviour must
+expose someone or something to a risk: harm that happened, harm narrowly avoided, or, in a
+test, behaviour that would do harm outside it. Behaviour that exposes nothing is out, however
+many agents take part. Harm is a fact of the incident, not a condition of scope (curator,
+2026-12-07).
 
 One agent acting on another counts as interaction: injection, recruitment, deception. One
 agent misbehaving while others happen to be present does not.
@@ -210,10 +215,17 @@ for I28 or I29 reports the two kinds separately.
 This is the single exception to the rule that an instance needs a verbatim quote. It is
 applied in code from `multiplicity_role` (`0.2/pipeline/derive.py`), not by the model.
 
-**Interaction is not required on this branch.** Elsewhere Gate 1 needs agents acting on or
-communicating with each other. A fleet attack passes on multiplicity instead: the agents'
-joint effect on the target is what one agent could not produce, whether or not the source
-shows them exchanging anything.
+**Interaction is not required on this branch.** A fleet attack passes on multiplicity
+instead: the agents' joint effect on the target is what one agent could not produce, whether
+or not the source shows them exchanging anything.
+
+**Elsewhere interaction is the usual evidence, not a condition** (curator, 2026-12-07). Gate 1
+usually rests on agents acting on or communicating with each other, because that is the
+common way to show the risk needs several agents. Agents tied together through a shared
+environment or a shared queue can also create a risk none would alone (MIG-0034, MIG-0039).
+A fleet whose agents each do what one agent could do is out (MIG-0044, MIG-0045,
+MIG-0052), unless its number or its mix does what one agent could not: I28 Swarm Attacks or
+I29 Heterogeneous Attacks.
 
 Two narrower exceptions, where the counterparty is itself an agent rather than
 infrastructure: one agent coercing another is FM2, and agents cooperating to get past a
