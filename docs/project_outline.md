@@ -69,7 +69,7 @@ realised harm.
 Gate IN: scope (filters)
 ├── Gate MA   is it multi-agent?        yes / no / unclear   + ma_basis: shown | presumed
 └── Gate H    was there harm?           done / could / none / unclear
-              → incident | hazard | out | review
+              → the outcome matrix below
 
 Classification (does not filter)
 ├── FM   failure mode, from the decision tree
@@ -88,8 +88,17 @@ Classification (does not filter)
   multiplicity rule). Every count in the report that rests on Gate MA gives the two apart.
 - **Gate H** asks about harm where the event happened. `none` needs a source that shows
   nothing happened and nothing could; a silent source is `unclear`.
-- **Gate MA yes and Gate H none** is out of the report and kept in the ledger with both
-  decisions: a multi-agent event that did no harm, worth keeping for later analysis.
+- **Outcome of Gate IN:**
+
+  | Gate MA \ Gate H | done | could | none | unclear |
+  |---|---|---|---|---|
+  | **yes** | incident | hazard | out, kept | review |
+  | **no** | out | out | out | out |
+  | **unclear** | review | review | review | review |
+
+  *Out, kept:* a multi-agent event that did no harm and could not have. It stays out of the
+  report, and the ledger keeps both decisions for later analysis. Where Gate MA is no, Gate H
+  is not reviewed; where Gate MA is unclear, Gate MA is settled first.
 - **Review order:** Gate MA first, Gate H only where Gate MA passed. The classifier answers
   both from one reading.
 - **Hazards get the full classification,** so that they can be analysed like incidents.
