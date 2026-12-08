@@ -8,6 +8,13 @@ tree's folder follows its first two parts (`versions/0.2/`).
 Each entry says what a reader of the report would notice: the incidents counted, the labels,
 the method, the page. The commit history holds the detail.
 
+## 0.2.42 — 2026-12-08
+
+**Page**
+- The footer speaks to readers: the report's version and maintainer, links to the data
+  and method on GitHub and to this changelog, and where to report a mistake or a missed
+  incident. It no longer describes how the page is built.
+
 ## 0.2.41 — 2026-12-08
 
 **Page**
