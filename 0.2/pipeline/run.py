@@ -4430,6 +4430,7 @@ def stage_viz():
 
 REPORT_PARTS = Path(__file__).resolve().parent / "report"
 REPORT_PAGE = "index_report.html"
+PAGES_PAGE = "index.html"   # a copy at the repository's root, for GitHub Pages
 
 
 def report_data():
@@ -4506,11 +4507,15 @@ def stage_report():
     # a "</" inside the data would end the script element early
     data = data.replace("</", "<\\/")
     html = (parts["head.html"] + parts["body.html"] + "<script>\nconst D = " + data + ";\n"
-            + parts["app.js"] + "</script>\n")
+            + parts["app.js"] + "</script>\n</body>\n</html>\n")
     OUT.mkdir(parents=True, exist_ok=True)
     target = OUT / REPORT_PAGE
     target.write_text(html, encoding="utf-8")
     info(f"  ok    report: {target.relative_to(ROOT)}")
+    # the same page at the repository's root, where GitHub Pages serves it
+    pages = ROOT / PAGES_PAGE
+    pages.write_text(html, encoding="utf-8")
+    info(f"  ok    report: {pages.relative_to(ROOT)}, for GitHub Pages")
     return target
 
 

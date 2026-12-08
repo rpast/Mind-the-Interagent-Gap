@@ -5,7 +5,7 @@ The published report: one page for readers, the successor to the PoC's
 wrote:
 
     python 0.2/pipeline/run.py index     # if the dossiers changed
-    python 0.2/pipeline/run.py report    # -> 0.2/out/index_report.html
+    python 0.2/pipeline/run.py report    # -> 0.2/out/index_report.html and ./index.html
 
 `report` is deliberately not part of `update`, `viz` or `serve`. The index is rebuilt on
 every run; a report is built when someone decides the index is worth reporting.
@@ -31,7 +31,11 @@ index). Those decided out of scope or unclear are left out of it entirely; they 
 
 - **Version** comes from `VERSION`. Change it by hand when a release's scope changes:
   0.1 mapped failure modes only, built from `mvp/`; 0.2 is built from `0.2/`, whose
-  folder name follows this version.
+  folder name follows this version. Every version gets an entry in `CHANGELOG.md` at the
+  repository's root, written by hand with the version: what a reader would notice.
+- **Work in progress.** A notice at the top of the page says the report is still being
+  built and its values can change, and links to the changelog. It stays until the curator
+  decides the report is stable.
 - **Sources last refreshed** is the AIID fetch date in `0.2/raw/aiid/FETCHED.md`. Sources
   added by hand have no fetch date, so the page shows none for them.
 - **Index as of** is `generated_at` in `0.2/state/pipeline.json`, written by `index`.
@@ -41,6 +45,11 @@ index). Those decided out of scope or unclear are left out of it entirely; they 
 The claude.ai page is a separate copy. It changes only when
 `0.2/out/index_report.html` is published to it, which is always a deliberate step,
 never automatic.
+
+GitHub Pages serves `index.html` at the repository's root. `report` writes it as a copy of
+`0.2/out/index_report.html`, so the two never differ; never edit it by hand. It goes live
+when it reaches the branch Pages publishes from, so merging to that branch publishes the
+report too.
 
 ## Design decisions
 

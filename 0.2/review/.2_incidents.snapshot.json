@@ -1,6 +1,6 @@
 {
  "sheet": "Decide incidents",
- "generated_on": "2026-12-07",
+ "generated_on": "2026-12-08",
  "columns": [
   "incident_scope_proposed",
   "failure_mode_proposed",

@@ -1,4 +1,12 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Interagent Gap Index</title>
+<meta name="claude:search" content="An evidence index of multi-agent AI incidents, mapped onto the failure modes, risk factors and instances of Hammond et al. 2025. Readers filter a sortable incident table by failure mode, instance, year and evidence type, and open each incident's dossier. A research report page with bar charts, a matrix and a data dictionary, marked as work in progress.">
+<meta name="description" content="An evidence index of multi-agent AI incidents, mapped onto the taxonomy of Hammond et al. 2025. Work in progress.">
+
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
@@ -38,6 +46,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .bar a { color: var(--ink-2); text-decoration: none; font: 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
 .bar a:hover, .bar a:focus-visible { color: var(--accent); text-decoration: underline; }
 .proposal { border: 1px dashed var(--ink-2); padding: 8px 12px; margin-top: 24px; font-size: 13px; color: var(--ink-2); }
+.wip { border-left: 4px solid var(--gap); background: var(--wash); padding: 10px 14px; margin-top: 20px; font-size: 14px; color: var(--ink); }
+.wip a { color: var(--accent); }
 
 header.hero { padding-block: 48px 0; }
 .intro { display: grid; gap: 12px; max-width: 64ch; }
@@ -360,3 +370,5 @@ dl.defs dd { margin: 0; color: var(--ink-2); }
 @media (max-width: 620px) { dl.defs { grid-template-columns: 1fr; } dl.defs dd { margin-bottom: 8px; } }
 footer { margin-top: 64px; padding-top: 12px; border-top: 1px solid var(--ink); }
 </style>
+</head>
+<body>

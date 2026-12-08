@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-07",
-  "generated_at": "2026-12-07T21:23",
+  "generated": "2026-12-08",
+  "generated_at": "2026-12-08T12:41",
   "incidents": [
     {
       "actor_count": "2+",
@@ -2423,9 +2423,9 @@
       },
       {
         "eq": "left to decide = undecided rows on the decide-scope sheet",
-        "lhs": 284,
+        "lhs": 0,
         "ok": true,
-        "rhs": 284
+        "rhs": 0
       },
       {
         "eq": "decided in = in an incident + no dossier + awaiting duplicate_of",
@@ -3635,18 +3635,13 @@
               },
               {
                 "label": "The rules said out: a person decided out",
-                "n": 76,
+                "n": 360,
                 "tech": "rules_say out; out"
               },
               {
                 "label": "The rules said out: a person decided unclear",
                 "n": 4,
                 "tech": "rules_say out; unclear"
-              },
-              {
-                "label": "The rules said out: still to decide",
-                "n": 284,
-                "tech": "rules_say out; left"
               }
             ],
             "title": "What the rules said, and what a person decided"
@@ -3675,7 +3670,7 @@
             "rows": [
               {
                 "label": "Rows on the sheet left to decide",
-                "n": 284,
+                "n": 0,
                 "tech": "review/1_records.csv"
               },
               {
@@ -3685,14 +3680,14 @@
               },
               {
                 "label": "Decisions in the log, newest per record",
-                "n": 148,
+                "n": 432,
                 "tech": "review/record_decisions_log.csv"
               }
             ],
             "title": "The sheet"
           }
         ],
-        "held": 284,
+        "held": 0,
         "held_label": "left to decide",
         "id": "scope",
         "in": 397,
@@ -3712,24 +3707,24 @@
           }
         ],
         "rule": "records with a derived label; decided = the newest scope row of review/record_decisions_log.csv (a hand-added record counts as decided in); run.py review reads the sheet",
-        "run_ended": 4,
+        "run_ended": 9,
         "run_here": [
           {
             "kind": "new",
             "mig_key": "MIG-0445",
-            "reason": "The rules say out: one capable agent could have produced this outcome.",
+            "reason": "A person decided it is not a multi-agent incident.",
             "source_id": "aiid",
             "source_key": "1835",
-            "state": "waiting",
+            "state": "ended",
             "title": "Driverless Waymo Taxis Reportedly Stalled and Blocked Traffic on Flooded Streets in San Francisco"
           },
           {
             "kind": "new",
             "mig_key": "MIG-0446",
-            "reason": "The facts show fewer than two AI agents (0), so no agents interacted.",
+            "reason": "A person decided it is not a multi-agent incident.",
             "source_id": "aiid",
             "source_key": "1836",
-            "state": "waiting",
+            "state": "ended",
             "title": "U.S. National Security Agency's Classified Network Disrupted During Patching Reportedly Prompted by AI-Assisted Security Research"
           },
           {
@@ -3744,19 +3739,19 @@
           {
             "kind": "new",
             "mig_key": "MIG-0447",
-            "reason": "The rules say out: one capable agent could have produced this outcome.",
+            "reason": "A person decided it is not a multi-agent incident.",
             "source_id": "aiid",
             "source_key": "1850",
-            "state": "waiting",
+            "state": "ended",
             "title": "Meta's AI Assistant Muse Reportedly Accessed an Employee's Private Message on the Signal Messaging App"
           },
           {
             "kind": "new",
             "mig_key": "MIG-0448",
-            "reason": "The rules say out: the harm turned on one agent's capability.",
+            "reason": "A person decided it is not a multi-agent incident.",
             "source_id": "aiid",
             "source_key": "1852",
-            "state": "waiting",
+            "state": "ended",
             "title": "AI Coding Agent Reportedly Exposed a Credential Used to Download Stored Customer Prompts at Model Host Together AI"
           },
           {
@@ -3771,10 +3766,10 @@
           {
             "kind": "new",
             "mig_key": "MIG-0450",
-            "reason": "The rules say out: one capable agent could have produced this outcome.",
+            "reason": "A person decided it is not a multi-agent incident.",
             "source_id": "aiid",
             "source_key": "1860",
-            "state": "waiting",
+            "state": "ended",
             "title": "FDA Cited Michigan Drugmaker for Unreviewed AI-Written Records and Shipping Drugs Without Process Validation"
           },
           {
@@ -3797,11 +3792,11 @@
           }
         ],
         "run_new": 10,
-        "run_waiting": 5,
+        "run_waiting": 0,
         "stop": [
           {
             "label": "decided out by a person",
-            "n": 100
+            "n": 384
           },
           {
             "label": "can't tell: unclear",
@@ -4101,13 +4096,8 @@
                 "tech": "ledger stage"
               },
               {
-                "label": "3 Rules: out, not decided by a person",
-                "n": 284,
-                "tech": "ledger stage"
-              },
-              {
                 "label": "4 Person: decided out",
-                "n": 100,
+                "n": 384,
                 "tech": "ledger stage"
               },
               {
@@ -4249,9 +4239,9 @@
       "review_not_promoted": 3,
       "review_promoted": 2,
       "scope_decided_in": 5,
-      "scope_decided_out": 100,
+      "scope_decided_out": 384,
       "scope_decided_unclear": 8,
-      "scope_left": 284,
+      "scope_left": 0,
       "verdict_prompts": {
         "extract_gate@v3": 66,
         "extract_gate@v4": 275,

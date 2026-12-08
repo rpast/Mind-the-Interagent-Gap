@@ -29,4 +29,4 @@ Outside this folder:
   Since 0.2 it replaces `index_report.xlsx`. `0.2/docs/plan.md` is the design behind it.
 - `0.2/testenv/README.md`: the test run and its made-up cases.
 - `OPEN.md` at the repo root: open questions and recorded decisions, by number.
-- `docs/project_outline.md`: the project's goal and its three layers.
+- `docs/project_outline.md`: the project's goal, its three steps and the goal of the report.

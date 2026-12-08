@@ -1,5 +1,7 @@
 # 0.2
 
+**Owner:** [@rpast](https://github.com/rpast)
+
 The current build. It began on 2026-11-25 as a copy of `mvp/` (started from zero on
 2026-11-12, now frozen), and carries its data on. Its name matches the report's version.
 
