@@ -8,6 +8,12 @@ tree's folder follows its first two parts (`versions/0.2/`).
 Each entry says what a reader of the report would notice: the incidents counted, the labels,
 the method, the page. The commit history holds the detail.
 
+## 0.2.43 — 2026-12-08
+
+**Page**
+- Sources is a section of its own, §7, and the footer closes the page. Both were inside
+  §6, the data dictionary, and disappeared when it was folded.
+
 ## 0.2.42 — 2026-12-08
 
 **Page**
