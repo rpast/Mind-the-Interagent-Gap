@@ -15,7 +15,7 @@ and, for a dossier, what it was checked against. It is also the regression test 
 With `--skip` the cases are not compared, since a skipped step changes where they end.
 
 Nothing here is real. Every title starts `TEST CASE`, every organisation is fictional, the
-AIID ids are 9901 to 9907, far above any AIID incident id, and the sources cited are
+AIID ids are 9901 to 9909, far above any AIID incident id, and the sources cited are
 `example.org` pages. The ids have four digits because `check` accepts `AIID-` with four.
 
 ## How a test run works
@@ -49,18 +49,19 @@ Then the real steps run. Three things differ from a real run:
 - **The review stand-in works the real sheets.** The run writes `0.2/review/1_records.csv`
   in the workspace. On Continue the stand-in opens it and types the answers of
   `standins/review/decisions.json` into its `input_*` columns, finding each record's row by the MIG key
-  the run gave that record: 9901 `in` and `new`, 9906 `out`, 9904 a wrong value, and
+  the run gave that record: 9901 Gate MA `yes`, Gate H `done` and `new`, 9906 Gate MA
+  `no`, 9904 a wrong value, and
   with `--manual` the hand-added record `new` (it is in on the curator's word). The real
   `stage_review` reads it: it makes 9901's dossier (and the hand-added record's) with its labels
   proposed from the record, logs the decisions, and reports the wrong value, so 9904 comes
-  back. Two more rounds decide 9904 again, `unclear` then `out`: a decided record shows on
+  back. Two more rounds decide 9904 again, Gate MA `unclear` then `no`: a decided record shows on
   the sheet with its decision, and changing it logs a new row. The stand-in then writes the
   prose of each new dossier from the sample (the sections only; the frontmatter is the
   ledger's), finding the dossier by its record. MIG-0001's sample prose has no Response
   section, a deliberate fault: `check` fails, and Try again puts the corrected prose of
   `standins/check/incidents/` in place. Then it decides MIG-0001 on `2_incidents.csv` in two rounds: round 1 types an
   evidence type that does not exist, which refuses the whole row; round 2 takes the
-  proposed scope and failure mode with `ok`, sets its instances and evidence type,
+  proposed Gate MA, ma_basis, Gate H and failure mode with `ok`, sets its instances and evidence type,
   raises its checked_against and adds a note, which go into the ledger and
   `0.2/review/incident_decisions_log.csv` and are written into the dossier.
 
@@ -93,10 +94,12 @@ path; delete the workspace when done.
 | `aiid:9901` | recent, flagged by an external label; a full reading shows two interacting agents: in scope. Its first prose has no Response section, which `check` refuses |
 | `aiid:9902` | recent, no outside label, flagged by a keyword; a secondary reading shows one chatbot: dismissed |
 | `aiid:9903` | dated before 2024, queued as frozen (it is on the test's own frozen list) and flagged by a keyword; only the record text was read: the flag rule holds it |
-| `aiid:9904` | recent, no flag; read in full and silent on agents: unclear. On sheet 1 its first stand-in decision is a wrong value, which the run reports and does not log, so it comes back; it is then decided `unclear`, and again `out` |
+| `aiid:9904` | recent, no flag; read in full and silent on agents: unclear. On sheet 1 its first stand-in decision is a wrong value, which the run reports and does not log, so it comes back; it is then decided Gate MA `unclear`, and again `no` |
 | `aiid:9905` | dated before 2024 and not on the frozen list: not queued |
-| `aiid:9906` | recent; one CSETv1 annotator answers "no", another "yes", and a disagreement counts as yes, so it is queued; a drone swarm doing what one agent could: a multi-agent setup, out of scope. Decided `out` on sheet 1: the decision stops it, and it gets no dossier |
+| `aiid:9906` | recent; one CSETv1 annotator answers "no", another "yes", and a disagreement counts as yes, so it is queued; a drone swarm doing what one agent could: a multi-agent setup, out of scope. Decided Gate MA `no` on sheet 1: the decision stops it, and it gets no dossier |
 | `aiid:9907` | recent, and the one outside rater answers "no": for a 2024+ record the prefilter acts on that answer, so it is not queued |
+| `aiid:9908` | recent, flagged by an external label; a full reading shows two interacting agents and a harm stopped before it happened: Gate MA yes, Gate H `could`, a hazard. Left for a person |
+| `aiid:9909` | recent, flagged by an external label; two interacting agents and no harm, done or possible: Gate MA yes, Gate H `none`, out but kept. Decided the same on sheet 1 |
 | `manual:test-case-relay-agents` | hand-added: in scope on the curator's word, never verified |
 
 ## Limits
@@ -106,8 +109,8 @@ path; delete the workspace when done.
   `example.org` pages.
 - The stand-in proposals hold model output only, as real ones do. The labels come from the
   real Derive step, which runs `derive.py` on them and writes the workspace ledger's
-  derive columns: 9901 in scope, 9906 out of scope, 9904 and the manual record for
-  review.
+  derive columns: 9901 an incident (Gate MA yes; Gate H done, since its pre-v7 proposal
+  has no harm_status), 9906 out on Gate MA, 9904 and the manual record for review.
 - The workspace has no gold set or accuracy scores, so the map shows none.
 - The map's record counts are small and many are 0. They obey the same rule as a real
   run's: every box's incoming records equal what goes on, stops or waits there, and the

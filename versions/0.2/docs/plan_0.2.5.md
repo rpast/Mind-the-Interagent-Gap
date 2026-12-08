@@ -73,13 +73,17 @@ failure, against this defence, whether its effect happened or was only possible.
 ## 4. Moving the decisions already made
 
 The ledger holds 432 decisions on sheet 1 (40 in, 384 out, 8 unclear) and 57 incident
-decisions on sheet 2 (37 in, 16 out, 4 unclear). A migration script
-(`pipeline/migrate_gate_in_<date>.py`) moves them, and logs each move with the reason
-"moved from scope, 0.2.5":
+decisions on sheet 2 (37 in, 16 out, 4 unclear). The logs are not rewritten: they are
+append-only, and an old `scope` or `incident_scope` row is read through one fixed mapping
+(`decide.SCOPE_AS_GATES`), so every decision ever made stays in the log as it was made. A
+migration script (`pipeline/migrate_gate_in_20261208.py`) moves the ledger's decided
+incident labels onto the gates, writes `incident_outcome`, `outcome` and the dossiers, and
+refuses to run while either sheet holds edits not yet read. The mapping:
 
 - **in** → Gate MA `yes`, Gate H `done`, by rule: today's scope asked for realised harm
-  (the outline § Plan). `ma_basis` is `presumed` where the rules' `by_presumption` was true,
-  else `shown`.
+  (the outline § Plan). An incident's `ma_basis` is proposed from `rules_ma_basis`
+  (`presumed` for an attack record whose multiplicity is unreported, else `shown`) and
+  decided on sheet 2.
 - **out** → Gate MA `no`, Gate H not asked. An out whose only reason was that nothing
   happened could be a hazard and would go back to review. The 16 incident outs, read, and the 387
   logged record outs, searched for harm words, hold none. Each incident out names a reason on Gate MA (one agent could have
@@ -111,9 +115,8 @@ the evidence files the `*_ref` columns name, as today.
 | derive | `ma_proposed`, `ma_why` | the proposal sheet 1 shows for Gate MA | `scope_proposed`, `scope_why` |
 | derive | `harm_proposed`, `harm_why` | the proposal sheet 1 shows for Gate H | (new) |
 | decisions | `ma_decision`, `ma_decided_on` | yes, no, unclear | `scope_decision`, `scope_decided_on` |
-| decisions | `ma_basis_decision`, `ma_basis_decided_on` | shown, presumed | (new) |
 | decisions | `harm_decision`, `harm_decided_on` | done, could, none, unclear | (new) |
-| incidents | `incident_ma_*`, `incident_ma_basis_*`, `incident_harm_*` | proposed, why, decision, as every sheet-2 label | `incident_scope_*` |
+| incidents | `incident_ma_*`, `incident_ma_basis_*`, `incident_harm_*` | proposed, why, decision, as every sheet-2 label; `ma_basis` is decided here only, for an incident | `incident_scope_*` |
 | incidents | `incident_outcome` | incident, hazard, out_kept, out, review: the matrix over the decided pair | (new) |
 | outcome | `outcome` | the record's final class, from the decisions | `in_index` keeps its meaning: incident or hazard in the report |
 
@@ -143,7 +146,7 @@ passing, and a commit.
 | B1 | Definitions: `definitions.md` § Gate IN (Gate MA, Gate H, outcome) and § Classification; `context_layer.md` adds the `harm` fact; glossary. Review card `cards/gate_h.md` with the examples above. | The curator approves the text. |
 | B2 | Rules: `derive.py` computes `gate_ma`, `ma_basis`, `gate_h`, `outcome`; self-test cases for every cell of the matrix, the theoretical rule, and `harm` unread. | Self-test passes; on today's ledger the rules give the same in and out as before for every record. Done 2026-12-08: 76 of 76 cases; 453 verdicts, none differing. |
 | B3 | Prompts: `extract_gate.v7` (counterfactual over the failure, `harm_status`); `enrich_context.v3` (the `harm` fact). Testenv fixtures for a hazard and an out, kept. | `testrun` produces an incident, a hazard and an out, kept. |
-| B4 | Ledger and sheets: the columns of § 5 and its guard; `decide.py`; the migration of § 4. | The guard passes; every migrated decision is in the logs; outcomes equal today's. |
+| B4 | Ledger and sheets: the columns of § 5 and its guard; `decide.py`; the migration of § 4. | The guard passes; every logged decision reads through the mapping; outcomes equal today's. |
 | B5 | Re-read and re-run: the `harm` reading for every record whose Gate MA is `yes` or `unclear`; `extract_gate.v7` on them; MIG-0007 reviewed for Gate MA and Gate H. | Every record past Gate MA has a Gate H answer or a review row; MIG-0007 decided. |
 | B6 | Index, map and report: incidents and hazards apart, `shown` and `presumed` apart; the renames (Gate 1 → Gate IN, Gate 2 → Classification) in code, columns, report and docs written from now on. Report `VERSION` 0.2.5, CHANGELOG entry. | `check`, `index`, `report` pass; the report shows both counts. |
 | B7 | Skill `/classify-incidents`, CLAUDE.md, README, memory. | No live doc says Gate 1 for Gate IN. |

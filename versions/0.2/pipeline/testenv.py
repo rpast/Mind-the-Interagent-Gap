@@ -179,7 +179,7 @@ def fill_book(rm, cfg, answers):
     """Type into a generated review sheet the way a person would: open the CSV file the
     run wrote, set the cells the answers name, save it. `answers` is a list of
     {"record_key", "set": {column: text}}, each column named as in the file
-    (input_scope_decision); the sheets show a record or an incident by its MIG key.
+    (input_ma_decision); the sheets show a record or an incident by its MIG key.
     Returns the keys filled in."""
     path = rm.REVIEW / cfg["file"]
     if not path.exists():
@@ -230,14 +230,14 @@ def put_prose(rm, folder):
 
 
 def standin_review(rm, run):
-    """A person at the review step, with the real sheets: fill sheet 1 (scope and
+    """A person at the review step, with the real sheets: fill sheet 1 (Gate MA, Gate H and
     duplicate_of), let the run read it (which makes the dossiers), write the prose of
     each new dossier, then decide the incidents on sheet 2, one round per run."""
     answers = json.loads((STANDINS / "review" / "decisions.json").read_text(encoding="utf-8"))
     done = fill_book(rm, rm.decide.RECORDS, answers["records"])
     rm.info(f"  test  filled in {rm.decide.RECORDS['file']} for {len(done)} record(s), as a "
             f"person would have: {', '.join(done) or 'none listed'}")
-    rm.info("  test  now the run reads it (scope and duplicate_of; the dossiers of the "
+    rm.info("  test  now the run reads it (Gate MA, Gate H and duplicate_of; the dossiers of the "
             "records decided in and new are made)")
     rm.stage_review()
     for n, round_ in enumerate(answers.get("records_again") or [], 1):

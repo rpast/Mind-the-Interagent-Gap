@@ -159,7 +159,8 @@ REQUIRED_KEYS = [
     "mig_key", "source_key", "title", "canonical_source", "sources", "occurrence_date",
     "occurrence_date_precision", "first_seen", "last_verified", "systems",
     "actor_count", "interaction_kind", "evidence_type", "multi_agent",
-    "multi_agent_basis", "multi_agent_label_source", "external_labels",
+    "multi_agent_basis", "multi_agent_label_source", "ma_basis", "harm", "outcome",
+    "external_labels",
     "failure_mode", "failure_mode_source", "instances", "instances_presumed",
     "checked_against",
 ]
@@ -762,9 +763,6 @@ def derive_columns(gate, v, gate_ref=""):
         "rules_evidence_type": labels.get("evidence_type"),
         "rules_failure_mode": labels.get("failure_mode"),
         "rules_instances_presumed": labels.get("instances_presumed") or [],
-        "scope_proposed": rules_say(v),
-        "scope_why": ("not settled: " + "; ".join(v["review_why"]) if v.get("review_why")
-                      else f"settled by the rules: {v.get('status', '')}"),
         "ma_proposed": rules_say_ma(v),
         "ma_why": ("not settled: " + "; ".join(v["review_why"]) if v.get("review_why")
                    else f"settled by the rules: Gate MA {v.get('gate_ma', '')}"
@@ -836,9 +834,14 @@ def verdict_of(key, r):
 def label_token(label, meta):
     """A dossier label as ledger text. `none` is an explicit empty answer (no failure
     mode, no instances); blank means no value at all."""
-    if label == "incident_scope":
-        return {True: "in", False: "out"}.get(meta.get("multi_agent"),
+    if label == "incident_ma":
+        return {True: "yes", False: "no"}.get(meta.get("multi_agent"),
                                               str(meta.get("multi_agent") or ""))
+    if label == "incident_ma_basis":
+        return str(meta.get("ma_basis") or "")
+    if label == "incident_harm":
+        # a dossier written before 0.2.5 in scope rests on realised harm (SCOPE_AS_GATES)
+        return str(meta.get("harm") or ("done" if meta.get("multi_agent") is True else ""))
     if label == "failure_mode":
         return meta.get("failure_mode") or "none"
     if label == "instances":
@@ -852,8 +855,9 @@ def label_token(label, meta):
 
 def label_decided(label, meta):
     by_person = set(meta.get(SET_BY_PERSON) or [])
-    return {"incident_scope": meta.get("multi_agent_label_source") == "ours"
-            or "multi_agent" in by_person,
+    ours = meta.get("multi_agent_label_source") == "ours" or "multi_agent" in by_person
+    return {"incident_ma": ours,
+            "incident_harm": ours and meta.get("multi_agent") is True,
             "failure_mode": meta.get("failure_mode_source") == "ours"
             or "failure_mode" in by_person,
             "instances": "instances" in by_person,
@@ -886,7 +890,9 @@ def incident_columns(meta, body, row, inst_prop):
               else "carried over from the PoC")
     ids, ids_why = adoptable_instances(inst_prop)
     rules_prop = {
-        "incident_scope": (row.get("scope_proposed", ""), row.get("scope_why", "")),
+        "incident_ma": (row.get("ma_proposed", ""), row.get("ma_why", "")),
+        "incident_ma_basis": (row.get("rules_ma_basis", ""), ""),
+        "incident_harm": (row.get("harm_proposed", ""), row.get("harm_why", "")),
         "failure_mode": ((row.get("rules_failure_mode") or "none") if row.get("rules_status")
                          else "", f"rules {row.get('rules_version')} from "
                                   f"{row.get('gate_prompt')}" if row.get("rules_status") else ""),
@@ -940,7 +946,7 @@ def stage_dedupe(measure=False):
     index = dedupe.Index(recs)
     if measure:
         others = [m[0] for m in incidents.values() if len(m) == 1] + \
-                 [k for k, r in rows.items() if r["scope_proposed"] == "in"
+                 [k for k, r in rows.items() if r["ma_proposed"] == "yes"
                   and not r["incident_key"]]
         hits, misses, alarms = dedupe.measure(recs, incidents, index, others)
         info(f"  dedupe: merged records found {len(hits)} of {len(hits) + len(misses)}; "
@@ -1989,6 +1995,9 @@ def promote_one(ref, records, context, made, force=False):
         "multi_agent": False,
         "multi_agent_basis": "",
         "multi_agent_label_source": "",
+        "ma_basis": "",
+        "harm": "",
+        "outcome": "review",
         "external_labels": rec.get("external_labels") or [],
         "failure_mode": None,
         "failure_mode_source": "",
@@ -2028,7 +2037,10 @@ def read_log(kind):
     """A person's record decisions, in the shape the scope and promote logs had until
     0.2 (decide.py holds the real log, review/record_decisions_log.csv):
 
-      scope    one row per scope decision: decision is in, out or unclear
+      scope    one row per record with a Gate MA decision: decision is in (its gates
+               make it an incident or a hazard), out (Gate MA no, or out kept) or
+               unclear (review: Gate MA unclear, or Gate H unclear); its newest
+               decision only, from decide.record_decisions (0.2.5)
       promote  one row per duplicate_of or dossier decision: decision `yes` when the
                record was given an incident (new or an existing one), `no` when a
                person said it gets no dossier
@@ -2036,10 +2048,19 @@ def read_log(kind):
     Each row carries record_key, from its MIG key."""
     _, by_key = mig_index()
     out = []
+    if kind == "scope":
+        for key, labels in decide.record_decisions(THIS).items():
+            if "ma" not in labels:
+                continue
+            said = labels["ma"]
+            result = decide.record_outcome(THIS, labels)
+            decision = ("in" if result in rules.ADMITTED else
+                        "out" if result in ("out", "out_kept") else "unclear")
+            out.append({**said, "decision": decision, "outcome": result,
+                        "note": said.get("reason", ""), "record_key": key})
+        return out
     for r in decide.read_log(THIS, "record"):
-        if kind == "scope" and r["label"] == "scope":
-            decision = r["final"]
-        elif kind == "promote" and r["label"] in ("duplicate_of", "dossier"):
+        if kind == "promote" and r["label"] in ("duplicate_of", "dossier"):
             decision = "no" if r["label"] == "dossier" else "yes"
         else:
             continue
@@ -2362,12 +2383,12 @@ def check_review_logs(records, problems, warnings):
             rel_d = path.relative_to(ROOT)
             said = f"{s.get('source_id')} {source_key(s.get('source_id'), s.get('record_id'))}"
             if decision == "out" and meta.get("multi_agent") is True:
-                problems.append(f"{rel_d}: in scope, but the newest scope decision for its "
-                                f"source {said} is `out`. Decide again on sheet 1, or set "
-                                f"incident_scope on sheet 2.")
+                problems.append(f"{rel_d}: Gate MA yes, but the newest decisions for its "
+                                f"source {said} leave it out. Decide again on sheet 1, or set "
+                                f"incident_ma on sheet 2.")
             elif decision == "in" and meta.get("multi_agent") is False:
-                warnings.append(f"{rel_d}: out of scope; the scope decision for its source "
-                                f"{said} was `in`. The incident's decision is the later, "
+                warnings.append(f"{rel_d}: Gate MA no; the decisions for its source {said} "
+                                f"made it an incident. The incident's decision is the later, "
                                 f"fuller judgement.")
 
 
@@ -2556,31 +2577,43 @@ def ledger_outcome(write=True):
         inc = r["incident_key"]
         if inc:
             c = canon.get(inc, {})
-            # only a decided scope puts an incident in the index or out of it
-            decided = bool(c.get("incident_scope_decision"))
-            scope = c.get("incident_scope_decision", "")
-            stage = {"in": "7 Incident: in the index", "out": "6 Incident: out of scope"}.get(
-                scope, "6 Incident: scope unclear")
-            how = ("decided" if decided else
-                   f"not decided; proposed {c.get('incident_scope_proposed') or 'nothing'}")
-            why = (f"Incident {inc}, scope {scope or 'none'} ({how})"
+            # only decided gates put an incident in the index or out of it
+            result = decide.incident_outcome(THIS, c)
+            stage = {"incident": "7 Incident: in the index",
+                     "hazard": "7 Incident: in the index",
+                     "out": "6 Incident: out of scope",
+                     "out_kept": "6 Incident: out of scope"}.get(
+                result, "6 Incident: scope unclear")
+            how = ("decided" if result else
+                   f"not decided; proposed Gate MA {c.get('incident_ma_proposed') or 'nothing'}")
+            decided = (f"Gate MA {c.get('incident_ma_decision') or 'none'}"
+                     + (f", Gate H {c.get('incident_harm_decision') or 'none'}"
+                        if c.get("incident_ma_decision") == "yes" else ""))
+            why = (f"Incident {inc}, {result or 'undecided'}: {decided} ({how})"
                    + ("" if r["canonical"] == "true" else "; this record is a further source")
                    + ".")
-            updates[key] = {"in_index": scope == "in", "stage": stage, "reason": why}
+            updates[key] = {"in_index": result in rules.ADMITTED, "outcome": result or "",
+                            "stage": stage, "reason": why}
             continue
         rec = records.get(pair, {})
         # a person's decision comes first: it holds wherever the prefilter or the
         # reading would now leave the record
+        result = decide.outcome(THIS, r["ma_decision"], r["harm_decision"])
         person = {
             "out": ("4 Person: decided out",
-                    "A person decided it is not a multi-agent incident."),
-            "unclear": ("4 Person: decided unclear",
-                        "A person decided the source was read and does not say."),
-            "in": (("5 Person: decided in, no dossier", "Decided in, then given no dossier.")
-                   if r["dossier_decision"] == "no" else
-                   ("5 Person: decided in, awaiting duplicate_of",
-                    "Decided in; new incident or an existing one is not decided yet.")),
-        }.get(r["scope_decision"])
+                    "A person decided Gate MA no: not a multi-agent failure."),
+            "out_kept": ("4 Person: decided out",
+                         "A person decided Gate MA yes and Gate H none: a multi-agent event "
+                         "that did no harm and could not have; kept in the ledger."),
+            "review": ("4 Person: decided unclear",
+                       "A person decided the source was read and does not settle "
+                       + ("Gate MA." if r["ma_decision"] == "unclear" else "Gate H.")),
+        }.get(result) or ((("5 Person: decided in, no dossier",
+                            f"Decided {result}, then given no dossier.")
+                           if r["dossier_decision"] == "no" else
+                           ("5 Person: decided in, awaiting duplicate_of",
+                            f"Decided {result}; new incident or an existing one is not "
+                            f"decided yet.")) if result in rules.ADMITTED else None)
         if person:
             stage, why = person
         elif r["queued"] != "true":
@@ -2613,7 +2646,8 @@ def ledger_outcome(write=True):
                      "in": "3 Rules: in, awaiting a person"}.get(
                 rules_say(v) if v else None, "3 Rules: unsettled, not decided by a person")
             why = rules_reason(v, gates.get(pair, {})) if v else "No verdict."
-        updates[key] = {"in_index": False, "stage": stage, "reason": why}
+        updates[key] = {"in_index": False, "outcome": result or "", "stage": stage,
+                        "reason": why}
     if write:
         ledger.write(LEDGER, "outcome", updates)
     return updates
@@ -3922,6 +3956,33 @@ def check_derive_guard(problems):
                             f"{rules.labels_of(back)} (sample {n})")
 
 
+def check_sheet_guard(rows, problems):
+    """Every decision a sheet takes has a ledger column to go to, and every outcome the
+    ledger holds is the matrix applied to the decisions it holds (plan_0.2.5.md § 5)."""
+    for col in decide.RECORDS_EDIT:
+        if col != "reason" and col not in ledger.OWNERS["decisions"]:
+            problems.append(f"ledger: sheet 1's input_{col} has no decisions column")
+    for label in decide.LABELS:
+        if f"{label}_decision" not in ledger.OWNERS["incidents"]:
+            problems.append(f"ledger: sheet 2's input_{label}_decision has no incident column")
+    for col in decide.FACTS:
+        if col not in ledger.OWNERS["incidents"]:
+            problems.append(f"ledger: sheet 2's input_{col} has no incident column")
+    bad = []
+    for key, r in rows.items():
+        if r["canonical"] == "true" and r["incident_key"]:
+            want = decide.incident_outcome(THIS, r) or ""
+            if r["incident_outcome"] != want:
+                bad.append(f"{key} incident_outcome {r['incident_outcome']!r}, decisions give "
+                           f"{want!r}")
+        elif not r["incident_key"] and r["outcome"]:
+            want = decide.outcome(THIS, r["ma_decision"], r["harm_decision"]) or ""
+            if r["outcome"] != want:
+                bad.append(f"{key} outcome {r['outcome']!r}, decisions give {want!r}")
+    for b in bad[:5]:
+        problems.append(f"ledger: {b}")
+
+
 def check_ledger(records, problems, warnings):
     """One row per loaded record, matching it; the column lists in step with run.py's;
     each owner's columns in step with what that step would write now. A step whose
@@ -3940,6 +4001,7 @@ def check_ledger(records, problems, warnings):
     if not rows and records:
         problems.append(f"{rel}: missing; run normalise")
         return
+    check_sheet_guard(rows, problems)
     keys = {record_key(*p) for p in records}
     for k in sorted(keys - set(rows), key=natural)[:5]:
         problems.append(f"{rel}: no row for record {k}; run normalise")
@@ -3966,7 +4028,7 @@ def check_ledger(records, problems, warnings):
     else:
         # the rules' labels too, not only the status: a new rules version may change a
         # label and keep the status
-        ruled = ["rules_version", "rules_status", "scope_proposed", "rules_gate_ma",
+        ruled = ["rules_version", "rules_status", "rules_gate_ma",
                  "rules_ma_basis", "rules_gate_h", "rules_gate_h_basis", "rules_outcome",
                  "ma_proposed", "harm_proposed", "rules_evidence_type", "rules_failure_mode"]
         differ = []
@@ -4130,6 +4192,24 @@ def check_dossier(path, meta, body, env):
     if meta.get("check_note") and "\n" in str(meta.get("check_note")):
         problems.append(f"{rel}: check_note is one sentence on one line")
 
+    # Gate IN (0.2.5): the outcome is the matrix over Gate MA (multi_agent) and Gate H
+    ma = {True: "yes", False: "no"}.get(meta.get("multi_agent"), "unclear")
+    if meta.get("ma_basis") not in ("", None, *decide.MA_BASIS):
+        problems.append(f"{rel}: ma_basis {meta.get('ma_basis')!r} is not one of "
+                        f"{', '.join(decide.MA_BASIS)}")
+    elif ma != "yes" and meta.get("ma_basis"):
+        problems.append(f"{rel}: ma_basis {meta.get('ma_basis')!r} is set, but Gate MA is "
+                        f"{ma}, not yes")
+    harm = meta.get("harm") or ""
+    if harm not in ("", *decide.GATE_H):
+        problems.append(f"{rel}: harm {harm!r} is not one of {', '.join(decide.GATE_H)}")
+    elif ma != "yes" and harm:
+        problems.append(f"{rel}: harm {harm!r} is set, but Gate MA is {ma}: Gate H is asked "
+                        f"only where Gate MA is yes")
+    want = rules.outcome(ma, harm if ma == "yes" else "")
+    if "outcome" in meta and meta.get("outcome") != want:
+        problems.append(f"{rel}: outcome {meta.get('outcome')!r}, but Gate MA {ma} and Gate H "
+                        f"{harm or 'none decided'} give {want!r}")
     label_source = meta.get("multi_agent_label_source") or ""
     if meta.get("multi_agent") is True and label_source != "ours":
         problems.append(f"{rel}: multi_agent is true but multi_agent_label_source is "
@@ -5191,8 +5271,10 @@ class UpdateRun:
             parts = []
             if scope_left:
                 parts.append(f"{scope_left} record(s) wait for a decision: fill "
-                             f"input_scope_decision (ok, in, out, unclear) and, for in, "
-                             f"input_duplicate_of_decision (ok, new, or a MIG key) in "
+                             f"input_ma_decision (ok, yes, no, unclear), for yes "
+                             f"input_harm_decision (ok, done, could, none, unclear), and "
+                             f"for an incident or a hazard input_duplicate_of_decision "
+                             f"(ok, new, or a MIG key) in "
                              f"versions/0.2/review/{decide.RECORDS['file']}")
             if manual:
                 parts.append(f"{len(manual)} hand-added incident(s) have no dossier: "

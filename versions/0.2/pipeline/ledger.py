@@ -42,8 +42,11 @@ RULES = ["rules_version", "rules_is_attack", "rules_presumption_fires",
          "rules_failure_mode", "rules_instances_presumed"]
 
 # the labels a person decides on sheet 2, each with proposed, why and decision columns
-INCIDENT_LABELS = ["incident_scope", "failure_mode", "instances", "evidence_type",
-                   "attack_kind", "actor_count", "interaction_kind", "risk_factors"]
+# Gate IN since 0.2.5: incident_ma (Gate MA), incident_ma_basis, incident_harm (Gate H);
+# incident_scope before
+INCIDENT_LABELS = ["incident_ma", "incident_ma_basis", "incident_harm", "failure_mode",
+                   "instances", "evidence_type", "attack_kind", "actor_count",
+                   "interaction_kind", "risk_factors"]
 
 # owner -> its columns, in pipeline order. The file's columns are these, in this order.
 # A *_decision column holds the value decided (the log keeps what the person typed, such
@@ -55,13 +58,12 @@ OWNERS = {
     "readiness": ["read_depth", "read_agent_count"] + list(READ_STATUS.values())
                  + ["read_ref"],
     "derive": ["gate_prompt", "gate_run_date"] + list(GATE.values()) + ["gate_ref"]
-              + RULES + ["scope_proposed", "scope_why", "ma_proposed", "ma_why",
-                         "harm_proposed", "harm_why"],
+              + RULES + ["ma_proposed", "ma_why", "harm_proposed", "harm_why"],
     # whether the record reports an incident the index already holds (dedupe.py)
     "dedupe": ["duplicate_of_proposed", "duplicate_of_why"],
     # a person's newest decision on the records sheet, per label (decide.py); the full
-    # history is review/record_decisions_log.csv
-    "decisions": [f"{label}_{part}" for label in ("scope", "duplicate_of", "dossier")
+    # history is review/record_decisions_log.csv. ma is Gate MA, harm Gate H (0.2.5)
+    "decisions": [f"{label}_{part}" for label in ("ma", "harm", "duplicate_of", "dossier")
                   for part in ("decision", "decided_on")],
     # mig_key: the record's own key (as the sheets show it); incident_key: the incident
     # (dossier) the record belongs to; canonical: the record that carries the incident's
@@ -72,14 +74,19 @@ OWNERS = {
                   "external_record_departure"]
                  + [f"{label}_{part}" for label in INCIDENT_LABELS
                     for part in ("proposed", "why", "decision")]
-                 + ["instances_presumed", "risk_factors_presumed", "checked_against",
-                    "check_note", "last_verified"],
-    # where every record ended, and why (run.py ledger_outcome, at index)
-    "outcome": ["in_index", "stage", "reason"],
+                 + ["incident_outcome", "instances_presumed", "risk_factors_presumed",
+                    "checked_against", "check_note", "last_verified"],
+    # where every record ended, and why (run.py ledger_outcome, at index); outcome is
+    # the Gate IN outcome of the person's decisions (incident, hazard, out_kept, out,
+    # review), blank where nobody decided
+    "outcome": ["in_index", "outcome", "stage", "reason"],
 }
-# Columns a ledger written before 2026-11-27 still has: read without error, and gone at
-# the next write. actor_count is a label since then (actor_count_proposed, ...).
-RETIRED_COLUMNS = ("actor_count",)
+# Columns a ledger written before still has: read without error, and gone at the next
+# write. actor_count is a label since 2026-11-27 (actor_count_proposed, ...). The scope
+# columns gave way to Gate IN in 0.2.5 (pipeline/migrate_gate_in_20261208.py moves them).
+RETIRED_COLUMNS = ("actor_count", "scope_proposed", "scope_why", "scope_decision",
+                   "scope_decided_on", "incident_scope_proposed", "incident_scope_why",
+                   "incident_scope_decision")
 INCIDENT_COLUMNS = [c for c in OWNERS["incidents"]
                     if c not in ("mig_key", "incident_key", "canonical")]
 COLUMNS = [c for cols in OWNERS.values() for c in cols]
