@@ -113,8 +113,15 @@ Classification (does not filter)
 - **Every presumption is visible.** Presumed scope (`ma_basis: presumed`), presumed
   instances and presumed risk factors are kept apart from what the text shows.
 - **The link from instances to risk factors is assumed, not found.** Hammond et al. place
-  each instance under one risk; the RF classifier starts from it. The agreement between I
-  and RF is therefore not a result. Where they disagree is evidence about the taxonomy.
+  each instance under one risk; the RF classifier takes its candidates from it. Agreement
+  between I and RF is therefore not a result. A disagreement is evidence about the taxonomy,
+  but disagreements are under-counted: the classifier is pushed toward agreement.
+- **The link from instances to failure modes is a test, not a derivation.** FM comes from
+  the decision tree, which never sees the instances. Comparing an incident's FM with the
+  failure modes Hammond et al. place its instances under gives agreement and disagreement
+  both as results: an FM with none of its instances, an instance with no FM of its own, or
+  the two pointing to different failure modes. Only 9 of the 35 instances sit under a
+  failure mode, so the test reaches few incidents.
 - **FM is independent of I,** so FM and RF together are the cleanest place to look for
   structure. Count only labels the text shows, never presumed ones.
 - **Observations never enter `0.2/taxonomy/associations.csv`,** which records what Hammond
