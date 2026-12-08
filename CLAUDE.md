@@ -3,8 +3,9 @@
 Evidence-graded index of multi-agent AI risks (Hammond et al. 2025 failure modes and risk
 factors) and an inventory of agent-to-agent incidents.
 
-Read `docs/project_outline.md` first: it gives the goal and the three layers (ontology,
-detection, mapping).
+Read `docs/project_outline.md` first: it gives the goal, the three steps (incident index,
+benchmark index, coverage and gaps), the goal of the report and the classification
+structure agreed for after its first publication.
 
 ## Three trees — do not mix them
 

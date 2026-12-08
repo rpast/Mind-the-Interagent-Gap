@@ -4,9 +4,9 @@ An evidence-graded index of multi-agent AI risks: failure modes and risk factors
 Hammond et al. (2025), linked to a growing inventory of real-world, experimental and
 synthetic agent-to-agent incidents.
 
-The project has three layers: an evidence-tiered risk ontology (coverage), an inventory of
-detection techniques and evals, and a mapping between them that shows which risks are
-covered and how validly. See `docs/project_outline.md`.
+The project has three steps: an index of multi-agent incidents mapped onto Hammond et al.'s
+taxonomy, an index of benchmarks mapped onto the same taxonomy, and the coverage and gaps
+between them. See `docs/project_outline.md`.
 
 ## Three trees
 
