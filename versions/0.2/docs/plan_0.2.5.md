@@ -1,0 +1,127 @@
+# Plan 0.2.5: Gate IN and Classification
+
+Owner: [@rpast](https://github.com/rpast). Written 2026-12-08, on
+`development/methodology-optimisation`. Builds the classification structure agreed in
+`docs/project_outline.md` § Classification structure (step 1 of its Plan, after the first
+publication). Where this plan and the outline disagree, the outline holds.
+
+## 1. What changes, in one paragraph
+
+Today one question, Gate 1, decides scope, and it asks about the realised harm: could one
+agent have produced *this harm*. From 0.2.5 scope is two questions with separate evidence and
+separate decisions. **Gate MA** asks whether the failure needed more than one agent, done or
+possible, and records what a yes rests on (`ma_basis`: `shown` or `presumed`). **Gate H** asks
+whether harm happened where the event happened: `done`, `could`, `none` or `unclear`. The
+outcome matrix turns the pair into **incident**, **hazard**, **out, kept**, **out** or
+**review**. Gate 2, the failure-mode tree, and the instance and risk-factor steps become
+**Classification**, which never removes an event and is applied to hazards as to incidents.
+The report shows incidents and hazards apart.
+
+## 2. Definitions to write
+
+Into `docs/definitions.md`, replacing § Gate 1 and § Gate 2 headings and the "unit is the
+realised harm" sentence. Old text that still holds (what counts as an agent, the security
+branch, the multiplicity rule, I28 and I29, intent) moves under Gate MA unchanged.
+
+**Gate MA.** *Does this failure need more than one agent, so that a single sufficiently
+capable agent could not have produced it or its effect?* The counterfactual runs over this
+failure, against this defence, whether its effect happened or was only possible. Answers
+`yes`, `no`, `unclear`.
+
+- `ma_basis: shown`: the source shows the multiplicity mattered, or shows agents acting on
+  each other in a way one agent could not.
+- `ma_basis: presumed`: an attack whose multiplicity is `unreported`, put in by the
+  multiplicity rule as it stands (`definitions.md` § The security branch), with the presumed
+  pair I28 and I29.
+
+**Gate H.** *Did harm happen where the event happened?* Asked only where Gate MA is `yes`.
+
+| value | meaning | example |
+|---|---|---|
+| `done` | the failure produced its effect in the setting where it happened: damage, loss, a wrong outcome, a system compromised, in the world or in the experiment | a live outage; agents in a lab market that did collude |
+| `could` | the failure was shown possible but did not produce its effect: a vulnerability found and disclosed, an attack path shown on a test target and stopped, a near miss, an argument that it would happen | a disclosed injection chain never used; a theoretical paper |
+| `none` | the source shows nothing happened and nothing could | agents interacted and the setting shows no route to harm |
+| `unclear` | the source does not say | a news summary silent on effects |
+
+- Harm counts where the event happened (the outline § Definitions): an experiment whose
+  agents colluded is `done` in the experiment, and a lab incident is an incident.
+- `none` needs a source that says so. A silent source is `unclear`, never `none`.
+- `theoretical` evidence (no AI system was run) can only be `could`: nothing ran, so nothing
+  happened. This is a rule in code, not a model answer.
+
+**Outcome** (the outline's matrix, applied in `derive.py`):
+
+| Gate MA \ Gate H | done | could | none | unclear |
+|---|---|---|---|---|
+| yes | incident | hazard | out, kept | review |
+| no | out | out | out | out |
+| unclear | review | review | review | review |
+
+## 3. The pipeline, step by step
+
+| step | today | 0.2.5 |
+|---|---|---|
+| reading (`enrich_context`) | seven facts | an eighth, `harm`: what effect the failure had, with a quote. Read only for records whose Gate MA is not `no` (see decision D1) |
+| model (`extract_gate`) | v6: counterfactual over the realised harm | v7: counterfactual over the failure, done or possible; a new field `harm_status` (`done`, `could`, `none`, `unclear`) with a quote; the multiplicity rule unchanged |
+| rules (`derive.py`) | `gate1`, `status`, `multi_agent` | `gate_ma` (yes, no, unclear), `ma_basis`, `gate_h`, `outcome` (incident, hazard, out_kept, out, review); Classification as before, for incident and hazard |
+| readiness | scope needs agents, interaction, multiplicity | Gate MA needs the same; Gate H needs `harm`; `harm` `unread` makes Gate H `not_ready`, never `none` |
+| sheet 1 | `input_scope_decision` (in, out, unclear) | `input_ma_decision` (yes, no, unclear) and `input_harm_decision` (done, could, none, unclear), the second only where the first is yes; the outcome is shown, computed |
+| sheet 2 | `incident_scope` (in, out, unclear) | `ma` and `harm` as two labels, each with proposal and decision; `ma_basis` a fact; the outcome computed |
+| dossier | `scope: in` | `multi_agent`, `ma_basis`, `harm`, `outcome` written from the ledger |
+| index and report | 37 incidents | incidents and hazards apart; every count resting on Gate MA gives `shown` and `presumed` apart |
+
+## 4. Moving the decisions already made
+
+The ledger holds 432 decisions on sheet 1 (40 in, 384 out, 8 unclear) and 57 incident
+decisions on sheet 2 (37 in, 16 out, 4 unclear). A migration script
+(`pipeline/migrate_gate_in_<date>.py`) moves them, and logs each move with the reason
+"moved from scope, 0.2.5":
+
+- **in** → Gate MA `yes`, Gate H `done`, by rule: today's scope asked for realised harm
+  (the outline § Plan). `ma_basis` is `presumed` where the rules' `by_presumption` was true,
+  else `shown`.
+- **out** → Gate MA `no`, Gate H not asked. An out whose only reason was that nothing
+  happened could be a hazard and would go back to review. The 16 incident outs, read, and the 387
+  logged record outs, searched for harm words, hold none: every out names a reason on Gate MA (one agent could have
+  done it, no agent acted on another, no agent shown). MIG-0012 (Moltbook) names both no
+  harm and no agent acting on another, so it stays out on Gate MA. The outs that are not
+  events at all (a survey, a year's trends: MIG-0011, MIG-0036, MIG-0037) stay out too.
+- **unclear** → Gate MA `unclear`, review. Among the 4 unclear incidents, MIG-0007 (AI
+  Village agents copying each other's choices; "the copying did no harm") is a candidate
+  for `out, kept` or hazard once Gate MA is settled.
+
+No decision changes its outcome. The 37 incidents stay 37 incidents.
+
+## 5. Phases
+
+Each phase ends with `derive.py --selftest`, `run.py check` exit 0, `run.py testrun`
+passing, and a commit.
+
+| phase | work | done when |
+|---|---|---|
+| B1 | Definitions: `definitions.md` § Gate IN (Gate MA, Gate H, outcome) and § Classification; `context_layer.md` adds the `harm` fact; glossary. Review card `cards/gate_h.md` with the examples above. | The curator approves the text. |
+| B2 | Rules: `derive.py` computes `gate_ma`, `ma_basis`, `gate_h`, `outcome`; self-test cases for every cell of the matrix, the theoretical rule, and `harm` unread. | Self-test passes; on today's ledger the rules give the same in and out as before for every record. |
+| B3 | Prompts: `extract_gate.v7` (counterfactual over the failure, `harm_status`); `enrich_context.v3` (the `harm` fact). Testenv fixtures for a hazard and an out, kept. | `testrun` produces an incident, a hazard and an out, kept. |
+| B4 | Ledger and sheets: new columns (`read_harm_status`, `gate_harm_status`, `rules_gate_ma`, `rules_ma_basis`, `rules_gate_h`, `rules_outcome`, the sheet decisions); `decide.py`; the migration of § 4. | Every migrated decision is in the logs; outcomes equal today's. |
+| B5 | Re-read and re-run: the `harm` reading for every record whose Gate MA is `yes` or `unclear`; `extract_gate.v7` on them; MIG-0007 reviewed for Gate MA and Gate H. | Every record past Gate MA has a Gate H answer or a review row; MIG-0007 decided. |
+| B6 | Index, map and report: incidents and hazards apart, `shown` and `presumed` apart; the renames (Gate 1 → Gate IN, Gate 2 → Classification) in code, columns, report and docs written from now on. Report `VERSION` 0.2.5, CHANGELOG entry. | `check`, `index`, `report` pass; the report shows both counts. |
+| B7 | Skill `/classify-incidents`, CLAUDE.md, README, memory. | No live doc says Gate 1 for Gate IN. |
+
+## 6. Decisions for the curator
+
+- **D1. Read harm only past Gate MA.** 735 records stop at the reading with one agent or
+  none, and 384 more were decided out on sheet 1; none of them needs Gate H. Proposed: read
+  `harm` only for records whose Gate MA is `yes` or `unclear`, as the review order (Gate MA
+  first) already implies.
+- **D2. Two labels on the sheets, the outcome computed.** Proposed: a person decides Gate MA
+  and Gate H; nobody types "hazard". The outcome follows by rule, so the matrix cannot be
+  broken by hand.
+- **D3. Old `in` is Gate H `done` without re-reading.** As the outline says. B5 re-reads
+  harm for them anyway, so a disagreement surfaces as a review row, not a silent change.
+- **D4. Hazards in the report.** Proposed: a count of their own beside the incidents, the
+  same table with a filter, and no hazard in the incident counts or the time chart.
+
+## 7. Not in 0.2.5
+
+Phase C (sources) and phase D (taxonomy analysis), as the outline's Plan orders them. The
+risk-factor classifier stays as it is; it runs on hazards too once they exist.
