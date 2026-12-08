@@ -19,24 +19,27 @@ import re
 from contextlib import contextmanager
 from pathlib import Path
 
-# The seven facts a reading looks for (run.CONTEXT_FACTS) and the extract_gate answers
-# the ledger holds (run.MODEL_FIELDS without uncertainty_reason, which is prose).
-# run.py check verifies these match.
+# The facts a reading looks for (run.CONTEXT_FACTS; harm since 0.2.5) and the
+# extract_gate answers the ledger holds (run.MODEL_FIELDS without uncertainty_reason,
+# which is prose; harm_status since v7). run.py check verifies these match.
 CONTEXT_FACTS = ["agents", "interaction", "multiplicity", "setting",
-                 "cooperation", "objectives", "mechanism"]
+                 "cooperation", "objectives", "mechanism", "harm"]
 GATE_FIELDS = ["n_ai_agents", "agent_names", "interaction_present", "interaction_kind",
                "setting", "stakes", "environment_controlled_by",
                "single_agent_counterfactual", "multiplicity_role", "cooperation_occurred",
-               "cooperation_expected", "objective_relation", "confidence"]
+               "cooperation_expected", "objective_relation", "harm_status", "confidence"]
 
 # A column's prefix says who produced it: read_ the reading (context layer), gate_ the
 # model (extract_gate), rules_ the rules (derive.py). Since 2026-12-03 (0.2.3).
 READ_STATUS = {f: f"read_{f}_status" for f in CONTEXT_FACTS}
 GATE = {f: f"gate_{f}" for f in GATE_FIELDS}
+# Gate IN since 0.2.5 (derive.py): Gate MA and its basis, Gate H and its basis, the
+# outcome of the matrix.
 RULES = ["rules_version", "rules_is_attack", "rules_presumption_fires",
          "rules_counterfactual", "rules_by_presumption", "rules_gate1", "rules_status",
-         "rules_why_a_person", "rules_evidence_type", "rules_failure_mode",
-         "rules_instances_presumed"]
+         "rules_why_a_person", "rules_gate_ma", "rules_ma_basis", "rules_gate_h",
+         "rules_gate_h_basis", "rules_outcome", "rules_evidence_type",
+         "rules_failure_mode", "rules_instances_presumed"]
 
 # the labels a person decides on sheet 2, each with proposed, why and decision columns
 INCIDENT_LABELS = ["incident_scope", "failure_mode", "instances", "evidence_type",
@@ -52,7 +55,8 @@ OWNERS = {
     "readiness": ["read_depth", "read_agent_count"] + list(READ_STATUS.values())
                  + ["read_ref"],
     "derive": ["gate_prompt", "gate_run_date"] + list(GATE.values()) + ["gate_ref"]
-              + RULES + ["scope_proposed", "scope_why"],
+              + RULES + ["scope_proposed", "scope_why", "ma_proposed", "ma_why",
+                         "harm_proposed", "harm_why"],
     # whether the record reports an incident the index already holds (dedupe.py)
     "dedupe": ["duplicate_of_proposed", "duplicate_of_why"],
     # a person's newest decision on the records sheet, per label (decide.py); the full

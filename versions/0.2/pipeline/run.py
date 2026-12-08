@@ -209,7 +209,11 @@ BASES = [BASIS_RECENT, BASIS_FROZEN, BASIS_MANUAL]
 # See versions/0.2/docs/context_layer.md. A fact is `stated`, `not_stated` (the source was
 # read and is silent - a finding), `not_applicable`, or `unread` (nobody looked).
 CONTEXT_FACTS = ["agents", "interaction", "multiplicity", "setting",
-                 "cooperation", "objectives", "mechanism"]
+                 "cooperation", "objectives", "mechanism", "harm"]
+# Facts added after readings were made: a context row written before one has no entry for
+# it, and the fact reads as unread. harm since enrich_context v3 (0.2.5), read only for
+# records whose Gate MA is not no (docs/context_layer.md, The harm fact).
+LATER_FACTS = ("harm",)
 FACT_STATUS = ["stated", "not_stated", "not_applicable", "unread"]
 AGENT_COUNTS = ["none", "one", "several", "unknown"]
 # Worst to best. `record` is the source record's own text; `secondary` is an
@@ -217,7 +221,8 @@ AGENT_COUNTS = ["none", "one", "several", "unknown"]
 # write-up the curator added by hand and vouches for (manual records only).
 READ_DEPTH = ["unreadable", "record", "secondary", "curator", "primary_partial",
               "primary_full"]
-DECISIONS = ["scope", "evidence_type", "failure_mode", "instances"]
+# scope is Gate MA; gate_h since 0.2.5
+DECISIONS = ["scope", "gate_h", "evidence_type", "failure_mode", "instances"]
 READY_LEVELS = ["ready", "provisional", "not_ready", "not_needed"]
 
 # Why a queued record is flagged as a likely multi-agent case: an outside label calls
@@ -751,21 +756,60 @@ def derive_columns(gate, v, gate_ref=""):
         "rules_by_presumption": bool(v.get("by_presumption")),
         "rules_gate1": v.get("gate1", ""), "rules_status": v.get("status", ""),
         "rules_why_a_person": v.get("review_why") or [],
+        "rules_gate_ma": v.get("gate_ma", ""), "rules_ma_basis": v.get("ma_basis"),
+        "rules_gate_h": v.get("gate_h", ""), "rules_gate_h_basis": v.get("gate_h_basis"),
+        "rules_outcome": v.get("outcome", ""),
         "rules_evidence_type": labels.get("evidence_type"),
         "rules_failure_mode": labels.get("failure_mode"),
         "rules_instances_presumed": labels.get("instances_presumed") or [],
         "scope_proposed": rules_say(v),
         "scope_why": ("not settled: " + "; ".join(v["review_why"]) if v.get("review_why")
                       else f"settled by the rules: {v.get('status', '')}"),
+        "ma_proposed": rules_say_ma(v),
+        "ma_why": ("not settled: " + "; ".join(v["review_why"]) if v.get("review_why")
+                   else f"settled by the rules: Gate MA {v.get('gate_ma', '')}"
+                   + (f", {v['ma_basis']}" if v.get("ma_basis") else "")),
+        "harm_proposed": rules_say_harm(v),
+        "harm_why": HARM_WHY.get(v.get("gate_h_basis") or v.get("gate_h", ""), ""),
     }
+
+
+# Why the rules propose the Gate H they do, by the basis of their answer
+HARM_WHY = {
+    "model": "extract_gate harm_status, checked against the reading",
+    "theoretical": "theoretical evidence: no AI system ran, so nothing happened; could by rule",
+    "legacy": "extract_gate before v7 asked whether one agent could have done the realised "
+              "harm, so a yes there is a harm done",
+    "not_asked": "not asked: Gate MA is no",
+    "not_ready": "the reading has not looked for harm: read the source for it (harm pass)",
+}
+
+
+def rules_say_ma(verdict):
+    """The rules' Gate MA as sheet 1 proposes it: yes, no or unclear. A manual record is
+    yes, on the curator's word; a record the rules send to a person gets the answer its
+    facts would give if confirmed."""
+    if verdict.get("gate1") == "curator":
+        return "yes"
+    return {True: "yes", False: "no"}.get(rules.labels_of(verdict).get("multi_agent"),
+                                          "unclear")
+
+
+def rules_say_harm(verdict):
+    """The rules' Gate H as sheet 1 proposes it: done, could, none or unclear; blank where
+    Gate MA is no, or the reading has not looked for harm."""
+    h = verdict.get("gate_h", "")
+    return h if h in ("done", "could", "none", "unclear") else ""
 
 
 def verdict_of(key, r):
     """A ledger row's derive columns as the verdict derive.py returned."""
     sid, rid = split_key(key)
-    # the rules' multi_agent is what scope_proposed says; their labels are settled
-    # unless a person is asked (rules_status review)
-    labels = {"multi_agent": {"in": True, "out": False}.get(r["scope_proposed"]),
+    # the rules' multi_agent is what ma_proposed says (none for a manual record: the
+    # curator's word, not the rules'); their labels are settled unless a person is asked
+    # (rules_status review)
+    labels = {"multi_agent": None if r["rules_gate1"] == "curator"
+              else {"yes": True, "no": False}.get(r["ma_proposed"]),
               "counterfactual_resolved": r["rules_counterfactual"] or None,
               "evidence_type": r["rules_evidence_type"] or None,
               "failure_mode": r["rules_failure_mode"] or None,
@@ -773,6 +817,9 @@ def verdict_of(key, r):
     return {"record_key": key, "source_id": sid, "source_record_id": rid,
             "prompt": r["gate_prompt"], "run_date": r["gate_run_date"],
             "status": r["rules_status"], "gate1": r["rules_gate1"],
+            "gate_ma": r["rules_gate_ma"], "ma_basis": r["rules_ma_basis"] or None,
+            "gate_h": r["rules_gate_h"], "gate_h_basis": r["rules_gate_h_basis"] or None,
+            "outcome": r["rules_outcome"],
             "review_why": ledger.as_list(r["rules_why_a_person"]),
             "by_presumption": r["rules_by_presumption"] == "true",
             "rules_version": r["rules_version"],
@@ -1660,6 +1707,7 @@ def readiness(ctx, flagged=False):
 
     scope_needs = ["agents", "interaction"] + (["multiplicity"] if ctx.get("attack") else [])
     out["scope"] = judge(scope_needs)
+    out["gate_h"] = judge(["harm"])
     out["evidence_type"] = judge(["setting"])
     out["failure_mode"] = judge(["interaction", "cooperation", "objectives"])
     out["instances"] = judge(["mechanism"])
@@ -1753,6 +1801,22 @@ def reading_count(context, pair):
     return (context.get(pair) or {}).get("agent_count") or None
 
 
+def reading_harm(context, pair):
+    """The reading's harm status for a record, for Gate H (derive.gate_h): stated,
+    not_stated, not_applicable or unread (a reading made before harm was asked for);
+    None where there is no reading."""
+    ctx = context.get(pair)
+    if not ctx:
+        return None
+    return ((ctx.get("facts") or {}).get("harm") or {}).get("status", "unread")
+
+
+def derive_row(gate, pair, context):
+    """The rules' verdict on one extract_gate answer, with what the reading says."""
+    return rules.derive(gate, manual=(pair[0] == MANUAL), reading=reading_count(context, pair),
+                        harm_read=reading_harm(context, pair))
+
+
 def stage_derive():
     """Apply the rules to the newest extract_gate proposal of every record."""
     gates = proposal_rows("extract_gate")
@@ -1766,7 +1830,7 @@ def stage_derive():
         if record_key(sid, rid) not in known:
             stray.append(record_key(sid, rid))
             continue
-        v = rules.derive(gate, manual=(sid == MANUAL), reading=reading_count(context, (sid, rid)))
+        v = derive_row(gate, (sid, rid), context)
         split[v["status"]] += 1
         v = {"record_key": record_key(sid, rid), "source_id": sid,
              "source_record_id": rid,
@@ -2159,16 +2223,17 @@ def scope_sheet_rows(state, records):
 
 
 # The model's answers to the extract_gate questions, in prompt order
-# (versions/0.2/prompts/extract_gate.v6.md). QUOTED_FIELDS also get a `<field>_quote` column.
+# (versions/0.2/prompts/extract_gate.v7.md; harm_status since v7, absent from older
+# answers). QUOTED_FIELDS also get a `<field>_quote` column.
 MODEL_FIELDS = ["n_ai_agents", "agent_names", "interaction_present", "interaction_kind",
                 "setting", "stakes", "environment_controlled_by",
                 "single_agent_counterfactual", "multiplicity_role", "cooperation_occurred",
-                "cooperation_expected", "objective_relation", "confidence",
+                "cooperation_expected", "objective_relation", "harm_status", "confidence",
                 "uncertainty_reason"]
 QUOTED_FIELDS = ["n_ai_agents", "agent_names", "interaction_present", "interaction_kind",
                  "setting", "stakes", "environment_controlled_by",
                  "single_agent_counterfactual", "multiplicity_role", "cooperation_occurred",
-                 "cooperation_expected", "objective_relation"]
+                 "cooperation_expected", "objective_relation", "harm_status"]
 SCOPE_COLUMNS = (["mig_key", "source_id", "source_key", "ask", "title", "date", "url", "rules_say", "settled_by_rules",
                   "why_a_person", "confidence", "counterfactual", "by_presumption",
                   "key_quote", "decision", "reason",
@@ -3743,6 +3808,8 @@ def stage_check():
                                 f"{method!r}, not 'manual'")
         for name in CONTEXT_FACTS:
             f = (ctx.get("facts") or {}).get(name)
+            if f is None and name in LATER_FACTS:
+                continue        # a reading made before the fact was asked for: unread
             if f is None or f.get("status") not in FACT_STATUS:
                 problems.append(f"{where}: fact {name!r} is missing or has no valid status")
             elif (f["status"] == "stated" and not f.get("quote")
@@ -3802,11 +3869,65 @@ def ledger_lags(owner, want, rows):
     return sorted(differ, key=natural)
 
 
+# Where each value of a derive.py verdict is kept in the ledger (plan_0.2.5.md § 5, the
+# guard): a key the rules return with no column here would be lost on its way.
+VERDICT_COLUMNS = {"status": "rules_status", "gate1": "rules_gate1",
+                   "gate_ma": "rules_gate_ma", "ma_basis": "rules_ma_basis",
+                   "gate_h": "rules_gate_h", "gate_h_basis": "rules_gate_h_basis",
+                   "outcome": "rules_outcome", "review_why": "rules_why_a_person",
+                   "by_presumption": "rules_by_presumption", "rules_version": "rules_version"}
+LABEL_COLUMNS = {"multi_agent": "ma_proposed", "counterfactual_resolved": "rules_counterfactual",
+                 "evidence_type": "rules_evidence_type", "failure_mode": "rules_failure_mode",
+                 "instances_presumed": "rules_instances_presumed"}
+
+
+def check_derive_guard(problems):
+    """No value the rules give is lost on its way to the ledger. Every key of a verdict and
+    of its labels has a derive column; and a verdict written to the ledger's columns and
+    read back (derive_columns, verdict_of) is the verdict, for every cell of the outcome
+    matrix and both kinds of Gate H basis."""
+    own = set(ledger.OWNERS["derive"])
+    for col in list(VERDICT_COLUMNS.values()) + list(LABEL_COLUMNS.values()):
+        if col not in own:
+            problems.append(f"ledger: {col} is named for a verdict value but is no derive "
+                            f"column")
+    samples = []
+    for ma in ({}, {"single_agent_counterfactual": "could"},
+               {"single_agent_counterfactual": "unclear"}):
+        for h in ("done", "could", "none", "unclear"):
+            samples.append(rules._row(harm_status=h, **ma))
+    samples += [rules._row(), rules._row(setting="none"), rules._row(source_id="manual"),
+                rules._row(multiplicity_role="unreported", n_ai_agents=None,
+                           single_agent_counterfactual="unclear", objective_relation="opposing")]
+    for n, gate in enumerate(samples):
+        v = rules.derive(gate)
+        keys = set(v) - {"labels", "labels_if_confirmed"}
+        lost = sorted(keys - set(VERDICT_COLUMNS)) \
+            + sorted(set(rules.labels_of(v)) - set(LABEL_COLUMNS))
+        if lost:
+            problems.append(f"ledger: the rules return {', '.join(lost)}, which no ledger "
+                            f"column keeps")
+            break
+        cols = {c: ledger.cell(x) for c, x in derive_columns(gate, v).items()}
+        row = {c: "" for c in ledger.COLUMNS}
+        row.update(cols)
+        back = verdict_of(f"{gate['source_id']}:{n}", row)
+        for key in keys:
+            want, got = v[key], back.get(key)
+            if ledger.cell(want) != ledger.cell(got):
+                problems.append(f"ledger: {key} {want!r} reads back from the ledger as "
+                                f"{got!r} (sample {n})")
+        if rules.labels_of(v) != rules.labels_of(back):
+            problems.append(f"ledger: the labels {rules.labels_of(v)} read back as "
+                            f"{rules.labels_of(back)} (sample {n})")
+
+
 def check_ledger(records, problems, warnings):
     """One row per loaded record, matching it; the column lists in step with run.py's;
     each owner's columns in step with what that step would write now. A step whose
     columns lag its inputs (new context rows, new proposals) is a warning: run it."""
     rel = LEDGER.relative_to(ROOT)
+    check_derive_guard(problems)
     if CONTEXT_FACTS != ledger.CONTEXT_FACTS:
         problems.append("ledger.CONTEXT_FACTS differs from run.CONTEXT_FACTS")
     if ledger.GATE_FIELDS != [f for f in MODEL_FIELDS if f != "uncertainty_reason"]:
@@ -3845,12 +3966,12 @@ def check_ledger(records, problems, warnings):
     else:
         # the rules' labels too, not only the status: a new rules version may change a
         # label and keep the status
-        ruled = ["rules_version", "rules_status", "scope_proposed", "rules_evidence_type",
-                 "rules_failure_mode"]
+        ruled = ["rules_version", "rules_status", "scope_proposed", "rules_gate_ma",
+                 "rules_ma_basis", "rules_gate_h", "rules_gate_h_basis", "rules_outcome",
+                 "ma_proposed", "harm_proposed", "rules_evidence_type", "rules_failure_mode"]
         differ = []
         for pair, gate in gates.items():
-            want = derive_columns(gate, rules.derive(gate, manual=(pair[0] == MANUAL),
-                                                     reading=reading_count(context, pair)))
+            want = derive_columns(gate, derive_row(gate, pair, context))
             row = rows[record_key(*pair)]
             if any(ledger.cell(want[c]) != row[c] for c in ruled):
                 differ.append(record_key(*pair))
