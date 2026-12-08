@@ -62,7 +62,8 @@ The report (`0.2/out/index_report.html`) is what step 1 publishes. It aims to be
 ## Classification structure
 
 Agreed 2026-12-08; built after the first publication (see Plan). Until then the rules in
-`0.2/docs/definitions.md` hold, where Gate 1 decides scope and asks about the realised harm.
+`0.2/docs/definitions.md` hold, where Gate IN is still one question that asks about the
+realised harm.
 
 ```
 Gate IN: scope (filters)
@@ -71,13 +72,13 @@ Gate IN: scope (filters)
               → incident | hazard | out | review
 
 Classification (does not filter)
-├── FM   failure mode, from the decision tree (today's Gate 2)
+├── FM   failure mode, from the decision tree
 ├── I    instances, each with a quote               FM and I are independent
 ├── RF   risk factors: candidates from I, decided on the text
 └── description: evidence_type, attack_kind
 ```
 
-- **Gate IN replaces Gate 1.** It holds two questions with separate evidence and separate
+- **Gate IN** holds two questions with separate evidence and separate
   decisions, so a record that stops shows which question stopped it.
 - **Gate MA** asks whether the failure needs more than one agent: the counterfactual over
   this failure and its effect, done or possible. On an attack, the multiplicity rule stands
@@ -94,8 +95,9 @@ Classification (does not filter)
 - **Hazards get the full classification,** so that they can be analysed like incidents.
 - **Classification** never removes an event. FM and I are assigned independently. RF takes
   candidates from I and is decided on the text: a documented baseline assumption.
-- The names Gate 1 and Gate 2 stay in the code, the prompts and the ledger until the build;
-  the build renames them to Gate IN and Classification.
+- **Naming.** Gate IN and Classification are the names from now on. Older files, code,
+  prompts and ledger columns still say Gate 1 for Gate IN and Gate 2 for the FM decision
+  tree; the build renames them.
 
 ## Method
 
@@ -118,7 +120,8 @@ Classification (does not filter)
 **After the first publication:**
 1. Build Gate IN (Gate MA, Gate H, `ma_basis`) and Classification: the `extract_gate`
    prompt, the rules in `derive.py`, the ledger columns, sheet 1. Move the existing
-   decisions: an `in` today is Gate H `done` as a rule, since Gate 1 asks for realised harm.
+   decisions: an `in` today is Gate H `done` as a rule, since today's Gate IN asks for
+   realised harm.
 2. Strengthen the sources:
    - document how AIID selects incidents against our criteria;
    - add sources that close other gaps: OECD AI Incidents Monitor, MITRE ATLAS, AVID,
