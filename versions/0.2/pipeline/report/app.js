@@ -406,7 +406,9 @@ function openDossier(k) {
       <button type="button" class="x" id="d-close" aria-label="Close the dossier" title="Close">×</button></div>
     <div class="d-body"><h2>${esc(x.t)}</h2><p class="d-facts mono">${facts.map(esc).join(" · ")}</p>
       ${x.i.length ? `<p class="d-facts mono">Instances: ${x.i.map(i => abbr(instLabel(i), instOf[i]?.n || i)).join(" ")} · ${BASIS[basisOf(x)][0]}</p>` : ""}
-      <div class="d-md">${D.dossiers[k]}</div></div>`;
+      <div class="d-md">${D.dossiers[k]}</div>
+      ${x.air?.length ? `<div class="d-cite"><span class="lab">Agent Incident Registry record${x.air.length === 1 ? "" : "s"}, cited as the registry asks</span>
+        <ul>${x.air.map(c => `<li>Enkrypt AI. "${esc(c.t)}". AIR, ${esc(c.id)}. <a href="${esc(c.u)}">${esc(c.u)}</a> (accessed ${esc(c.a)}).</li>`).join("")}</ul></div>` : ""}</div>`;
   dlg.showModal();
   dlg.querySelector(".d-body").scrollTop = 0;
 }

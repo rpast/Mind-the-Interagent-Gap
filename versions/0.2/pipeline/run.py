@@ -4447,6 +4447,17 @@ def report_data():
     for r in rows.values():
         if r["incident_key"]:
             sources.setdefault(r["incident_key"], set()).add(r["source_id"])
+    # the Agent Incident Registry asks to be cited by record: Enkrypt AI. "<title>". AIR,
+    # <id>. <permalink> (accessed <date>). Its full titles are in the records, read only.
+    air_text = {d["source_record_id"]: d for d in read_jsonl(RECORDS / "air_enkrypt.jsonl")} \
+        if (RECORDS / "air_enkrypt.jsonl").exists() else {}
+    air = {}
+    for r in rows.values():
+        if r["incident_key"] and r["source_id"] == "air_enkrypt":
+            rec = air_text.get(r["source_key"], {})
+            air.setdefault(r["incident_key"], []).append(dict(
+                id=r["source_key"], u=r["url"], t=rec.get("text") or r["title"],
+                a=rec.get("fetched_at") or r["loaded_on"]))
     eff = decide.effective
     # Incidents in the index only: their scope is in. Out and unclear stay in the ledger,
     # flagged by their stage. A label not yet decided shows its proposal, the same way.
@@ -4465,7 +4476,8 @@ def report_data():
                 env=r["gate_environment_controlled_by"], co=r["gate_cooperation_occurred"],
                 ce=r["gate_cooperation_expected"], obj=r["gate_objective_relation"],
                 conf=r["gate_confidence"],
-                c=r["source_id"], s=sorted(sources[r["incident_key"]]), u=r["url"])
+                c=r["source_id"], s=sorted(sources[r["incident_key"]]), u=r["url"],
+                air=sorted(air.get(r["incident_key"], []), key=lambda c: c["id"]))
            for r in sorted(rows.values(),
                            key=lambda r: (str(r["occurrence_date"]), r["incident_key"]))
            if r["canonical"] == "true" and r["in_index"] == "true"]
