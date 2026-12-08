@@ -32,7 +32,7 @@ Captured decisions and proposals for classifying incidents against Hammond et al
 - The classifier should also consider other instances, linked to a risk factor, that Hammond et al. do not define.
 - Status: to pick up later and discuss in detail.
 - Open: specific properties per risk factor are still undefined.
-- 2026-12-05: properties drafted in `0.2/taxonomy/risk_factor_properties.csv` (from Hammond et al. §3.1–3.7).
+- 2026-12-05: properties drafted in `versions/0.2/taxonomy/risk_factor_properties.csv` (from Hammond et al. §3.1–3.7).
 
 ## Decision: instances propose risk factors (2026-12-05)
 
