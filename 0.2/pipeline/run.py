@@ -4507,7 +4507,7 @@ def stage_report():
     # a "</" inside the data would end the script element early
     data = data.replace("</", "<\\/")
     html = (parts["head.html"] + parts["body.html"] + "<script>\nconst D = " + data + ";\n"
-            + parts["app.js"] + "</script>\n")
+            + parts["app.js"] + "</script>\n</body>\n</html>\n")
     OUT.mkdir(parents=True, exist_ok=True)
     target = OUT / REPORT_PAGE
     target.write_text(html, encoding="utf-8")

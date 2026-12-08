@@ -1,4 +1,12 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Interagent Gap Index</title>
+<meta name="claude:search" content="An evidence index of multi-agent AI incidents, mapped onto the failure modes, risk factors and instances of Hammond et al. 2025. Readers filter a sortable incident table by failure mode, instance, year and evidence type, and open each incident's dossier. A research report page with bar charts, a matrix and a data dictionary, marked as work in progress.">
+<meta name="description" content="An evidence index of multi-agent AI incidents, mapped onto the taxonomy of Hammond et al. 2025. Work in progress.">
+
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
@@ -362,6 +370,8 @@ dl.defs dd { margin: 0; color: var(--ink-2); }
 @media (max-width: 620px) { dl.defs { grid-template-columns: 1fr; } dl.defs dd { margin-bottom: 8px; } }
 footer { margin-top: 64px; padding-top: 12px; border-top: 1px solid var(--ink); }
 </style>
+</head>
+<body>
 <div class="bar"><div class="wrap">
   <b>Mind the Interagent Gap <span class="ver" id="ver"></span></b>
   <nav aria-label="Sections"><a href="#results">Results</a><a href="#fms">§1 Failure modes</a><a href="#matrix">§2 Instances</a><a href="#time">§3 Time</a><a href="#incidents">§4 All incidents</a><a href="#method">§5 Method</a><a href="#dictionary">§6 Data dictionary</a></nav>
@@ -921,3 +931,5 @@ document.addEventListener("click", e => {
 window.addEventListener("hashchange", () => openFor(location.hash));
 openFor(location.hash);
 </script>
+</body>
+</html>
