@@ -1,5 +1,7 @@
 # Mind the Interagent Gap
 
+**Owner:** [@rpast](https://github.com/rpast)
+
 An evidence-graded index of multi-agent AI risks: failure modes and risk factors from
 Hammond et al. (2025), linked to a growing inventory of real-world, experimental and
 synthetic agent-to-agent incidents.

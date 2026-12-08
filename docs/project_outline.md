@@ -1,6 +1,6 @@
 # Project outline: Mind the Interagent Gap
 
-**Owner:** Rafał · **Current step:** 1, the incident index (build `0.2/`) · **Revised:**
+**Owner:** [@rpast](https://github.com/rpast) · **Current step:** 1, the incident index (build `0.2/`) · **Revised:**
 2026-12-08, the goal of step 1 and the classification structure agreed with the curator.
 
 ## Problem and theory of change
