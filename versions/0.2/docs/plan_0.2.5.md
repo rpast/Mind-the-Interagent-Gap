@@ -82,7 +82,7 @@ decisions on sheet 2 (37 in, 16 out, 4 unclear). A migration script
   else `shown`.
 - **out** → Gate MA `no`, Gate H not asked. An out whose only reason was that nothing
   happened could be a hazard and would go back to review. The 16 incident outs, read, and the 387
-  logged record outs, searched for harm words, hold none: every out names a reason on Gate MA (one agent could have
+  logged record outs, searched for harm words, hold none. Each incident out names a reason on Gate MA (one agent could have
   done it, no agent acted on another, no agent shown). MIG-0012 (Moltbook) names both no
   harm and no agent acting on another, so it stays out on Gate MA. The outs that are not
   events at all (a survey, a year's trends: MIG-0011, MIG-0036, MIG-0037) stay out too.
