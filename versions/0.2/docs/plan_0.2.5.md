@@ -92,7 +92,47 @@ decisions on sheet 2 (37 in, 16 out, 4 unclear). A migration script
 
 No decision changes its outcome. The 37 incidents stay 37 incidents.
 
-## 5. Phases
+## 5. Ledger columns
+
+The curator's requirement (2026-12-08): the ledger catches every key value 0.2.5 produces.
+Every value below has a column, owned by the step that makes it; prose and quotes stay in
+the evidence files the `*_ref` columns name, as today.
+
+| owner | column | values | replaces |
+|---|---|---|---|
+| readiness | `read_harm_status` | stated, not_stated, not_applicable, unread | (new fact) |
+| derive, model | `gate_harm_status` | done, could, none, unclear | (new field) |
+| derive, model | `gate_single_agent_counterfactual` | could, could_not, unclear; over the failure from v7, `gate_prompt` says which | (kept) |
+| derive, rules | `rules_gate_ma` | yes, no, unclear, curator | `rules_gate1` |
+| derive, rules | `rules_ma_basis` | shown, presumed, blank where Gate MA is not yes | (new) |
+| derive, rules | `rules_gate_h` | done, could, none, unclear, not_asked, not_ready | (new) |
+| derive, rules | `rules_harm_by_rule` | true where the theoretical rule set Gate H | (new) |
+| derive, rules | `rules_outcome` | incident, hazard, out_kept, out, review | `rules_status` in and out |
+| derive | `ma_proposed`, `ma_why` | the proposal sheet 1 shows for Gate MA | `scope_proposed`, `scope_why` |
+| derive | `harm_proposed`, `harm_why` | the proposal sheet 1 shows for Gate H | (new) |
+| decisions | `ma_decision`, `ma_decided_on` | yes, no, unclear | `scope_decision`, `scope_decided_on` |
+| decisions | `ma_basis_decision`, `ma_basis_decided_on` | shown, presumed | (new) |
+| decisions | `harm_decision`, `harm_decided_on` | done, could, none, unclear | (new) |
+| incidents | `incident_ma_*`, `incident_ma_basis_*`, `incident_harm_*` | proposed, why, decision, as every sheet-2 label | `incident_scope_*` |
+| incidents | `incident_outcome` | incident, hazard, out_kept, out, review: the matrix over the decided pair | (new) |
+| outcome | `outcome` | the record's final class, from the decisions | `in_index` keeps its meaning: incident or hazard in the report |
+
+The replaced columns go to `RETIRED_COLUMNS`: read once by the migration, gone at the next
+write.
+
+**The guard.** `run.py check` fails when a value can be lost on its way to the ledger:
+
+1. a key `derive()` returns, or one of its labels, with no ledger column in a declared map;
+2. a reading fact without its `read_*_status` column, or a model field without its `gate_*`
+   column (both checked today; `harm` and `harm_status` join them);
+3. an `input_*` column on either sheet without the decision column it is written to;
+4. a row whose `outcome` or `incident_outcome` differs from the matrix applied to its
+   decided Gate MA and Gate H.
+
+`derive.py --selftest` adds a round trip: a verdict written to ledger columns and read back
+(`derive_columns`, `verdict_of`) equals the verdict, for every cell of the matrix.
+
+## 6. Phases
 
 Each phase ends with `derive.py --selftest`, `run.py check` exit 0, `run.py testrun`
 passing, and a commit.
@@ -102,12 +142,14 @@ passing, and a commit.
 | B1 | Definitions: `definitions.md` § Gate IN (Gate MA, Gate H, outcome) and § Classification; `context_layer.md` adds the `harm` fact; glossary. Review card `cards/gate_h.md` with the examples above. | The curator approves the text. |
 | B2 | Rules: `derive.py` computes `gate_ma`, `ma_basis`, `gate_h`, `outcome`; self-test cases for every cell of the matrix, the theoretical rule, and `harm` unread. | Self-test passes; on today's ledger the rules give the same in and out as before for every record. |
 | B3 | Prompts: `extract_gate.v7` (counterfactual over the failure, `harm_status`); `enrich_context.v3` (the `harm` fact). Testenv fixtures for a hazard and an out, kept. | `testrun` produces an incident, a hazard and an out, kept. |
-| B4 | Ledger and sheets: new columns (`read_harm_status`, `gate_harm_status`, `rules_gate_ma`, `rules_ma_basis`, `rules_gate_h`, `rules_outcome`, the sheet decisions); `decide.py`; the migration of § 4. | Every migrated decision is in the logs; outcomes equal today's. |
+| B4 | Ledger and sheets: the columns of § 5 and its guard; `decide.py`; the migration of § 4. | The guard passes; every migrated decision is in the logs; outcomes equal today's. |
 | B5 | Re-read and re-run: the `harm` reading for every record whose Gate MA is `yes` or `unclear`; `extract_gate.v7` on them; MIG-0007 reviewed for Gate MA and Gate H. | Every record past Gate MA has a Gate H answer or a review row; MIG-0007 decided. |
 | B6 | Index, map and report: incidents and hazards apart, `shown` and `presumed` apart; the renames (Gate 1 → Gate IN, Gate 2 → Classification) in code, columns, report and docs written from now on. Report `VERSION` 0.2.5, CHANGELOG entry. | `check`, `index`, `report` pass; the report shows both counts. |
 | B7 | Skill `/classify-incidents`, CLAUDE.md, README, memory. | No live doc says Gate 1 for Gate IN. |
 
-## 6. Decisions for the curator
+## 7. Decisions for the curator
+
+Approved by the curator, 2026-12-08, with the ledger requirement of § 5.
 
 - **D1. Read harm only past Gate MA.** 735 records stop at the reading with one agent or
   none, and 384 more were decided out on sheet 1; none of them needs Gate H. Proposed: read
@@ -121,7 +163,7 @@ passing, and a commit.
 - **D4. Hazards in the report.** Proposed: a count of their own beside the incidents, the
   same table with a filter, and no hazard in the incident counts or the time chart.
 
-## 7. Not in 0.2.5
+## 8. Not in 0.2.5
 
 Phase C (sources) and phase D (taxonomy analysis), as the outline's Plan orders them. The
 risk-factor classifier stays as it is; it runs on hazards too once they exist.
