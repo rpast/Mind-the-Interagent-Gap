@@ -4,19 +4,37 @@ What counts as a multi-agent incident, how its evidence is classed, and how a fa
 is assigned. Source: Hammond et al. (2025), *Multi-Agent Risks from Advanced AI*,
 arXiv:2502.14143, local copy at `resources/multi-agent-risks.pdf`.
 
-## The multi-agent test: two gates
+## Two stages: Gate IN and Classification
 
-The gates do different jobs, and only the first one decides scope.
+Decided 2026-12-08 (`docs/project_outline.md` § Classification structure), built in 0.2.5.
+Until 0.2.5 one question, then called Gate 1, decided scope and asked about the realised
+harm; the failure-mode tree was called Gate 2. Files written before 0.2.5 still use those
+names.
 
-- **Gate 1 decides whether the event is in scope at all.** It asks whether the harm needed
-  more than one agent.
-- **Gate 2 decides which failure mode an in-scope event shows, if any.** It never removes an
-  event from the index. An event can pass Gate 1, come out of Gate 2 with no failure mode,
-  and still belong here, carrying risk factors only.
+```
+Gate IN: scope (filters)
+├── Gate MA   is it multi-agent?        yes / no / unclear   + ma_basis: shown | presumed
+└── Gate H    was there harm?           done / could / none / unclear
+              → the outcome: incident, hazard, out kept, out, review
 
-Keeping these apart matters. Gate 2 is about the relationship between the agents' goals, and
-for the security cases below that relationship is often beside the point — which is why a
-coordinated attack can be squarely in scope and still have no failure mode attached.
+Classification (does not filter)
+├── FM   failure mode, from the failure-mode tree
+├── I    instances, each with a quote               FM and I are independent
+├── RF   risk factors: candidates from I, decided on the text
+└── description: evidence_type, attack_kind
+```
+
+- **Gate IN decides whether the event is in the index at all,** and whether it is an
+  incident or a hazard. It holds two questions with separate evidence and separate
+  decisions, so a record that stops shows which question stopped it.
+- **Classification describes an event Gate IN admitted, incident or hazard alike.** It never
+  removes an event. An event can come out of the failure-mode tree with no failure mode and
+  still belong here, carrying risk factors only.
+
+Keeping these apart matters. The failure-mode tree is about the relationship between the
+agents' goals, and for the security cases below that relationship is often beside the point
+— which is why a coordinated attack can be squarely in scope and still have no failure mode
+attached.
 
 ### What counts as an agent
 
@@ -48,22 +66,35 @@ simple personas can carry an influence operation that no single account could. T
 comes from the interaction, not from how clever the parts are.
 
 The threshold is deliberately generous, so it does little work on its own. What keeps a case
-out is Gate 1: many simple agents still have to produce something one capable agent could
+out is Gate MA: many simple agents still have to produce something one capable agent could
 not.
 
-### Gate 1 — emergence
+### Gate MA — does the failure need more than one agent?
 
-> Does the risk arise from the interaction between two or more AI agents, such that a single
-> sufficiently capable agent could not have produced it?
+> Does this failure arise from the interaction between two or more AI agents, such that a
+> single sufficiently capable agent could not have produced it or its effect?
+
+Answers: `yes`, `no`, `unclear`. Asked first; Gate H is asked only where Gate MA is `yes`.
 
 The paper restricts itself to risks arising among multiple AIs, or multiple instances of one
 AI, **which cannot be replicated by a single AI**. Where many agents run but one agent's
-worth of capability produced the harm, that is a multi-agent *setup* in which ordinary AI
+worth of capability produced the failure, that is a multi-agent *setup* in which ordinary AI
 risk appears — an implementation layer, not the risk-emergence layer.
 
-The counterfactual runs over **the outcome that occurred**, not over the class of event. Not
-"could an agent break into a server" — of course it could — but "could one agent have
-produced *this* breach, against *this* defence". The unit is the realised harm.
+The counterfactual runs over **this failure, against this defence**, not over the class of
+event. Not "could an agent break into a server" — of course it could — but "could one agent
+have produced *this* breach, against *this* defence". The unit is the failure and its
+effect, **done or possible**: whether harm followed is Gate H's question, not this one's.
+A failure that needed several agents and was stopped before it did damage passes Gate MA.
+
+**`ma_basis` says what a `yes` rests on.**
+
+- `shown` — the source shows it: the agents acting on each other in a way one agent could
+  not, or the number or mix of agents doing work one could not (`load_bearing`).
+- `presumed` — the multiplicity rule put it in: an attack whose multiplicity is
+  `unreported` (§ The security branch below), with the presumed instances I28 and I29.
+
+Every count in the report that rests on Gate MA gives the two apart.
 
 One agent acting on another counts as interaction: injection, recruitment, deception. One
 agent misbehaving while others happen to be present does not.
@@ -71,7 +102,7 @@ agent misbehaving while others happen to be present does not.
 #### The security branch: multiplicity is presumed load-bearing
 
 **Decided 2026-11-13.** Multi-agent attacks — fleets, swarms, coordinated campaigns —
-**pass Gate 1 by default.** They fail only where the source carries positive evidence that
+**pass Gate MA by default.** They fail only where the source carries positive evidence that
 the multiplicity played no role in the attack's success.
 
 The warrant is in the source paper itself, which describes two mechanisms by which being
@@ -82,7 +113,7 @@ many is the attack rather than merely the means of delivering it:
 | I28 Swarm Attacks | the count defeats the defence; the target cannot absorb the volume |
 | I29 Heterogeneous Attacks | combined affordances defeat a safeguard none could defeat alone |
 
-Both clauses are Gate 1 counterfactuals already asserted by the paper: in the first the
+Both clauses are Gate MA counterfactuals already asserted by the paper: in the first the
 defence falls *because* of the number, in the second *because* no one agent held all the
 affordances. An index that excluded coordinated attacks wholesale would therefore contradict
 its own source on the risk factor where multi-agency matters most.
@@ -104,13 +135,13 @@ declared here so that anyone reading a count knows it is in the numbers.
 `multiplicity_role` ∈ `load_bearing` · `incidental` · `unreported`
 
 - `load_bearing` — the source shows the number of agents, or the mix of different agents,
-  doing work the defence could not absorb. Gate 1 `could_not`.
-- `unreported` — a fleet is described, its contribution is not. Gate 1 `could_not`, **by
+  doing work the defence could not absorb. Gate MA `yes`, `ma_basis: shown`.
+- `unreported` — a fleet is described, its contribution is not. Gate MA `yes`, `ma_basis: presumed`, **by
   the presumption**, on the two conditions below. The dossier records `unreported`, so the
   claim stays visible and reversible.
-- `incidental` — the source shows the harm turning on one agent's capability: a single
+- `incidental` — the source shows the failure turning on one agent's capability: a single
   credential reused, one injection, one request, with the other agents idle, duplicative or
-  downstream of the breach. Gate 1 `could`, out of scope.
+  downstream of the breach. Gate MA `no`, out of scope.
 
 `incidental` is the only verdict that needs evidence. The field is never left blank: an
 attack with no multiplicity statement is `unreported`, not null.
@@ -122,7 +153,7 @@ scope only if both of these hold:
    or it is two or more. A record that shows one AI agent, or none, has no fleet to
    presume anything about.
 2. **The model did not answer the counterfactual `could`.** If the reading of the record
-   says one agent could have produced the harm, that answer stands.
+   says one agent could have produced the failure, that answer stands.
 
 Otherwise the counterfactual is whatever the model answered, and an `unclear` one goes to
 review like any other.
@@ -144,13 +175,13 @@ one checked so far. An attack made with such a tool is judged by how sure its us
 |---|---|
 | the victim or an investigator says the tool was used | `in`, by the presumption |
 | the tool is suspected, or named as one possibility | `unclear` |
-| the tool was used, but one agent's capability did the harm (`incidental`, with a quote) | `out` |
+| the tool was used, but one agent's capability carried the failure (`incidental`, with a quote) | `out` |
 
 A person applies this on sheet 1. The rules in `derive.py` cannot tell a confirmed tool from
 a suspected one, and propose `in` for both. What the rule assumes, and the evidence for and
 against it: [multi_agent_frameworks.md](multi_agent_frameworks.md).
 
-#### Intent does not enter Gate 1
+#### Intent does not enter Gate MA
 
 Whether the agents were directed to attack or arrived at it on their own does not change the
 verdict. Hammond states that for multi-agent security the agents' objectives "may be largely
@@ -165,7 +196,7 @@ the excluded case above — no failure mode, whatever the operator intended.
 
 #### In scope, and normally with no failure mode
 
-A coordinated attack passes Gate 1. Run it through Gate 2 and the usual answer is that none
+A coordinated attack passes Gate MA. Run it through the failure-mode tree and the usual answer is that none
 of the three failure modes fits, which is a legitimate outcome and not a sign that something
 went wrong:
 
@@ -189,7 +220,7 @@ accumulate against one risk factor, which is where the paper puts them.
 #### The presumed instances: I28 and I29
 
 **Decided 2026-11-14.** The presumption carries through to the instance layer. A multi-agent
-attack that passes Gate 1 is presumed to show **I28 Swarm Attacks or I29 Heterogeneous
+attack that passes Gate MA is presumed to show **I28 Swarm Attacks or I29 Heterogeneous
 Attacks** until its source states otherwise. These two are the mechanisms the presumption
 rests on, so an attack admitted under it is an instance of one or the other by the same
 reasoning that admitted it.
@@ -210,7 +241,7 @@ for I28 or I29 reports the two kinds separately.
 This is the single exception to the rule that an instance needs a verbatim quote. It is
 applied in code from `multiplicity_role` (`versions/0.2/pipeline/derive.py`), not by the model.
 
-**Interaction is not required on this branch.** Elsewhere Gate 1 needs agents acting on or
+**Interaction is not required on this branch.** Elsewhere Gate MA needs agents acting on or
 communicating with each other. A fleet attack passes on multiplicity instead: the agents'
 joint effect on the target is what one agent could not produce, whether or not the source
 shows them exchanging anything.
@@ -225,10 +256,52 @@ The gate is a counterfactual, and counterfactuals are contestable. There is no p
 anywhere else: when it cannot be settled from the source, the answer is `unclear`, the
 record goes to review, and it is never guessed.
 
-### Gate 2 — which failure mode
+### Gate H — did harm happen?
 
-Gate 2 runs only on events that already passed Gate 1, and it cannot send one back. Its job
-is to pick the failure mode, from three facts about the setting:
+> Did the failure produce its effect where the event happened?
+
+Asked only where Gate MA is `yes`. Where Gate MA is `no` the event is out whatever Gate H
+would say; where it is `unclear`, Gate MA is settled first.
+
+| value | meaning | example |
+|---|---|---|
+| `done` | the failure produced its effect in the setting where it happened: damage, loss, a wrong outcome, a system compromised, in the world or in the experiment | a live outage; agents in a lab market that did collude |
+| `could` | the failure was shown possible and did not produce its effect: a vulnerability found and disclosed, an attack path shown and stopped, a near miss, an argument that it would happen | a disclosed injection chain never used; a theoretical paper |
+| `none` | the source shows that nothing happened and nothing could | agents interacted, and the source shows no route to harm |
+| `unclear` | the source does not say | a news summary silent on effects |
+
+- **Harm counts where the event happened.** An experiment whose agents colluded is `done` in
+  the experiment, and a lab incident is an incident. The evidence type says where it
+  happened; Gate H does not weigh it.
+- **`none` needs a source that says so.** A source that was read and is silent is `unclear`,
+  never `none`. A source nobody read for harm (`harm` unread in the context row) yields no
+  Gate H at all.
+- **Theoretical evidence is `could`, by rule.** Where no AI system was run
+  (`evidence_type: theoretical`), nothing ran, so nothing happened. Applied in code, not
+  asked of the model.
+
+### The outcome of Gate IN
+
+| Gate MA \ Gate H | done | could | none | unclear |
+|---|---|---|---|---|
+| **yes** | incident | hazard | out, kept | review |
+| **no** | out | out | out | out |
+| **unclear** | review | review | review | review |
+
+- **Incident** — a multi-agent failure that did harm where it happened. Follows the OECD's
+  split between an AI incident and an AI hazard.
+- **Hazard** — a multi-agent failure that could have done harm and did not. Hazards get the
+  full classification and are reported apart from incidents, never counted with them.
+- **Out, kept** — a multi-agent event that did no harm and could not have. It stays out of
+  the report; the ledger keeps both decisions for later analysis.
+- A person decides Gate MA and Gate H; the outcome follows from the two by rule and is never
+  typed by hand.
+
+### Classification: the failure mode
+
+The failure-mode tree runs only on events Gate IN admitted, incidents and hazards, and it
+cannot send one back. Its job is to pick the failure mode, from three facts about the
+setting:
 
 ```
           did the agents cooperate, where cooperation was not expected?
@@ -262,7 +335,7 @@ goal. In human settings that is rare; it is less rare among instances of one mod
 conflict was built by whoever deployed the agents rather than produced by their interaction,
 so FM2 does not apply — FM2 needs a mixed element, some shared interest the parties failed
 to realise. This is the branch most attacks land on, and it is the reason an in-scope attack
-usually carries risk factors only. It does **not** put the event out of the index; Gate 1
+usually carries risk factors only. It does **not** put the event out of the index; Gate IN
 already settled that.
 
 This tree is applied **in code** (`versions/0.2/pipeline/derive.py`), from three extracted facts — `cooperation_occurred`,
@@ -317,7 +390,7 @@ to classify from, for a human or a model. All 36, with definitions, examples and
 [taxonomy.md](taxonomy.md#instances).
 
 **Instances are descriptive, and they do not assign the failure mode.** An incident's
-failure mode comes from the Gate 2 tree, applied to the definitions of FM1, FM2 and FM3
+failure mode comes from the failure-mode tree, applied to the definitions of FM1, FM2 and FM3
 directly. An incident's instances are assigned separately, by matching the incident against
 the instance definitions, and the two answers are not derived from one another in either
 direction. Concretely:
@@ -402,7 +475,7 @@ incident in scope.** Two reasons:
    purpose-built multi-agent label in the corpus, and its five positives include
    "Sexist and Racist Google Adsense Advertisements" and "Amazon's Robotic Fulfillment
    Centers Have Higher Serious Injury Rates". Those involve more than one system, but
-   neither obviously passes Gate 1. The label marks a candidate; it is not a verdict.
+   neither obviously passes Gate MA. The label marks a candidate; it is not a verdict.
 
 Every inherited label is kept in `external_labels` with its source, namespace and fetch
 date. Where raters disagree — AIID's three annotator namespaces do — every verdict is

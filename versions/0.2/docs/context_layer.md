@@ -8,8 +8,8 @@ How the index makes sure a record carries enough information to be classified. D
 Every label the index assigns — in or out of scope, the failure mode, the risk instances —
 is derived from a handful of facts: how many AI agents there were, whether they interacted,
 what their number contributed, who controlled the setting, whether they cooperated, how
-their objectives related, and what the mechanism was. `definitions.md` says which fact
-feeds which decision.
+their objectives related, what the mechanism was, and, from 0.2.5, what effect the failure
+had. `definitions.md` says which fact feeds which decision.
 
 The records do not contain those facts. All 347 queued records are under 600 characters,
 median 406. The gold review showed what that costs: judged on headlines, five verdicts were
@@ -72,7 +72,8 @@ facts with quotes, assembled for judgement.
     "setting":      {"status": "unread",     "text": "",    "quote": ""},
     "cooperation":  {"status": "unread",     "text": "",    "quote": ""},
     "objectives":   {"status": "unread",     "text": "",    "quote": ""},
-    "mechanism":    {"status": "stated",     "text": "...", "quote": "..."}
+    "mechanism":    {"status": "stated",     "text": "...", "quote": "..."},
+    "harm":         {"status": "unread",     "text": "",    "quote": ""}
   },
   "provenance": {"method": "enrich_context@v2", "model": "...", "run_date": "..."}
 }
@@ -105,10 +106,18 @@ system. A named system whose insides the text does not describe is `unknown`.
 
 | decision | facts that must be resolved | |
 |---|---|---|
-| scope (Gate 1) | `agents`, `interaction`; plus `multiplicity` on an attack | |
+| Gate MA | `agents`, `interaction`; plus `multiplicity` on an attack | |
+| Gate H | `harm`; only where Gate MA is `yes` or `unclear` | from 0.2.5 |
 | evidence type | `setting` | |
-| failure mode (Gate 2) | `interaction`, `cooperation`, `objectives` | |
+| failure mode | `interaction`, `cooperation`, `objectives` | |
 | instances | `mechanism` | |
+
+**The `harm` fact** (from 0.2.5) says what effect the failure had where the event happened:
+damage done, harm possible and not done, or nothing. It feeds Gate H
+(`definitions.md` § Gate H). It is read only for records whose Gate MA is not `no`: a record
+out on Gate MA needs no Gate H, so the 0.2.4 readings, which hold no `harm`, stay as they
+are and their `harm` counts as `unread`. An `unread` harm gives no Gate H answer, never
+`none`; a `not_stated` harm gives `unclear`.
 
 "Resolved" means `stated` or `not_stated`, never `unread`.
 
@@ -188,7 +197,8 @@ leaves open.
    `agent_count` of `one` or `none` is finished.
 2. **Source pass**, on records with `agent_count` of `several` or `unknown`, and on flagged
    records the record pass called `one` or `none`. Fetches the record's page and the primary
-   source it cites, reads them for the seven facts, and records the depth reached. A source
+   source it cites, reads them for the seven facts (eight from 0.2.5, with `harm` where Gate
+   MA is not `no`), and records the depth reached. A source
    that cannot be fetched is recorded as `unreadable`; it is not guessed.
 
 Enrichment is an inference step, so it carries a proposal's provenance — `prompt_id`,
