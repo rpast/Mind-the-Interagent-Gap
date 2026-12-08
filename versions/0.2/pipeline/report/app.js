@@ -103,6 +103,7 @@ const srcRows = srcIds.map(s => ({s, canon: inc.filter(x => x.c === s).length, a
   .sort((a, b) => b.canon + b.also - a.canon - a.also);
 const smax = Math.max(...srcRows.map(r => r.canon + r.also));
 document.getElementById("ver").textContent = `v${D.version}`;
+document.getElementById("footver").textContent = D.version;
 document.getElementById("dates").textContent = [`Version ${D.version}`,
   D.refreshed && `Sources last refreshed ${D.refreshed}`, `index as of ${D.asof}`].filter(Boolean).join(" · ");
 document.getElementById("ninst").textContent = D.inst.length;
