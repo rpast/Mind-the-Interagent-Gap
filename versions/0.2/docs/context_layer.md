@@ -119,6 +119,11 @@ out on Gate MA needs no Gate H, so the 0.2.4 readings, which hold no `harm`, sta
 are and their `harm` counts as `unread`. An `unread` harm gives no Gate H answer, never
 `none`; a `not_stated` harm gives `unclear`.
 
+The harm pass (`enrich_context` v3) reads the sources again for `harm` alone and copies the
+other seven facts from the earlier row unchanged. Its row's provenance carries
+`"pass": "harm"` and `facts_from`, the earlier row's method. Facts copied from a seeded row
+(`seeded:...`) keep that row's exemption from quotes; `harm` never does.
+
 "Resolved" means `stated` or `not_stated`, never `unread`.
 
 **The shortcut that makes this affordable.** A source that shows one agent only, or none,

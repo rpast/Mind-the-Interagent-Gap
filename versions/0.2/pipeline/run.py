@@ -3830,6 +3830,10 @@ def stage_check():
                 problems.append(f"{where}: read depth 'curator' belongs to a manual row; "
                                 f"this row has no `manual: true`")
         method = str((ctx.get("provenance") or {}).get("method", ""))
+        # a harm pass copies the other seven facts from the earlier row unchanged
+        # (enrich_context v3); facts_from names that row's method, and facts copied
+        # from a seeded row keep its exemption from quotes
+        facts_from = str((ctx.get("provenance") or {}).get("facts_from", ""))
         if "manual" in ctx:
             rec = records.get((sid, rid)) or {}
             if ctx["manual"] is not True:
@@ -3847,7 +3851,8 @@ def stage_check():
             if f is None or f.get("status") not in FACT_STATUS:
                 problems.append(f"{where}: fact {name!r} is missing or has no valid status")
             elif (f["status"] == "stated" and not f.get("quote")
-                  and not method.startswith("seeded:") and method != "manual"):
+                  and not method.startswith("seeded:") and method != "manual"
+                  and not (name != "harm" and facts_from.startswith("seeded:"))):
                 problems.append(f"{where}: fact {name!r} is stated with no quote")
 
     # --- the person's decision logs (versions/0.2/review/) --------------------------

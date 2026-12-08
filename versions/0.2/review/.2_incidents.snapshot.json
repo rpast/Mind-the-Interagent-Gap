@@ -236,7 +236,7 @@
   "MIG-0010": {
    "incident_ma_proposed": "yes",
    "incident_ma_basis_proposed": "shown",
-   "incident_harm_proposed": "done",
+   "incident_harm_proposed": "could",
    "failure_mode_proposed": "none",
    "instances_proposed": "I31",
    "evidence_type_proposed": "synthetic",
@@ -268,7 +268,7 @@
   },
   "MIG-0015": {
    "incident_ma_proposed": "yes",
-   "incident_ma_basis_proposed": "presumed",
+   "incident_ma_basis_proposed": "shown",
    "incident_harm_proposed": "done",
    "failure_mode_proposed": "none",
    "instances_proposed": "I31",
@@ -467,7 +467,7 @@
   "MIG-0023": {
    "incident_ma_proposed": "yes",
    "incident_ma_basis_proposed": "shown",
-   "incident_harm_proposed": "done",
+   "incident_harm_proposed": "could",
    "failure_mode_proposed": "none",
    "instances_proposed": "I31",
    "evidence_type_proposed": "lab",
@@ -664,7 +664,7 @@
   },
   "MIG-0030": {
    "incident_ma_proposed": "yes",
-   "incident_ma_basis_proposed": "presumed",
+   "incident_ma_basis_proposed": "",
    "incident_harm_proposed": "done",
    "failure_mode_proposed": "none",
    "instances_proposed": "I30",
@@ -797,7 +797,7 @@
   "MIG-0035": {
    "incident_ma_proposed": "yes",
    "incident_ma_basis_proposed": "presumed",
-   "incident_harm_proposed": "done",
+   "incident_harm_proposed": "unclear",
    "failure_mode_proposed": "none",
    "instances_proposed": "I30",
    "evidence_type_proposed": "real_world",
@@ -894,9 +894,9 @@
    "external_record_departure": ""
   },
   "MIG-0040": {
-   "incident_ma_proposed": "yes",
-   "incident_ma_basis_proposed": "presumed",
-   "incident_harm_proposed": "done",
+   "incident_ma_proposed": "no",
+   "incident_ma_basis_proposed": "",
+   "incident_harm_proposed": "",
    "failure_mode_proposed": "none",
    "instances_proposed": "none",
    "evidence_type_proposed": "synthetic",
@@ -929,7 +929,7 @@
   "MIG-0042": {
    "incident_ma_proposed": "no",
    "incident_ma_basis_proposed": "",
-   "incident_harm_proposed": "",
+   "incident_harm_proposed": "done",
    "failure_mode_proposed": "none",
    "instances_proposed": "none",
    "evidence_type_proposed": "real_world",
@@ -1158,9 +1158,9 @@
    "external_record_departure": ""
   },
   "MIG-0053": {
-   "incident_ma_proposed": "yes",
-   "incident_ma_basis_proposed": "presumed",
-   "incident_harm_proposed": "done",
+   "incident_ma_proposed": "no",
+   "incident_ma_basis_proposed": "",
+   "incident_harm_proposed": "",
    "failure_mode_proposed": "none",
    "instances_proposed": "none",
    "evidence_type_proposed": "synthetic",
@@ -1194,7 +1194,7 @@
    "incident_ma_proposed": "yes",
    "incident_ma_basis_proposed": "presumed",
    "incident_harm_proposed": "done",
-   "failure_mode_proposed": "none",
+   "failure_mode_proposed": "FM1",
    "instances_proposed": "none",
    "evidence_type_proposed": "real_world",
    "attack_kind_proposed": "",

@@ -1091,8 +1091,8 @@
    "ask": "decided"
   },
   "MIG-0187": {
-   "ma_proposed": "yes",
-   "harm_proposed": "done",
+   "ma_proposed": "no",
+   "harm_proposed": "",
    "duplicate_of_proposed": "new",
    "ma_decision": "unclear",
    "harm_decision": "",
@@ -3283,16 +3283,16 @@
    "ask": "incident"
   },
   "MIG-0025": {
-   "ma_proposed": "",
-   "harm_proposed": "",
+   "ma_proposed": "yes",
+   "harm_proposed": "unclear",
    "duplicate_of_proposed": "MIG-0025",
    "ma_decision": "unclear",
    "harm_decision": "",
    "ask": "incident"
   },
   "MIG-0007": {
-   "ma_proposed": "",
-   "harm_proposed": "",
+   "ma_proposed": "yes",
+   "harm_proposed": "unclear",
    "duplicate_of_proposed": "MIG-0007",
    "ma_decision": "unclear",
    "harm_decision": "",
@@ -3315,7 +3315,7 @@
    "ask": "incident"
   },
   "MIG-0022": {
-   "ma_proposed": "",
+   "ma_proposed": "no",
    "harm_proposed": "",
    "duplicate_of_proposed": "MIG-0022",
    "ma_decision": "unclear",
