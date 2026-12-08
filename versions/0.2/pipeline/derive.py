@@ -22,13 +22,31 @@ import sys
 # two AI agents, or where the model answered the counterfactual `could`.
 # 2026-12-04: an agent count that contradicts the reading's (context row `agent_count`) is a
 # review item.
-RULES_VERSION = "2026-12-04"
+# 2026-12-08: Gate IN (0.2.5). Gate MA (yes, no, unclear, curator) with ma_basis; Gate H
+# (done, could, none, unclear, not_asked, not_ready) with its basis; the outcome matrix.
+# The in and out of every earlier verdict are unchanged: a pre-v7 row's Gate MA yes is
+# Gate H done (the old counterfactual asked about realised harm), except theoretical
+# evidence, which is could and so a hazard.
+RULES_VERSION = "2026-12-08"
 
 UNCLEAR = ("unclear", None)
 NOT_SECURITY = ("not_applicable", None)
 PRESUMED_PAIR = ["I28", "I29"]
 
 STATUSES = ("in_scope", "out_of_scope", "review")
+GATE_MA = ("yes", "no", "unclear", "curator")
+MA_BASIS = ("shown", "presumed")
+GATE_H = ("done", "could", "none", "unclear", "not_asked", "not_ready")
+# what a Gate H answer rests on: the model's harm_status (extract_gate v7 on), the
+# theoretical rule, or a pre-v7 row whose counterfactual asked about realised harm
+GATE_H_BASIS = ("model", "theoretical", "legacy")
+OUTCOMES = ("incident", "hazard", "out_kept", "out", "review")
+# the outcome matrix, docs/definitions.md § The outcome of Gate IN; Gate MA unclear is
+# review whatever Gate H says, Gate MA no is out
+MATRIX = {"done": "incident", "could": "hazard", "none": "out_kept",
+          "unclear": "review", "not_ready": "review"}
+# the outcomes that put an event in the index; Classification runs on them
+ADMITTED = ("incident", "hazard")
 
 
 # ------------------------------------------------------------------- helpers
@@ -168,14 +186,64 @@ def gate2_unclear(row):
     return out
 
 
+# ------------------------------------------------------------------- Gate IN
+
+def ma_basis(row, gate_ma):
+    """What a Gate MA yes rests on: `presumed` where the multiplicity rule put an attack
+    in (multiplicity_role unreported, the presumed pair I28 and I29), else `shown`. None
+    where Gate MA is not yes; a manual record's basis is the curator's to decide."""
+    if gate_ma != "yes":
+        return None
+    if is_security(row) and row.get("multiplicity_role") == "unreported":
+        return "presumed"
+    return "shown"
+
+
+def gate_h(row, gate_ma, et, harm_read=None):
+    """(Gate H, its basis). Not asked where Gate MA is no. Theoretical evidence is
+    `could` by rule: nothing ran. A row from before extract_gate v7 has no harm_status;
+    its counterfactual asked about realised harm, so its Gate MA yes is `done`
+    (`legacy`). From v7 the model's harm_status stands, checked against the reading's
+    harm status (`harm_read`): unread gives `not_ready`, never `none`; not_stated gives
+    `unclear`. `harm_read` None skips the check."""
+    if gate_ma == "no":
+        return "not_asked", None
+    if et == "theoretical":
+        return "could", "theoretical"
+    if "harm_status" not in row:
+        return "done", "legacy"
+    if harm_read == "unread":
+        return "not_ready", None
+    if harm_read == "not_stated":
+        return "unclear", "model"
+    h = row.get("harm_status")
+    return (h if h in ("done", "could", "none") else "unclear"), "model"
+
+
+def outcome(gate_ma, h):
+    """The outcome matrix. A curator's manual record counts as Gate MA yes."""
+    if gate_ma == "no":
+        return "out"
+    if gate_ma == "unclear":
+        return "review"
+    return MATRIX.get(h, "review")
+
+
 # --------------------------------------------------------------------- derive
 
-def derive(row, manual=None, reading=None):
+def derive(row, manual=None, reading=None, harm_read=None):
     """Labels for one extract_gate row, by rule.
 
     Returns:
-      status         in_scope | out_of_scope | review
-      gate1          in | out | review | curator   (scope alone, before Gate 2)
+      status         in_scope | out_of_scope | review   (in_scope: incident or hazard)
+      gate1          in | out | review | curator   (Gate MA under its pre-0.2.5 name;
+                     kept until the ledger moves to Gate IN)
+      gate_ma        yes | no | unclear | curator
+      ma_basis       shown | presumed | None
+      gate_h         done | could | none | unclear | not_asked | not_ready
+      gate_h_basis   model | theoretical | legacy | None
+      outcome        incident | hazard | out_kept | out | review   (the matrix over
+                     gate_ma and gate_h, as if a person confirms the facts)
       review_why     why it is a review item; empty otherwise
       by_presumption scope came from the attack presumption
       labels                (settled)   or
@@ -186,7 +254,8 @@ def derive(row, manual=None, reading=None):
     A manual record (`manual`, default: source_id == "manual") is in scope on the
     curator's word: no Gate 1 verdict is derived and `multi_agent` stays null.
     `reading` is the record's context-row `agent_count`; a count call 1 gave that
-    contradicts it is a Gate 1 review reason (count_conflict). None skips the check.
+    contradicts it is a Gate MA review reason (count_conflict). None skips the check.
+    `harm_read` is the context row's `harm` status, checked by gate_h. None skips it.
     """
     if manual is None:
         manual = row.get("source_id") == "manual" \
@@ -210,6 +279,14 @@ def derive(row, manual=None, reading=None):
         in_scope = ma
 
     et = evidence_type(row)
+    gma = {"in": "yes", "out": "no", "review": "unclear", "curator": "curator"}[gate1]
+    h, h_basis = gate_h(row, gma, et, harm_read)
+    oc = outcome(gma, h)
+    if gma in ("yes", "curator"):
+        if h == "unclear":
+            why.append("harm_status")
+        elif h == "not_ready":
+            why.append("harm unread")
     fm = None
     if in_scope:
         fm = failure_mode(row)
@@ -223,8 +300,10 @@ def derive(row, manual=None, reading=None):
     labels = {"multi_agent": ma, "counterfactual_resolved": cf,
               "evidence_type": et, "failure_mode": fm,
               "instances_presumed": instances}
-    status = "review" if why else ("in_scope" if in_scope else "out_of_scope")
-    out = {"status": status, "gate1": gate1, "review_why": why,
+    status = "review" if why else ("in_scope" if oc in ADMITTED else "out_of_scope")
+    out = {"status": status, "gate1": gate1, "gate_ma": gma,
+           "ma_basis": ma_basis(row, gma), "gate_h": h, "gate_h_basis": h_basis,
+           "outcome": oc, "review_why": why,
            "by_presumption": bool(presumed and ma), "rules_version": RULES_VERSION}
     out["labels_if_confirmed" if status == "review" else "labels"] = labels
     return out
@@ -251,8 +330,8 @@ def _row(**kw):
 def selftest():
     cases = []
 
-    def case(name, row, manual=None, reading=None, **want):
-        got = derive(row, manual=manual, reading=reading)
+    def case(name, row, manual=None, reading=None, harm_read=None, **want):
+        got = derive(row, manual=manual, reading=reading, harm_read=harm_read)
         lab = labels_of(got)
         flat = {**got, **lab}
         bad = {k: (v, flat.get(k)) for k, v in want.items() if flat.get(k) != v}
@@ -369,7 +448,77 @@ def selftest():
          status="review", evidence_type=None,
          review_why=["evidence type not derivable"])
 
+    # Gate IN: every cell of the outcome matrix, on a v7 row (harm_status present)
+    ma_rows = {"yes": {}, "no": {"single_agent_counterfactual": "could"},
+               "unclear": {"single_agent_counterfactual": "unclear"}}
+    want_cell = {("yes", "done"): ("incident", "in_scope"),
+                 ("yes", "could"): ("hazard", "in_scope"),
+                 ("yes", "none"): ("out_kept", "out_of_scope"),
+                 ("yes", "unclear"): ("review", "review")}
+    for gma, extra in ma_rows.items():
+        for h in ("done", "could", "none", "unclear"):
+            oc, st = want_cell.get((gma, h), ("out", "out_of_scope") if gma == "no"
+                                   else ("review", "review"))
+            case(f"matrix: Gate MA {gma}, Gate H {h} -> {oc}",
+                 _row(harm_status=h, **extra), gate_ma=gma, outcome=oc, status=st,
+                 gate_h="not_asked" if gma == "no" else h)
+    case("Gate H unclear is a review reason where Gate MA is yes",
+         _row(harm_status="unclear"), review_why=["harm_status"])
+    case("Gate H unclear is no extra reason where Gate MA is unclear",
+         _row(harm_status="unclear", single_agent_counterfactual="unclear"),
+         review_why=["single_agent_counterfactual"])
+    case("Gate H is not asked where Gate MA is no", _row(harm_status="done",
+                                                         single_agent_counterfactual="could"),
+         gate_h="not_asked", gate_h_basis=None, ma_basis=None, review_why=[])
+    case("an unknown harm_status is unclear", _row(harm_status="maybe"),
+         gate_h="unclear", outcome="review")
+    case("harm_status null is unclear", _row(harm_status=None), gate_h="unclear")
+
+    # Gate H: the theoretical rule, the reading, the pre-v7 rows
+    case("theoretical is could by rule, whatever the model said",
+         _row(harm_status="done", setting="none"), gate_h="could",
+         gate_h_basis="theoretical", outcome="hazard", evidence_type="theoretical",
+         status="in_scope")
+    case("theoretical on a pre-v7 row is a hazard too", _row(setting="none"),
+         gate_h="could", gate_h_basis="theoretical", outcome="hazard")
+    case("pre-v7 row: Gate MA yes is Gate H done (legacy)", _row(),
+         gate_h="done", gate_h_basis="legacy", outcome="incident", status="in_scope")
+    case("pre-v7 row out stays out", _row(single_agent_counterfactual="could"),
+         gate_h="not_asked", outcome="out", status="out_of_scope")
+    case("harm unread in the reading: not_ready, never none",
+         _row(harm_status="none"), harm_read="unread", gate_h="not_ready",
+         outcome="review", status="review", review_why=["harm unread"])
+    case("harm not_stated in the reading: unclear, whatever the model said",
+         _row(harm_status="done"), harm_read="not_stated", gate_h="unclear",
+         outcome="review", review_why=["harm_status"])
+    case("harm stated in the reading: the model's answer stands",
+         _row(harm_status="could"), harm_read="stated", gate_h="could",
+         gate_h_basis="model", outcome="hazard")
+    case("theoretical beats an unread harm: nothing ran", _row(setting="none"),
+         harm_read="unread", gate_h="could", outcome="hazard", review_why=[])
+
+    # ma_basis
+    case("ma_basis shown off the security branch", _row(), ma_basis="shown")
+    case("ma_basis shown on a load_bearing attack",
+         _row(multiplicity_role="load_bearing", objective_relation="opposing"),
+         gate_ma="yes", ma_basis="shown")
+    case("ma_basis presumed on an unreported attack",
+         _row(multiplicity_role="unreported", n_ai_agents=None,
+              single_agent_counterfactual="unclear", objective_relation="opposing"),
+         gate_ma="yes", ma_basis="presumed", by_presumption=True)
+    case("ma_basis presumed on an unreported attack the model called could_not",
+         _row(multiplicity_role="unreported", n_ai_agents=3,
+              objective_relation="opposing"),
+         gate_ma="yes", ma_basis="presumed", by_presumption=False)
+    case("ma_basis none where Gate MA is unclear",
+         _row(single_agent_counterfactual="unclear"), gate_ma="unclear", ma_basis=None)
+
     # manual records
+    case("manual: Gate MA is the curator's, Gate H as any row",
+         _row(source_id="manual", harm_status="could"), gate_ma="curator",
+         ma_basis=None, gate_h="could", outcome="hazard", status="in_scope")
+    case("manual pre-v7: incident", _row(source_id="manual"), gate_ma="curator",
+         gate_h="done", gate_h_basis="legacy", outcome="incident")
     case("manual: no Gate 1, in scope on the curator's word",
          _row(source_id="manual", single_agent_counterfactual="unclear",
               interaction_present=None),

@@ -106,7 +106,7 @@ the evidence files the `*_ref` columns name, as today.
 | derive, rules | `rules_gate_ma` | yes, no, unclear, curator | `rules_gate1` |
 | derive, rules | `rules_ma_basis` | shown, presumed, blank where Gate MA is not yes | (new) |
 | derive, rules | `rules_gate_h` | done, could, none, unclear, not_asked, not_ready | (new) |
-| derive, rules | `rules_harm_by_rule` | true where the theoretical rule set Gate H | (new) |
+| derive, rules | `rules_gate_h_basis` | model (harm_status, v7 on), theoretical (the rule), legacy (a pre-v7 row: its counterfactual asked about realised harm, so Gate MA yes is done) | (new) |
 | derive, rules | `rules_outcome` | incident, hazard, out_kept, out, review | `rules_status` in and out |
 | derive | `ma_proposed`, `ma_why` | the proposal sheet 1 shows for Gate MA | `scope_proposed`, `scope_why` |
 | derive | `harm_proposed`, `harm_why` | the proposal sheet 1 shows for Gate H | (new) |
@@ -129,8 +129,9 @@ write.
 4. a row whose `outcome` or `incident_outcome` differs from the matrix applied to its
    decided Gate MA and Gate H.
 
-`derive.py --selftest` adds a round trip: a verdict written to ledger columns and read back
-(`derive_columns`, `verdict_of`) equals the verdict, for every cell of the matrix.
+A round trip, in `run.py check` since `derive_columns` and `verdict_of` live in `run.py`: a
+verdict written to ledger columns and read back equals the verdict, for every cell of the
+matrix (B4).
 
 ## 6. Phases
 
@@ -140,7 +141,7 @@ passing, and a commit.
 | phase | work | done when |
 |---|---|---|
 | B1 | Definitions: `definitions.md` § Gate IN (Gate MA, Gate H, outcome) and § Classification; `context_layer.md` adds the `harm` fact; glossary. Review card `cards/gate_h.md` with the examples above. | The curator approves the text. |
-| B2 | Rules: `derive.py` computes `gate_ma`, `ma_basis`, `gate_h`, `outcome`; self-test cases for every cell of the matrix, the theoretical rule, and `harm` unread. | Self-test passes; on today's ledger the rules give the same in and out as before for every record. |
+| B2 | Rules: `derive.py` computes `gate_ma`, `ma_basis`, `gate_h`, `outcome`; self-test cases for every cell of the matrix, the theoretical rule, and `harm` unread. | Self-test passes; on today's ledger the rules give the same in and out as before for every record. Done 2026-12-08: 76 of 76 cases; 453 verdicts, none differing. |
 | B3 | Prompts: `extract_gate.v7` (counterfactual over the failure, `harm_status`); `enrich_context.v3` (the `harm` fact). Testenv fixtures for a hazard and an out, kept. | `testrun` produces an incident, a hazard and an out, kept. |
 | B4 | Ledger and sheets: the columns of § 5 and its guard; `decide.py`; the migration of § 4. | The guard passes; every migrated decision is in the logs; outcomes equal today's. |
 | B5 | Re-read and re-run: the `harm` reading for every record whose Gate MA is `yes` or `unclear`; `extract_gate.v7` on them; MIG-0007 reviewed for Gate MA and Gate H. | Every record past Gate MA has a Gate H answer or a review row; MIG-0007 decided. |
