@@ -156,9 +156,11 @@ does not touch the dossier; a person copies what passes into it.
    quoted instance and leaves `instances_presumed` empty: a quoted and a presumed instance
    never sit on the same record for the same id.
 
-Instances are descriptive. **Do not derive a failure mode or a risk factor from
-`instances.risk_id`, and do not cross-check the instances against the failure mode.** The
-two are assigned independently and are allowed to disagree.
+Instances are descriptive. **Do not derive a failure mode from `instances.risk_id`, and do
+not cross-check the instances against the failure mode.** The two are assigned independently
+and are allowed to disagree. An instance's risk factor is only a candidate for the risk
+factor step, which tests it for contribution; never write a risk factor from an instance
+alone.
 
 ## Call 3 — actor count and interaction kind
 

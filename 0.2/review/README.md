@@ -11,6 +11,7 @@ code is `../pipeline/decide.py`.
 | `.1_records.snapshot.json`, `.2_incidents.snapshot.json` | hidden: what each sheet showed when it was written, so review can tell what you changed | `run.py review`, with its sheet; never edit it |
 | `record_decisions_log.csv` | every decision made on sheet 1, one row per label | `run.py review`, when it reads sheet 1 |
 | `incident_decisions_log.csv` | every decision made on sheet 2, one row per label or fact | `run.py review`, when it reads sheet 2 |
+| `cards/` | review cards: what to check before agreeing with a classifier, one card per classifier and `common.md` for all; learned from past decisions | by hand, when a review teaches something new |
 
 ## The sheets are CSV files
 
@@ -120,7 +121,8 @@ made the record a security record: not one is `none`; for one the rule proposes 
 since it cannot tell a cyberattack from social engineering, and you decide. All values: `../docs/taxonomy.md`.
 
 A label you decided before shows its value in the decision column; change it to change the
-label. Column `ask` lists the labels with no decision yet. `failure_mode_proposed_names`
+label. Column `needs_you` names what on the row wants your judgement; blank, every open
+proposal can be agreed as it stands. `failure_mode_proposed_names`
 and `instances_proposed_names` repeat the proposal with each id's name (`I28 Swarm
 Attacks`), for reading only; their decision takes ids. An instance id retired from the
 taxonomy (`../taxonomy/instances_retired.csv`) leaves every proposal; a decision that held

@@ -46,10 +46,13 @@ INCIDENTS = {"file": "2_incidents.csv", "title": "Decide incidents"}
 INPUT = "input_"
 SCOPES = ("in", "out", "unclear")
 LABELS = ["incident_scope", "failure_mode", "instances", "evidence_type", "attack_kind",
-          "actor_count", "interaction_kind"]
+          "actor_count", "interaction_kind", "risk_factors"]
 # labels added after sheets were in use: a sheet written before them lacks their columns,
 # and is read without them
-LATER_LABELS = ("attack_kind", "actor_count", "interaction_kind")
+LATER_LABELS = ("attack_kind", "actor_count", "interaction_kind", "risk_factors")
+# the attack kinds that make an incident a multi-agent attack: it keeps RF7, presumed
+# where no RF7 property is decided (definitions.md, An attack keeps RF7; 2026-12-05)
+ATTACKS = ("cyberattack", "social_engineering")
 # labels sheet 2 no longer shows (harm_domain and intent since 2026-11-27, verification
 # since 2026-12-02, replaced by checked_against): their older log rows stay valid
 RETIRED_LABELS = ("harm_domain", "intent", "verification")
@@ -65,7 +68,9 @@ FACTS = {"checked_against": "checked_against", "check_note": "check_note",
 # systems and the presumed instances are facts a person may change (the rules set the
 # presumed instances when the dossier is made; a person replaces them when a source
 # settles the mechanism, definitions.md, The presumed instances).
-SHOWN = []
+# risk_factors_presumed since 2026-12-05: RF7 on an attack whose decided risk factors do
+# not hold it, set by rule from attack_kind and risk_factors (presumed_risk_factors).
+SHOWN = ["risk_factors_presumed"]
 NOTES = ["reason", "verification_note"]
 
 
@@ -224,13 +229,21 @@ def pipeline_proposals(rm, row, inst_prop):
     if attack[1]:
         out["attack_kind"] = attack
     out.update(rm.describe_proposals(row))
+    if row.get("incident_key"):
+        out.update(rm.risk_factor_proposals(row["incident_key"]))
     return out
+
+
+def presumed_risk_factors(values):
+    """RF7 for an attack whose risk factors, decided or proposed, do not hold it."""
+    rfs = ledger.as_list(effective(values, "risk_factors"))
+    return "RF7" if effective(values, "attack_kind") in ATTACKS and "RF7" not in rfs else ""
 
 
 def pipeline_made(why):
     return not why or why.startswith(("rules ", "assign_instances", "not settled",
                                       "settled by the rules",
-                                      "describe_incident",
+                                      "describe_incident", "assess_risk_factors",
                                       "extract_gate", "attack_kind rule"))
 
 
@@ -296,6 +309,7 @@ def place_incidents(rm, fresh=None):
                 values[f"{label}_proposed"], values[f"{label}_why"] = p, why
         reopened += drop_retired(rm, inc, values, retired)
         restore_decisions(inc, values, logged)
+        values["risk_factors_presumed"] = presumed_risk_factors(values)
         updates[ck].update(values)
         n += 1
     ledger.write(rm.LEDGER, "incidents", updates)
@@ -362,6 +376,9 @@ def frontmatter_from(rm, meta, row):
     new["instances"] = [] if inst in ("", "none") else ledger.as_list(inst)
     new["evidence_type"] = effective(row, "evidence_type")
     new["attack_kind"] = effective(row, "attack_kind")
+    rfs = effective(row, "risk_factors")
+    new["risk_factors"] = [] if rfs in ("", "none") else ledger.as_list(rfs)
+    new["risk_factors_presumed"] = ledger.as_list(row.get("risk_factors_presumed", ""))
     for gone in RETIRED_LABELS:      # no longer a dossier field
         new.pop(gone, None)
     new["title"] = row.get("incident_title") or meta.get("title", "")
@@ -402,7 +419,8 @@ RENDERED = ["title", "occurrence_date", "occurrence_date_precision", "actor_coun
             "multi_agent_label_source", "failure_mode", "failure_mode_source", "instances",
             "instances_presumed", "checked_against", "check_note", "last_verified",
             "attack_kind", "primary_url",
-            "primary_source_kind", "external_record_check", "external_record_departure"]
+            "primary_source_kind", "external_record_check", "external_record_departure",
+            "risk_factors", "risk_factors_presumed"]
 
 
 def norm(v):
@@ -968,6 +986,11 @@ INCIDENT_HELP = [
     "Only incidents that are in scope, or not yet decided, are listed. Decide one out or "
     "unclear and it leaves this sheet on the next run: its record shows on sheet 1 (ask "
     "= incident), where its scope can be changed back to in.",
+    "needs_you: start here. It names what on the row wants your judgement: a label with "
+    "no proposal, or risk factors that rest on less than a quoted finding (an "
+    "instance's factor the classifier did not find, factors found only possible). RF7 "
+    "presumed on an attack is the rule's answer and asks nothing by itself. A blank needs_you means every open proposal can be agreed as "
+    "it stands: write ok, or the proposed value, in its decision cell.",
     "Fill in only the columns whose name starts with input_; every other column is for "
     "reading. For each label - incident_scope, failure_mode, instances, evidence_type, "
     "attack_kind, actor_count, interaction_kind - the proposal (`*_proposed`), its "
@@ -984,6 +1007,14 @@ INCIDENT_HELP = [
     "no count, or unclear. interaction_kind: communication, one-acting-on-another, "
     "orchestration, shared-environment, none or unclear. Both proposed by the "
     "describe_incident prompt, else from extract_gate. All values: 0.2/docs/taxonomy.md.",
+    "risk_factors: RF ids separated by ';' (0.2/taxonomy/risks.csv), or none. Proposed by "
+    "the assess_risk_factors prompt: the factors with a property the text shows happening, "
+    "quoted, whether or not it is shown to have led to the harm (curator, 2026-12-06); "
+    "risk_factors_why says which contributed and which only occurred, and lists the "
+    "possible ones. An instance's factor is a "
+    "candidate, never the answer (definitions.md, Instances). risk_factors_presumed, for "
+    "reading: RF7 on an attack (attack_kind cyberattack or social_engineering) whose "
+    "risk_factors do not hold it; it goes when RF7 is decided in.",
     "failure_mode_proposed_names and instances_proposed_names repeat the proposal with "
     "each id's name, for reading only; the decision takes ids.",
     "input_checked_against, input_check_note, input_last_verified, input_incident_title, "
@@ -1014,7 +1045,6 @@ INCIDENT_HELP = [
     "input_reason goes into the incident's scope basis; input_verification_note is added "
     "to ## Verification notes with the date. Raising checked_against sets last_verified "
     "to today unless you set it.",
-    "ask lists the labels with no decision yet.",
     "A row that would break a dossier rule (run.py check) is not written. An edit to a value "
     "or a decision that changed after the sheet was written is refused. A refused row "
     "keeps what you typed on the fresh sheet, so you can correct it.",
@@ -1023,14 +1053,14 @@ INCIDENT_HELP = [
 
 
 # the labels whose values are ids: the sheet shows each proposed id with its name too
-NAMED = ("failure_mode", "instances")
+NAMED = ("failure_mode", "instances", "risk_factors")
 # the labels whose decision cell shows its id with its name (4.2 Cyberattacks, ...), and
 # takes the id, the name or both
 NAMED_DECISION = ()
 
 
 def sheet2_columns():
-    cols = ["mig_key", "title", "url", "ask"]
+    cols = ["mig_key", "title", "needs_you", "url"]
     for label in LABELS:
         cols.append(f"{label}_proposed")
         if label in NAMED:
@@ -1062,6 +1092,21 @@ def shown_decision(label, r, names):
     return with_names(v, names) if label in NAMED_DECISION else v
 
 
+def needs_you(rm, inc, r):
+    """What on this row wants a person's judgement, in short phrases; blank when every
+    open label has a proposal that can be agreed as it stands (write ok or the value).
+    An open label with no proposal, and risk factors resting on less than quoted
+    contributions (rm.risk_factor_attention), are named."""
+    out = [f"{label}: no proposal" for label in LABELS
+           if not r[f"{label}_decision"] and not r[f"{label}_proposed"]]
+    if not r["risk_factors_decision"]:
+        insts = [i for i in ledger.as_list(effective(r, "instances")) if i != "none"]
+        said = rm.risk_factor_attention(inc, insts)
+        if said:
+            out.append(f"risk_factors: {'; '.join(said)}")
+    return " | ".join(out)
+
+
 def incident_rows(rm):
     out = []
     srcs = {}
@@ -1070,10 +1115,10 @@ def incident_rows(rm):
         srcs[m.get("mig_key")] = (m.get("sources") or [{}])[0].get("url", "")
     names = taxonomy_names(rm)
     for inc, r in sorted(canonical_rows(rm).items()):
-        row = {"mig_key": inc, "title": r["incident_title"], "url": srcs.get(inc, ""),
-               "ask": "; ".join(l for l in LABELS if not r[f"{l}_decision"])}
+        row = {"mig_key": inc, "title": r["incident_title"], "url": srcs.get(inc, "")}
         if incident_left(r):
             continue        # out or unclear: not in the index; its record is on sheet 1
+        row["needs_you"] = needs_you(rm, inc, r)
         for label in LABELS:
             row[f"{label}_proposed"] = r[f"{label}_proposed"]
             if label in NAMED:
@@ -1127,6 +1172,17 @@ def label_value(rm, label, text, insts, fms):
         if bad or not ids:
             raise ValueError(f"instances {t!r}: not instance ids ({', '.join(bad) or 'empty'})")
         return "; ".join(ids)
+    if label == "risk_factors":
+        if t.lower() == "none":
+            return "none"
+        rfs = [r["risk_id"] for r in rm.read_csv(rm.TAXONOMY / "risks.csv")
+               if r["risk_id"].startswith("RF")]
+        ids = [p.strip().upper() for p in t.split(";") if p.strip()]
+        bad = [i for i in ids if i not in rfs]
+        if bad or not ids:
+            raise ValueError(f"risk_factors {t!r}: not risk factor ids "
+                             f"({', '.join(bad) or 'empty'})")
+        return "; ".join(sorted(set(ids), key=ids.index))
     if label == "attack_kind":
         if t.lower() not in rm.ATTACK_KINDS:
             raise ValueError(f"attack_kind {t!r} is not one of "
@@ -1170,7 +1226,10 @@ def read_incidents_sheet(rm):
              if k[1] in NOTES}
 
     def refuse(inc, c):
-        refused[inc] = {k: v for k, v in c.items() if v}
+        # what was typed, a cell emptied included: one that differs from the snapshot
+        snap = snapshot.get(inc) or {}
+        refused[inc] = {k: v for k, v in c.items()
+                        if v or (k in snap and snap[k] != v)}
 
     for r in rows:
         inc, c = r["id"], r["cells"]
@@ -1256,6 +1315,15 @@ def read_incidents_sheet(rm):
             continue
         path = rm.dossier_path(inc)
         meta, body = rm.read_dossier(path)
+        # the rule follows the row's new attack_kind and risk factors: RF7 decided takes
+        # the presumed RF7 away, before the dossier rules are checked
+        new["risk_factors_presumed"] = presumed_risk_factors(new)
+        # a quoted I28 or I29 replaces the presumed pair (definitions.md, Instances)
+        if {"I28", "I29"} & set(ledger.as_list(effective(new, "instances"))) \
+                and new.get("instances_presumed"):
+            entries.append({"label": "instances_presumed", "proposed": new["instances_presumed"],
+                            "decision": "", "final": ""})
+            new["instances_presumed"] = ""
         new_meta = frontmatter_from(rm, meta, new)
         # a scope that changed is written into the basis; an ok to the scope it had is not
         scope_now = next((e["final"] for e in entries if e["label"] == "incident_scope"

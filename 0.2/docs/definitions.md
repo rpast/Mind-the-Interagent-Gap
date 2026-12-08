@@ -322,15 +322,37 @@ directly. An incident's instances are assigned separately, by matching the incid
 the instance definitions, and the two answers are not derived from one another in either
 direction. Concretely:
 
-- Finding that an incident matches I28 Swarm Attacks does **not** give it a failure mode, and
-  does not give it RF7 either.
+- Finding that an incident matches I28 Swarm Attacks does **not** give it a failure mode. It
+  makes RF7 a candidate, which the risk factor step tests (below); it does not give RF7 by
+  itself.
 - Finding that an incident is FM1 does **not** oblige it to carry an FM1 instance.
 - An incident may carry instances and no failure mode, a failure mode and no instances, both,
   or neither.
 
 Each instance does sit under exactly one risk in the repository, because that is how the
-paper presents them. That column records where the paper discusses the pattern. It is not a
-routing rule, and it is not used to infer an incident's labels.
+paper presents them. That column records where the paper discusses the pattern. It never
+routes to a failure mode.
+
+**Instances propose risk factors; the text decides** (curator, 2026-12-05). Each
+risk factor instance is a subsection of that factor in the paper, so the link from instance
+to factor is the authors', not one inferred here. An incident's instances, quoted or
+presumed, name the factors the risk factor step must test. That step keeps a factor where
+the text shows a specific property of it happening in the incident
+(`0.2/taxonomy/risk_factor_properties.csv`), and it may find a factor no instance pointed to.
+
+**A factor that occurred is recorded** (curator, 2026-12-06). A property shown happening is
+recorded whether or not the text shows it led to the harm: an attempt counts, and so does a
+mechanism at work whose effect was not measured. Whether it contributed is said in the
+proposal's why (`contributed` or `occurred`), not by leaving the factor out. A feature of
+the setup that is not shown at work is not recorded: presence alone says nothing.
+A factor reached only through presumed instances (I28, I29 on an attack whose multiplicity
+is unreported) is itself presumed.
+
+**An attack keeps RF7** (curator, 2026-12-05). An incident in scope as a multi-agent attack
+carries RF7: quoted where the text shows an RF7 property, presumed where it does not. The
+risk factor step cannot drop it. An attack without RF7 would need another failure mode or an
+instance that leads to another risk factor; that is a person's decision on sheet 2, never
+the classifier's.
 
 **What instances are for.** They are the finer-grained description underneath a label: a
 layer that says *which* kind of miscoordination, *which* kind of security failure. Assigning
