@@ -1,0 +1,55 @@
+# Changelog
+
+Versions of the published report, *Multi-agent AI incidents taxonomy mapping*, newest
+first. The report is work in progress: incidents, labels and counts can change from one
+version to the next. A version's number is in `0.2/pipeline/report/VERSION`; the build
+tree's folder follows its first two parts (`0.2/`).
+
+Each entry says what a reader of the report would notice: the incidents counted, the labels,
+the method, the page. The commit history holds the detail.
+
+## 0.2.4 — 2026-12-08
+
+**Incidents**
+- 37 incidents in the index, down from 39: MIG-0382 and MIG-0045 are out.
+- MIG-0045 (AI agents misusing Wikimedia tools) is out: the agents did not act on each
+  other, and their number mattered only for a load that may have added to an outage.
+- MIG-0382 (DisMech curation agent) is out: one agent could have taken the relayed task
+  alone.
+- The 284 AIID records left undecided on the record sheet are decided out, on a stratified
+  spot check of 43 that found no wrong out (`0.2/review/spot_checks.md`).
+
+**Labels**
+- Instances revised on review: MIG-0016 is I35, with I28 dropped; MIG-0017 carries I28,
+  MIG-0019 I28 and I29, and MIG-0020 adds I27 and I28.
+- Risk factors are decided for every incident in scope, as a golden set for calibrating the
+  classifier. The report does not show them yet.
+
+**Page**
+- A notice at the top says the report is work in progress and its values can change.
+- The page is also published at the repository's root, `index.html`, for GitHub Pages.
+- This changelog.
+
+## 0.2.31 — 2026-12-04
+- 39 incidents in the index. MIG-0444 (123 Reg) is in; MIG-0454 (WorkOS) is out, on its
+  own security bulletins.
+
+## 0.2.3 — 2026-12-03
+- The incident table downloads as CSV: the rows shown, one fact per column, presumed
+  instances in their own column.
+- The table gains Agents and Interaction, as decided on review, and the model's reading of
+  Environment, Cooperated, Cooperation expected, Objectives and Confidence.
+
+## 0.2.2 — 2026-12-02
+- Each incident's dossier opens from its key in the table.
+- The table gains Kind (cyberattack, social engineering, no attack), Source kind and Record
+  (whether the external record matches the primary source).
+- One switch takes instances presumed by rule out of every count, filter and figure.
+- A teal accent for what a reader acts on; the page fits a phone.
+
+## 0.2.1 — 2026-12-02
+- First report built from `0.2/`: one ledger and two review sheets, a proposal and a
+  person's decision for every label.
+
+## 0.1 — November 2026
+- First report, built from `mvp/` (now frozen): failure modes and instances only.

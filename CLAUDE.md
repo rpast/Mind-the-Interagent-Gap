@@ -66,7 +66,10 @@ Project-level files stay at the root: `resources/` (source documents),
 - `0.2/out/` is generated. Never edit it by hand. Where every record stopped, and why, is
   the ledger's `stage` and `reason` (set by `run.py index`); there is no separate index
   workbook since 0.2. `0.2/out/index_report.html` is the published report for readers, built by
-  `run.py report` from `0.2/pipeline/report/`.
+  `run.py report` from `0.2/pipeline/report/`. `report` also writes the same page to
+  `index.html` at the repository's root, for GitHub Pages: generated, never edited by hand.
+- `CHANGELOG.md` at the root records every report version: what a reader would notice. Write
+  its entry by hand whenever `0.2/pipeline/report/VERSION` changes.
 - `0.2/testenv/` holds the test run's fixtures: made-up incidents and the stand-ins for
   skill and human work. `run.py testrun` runs the real steps on them in a temp folder. Never
   put real incidents there. See `0.2/testenv/README.md`.
@@ -100,7 +103,8 @@ On the Raspberry Pi host, run every command below with `.venv/bin/python` instea
    published report, `0.2/out/index_report.html`. It is a step of its own, never
    part of `update`, and so is publishing it to its claude.ai page. See
    `0.2/pipeline/report/README.md`.
-8. Commit the records, the dossiers and the rebuilt `0.2/out/` together.
+8. Commit the records, the dossiers, the rebuilt `0.2/out/` and the root `index.html`
+   together, with a `CHANGELOG.md` entry when the version changes.
 
 ## Rules
 

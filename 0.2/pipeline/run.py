@@ -4430,6 +4430,7 @@ def stage_viz():
 
 REPORT_PARTS = Path(__file__).resolve().parent / "report"
 REPORT_PAGE = "index_report.html"
+PAGES_PAGE = "index.html"   # a copy at the repository's root, for GitHub Pages
 
 
 def report_data():
@@ -4511,6 +4512,10 @@ def stage_report():
     target = OUT / REPORT_PAGE
     target.write_text(html, encoding="utf-8")
     info(f"  ok    report: {target.relative_to(ROOT)}")
+    # the same page at the repository's root, where GitHub Pages serves it
+    pages = ROOT / PAGES_PAGE
+    pages.write_text(html, encoding="utf-8")
+    info(f"  ok    report: {pages.relative_to(ROOT)}, for GitHub Pages")
     return target
 
 
