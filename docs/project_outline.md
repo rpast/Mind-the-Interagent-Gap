@@ -1,6 +1,6 @@
 # Project outline: Mind the Interagent Gap
 
-**Owner:** [@rpast](https://github.com/rpast) · **Current step:** 1, the incident index (build `0.2/`) · **Revised:**
+**Owner:** [@rpast](https://github.com/rpast) · **Current step:** 1, the incident index (build `versions/0.2/`) · **Revised:**
 2026-12-08, the goal of step 1 and the classification structure agreed with the curator.
 
 ## Problem and theory of change
@@ -31,7 +31,7 @@ the management of risk in multi-agent systems, before steps 2 and 3 exist.
 
 ## The goal of step 1: the report
 
-The report (`0.2/out/index_report.html`) is what step 1 publishes. It aims to be:
+The report (`versions/0.2/out/index_report.html`) is what step 1 publishes. It aims to be:
 
 1. **A single source of truth for multi-agent incidents, in safety and security,** under
    one taxonomy, Hammond et al.'s. Security alone would miss most of the paper:
@@ -60,7 +60,7 @@ The report (`0.2/out/index_report.html`) is what step 1 publishes. It aims to be
 - Both follow OECD's distinction between an AI incident and an AI hazard (2024).
 - **Evidence type** says where the event happened. Four types, decided 2026-11-12; the
   original plan's three folded `lab` into `synthetic`. Criteria:
-  `0.2/taxonomy/evidence_types.csv`.
+  `versions/0.2/taxonomy/evidence_types.csv`.
   - `real_world`: deployed systems acting on real stakes, outside an experimenter's control.
   - `synthetic`: agents acting in a simulated or researcher-built world.
   - `lab`: a controlled experiment on real models in a narrow task, with no world to act in.
@@ -70,7 +70,7 @@ The report (`0.2/out/index_report.html`) is what step 1 publishes. It aims to be
 ## Classification structure
 
 Agreed 2026-12-08; built after the first publication (see Plan). Until then the rules in
-`0.2/docs/definitions.md` hold, where Gate IN is still one question that asks about the
+`versions/0.2/docs/definitions.md` hold, where Gate IN is still one question that asks about the
 realised harm.
 
 ```
@@ -132,9 +132,9 @@ Classification (does not filter)
   failure mode, so the test reaches few incidents.
 - **FM is independent of I,** so FM and RF together are the cleanest place to look for
   structure. Count only labels the text shows, never presumed ones.
-- **Observations never enter `0.2/taxonomy/associations.csv`,** which records what Hammond
+- **Observations never enter `versions/0.2/taxonomy/associations.csv`,** which records what Hammond
   et al. say. Observed co-occurrence goes in a separate layer of hypotheses.
-- **Lessons from review go on review cards** (`0.2/review/cards/`), not into definitions tuned
+- **Lessons from review go on review cards** (`versions/0.2/review/cards/`), not into definitions tuned
   to a golden set.
 
 ## Plan for step 1
