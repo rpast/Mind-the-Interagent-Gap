@@ -8,6 +8,16 @@ tree's folder follows its first two parts (`versions/0.2/`).
 Each entry says what a reader of the report would notice: the incidents counted, the labels,
 the method, the page. The commit history holds the detail.
 
+## 0.2.41 — 2026-12-08
+
+**Page**
+- A Sources section at the end of the page cites Hammond et al. 2025, the AI Incident
+  Database and the Agent Incident Registry, with the registry's rights statement.
+- Each incident drawn from the Agent Incident Registry ends its dossier with the record's
+  citation in the form the registry asks for: Enkrypt AI, the record's title, its AIR id,
+  its permalink and the date it was read. Eleven incidents carry one.
+- No incident, label or count changed.
+
 ## 0.2.4 — 2026-12-08
 
 **Incidents**
