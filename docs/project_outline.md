@@ -58,6 +58,14 @@ The report (`0.2/out/index_report.html`) is what step 1 publishes. It aims to be
   miss, an attack stopped, a weakness shown and not used. In a test, behaviour that would do
   harm outside it.
 - Both follow OECD's distinction between an AI incident and an AI hazard (2024).
+- **Evidence type** says where the event happened. Four types, decided 2026-11-12; the
+  original plan's three folded `lab` into `synthetic`. Criteria:
+  `0.2/taxonomy/evidence_types.csv`.
+  - `real_world`: deployed systems acting on real stakes, outside an experimenter's control.
+  - `synthetic`: agents acting in a simulated or researcher-built world.
+  - `lab`: a controlled experiment on real models in a narrow task, with no world to act in.
+  - `theoretical`: on paper only, an argument, a formal model or a non-AI analogue; no AI
+    system was run.
 
 ## Classification structure
 
@@ -148,7 +156,5 @@ Classification (does not filter)
 3. Analyse the taxonomy: its consistency, its reach and its use for managing risk, from the
    frictions met in review.
 
-## Earlier decisions still open
-- Evidence tiers: the original plan named three (manifested, synthetic, theoretical); the
-  index uses four, with `lab` its own type. See `OPEN.md`.
-- Scoring (evidence scores, grounding) is parked.
+## Parked
+- Scoring (evidence scores, grounding).
