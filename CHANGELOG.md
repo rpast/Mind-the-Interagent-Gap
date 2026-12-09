@@ -8,6 +8,33 @@ tree's folder follows its first two parts (`versions/0.2/`).
 Each entry says what a reader of the report would notice: the incidents counted, the labels,
 the method, the page. The commit history holds the detail.
 
+## 0.2.5 — 2026-12-09
+
+**Method**
+- What enters the index is decided by two questions, together called Gate IN. Gate MA:
+  did the failure need several interacting agents? Gate H: did it do harm where it
+  happened? A multi-agent failure that did harm is an **incident**. One that could have
+  done harm and did not, because it was stopped, found before it had an effect or shown
+  only in a demonstration, is a **hazard**. Until this version the index asked for harm
+  done, so a stopped failure was left out.
+- The failure mode question keeps its rules and is now called Classification.
+- Every source behind an indexed incident, and every record still undecided past Gate MA,
+  was read again for harm. The model that extracts the facts was measured again on the
+  gold set before it was used.
+
+**Counts**
+- Hazards are counted apart: in a figure of their own, and in no incident count, figure
+  or chart. The 37 incidents stay 37 incidents. No hazard has been decided yet, so the
+  count is 0. The rules propose two, which wait for a person's decision.
+- The incidents figure gives multi-agent *shown*, where the source shows the agents
+  acting on each other, apart from *presumed*, an attack run by several agents whose
+  source does not say what their number added.
+
+**Page**
+- The incident table has a switch for incidents, hazards or both, and two new columns,
+  Outcome and Multi-agent. The CSV download carries outcome, ma_basis and harm.
+- §5 Method and its flowchart describe the two questions.
+
 ## 0.2.43 — 2026-12-08
 
 **Page**

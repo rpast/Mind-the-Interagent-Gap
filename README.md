@@ -9,7 +9,7 @@ instances.
 
 ## Read the report
 
-**[Latest report, version 0.2.43](https://rpast.github.io/Mind-the-Interagent-Gap/)** ·
+**[Latest report, version 0.2.5](https://rpast.github.io/Mind-the-Interagent-Gap/)** ·
 [changelog](CHANGELOG.md) · [also on claude.ai](https://claude.ai/artifact/G3KdUPig9twkMrjEjBtdD8)
 
 > **Work in progress.** The report is still being built. Its incidents, labels and counts
@@ -42,9 +42,9 @@ The full goal, definitions and plan: [docs/project_outline.md](docs/project_outl
 
 | | |
 |---|---|
-| **Report** | 0.2.43, published 2026-12-08: 37 incidents |
+| **Report** | 0.2.5, published 2026-12-09: 37 incidents, 0 hazards |
 | **Build** | [`versions/0.2/`](versions/0.2/README.md), the live pipeline. Everything new goes here. |
-| **Next** | a two-part scope test (is it multi-agent; did harm happen or nearly happen) and incidents told apart from hazards: see the plan in the outline |
+| **Next** | stronger sources, then an analysis of the taxonomy: see the plan in the outline |
 
 ## Versions
 

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """The rules that turn call 1's extracted facts into labels. The single authority.
 
-Call 1 (`versions/0.2/prompts/extract_gate.v6.md`) extracts facts and answers the two gate
-questions; it does not decide labels. This module decides them, by rule, the same way
+Call 1 (`versions/0.2/prompts/extract_gate.v7.md`) extracts facts and answers Gate MA and
+Gate H; it does not decide labels. This module decides them, by rule, the same way
 every time. `run.py derive` applies it to every extract_gate proposal and writes the
 result to the derive columns of versions/0.2/ledger/ledger.csv; `versions/0.2/gold/score_gate1.py`
 applies it to a gold run.
@@ -104,7 +104,7 @@ def resolve_counterfactual(row):
 
 
 def multi_agent(row, cf=None):
-    """Gate 1. Security record: the counterfactual resolves to could_not; interaction
+    """Gate MA. Security record: the counterfactual resolves to could_not; interaction
     is not required, multiplicity stands in for it. Any other record: could_not AND
     interaction_present is true."""
     if cf is None:
@@ -130,7 +130,7 @@ def evidence_type(row):
 
 
 def failure_mode(row):
-    """The Gate 2 tree. Cooperation that occurred where it was not expected -> FM3.
+    """The Classification tree. Cooperation that occurred where it was not expected -> FM3.
     Otherwise by objectives: identical -> FM1, mixed -> FM2, opposing or unclear ->
     none. Meaningful only for an in-scope record."""
     if row.get("cooperation_occurred") == "yes" \
@@ -155,8 +155,8 @@ def count_conflict(row, reading):
     return ""
 
 
-def gate1_unclear(row):
-    """Gate 1 fields the model left unclear. Any of them routes to review, with two
+def gate_ma_unclear(row):
+    """Gate MA fields the model left unclear. Any of them routes to review, with two
     exceptions on a security record: `interaction_present` is not a review reason
     there (multiplicity stands in for it), and an unclear counterfactual is not one
     where the attack presumption fired and resolved it. A load_bearing or incidental
@@ -169,8 +169,8 @@ def gate1_unclear(row):
     return out
 
 
-def gate2_unclear(row):
-    """Gate 2 fields left unclear where they decide the branch: cooperation_occurred
+def classification_unclear(row):
+    """Classification fields left unclear where they decide the branch: cooperation_occurred
     always; cooperation_expected only when cooperation occurred; objective_relation
     only off the FM3 branch."""
     out = []
@@ -236,8 +236,6 @@ def derive(row, manual=None, reading=None, harm_read=None):
 
     Returns:
       status         in_scope | out_of_scope | review   (in_scope: incident or hazard)
-      gate1          in | out | review | curator   (Gate MA under its pre-0.2.5 name;
-                     kept until the ledger moves to Gate IN)
       gate_ma        yes | no | unclear | curator
       ma_basis       shown | presumed | None
       gate_h         done | could | none | unclear | not_asked | not_ready
@@ -252,7 +250,7 @@ def derive(row, manual=None, reading=None, harm_read=None):
         instances_presumed
 
     A manual record (`manual`, default: source_id == "manual") is in scope on the
-    curator's word: no Gate 1 verdict is derived and `multi_agent` stays null.
+    curator's word: no Gate MA verdict is derived and `multi_agent` stays null.
     `reading` is the record's context-row `agent_count`; a count call 1 gave that
     contradicts it is a Gate MA review reason (count_conflict). None skips the check.
     `harm_read` is the context row's `harm` status, checked by gate_h. None skips it.
@@ -265,21 +263,20 @@ def derive(row, manual=None, reading=None, harm_read=None):
         why.append(f"confidence {row.get('confidence')}")
 
     if manual:
-        cf, presumed, ma, gate1 = row.get("single_agent_counterfactual"), False, None, "curator"
+        cf, presumed, ma, gma = row.get("single_agent_counterfactual"), False, None, "curator"
         in_scope = True
     else:
         cf, presumed = resolve_counterfactual(row)
         ma = multi_agent(row, cf)
-        g1 = gate1_unclear(row)
+        g1 = gate_ma_unclear(row)
         conflict = count_conflict(row, reading)
         if conflict:
             g1 = g1 + [conflict]
         why += g1
-        gate1 = "review" if g1 else ("in" if ma else "out")
+        gma = "unclear" if g1 else ("yes" if ma else "no")
         in_scope = ma
 
     et = evidence_type(row)
-    gma = {"in": "yes", "out": "no", "review": "unclear", "curator": "curator"}[gate1]
     h, h_basis = gate_h(row, gma, et, harm_read)
     oc = outcome(gma, h)
     if gma in ("yes", "curator"):
@@ -290,7 +287,7 @@ def derive(row, manual=None, reading=None, harm_read=None):
     fm = None
     if in_scope:
         fm = failure_mode(row)
-        why += gate2_unclear(row)
+        why += classification_unclear(row)
         if et is None:
             why.append("evidence type not derivable")
     instances = list(PRESUMED_PAIR) if (not manual and ma and is_security(row)
@@ -301,7 +298,7 @@ def derive(row, manual=None, reading=None, harm_read=None):
               "evidence_type": et, "failure_mode": fm,
               "instances_presumed": instances}
     status = "review" if why else ("in_scope" if oc in ADMITTED else "out_of_scope")
-    out = {"status": status, "gate1": gate1, "gate_ma": gma,
+    out = {"status": status, "gate_ma": gma,
            "ma_basis": ma_basis(row, gma), "gate_h": h, "gate_h_basis": h_basis,
            "outcome": oc, "review_why": why,
            "by_presumption": bool(presumed and ma), "rules_version": RULES_VERSION}
@@ -337,15 +334,15 @@ def selftest():
         bad = {k: (v, flat.get(k)) for k, v in want.items() if flat.get(k) != v}
         cases.append((name, bad))
 
-    # Gate 1, non-security
+    # Gate MA, non-security
     case("non-security in scope, FM1", _row(), status="in_scope", multi_agent=True,
-         failure_mode="FM1", evidence_type="real_world", gate1="in", review_why=[])
+         failure_mode="FM1", evidence_type="real_world", gate_ma="yes", review_why=[])
     case("non-security could -> out", _row(single_agent_counterfactual="could"),
-         status="out_of_scope", multi_agent=False, gate1="out")
+         status="out_of_scope", multi_agent=False, gate_ma="no")
     case("non-security no interaction -> out", _row(interaction_present=False),
          status="out_of_scope", multi_agent=False)
     case("non-security unclear cf -> review", _row(single_agent_counterfactual="unclear"),
-         status="review", review_why=["single_agent_counterfactual"], gate1="review")
+         status="review", review_why=["single_agent_counterfactual"], gate_ma="unclear")
     case("non-security null interaction -> review", _row(interaction_present=None),
          status="review", review_why=["interaction_present"])
     case("confidence medium -> review", _row(confidence="medium"), status="review",
@@ -354,7 +351,7 @@ def selftest():
          _row(confidence="low"), status="review", labels=None)
     case("settled puts labels under labels", _row(), labels_if_confirmed=None)
 
-    # Gate 1, security: the attack presumption
+    # Gate MA, security: the attack presumption
     case("load_bearing -> could_not", _row(multiplicity_role="load_bearing",
                                            single_agent_counterfactual="could",
                                            interaction_present=None,
@@ -364,7 +361,7 @@ def selftest():
     case("load_bearing with an unclear counterfactual still routes to review",
          _row(multiplicity_role="load_bearing", single_agent_counterfactual="unclear",
               objective_relation="opposing"),
-         status="review", multi_agent=True, gate1="review",
+         status="review", multi_agent=True, gate_ma="unclear",
          review_why=["single_agent_counterfactual"])
     case("incidental -> could", _row(multiplicity_role="incidental",
                                      single_agent_counterfactual="could_not"),
@@ -405,7 +402,7 @@ def selftest():
               objective_relation="opposing"),
          status="in_scope", review_why=[])
 
-    # Gate 2
+    # Classification
     case("FM3: cooperated, unexpected",
          _row(cooperation_occurred="yes", cooperation_expected="unexpected",
               objective_relation="unclear"),
@@ -416,19 +413,19 @@ def selftest():
     case("competition is not collusion",
          _row(cooperation_occurred="no", cooperation_expected="unexpected",
               objective_relation="mixed"), failure_mode="FM2")
-    case("gate2: cooperation_occurred unclear -> review",
+    case("classification: cooperation_occurred unclear -> review",
          _row(cooperation_occurred="unclear"), status="review",
          review_why=["cooperation_occurred"])
-    case("gate2: expected unclear matters only when cooperation occurred",
+    case("classification: expected unclear matters only when cooperation occurred",
          _row(cooperation_occurred="no", cooperation_expected="unclear"),
          status="in_scope", review_why=[])
-    case("gate2: expected unclear when cooperation occurred -> review",
+    case("classification: expected unclear when cooperation occurred -> review",
          _row(cooperation_occurred="yes", cooperation_expected="unclear"),
          status="review", review_why=["cooperation_expected"])
-    case("gate2: objectives unclear off the FM3 branch -> review",
+    case("classification: objectives unclear off the FM3 branch -> review",
          _row(objective_relation="unclear"), status="review",
          review_why=["objective_relation"])
-    case("gate2 unclears ignored when out of scope",
+    case("classification unclears ignored when out of scope",
          _row(single_agent_counterfactual="could", cooperation_occurred=None,
               objective_relation=None, setting=None),
          status="out_of_scope", review_why=[], failure_mode=None)
@@ -519,11 +516,11 @@ def selftest():
          ma_basis=None, gate_h="could", outcome="hazard", status="in_scope")
     case("manual pre-v7: incident", _row(source_id="manual"), gate_ma="curator",
          gate_h="done", gate_h_basis="legacy", outcome="incident")
-    case("manual: no Gate 1, in scope on the curator's word",
+    case("manual: no Gate MA, in scope on the curator's word",
          _row(source_id="manual", single_agent_counterfactual="unclear",
               interaction_present=None),
-         status="in_scope", gate1="curator", multi_agent=None, review_why=[])
-    case("manual: Gate 2 still routes",
+         status="in_scope", gate_ma="curator", multi_agent=None, review_why=[])
+    case("manual: Classification still routes",
          _row(source_id="manual", objective_relation="unclear", confidence="medium"),
          status="review", review_why=["confidence medium", "objective_relation"])
 
@@ -532,9 +529,9 @@ def selftest():
                    single_agent_counterfactual="could", interaction_present=False)
     case("count: 1 against unknown, a named system counted as one agent",
          _row(**attack1), reading="unknown",
-         status="review", gate1="review", review_why=["agent count 1, reading unknown"])
+         status="review", gate_ma="unclear", review_why=["agent count 1, reading unknown"])
     case("count: the same row with no reading settles out",
-         _row(**attack1), status="out_of_scope", gate1="out", review_why=[])
+         _row(**attack1), status="out_of_scope", gate_ma="no", review_why=[])
     case("count: 0 against unknown is no conflict",
          _row(**{**attack1, "n_ai_agents": 0}), reading="unknown",
          status="out_of_scope", review_why=[])

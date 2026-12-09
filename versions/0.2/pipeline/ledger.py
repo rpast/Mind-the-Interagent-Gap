@@ -36,7 +36,7 @@ GATE = {f: f"gate_{f}" for f in GATE_FIELDS}
 # Gate IN since 0.2.5 (derive.py): Gate MA and its basis, Gate H and its basis, the
 # outcome of the matrix.
 RULES = ["rules_version", "rules_is_attack", "rules_presumption_fires",
-         "rules_counterfactual", "rules_by_presumption", "rules_gate1", "rules_status",
+         "rules_counterfactual", "rules_by_presumption", "rules_status",
          "rules_why_a_person", "rules_gate_ma", "rules_ma_basis", "rules_gate_h",
          "rules_gate_h_basis", "rules_outcome", "rules_evidence_type",
          "rules_failure_mode", "rules_instances_presumed"]
@@ -86,7 +86,7 @@ OWNERS = {
 # columns gave way to Gate IN in 0.2.5 (pipeline/migrate_gate_in_20261208.py moves them).
 RETIRED_COLUMNS = ("actor_count", "scope_proposed", "scope_why", "scope_decision",
                    "scope_decided_on", "incident_scope_proposed", "incident_scope_why",
-                   "incident_scope_decision")
+                   "incident_scope_decision", "rules_gate1")
 INCIDENT_COLUMNS = [c for c in OWNERS["incidents"]
                     if c not in ("mig_key", "incident_key", "canonical")]
 COLUMNS = [c for cols in OWNERS.values() for c in cols]
