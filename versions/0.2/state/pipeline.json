@@ -1,6 +1,6 @@
 {
   "generated": "2026-12-09",
-  "generated_at": "2026-12-09T10:34",
+  "generated_at": "2026-12-09T22:11",
   "incidents": [
     {
       "actor_count": "2+",
@@ -1341,17 +1341,17 @@
       "external_record_departure": "",
       "failure_mode": "FM1",
       "first_seen": "2026-11-23",
-      "harm": "done",
+      "harm": "",
       "instances": "I36",
       "instances_presumed": "",
       "interaction_kind": "shared-environment",
       "last_verified": "2026-12-01",
-      "ma_basis": "shown",
+      "ma_basis": "",
       "mig_key": "MIG-0042",
-      "multi_agent": "True",
+      "multi_agent": "False",
       "multi_agent_label_source": "ours",
       "occurrence_date": "2026-07",
-      "outcome": "incident",
+      "outcome": "out",
       "path": "versions/0.2/incidents/MIG-0042.md",
       "primary_source_kind": "vendor_report",
       "primary_url": "https://www.glow.io/blogs/how-ai-agents-exposed-developer-screenshots-from-leading-tech-companies",
@@ -1516,7 +1516,7 @@
       "instances_presumed": "",
       "interaction_kind": "communication",
       "last_verified": "2026-12-01",
-      "ma_basis": "presumed",
+      "ma_basis": "shown",
       "mig_key": "MIG-0040",
       "multi_agent": "True",
       "multi_agent_label_source": "ours",
@@ -1545,7 +1545,7 @@
       "external_record_departure": "",
       "failure_mode": "",
       "first_seen": "2026-10-25",
-      "harm": "done",
+      "harm": "could",
       "instances": "I31;I32",
       "instances_presumed": "",
       "interaction_kind": "one-acting-on-another",
@@ -1555,7 +1555,7 @@
       "multi_agent": "True",
       "multi_agent_label_source": "ours",
       "occurrence_date": "2026-08-03",
-      "outcome": "incident",
+      "outcome": "hazard",
       "path": "versions/0.2/incidents/MIG-0023.md",
       "primary_source_kind": "researcher_disclosure",
       "primary_url": "https://www.pillar.security/blog/ill-just-call-you-agent-to-agent-privilege-boundary-failures-in-ci-cd-on-googles-adk-repository",
@@ -1890,7 +1890,7 @@
       "instances_presumed": "",
       "interaction_kind": "communication",
       "last_verified": "2026-12-02",
-      "ma_basis": "presumed",
+      "ma_basis": "shown",
       "mig_key": "MIG-0053",
       "multi_agent": "True",
       "multi_agent_label_source": "ours",
@@ -2581,7 +2581,7 @@
         "rhs": 1132
       },
       {
-        "eq": "derived = in scope + out of scope + needs a person",
+        "eq": "derived = incident + hazard + out kept + out + needs a person",
         "lhs": 397,
         "ok": true,
         "rhs": 397
@@ -2618,15 +2618,15 @@
       },
       {
         "eq": "ledger: incidents in the index = incidents in scope on the map",
-        "lhs": 37,
+        "lhs": 36,
         "ok": true,
-        "rhs": 37
+        "rhs": 36
       },
       {
         "eq": "in scope = proposed + already listed + waiting",
-        "lhs": 49,
+        "lhs": 48,
         "ok": true,
-        "rhs": 49
+        "rhs": 48
       },
       {
         "eq": "dossier verdicts add up",
@@ -2660,14 +2660,14 @@
       "secondary_only": 11
     },
     "dossier_failure_modes": {
-      "FM1": 6,
+      "FM1": 5,
       "FM2": 2,
       "FM3": 6,
       "none": 23
     },
     "dossier_scope": {
-      "in": 37,
-      "out": 16,
+      "in": 36,
+      "out": 17,
       "unclear": 4
     },
     "dossiers": 57,
@@ -3442,7 +3442,7 @@
                 "tech": "scope provisional"
               },
               {
-                "label": "Added by hand: in scope on the curator's word",
+                "label": "Added by hand: Gate MA yes on the curator's word",
                 "n": 0,
                 "tech": "basis manual"
               }
@@ -3463,7 +3463,7 @@
             "to": "extract"
           }
         ],
-        "rule": "readiness() scope ready or provisional, not out of scope",
+        "rule": "readiness() scope ready or provisional, not out at the reading",
         "run_ended": 0,
         "run_here": [],
         "run_new": 10,
@@ -3487,12 +3487,12 @@
               },
               {
                 "label": "low",
-                "n": 64,
+                "n": 63,
                 "tech": "confidence low"
               },
               {
                 "label": "medium",
-                "n": 235,
+                "n": 236,
                 "tech": "confidence medium"
               }
             ],
@@ -3528,6 +3528,42 @@
           "pipeline/derive.py"
         ],
         "groups": [
+          {
+            "note": "The three counts below, Gate MA, Gate H and the outcome, cover only the records that reached this box through the queue. A record that went straight to a dossier (added by hand, or from a source whose record a dossier already lists) also has the rules' answers, and is not in them.",
+            "rows": [
+              {
+                "label": "Records counted here: queued, read, extracted and derived",
+                "n": 397,
+                "tech": "reached Gate MA through the queue"
+              },
+              {
+                "label": "Records with rules' answers that went straight to a dossier, not counted here",
+                "n": 59,
+                "tech": "rules' answer, not queued"
+              },
+              {
+                "label": "Of those, the rules proposed: Hazard: multi-agent, harm possible, not done",
+                "n": 5,
+                "tech": "not counted, outcome hazard"
+              },
+              {
+                "label": "Of those, the rules proposed: Incident: multi-agent, harm done",
+                "n": 39,
+                "tech": "not counted, outcome incident"
+              },
+              {
+                "label": "Of those, the rules proposed: Out: not multi-agent",
+                "n": 5,
+                "tech": "not counted, outcome out"
+              },
+              {
+                "label": "Of those, the rules proposed: Needs a person on Gate MA or Gate H",
+                "n": 10,
+                "tech": "not counted, outcome review"
+              }
+            ],
+            "title": "What this box counts"
+          },
           {
             "note": "Gate MA alone, before Gate H, the evidence type and Classification. The rules' final answer, after all of them, is on the Classification box.",
             "rows": [
@@ -3598,15 +3634,15 @@
             "title": "The outcome, by the matrix"
           },
           {
-            "note": "An attack by many agents counts as in scope by default when the source does not say what the number of agents added. These rows rest on that default. A row that needs a person is not an answer: it shows what the rules would say if a person confirmed the facts.",
+            "note": "An attack by many agents counts as Gate MA yes by default when the source does not say what the number of agents added. These rows rest on that default. A row that needs a person is not an answer: it shows what the rules would say if a person confirmed the facts.",
             "rows": [
               {
-                "label": "Settled in by the presumption",
+                "label": "Settled yes by the presumption",
                 "n": 0,
                 "tech": "status in_scope, by_presumption true"
               },
               {
-                "label": "Needs a person; would be in by the presumption if confirmed",
+                "label": "Needs a person; would be yes by the presumption if confirmed",
                 "n": 31,
                 "tech": "status review, by_presumption true"
               }
@@ -3628,12 +3664,12 @@
               },
               {
                 "label": "extract_gate@v5",
-                "n": 52,
+                "n": 51,
                 "tech": "verdict prompt"
               },
               {
                 "label": "extract_gate@v7",
-                "n": 12,
+                "n": 13,
                 "tech": "verdict prompt"
               }
             ],
@@ -3747,25 +3783,25 @@
             "title": "Failure type, for the records Gate MA let in"
           },
           {
-            "note": "The rules' final answer, after Gate IN, the evidence type and Classification. It goes to a person on the records sheet as a suggestion.",
+            "note": "The rules' final answer, after Gate IN, the evidence type and Classification: the outcome. It goes to a person on the records sheet as a proposal, never as a decision.",
             "rows": [
               {
-                "label": "The rules' answer: in (settled by the rules)",
-                "n": 0,
-                "tech": "status in_scope"
+                "label": "Incident: multi-agent, harm done",
+                "n": 32,
+                "tech": "outcome incident"
               },
               {
-                "label": "The rules' answer: out (settled by the rules)",
-                "n": 93,
-                "tech": "status out_of_scope"
+                "label": "Out: not multi-agent",
+                "n": 318,
+                "tech": "outcome out"
               },
               {
-                "label": "No answer from the rules: needs a person",
-                "n": 304,
-                "tech": "status review"
+                "label": "Needs a person on Gate MA or Gate H",
+                "n": 47,
+                "tech": "outcome review"
               }
             ],
-            "title": "What the rules settled"
+            "title": "What the rules proposed"
           },
           {
             "note": "A record can have several reasons, so these can add up to more than the records that need a person.",
@@ -3840,40 +3876,40 @@
         ],
         "groups": [
           {
-            "note": "The rules never put a record in scope: only a person's decision does. `The rules said` is a suggestion.",
+            "note": "The rules never admit a record: only a person's decision does. `The rules proposed` is a suggestion.",
             "rows": [
               {
-                "label": "The rules said in: a person decided in",
+                "label": "The rules proposed Gate MA yes: a person admitted it (incident or hazard)",
                 "n": 5,
                 "tech": "rules_say in; in"
               },
               {
-                "label": "The rules said in: a person decided out",
+                "label": "The rules proposed Gate MA yes: a person decided out",
                 "n": 24,
                 "tech": "rules_say in; out"
               },
               {
-                "label": "The rules said in: a person decided unclear",
+                "label": "The rules proposed Gate MA yes: a person left it unclear",
                 "n": 3,
                 "tech": "rules_say in; unclear"
               },
               {
-                "label": "The rules said out: a person decided out",
+                "label": "The rules proposed Gate MA no: a person decided out",
                 "n": 317,
                 "tech": "rules_say out; out"
               },
               {
-                "label": "The rules said out: a person decided unclear",
+                "label": "The rules proposed Gate MA no: a person left it unclear",
                 "n": 1,
                 "tech": "rules_say out; unclear"
               },
               {
-                "label": "The rules said unclear: a person decided out",
+                "label": "The rules proposed Gate MA unclear: a person decided out",
                 "n": 43,
                 "tech": "rules_say unclear; out"
               },
               {
-                "label": "The rules said unclear: a person decided unclear",
+                "label": "The rules proposed Gate MA unclear: a person left it unclear",
                 "n": 4,
                 "tech": "rules_say unclear; unclear"
               }
@@ -3883,22 +3919,22 @@
           {
             "rows": [
               {
-                "label": "The rules' answer: in (settled by the rules)",
-                "n": 0,
-                "tech": "status in_scope"
+                "label": "Incident: multi-agent, harm done",
+                "n": 32,
+                "tech": "outcome incident"
               },
               {
-                "label": "The rules' answer: out (settled by the rules)",
-                "n": 93,
-                "tech": "status out_of_scope"
+                "label": "Out: not multi-agent",
+                "n": 318,
+                "tech": "outcome out"
               },
               {
-                "label": "No answer from the rules: needs a person",
-                "n": 304,
-                "tech": "status review"
+                "label": "Needs a person on Gate MA or Gate H",
+                "n": 47,
+                "tech": "outcome review"
               }
             ],
-            "title": "What the rules said"
+            "title": "What the rules proposed"
           },
           {
             "rows": [
@@ -4138,12 +4174,17 @@
             "rows": [
               {
                 "label": "Incident",
-                "n": 37,
+                "n": 35,
                 "tech": "incident_outcome incident (ledger)"
               },
               {
+                "label": "Hazard",
+                "n": 1,
+                "tech": "incident_outcome hazard (ledger)"
+              },
+              {
                 "label": "Out: not multi-agent",
-                "n": 16,
+                "n": 17,
                 "tech": "incident_outcome out (ledger)"
               },
               {
@@ -4190,12 +4231,12 @@
             "rows": [
               {
                 "label": "In scope in a person's dossier",
-                "n": 45,
+                "n": 44,
                 "tech": "dossier multi_agent true, ours"
               },
               {
                 "label": "Risk instances proposed",
-                "n": 44,
+                "n": 43,
                 "tech": "assign_instances proposal"
               },
               {
@@ -4300,17 +4341,17 @@
               },
               {
                 "label": "Incidents: in the report",
-                "n": 37,
+                "n": 35,
                 "tech": "outcome: incident"
               },
               {
                 "label": "Hazards: in the report, counted apart",
-                "n": 0,
+                "n": 1,
                 "tech": "outcome: hazard"
               },
               {
                 "label": "Out, out kept or unclear: kept, not in the report",
-                "n": 20,
+                "n": 21,
                 "tech": "outcome: out, out_kept or review"
               }
             ],
@@ -4350,18 +4391,18 @@
                 "tech": "ledger stage"
               },
               {
-                "label": "6 Incident: out of scope",
-                "n": 16,
+                "label": "6 Incident: out",
+                "n": 17,
                 "tech": "ledger stage"
               },
               {
-                "label": "6 Incident: scope unclear",
+                "label": "6 Incident: review",
                 "n": 4,
                 "tech": "ledger stage"
               },
               {
                 "label": "7 Incident: in the index",
-                "n": 45,
+                "n": 44,
                 "tech": "ledger stage"
               }
             ],
@@ -4383,11 +4424,11 @@
         "stop": [
           {
             "label": "incidents and hazards: shown in the report",
-            "n": 37
+            "n": 36
           },
           {
             "label": "kept with an out or unclear outcome",
-            "n": 20
+            "n": 21
           }
         ]
       },
@@ -4462,10 +4503,10 @@
       "dossier_records": 65,
       "extracted": 397,
       "in_dossier_already": 63,
-      "in_scope": 49,
+      "in_scope": 48,
       "incidents": 57,
-      "incidents_in_scope": 37,
-      "instance_records": 48,
+      "incidents_in_scope": 36,
+      "instance_records": 47,
       "not_queued": 689,
       "out_of_scope": 735,
       "promoted_early": 0,
@@ -4484,8 +4525,8 @@
       "verdict_prompts": {
         "extract_gate@v3": 62,
         "extract_gate@v4": 271,
-        "extract_gate@v5": 52,
-        "extract_gate@v7": 12
+        "extract_gate@v5": 51,
+        "extract_gate@v7": 13
       },
       "verdict_split": {
         "in_scope": 0,
@@ -4554,7 +4595,7 @@
         "yes"
       ],
       "recent_from": "2024-01-01",
-      "where": "versions/0.2/pipeline/run.py:1548"
+      "where": "versions/0.2/pipeline/run.py:1591"
     },
     "queue": 1132,
     "queue_basis": {
@@ -4583,8 +4624,8 @@
     "verdict_prompts": {
       "extract_gate@v3": 62,
       "extract_gate@v4": 271,
-      "extract_gate@v5": 52,
-      "extract_gate@v7": 12
+      "extract_gate@v5": 51,
+      "extract_gate@v7": 13
     },
     "verdict_rows_all": 456,
     "verdicts": {
@@ -18490,17 +18531,17 @@
       "label": "Prefilter"
     },
     {
-      "count": 827,
+      "count": 837,
       "detail": {
-        "proposals": 827
+        "proposals": 837
       },
       "id": "classify",
       "label": "Classify"
     },
     {
-      "count": 305,
+      "count": 295,
       "detail": {
-        "awaiting": 305
+        "awaiting": 295
       },
       "id": "review",
       "label": "Review"

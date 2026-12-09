@@ -20,10 +20,16 @@
   "records_again": [
     [{"record_key": "aiid:9904", "set": {
       "input_ma_decision": "unclear",
-      "input_reason": "Test: the source was read and does not say."}}],
+      "input_reason": "Test: the source was read and does not say."}},
+     {"record_key": "aiid:9909", "set": {
+      "input_ma_decision": "no",
+      "input_reason": "Test: Gate MA decided no after Gate H none; the old Gate H is taken away and logged as an empty row."}}],
     [{"record_key": "aiid:9904", "set": {
       "input_ma_decision": "no",
-      "input_reason": "Test: deciding a decided record again; the log keeps both rows."}}]
+      "input_reason": "Test: deciding a decided record again; the log keeps both rows."}},
+     {"record_key": "aiid:9909", "set": {
+      "input_ma_decision": "yes",
+      "input_reason": "Test: Gate MA yes again with no Gate H: refused, the old none is not brought back."}}]
   ],
   "incidents": [
     [{"record_key": "aiid:9901", "set": {

@@ -111,10 +111,11 @@ Classification (does not filter)
 - **Hazards get the full classification,** so that they can be analysed like incidents.
 - **Classification** never removes an event. FM and I are assigned independently. RF takes
   candidates from I and is decided on the text: a documented baseline assumption.
-- **Naming.** Gate IN and Classification are the names. Code, ledger columns, sheets and
-  pages use them since 0.2.5. Dated files, logs, prompts before extract_gate v7 and the
-  gate1_accuracy measurement keep the old names, Gate 1 for Gate IN and Gate 2 for the FM
-  decision tree.
+- **Naming.** Gate IN and Classification are the names. Code, sheets and pages use
+  them since 0.2.5, with a few old identifiers kept: the `scope_basis` column, the `scope`
+  log label, `rules_status` values `in_scope` and `out_of_scope`, and the map ids `gate1`
+  and `gate2`. Dated files, logs, prompts before extract_gate v7 and the gate1_accuracy
+  measurement keep the old names, Gate 1 for Gate IN and Gate 2 for the FM decision tree.
 
 ## Method
 

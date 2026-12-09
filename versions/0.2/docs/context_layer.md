@@ -75,7 +75,7 @@ facts with quotes, assembled for judgement.
     "mechanism":    {"status": "stated",     "text": "...", "quote": "..."},
     "harm":         {"status": "unread",     "text": "",    "quote": ""}
   },
-  "provenance": {"method": "enrich_context@v2", "model": "...", "run_date": "..."}
+  "provenance": {"method": "enrich_context@v3", "model": "...", "run_date": "..."}
 }
 ```
 
@@ -193,7 +193,7 @@ reading: it ranks below `primary_partial`, and a dossier that rests on it may cl
 
 Who does what: `run.py` (a script) writes the queue and computes readiness. The two passes
 are a model reading text, run by the `/classify-incidents` skill in Claude Code with the
-prompt `versions/0.2/prompts/enrich_context.v2.md` (v1 is kept, unchanged, for the record). Each pass
+prompt `versions/0.2/prompts/enrich_context.v3.md` (v1 and v2 are kept, unchanged, for the record). Each pass
 appends rows to `versions/0.2/context/<source>.jsonl`. The second pass runs only on what the first
 leaves open.
 

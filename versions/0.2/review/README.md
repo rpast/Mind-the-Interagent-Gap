@@ -145,7 +145,14 @@ since it cannot tell a cyberattack from social engineering, and you decide. All 
 
 A label you decided before shows its value in the decision column; change it to change the
 label. Column `needs_you` names what on the row wants your judgement; blank, every open
-proposal can be agreed as it stands. `failure_mode_proposed_names`
+proposal can be agreed as it stands. `needs_you` also names a Gate MA or Gate H decided in
+the 0.2.5 migration (no log row of its own) that differs from the proposal ("harm: decided
+done (migrated), proposed could"). Sheet 1 flags only Gate H (`harm`, the `done` inferred
+from an old scope `in`; a Gate MA from an old scope row was the curator's own judgement);
+sheet 2 flags `incident_ma` and `incident_harm`. You keep it by leaving the decision cell as it shows and writing why in
+`input_reason`: `review` logs the value as your decision (reason = your text, proposed =
+the current proposal) and the flag clears. Without a reason nothing is logged and the flag
+stays; typing another value decides as usual. `failure_mode_proposed_names`
 and `instances_proposed_names` repeat the proposal with each id's name (`I28 Swarm
 Attacks`), for reading only; their decision takes ids. An instance id retired from the
 taxonomy (`../taxonomy/instances_retired.csv`) leaves every proposal; a decision that held

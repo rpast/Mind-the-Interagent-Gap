@@ -718,7 +718,7 @@ body[data-tab="docs"] .main, body[data-tab="docs"] .maponly { display: none !imp
       <label><input type="checkbox" id="trefetch"> Simulate a fresh fetch</label>
       <p class="note sub">The first try fails on purpose, so you meet the choice the real fetch gives you: try again, or use the saved copy.</p>
       <label><input type="checkbox" id="tmanual"> Include a hand-written incident</label>
-      <p class="note sub">A made-up write-up goes in as if you had added it by hand: the prefilter queues it on your word, it skips both readings and counts as in scope on your word.</p>
+      <p class="note sub">A made-up write-up goes in as if you had added it by hand: the prefilter queues it on your word, it skips both readings and has Gate MA yes on your word.</p>
       <label><input type="checkbox" id="tdiscover"> Also discover other sources <span class="pill none">not built yet</span></label>
       <p class="note sub">Not built yet: these steps will be shown and skipped.</p>
     </fieldset>
@@ -747,8 +747,15 @@ const BY = {
   doc:    ["Document", "A document", "A file people write; the pipeline reads it."],
 };
 // the prompt file a model step follows: from the data if it says, else the version named here
+// failing that, the newest prompt of the same family named anywhere in the artifacts, and only then the fallback
 function promptOf(id, fallback) {
-  const a = (O(M.artifacts)[id] || []).find(x => x && /^prompts\//.test(x.path || ""));
+  const isPrompt = x => x && /^prompts\//.test(x.path || "");
+  let a = (O(M.artifacts)[id] || []).find(isPrompt);
+  if (!a) {
+    const base = fallback.replace(/\.v\d+\.md$/, "") + ".v";
+    const ver = x => Number((x.path.match(/\.v(\d+)\.md$/) || [0, 0])[1]);
+    a = Object.values(O(M.artifacts)).flat().filter(x => isPrompt(x) && x.path.startsWith(base)).sort((x, y) => ver(y) - ver(x))[0];
+  }
   return "versions/0.2/" + (a ? a.path : fallback);
 }
 
@@ -781,12 +788,12 @@ function defs() {
                                        : "source downloads by itself, of " + n(M.sources) + " listed";
   const aiidTxt = F.aiidN ? n(F.aiidN) + " incidents" : "every incident";
   const snapTxt = F.snap.present ? " The saved copy was fetched " + (F.snap.fetched || "on an unrecorded date") + "." : "";
-  const enrich = promptOf("readrec", "prompts/enrich_context.v2.md");
+  const enrich = promptOf("readrec", "prompts/enrich_context.v3.md");
   const fl = id => FN(id), nIn = id => n(fl(id).in);
   const waiting = id => fl(id).held ? " · " + n(fl(id).held) + " waiting" : "";
   // the rules' final answer is on the last rule box, Classification; Gate IN's own answers on Gate IN
   const groupRows = (id, title) => (((fl(id).groups || []).find(g => g && g.title === title) || {}).rows || []);
-  const sv = s => (groupRows("gate2", "What the rules settled").find(r => r && r.tech === "status " + s) || {}).n || 0;
+  const sv = a => (groupRows("gate2", "What the rules proposed").find(r => r && r.tech === "outcome " + a) || {}).n || 0;
   const g1v = a => (groupRows("gate1", "Gate MA's answer").find(r => r && r.tech === "gate_ma " + a) || {}).n || 0;
   const ocv = a => (groupRows("gate1", "The outcome, by the matrix").find(r => r && r.tech === "outcome " + a) || {}).n || 0;
   const etNone = (groupRows("evtype", "Evidence type, by the rules").find(r => r && r.tech === "evidence_type none") || {}).n || 0;
@@ -806,6 +813,8 @@ function defs() {
   const row = (id, title, tech) => Number((grp(id, title).find(r => r && r.tech === tech) || {}).n || 0);
   const verified = row("dossiers", "Dossiers, by how well they were checked", "checked_against primary_full");
   const secondary = row("readsrc", "Source read, by how deep", "secondary");
+  // the dossiers by outcome, from the map's own group: "37 incident · 16 out · 4 review"
+  const dOcTxt = grp("dossiers", "Dossiers, by the outcome of the person's Gate IN decisions").map(r => n(r.n) + " " + String(r.label).split(":")[0].toLowerCase()).join(" · ");
   const unclearN = Number(O((fl("scope").stop || [])[1]).n || 0);
   return [
   { id: "sources", kind: "doc", status: M.sources ? "run" : "waiting", by: "doc", x: 30, y: 300, title: "Sources",
@@ -847,10 +856,10 @@ function defs() {
   { id: "manual", kind: "hand", status: M.manual ? "run" : "waiting", by: "person", x: 250, y: 450, title: "Add by hand",
     num: n(fl("manual").n), cap: "records added by hand",
     plain: ["You, the curator, point the pipeline at a folder of your own write-ups in plain text: one file per incident, or several in one file separated by ## headings.",
-            "Each becomes a record like any other. The prefilter queues it on your word, with no rule needed, and it skips both readings: it goes straight to “Ready for the model's questions”, in scope on your word. You are the person who vouches for it. Its failure type, evidence type and patterns are still judged like any other, and its dossier cannot say it was checked against a primary source on your write-up alone."],
+            "Each becomes a record like any other. The prefilter queues it on your word, with no rule needed, and it skips both readings: it goes straight to “Ready for the model's questions”, with Gate MA yes on your word, a human verdict. You are the person who vouches for it. Its failure type, evidence type and patterns are still judged like any other, and its dossier cannot say it was checked against a primary source on your write-up alone."],
     tech: "update --manual DIR. Verbatim copies to versions/0.2/raw/manual/; records to versions/0.2/records/manual.jsonl (meta.manual = true, meta.origin_path); queue basis manual; context row in versions/0.2/context/manual.jsonl with manual: true, agent_count several, read depth curator. readiness: scope ready; evidence type, failure mode and instances provisional. check refuses checked_against primary_full or primary_partial on a curator reading with no primary_url.",
     byNote: "You write the files; run.py update --manual copies them in.",
-    inp: "A folder of .txt or .md files.", out: "Records marked as added by hand, already in scope.", prod: "versions/0.2/records/manual.jsonl",
+    inp: "A folder of .txt or .md files.", out: "Records marked as added by hand, with Gate MA yes on your word.", prod: "versions/0.2/records/manual.jsonl",
     cmd: "python versions/0.2/pipeline/run.py update --manual DIR" },
   { id: "normalise", status: "run", by: "script", x: 490, y: 300, title: "Normalise",
     num: n(fl("normalise").n), cap: "records, all sources",
@@ -882,24 +891,24 @@ function defs() {
   { id: "readsrc", status: ran("readsrc"), by: "model", x: 1250, y: 300, title: "Read the source",
     num: n(fl("readsrc").n) + " read", cap: "of " + nIn("readsrc") + " sent on" + waiting("readsrc"),
     plain: ["For every record that might involve several agents, could not be told, or was flagged, opens the record's page in the database and, where it can, the article or report that page cites.",
-            "It writes down what the source says about seven facts, each with an exact quote: the agents, how they interacted, whether their number mattered, the setting, cooperation, their goals, and how the harm came about. It also notes how much of the source was read.",
+            "It writes down what the source says about eight facts, each with an exact quote: the agents, how they interacted, whether their number mattered, the setting, cooperation, their goals, how the harm came about, and whether the failure did harm. It also notes how much of the source was read.",
             (secondary ? n(secondary) + " of the " + n(fl("readsrc").n) + " readings so far stopped at the database's own page, without the article it cites. Facts from such a reading are provisional: good enough to go on, but not firm. " : "") + "If the source shows one agent after all, the record is screened out; otherwise it goes on to the model's questions.",
             "The number counts the records whose best reading goes deeper than the record's own text. The others wait here for somebody to read their source."],
-    tech: "Enrichment, source pass: " + enrich + ". Writes versions/0.2/context/<source>.jsonl: seven facts (agents, interaction, multiplicity, setting, cooperation, objectives, mechanism), each stated / not_stated / not_applicable / unread, plus read depth (unreadable < record < secondary < curator < primary_partial < primary_full); secondary yields scope provisional, never ready. The count: records sent on whose best_depth() is above record; waiting: best_depth() record or unreadable, or a needed fact still unread.",
+    tech: "Enrichment, source pass: " + enrich + ". Writes versions/0.2/context/<source>.jsonl: eight facts (agents, interaction, multiplicity, setting, cooperation, objectives, mechanism, harm), each stated / not_stated / not_applicable / unread, plus read depth (unreadable < record < secondary < curator < primary_partial < primary_full); secondary yields scope provisional, never ready. The count: records sent on whose best_depth() is above record; waiting: best_depth() record or unreadable, or a needed fact still unread.",
     byNote: "Instructions: " + enrich + ". Run in Claude Code: /classify-incidents, step 0, source pass. Sites that block programs are read by a person.",
     inp: "A candidate that might involve several agents.", out: "A reading: the facts, the quotes, how deeply it was read.", prod: "versions/0.2/context/<source>.jsonl",
     cmd: "/classify-incidents  (step 0, source pass)" },
   { id: "outscope", kind: "end", status: fl("outscope").n ? "run" : "waiting", by: "rule", x: 1050, y: 150, title: "Screened out",
     num: n(fl("outscope").n), cap: "screened out: one agent or none",
     plain: ["An end point. Records whose reading plainly shows one AI agent, or none, stop here: they cannot be multi-agent incidents. They are not judged further and get no dossier. Their reading stays in versions/0.2/context/ so the decision can be checked later.",
-            "This is a screening by a fixed rule on the reading, not a person's decision. “Out of scope” elsewhere on the map means the rules' answer at Gate MA, or a person's decision."],
+            "This is a screening by a fixed rule on the reading, not a person's decision. “Out” elsewhere on the map is an outcome of Gate MA and Gate H, the rules' proposal or a person's decision; this stop is neither."],
     tech: "readiness: scope ready (reason: no agent / one agent only) and the other three decisions not_needed, when agent_count is one or none, the agents fact is stated, and the record is not flagged or its best read depth is above record. out_of_scope(verdict). Not counted in “Ready”.",
     byNote: "run.py readiness applies the rule to the reading.",
     inp: "A record settled as one agent only.", out: "Nothing further. The reading is kept.", prod: "versions/0.2/context/<source>.jsonl",
     cmd: "python versions/0.2/pipeline/run.py readiness" },
   { id: "ready", status: kept("ready"), by: "script", x: 1500, y: 300, title: "Ready for the model's questions",
     num: n(fl("ready").n), cap: "ready: enough is known to ask",
-    plain: ["A checkpoint. Ready means enough is known to ask the model's fact questions. It does not mean the record is in scope, or that it is good: many ready records will be judged out.",
+    plain: ["A checkpoint. Ready means enough is known to ask the model's fact questions. It does not mean Gate MA will be yes, or that the record is good: many ready records will be judged out.",
             "Two cases look alike and are not. If the source was read and is silent on a fact, that silence is a finding: the answer is “unclear”, and the record can go on. If nobody has opened the source yet, there is no answer at all, so the record waits until somebody reads it.",
             "Open the box to see how firm the facts are. Firm: the original source was read in full. Provisional: only the database's page or part of the source was read; the record goes on, marked provisional, and the person reviewing its dossier says what they checked it against."],
     tech: "run.py readiness. Per decision: ready / provisional / not_ready / not_needed, from versions/0.2/context/. A fact not_stated resolves (→ unclear); a fact unread does not. Records settled one/none are excluded from these counts. Manual rows: scope ready on the curator's word. Enforced by the skill, by promote and by check.",
@@ -920,12 +929,12 @@ function defs() {
     num: n(fl("extract").n), cap: "records with facts extracted" + waiting("extract"),
     plain: ["An AI model reads the record and its reading and fills in a form: how many agents, whether they acted on each other, the setting and what was at stake, who controlled the environment, whether they cooperated and whether their goals were the same. Every answer carries a quote, and the model says how sure it is.",
             "It also answers the questions Gate IN turns on: did the failure do harm, and could one agent, however capable, have done this alone? It gives no labels: the labels are made next, by fixed rules."],
-    tech: "Classifier call 1: " + promptOf("extract", "prompts/extract_gate.v4.md") + ". Fields: n_ai_agents, interaction_present, setting, stakes, environment_controlled_by, multiplicity_role (security records), single_agent_counterfactual, cooperation_occurred, cooperation_expected, objective_relation, confidence, quotes. Only for records whose scope is ready or provisional. The count: distinct ready records with an extract_gate proposal (newest row per record), not proposal lines." + (vpTxt ? " Prompt versions behind the current answers: " + vpTxt + "." : ""),
-    byNote: "Instructions: " + promptOf("extract", "prompts/extract_gate.v4.md") + ". Run in Claude Code: /classify-incidents, call 1.",
+    tech: "Classifier call 1: " + promptOf("extract", "prompts/extract_gate.v7.md") + ". Fields: n_ai_agents, interaction_present, setting, stakes, environment_controlled_by, multiplicity_role (security records), single_agent_counterfactual, cooperation_occurred, cooperation_expected, objective_relation, confidence, quotes. Only for records whose scope is ready or provisional. The count: distinct ready records with an extract_gate proposal (newest row per record), not proposal lines." + (vpTxt ? " Prompt versions behind the current answers: " + vpTxt + "." : ""),
+    byNote: "Instructions: " + promptOf("extract", "prompts/extract_gate.v7.md") + ". Run in Claude Code: /classify-incidents, call 1.",
     inp: "A ready candidate and its reading.", out: "A filled-in form of facts.", prod: "versions/0.2/proposals/",
     cmd: "/classify-incidents  (call 1)" },
   { id: "gate1", status: ran("gate1"), by: "rule", x: 270, y: 680, title: "Gate IN · Multi-agent? Harm?",
-    num: n(fl("gate1").n), cap: "Gate MA: " + n(g1v("yes")) + " yes · " + n(g1v("no")) + " no · " + n(g1v("unclear")) + " unclear · outcome: " + n(ocv("incident")) + " incident · " + n(ocv("hazard")) + " hazard" + waiting("gate1"),
+    num: n(fl("gate1").n), cap: "of the " + n(fl("gate1").n) + " queued records · Gate MA: " + n(g1v("yes")) + " yes · " + n(g1v("no")) + " no · " + n(g1v("unclear")) + " unclear · outcome: " + n(ocv("incident")) + " incident · " + n(ocv("hazard")) + " hazard" + waiting("gate1"),
     plain: ["Gate IN has two questions, each answered by a fixed rule from the extracted facts: no judgement, no model. Gate MA: did the failure need more than one agent, something a single agent, however capable, could not have done alone, with the agents acting on each other? Gate H, asked only past Gate MA: did the failure do harm where it happened (done), could it have (could), or neither (none)? Multi-agent and done is an incident; multi-agent and could is a hazard; both are admitted to the index and counted apart.",
             "An attack by many agents counts by default when the source does not say what the number of agents added. That default is dropped when the record shows fewer than two agents, or when the model judged that one agent could have done it. If the source shows the number made no difference, the attack is out.",
             "Gate MA answers yes or no; when a fact it turns on is unclear, it answers unclear. A yes rests on agents shown acting on each other, or is presumed for an attack by several agents; the two are counted apart. Gate IN is the first of the rules run one after the other on each record: then the evidence type, then Classification. The rules' final answer, with every reason a person is needed, comes out of Classification."],
@@ -942,10 +951,10 @@ function defs() {
     inp: "A record Gate IN has answered, and its facts.", out: "One of four labels, or none. Passed on to Classification.", prod: "versions/0.2/ledger/ledger.csv: rules_evidence_type",
     cmd: "python versions/0.2/pipeline/run.py derive" },
   { id: "gate2", status: ran("gate2"), by: "rule", x: 270, y: 940, title: "Classification · Propose failure mode",
-    num: n(fl("gate2").n), cap: "the rules' answers: " + n(sv("in_scope")) + " in · " + n(sv("out_of_scope")) + " out · " + n(sv("review")) + " need a person",
+    num: n(fl("gate2").n), cap: "the rules' outcome: " + n(sv("incident")) + " incident · " + n(sv("hazard")) + " hazard · " + n(sv("out_kept")) + " out kept · " + n(sv("out")) + " out · " + n(sv("review")) + " need a person",
     plain: ["The last rule. Classification asks what kind of failure an incident or hazard shows, and picks one of three, or none. Collusion: the agents cooperated where cooperation was not expected. Miscoordination: same goal, but they got in each other’s way. Conflict: partly shared goals, and everyone ended up worse off.",
-            "It runs only on the " + n(fmAsked) + " records Gate MA let in, or would let in once an unclear fact is confirmed; the others pass through unchanged. It never takes an incident out of scope. An in-scope incident that fits none of the three keeps its place, with no failure type.",
-            "Out of Classification comes the rules' final answer: in, out, or “needs a person”. A record needs a person when the model was not highly confident, or a fact any of the three rules turns on is unclear. Today " + n(sv("review")) + " of " + n(fl("gate2").n) + " records need a person; open the box for the reasons. Every answer is only a suggestion: a person decides scope on the next sheet."],
+            "It runs only on the " + n(fmAsked) + " records Gate MA let in, or would let in once an unclear fact is confirmed; the others pass through unchanged. It never changes Gate MA or Gate H. An incident or hazard that fits none of the three keeps its place, with no failure type.",
+            "Out of Classification comes the rules' final answer, the outcome: incident, hazard, out kept, out, or “needs a person”. A record needs a person when the model was not highly confident, or a fact any of the three rules turns on is unclear. Today " + n(sv("review")) + " of " + n(fl("gate2").n) + " records need a person; open the box for the reasons. Every answer is only a proposal: a person decides Gate MA and Gate H on the next sheet."],
     tech: "derive.py failure_mode(), after the evidence type, only for records Gate MA let in (labels multi_agent true, or added by hand): cooperation_occurred = yes AND cooperation_expected = unexpected → FM3; otherwise objective_relation identical → FM1, mixed → FM2, opposing or unclear → none. Review when cooperation_occurred is unclear, cooperation_expected is unclear where cooperation occurred, or objective_relation is unclear off the FM3 branch. Then the verdict: status review if any reason was found (confidence not high, a Gate MA, Gate H or Classification field unclear, evidence type not derivable on an in-scope record), else in_scope or out_of_scope; labels, or labels_if_confirmed on a review row; written to the ledger's derive columns. Written rule: versions/0.2/docs/definitions.md § Classification: the failure mode.",
     byNote: "run.py derive applies it to the extracted facts, after the evidence type, and writes the verdict.",
     inp: "A record with Gate IN's answers and its evidence type.", out: "A failure type, or none, and the rules' final answer.", prod: "versions/0.2/ledger/ledger.csv: rules_failure_mode, rules_status",
@@ -980,24 +989,24 @@ function defs() {
     inp: "A record a person admitted.", out: "A new incident, or a further source of one.", prod: "versions/0.2/incidents/<mig_key>.md",
     extra: reviewGuide, cmd: "python versions/0.2/pipeline/run.py review" },
   { id: "dossiers", kind: "doc", status: M.dossiers ? "run" : "waiting", by: "person", x: 1280, y: 680, title: "Dossiers",
-    num: n(fl("dossiers").n), cap: "incidents, from " + n(fl("dossiers").in) + " source records · " + n(verified) + " checked against the primary in full",
+    num: n(fl("dossiers").n), cap: "dossiers: " + dOcTxt + ", from " + n(fl("dossiers").in) + " source records · " + n(verified) + " checked against the primary in full",
     plain: ["A dossier is our own file on one incident. It says what happened, how, which agents were involved, the person's Gate IN decisions and their outcome (incident, hazard, or out) and how well it was checked against the original source.",
             "Every dossier is a row of the index, whatever its outcome: an “out” dossier records that someone looked, and why it was turned away. Each says what a person checked it against: the original source in full or in part, or only a secondhand account; " + n(verified) + " of " + n(M.dossiers) + " were checked against the original in full so far.",
-            "From this box on, the map counts incidents, not records: one dossier is one incident, however many sources tell it. The " + n(fl("dossiers").in) + " records that reach this box become " + n(fl("dossiers").n) + " incidents; the rest are other sources' reports of an incident already counted."],
+            "From this box on, the map counts dossiers, not records: one dossier is one incident, hazard or out record, however many sources tell it. The " + n(fl("dossiers").in) + " records that reach this box become " + n(fl("dossiers").n) + " dossiers (" + dOcTxt + "); the rest are other sources' reports of an incident already counted."],
     tech: "versions/0.2/incidents/<mig_key>.md. YAML frontmatter plus seven fixed sections. The labels and facts (Gate MA with its basis, Gate H, failure mode, instances, evidence type, title, date, actors, systems, checked_against, check_note) live in the ledger, versions/0.2/ledger/ledger.csv, on the incident's canonical record; they are proposed by the pipeline and decided on versions/0.2/review/2_incidents.csv, logged in versions/0.2/review/incident_decisions_log.csv, and written into the frontmatter by run.py review. The prose (sections, multi_agent_basis, sources) is written by hand, or by Claude on the curator's request (notes open “Written by Claude”). The count: dossiers with a record behind them, one per incident; in = records listed in a dossier's sources (dossier_source_refs ∩ records).",
     byNote: "Made by a script; labels proposed by the pipeline and decided by a person on sheet 2; prose written by a person, or by Claude when the curator asks.",
     inp: "A person’s decision.", out: "The curated record.", prod: "versions/0.2/incidents/<mig_key>.md",
     cmd: "python versions/0.2/pipeline/run.py review  (sheet 2: decide incidents)" },
   { id: "check", status: fl("check").n ? "run" : "waiting", by: "script", x: 1530, y: 680, title: "Check",
-    num: n(fl("check").n), cap: "incidents checked on the way to the index",
+    num: n(fl("check").n), cap: "dossiers checked on the way to the index",
     plain: ["An automatic inspection of the dossiers and the logs. In an update it must pass before the index is rebuilt; run by hand, run it before the index yourself.",
             "It fails on a malformed dossier or log, a record that points at nothing, a machine’s tag used as a final answer, or a dossier said to be checked against a primary source that rests on the curator's write-up and names none. It keeps no result file: the number shows what it checks, not that it passed."],
     tech: "run.py check, exit 0 required. Validates dossiers (fields, vocabularies, label provenance, checked_against against read depth, and that their labels equal the ledger), the ledger against the records, proposals and context, the frozen list, the MIG key registry, record keys and hashes, the two decision logs, and the context layer. It gates the index only inside an update run (step_check fails the run); run.py index does not call it.",
     inp: "All the incident files and logs.", out: "Pass, or a list of problems.", prod: "nothing: it only reports",
     cmd: "python versions/0.2/pipeline/run.py check" },
   { id: "index", kind: "doc", status: kept("index"), by: "script", x: 1780, y: 680, title: "Index",
-    num: n(fl("index").n), cap: "incidents · " + n(O(O(fl("index").stop)[0]).n) + " admitted, in the report",
-    plain: ["The finished table of incidents, rebuilt from the dossiers every time: one row per incident, whatever its outcome. This is what the rest of the project reads.",
+    num: n(fl("index").n), cap: "dossiers · " + n(O(O(fl("index").stop)[0]).n) + " admitted (incidents and hazards), in the report",
+    plain: ["The finished table of incidents, rebuilt from the dossiers every time: one row per dossier, whatever its outcome. This is what the rest of the project reads.",
             "Only the incidents and hazards a person admitted go into the report, counted apart. Those decided out, out kept or unclear stay in the table with their outcome, as the record that someone looked and why they were turned away."],
     tech: "run.py index sets every record's stage, reason and in_index in the ledger (ledger_outcome), and writes versions/0.2/out/incident_index.csv and versions/0.2/state/pipeline.json, the counts this page is drawn from; run.py viz renders this page. Generated; never edited by hand.",
     inp: "All the incident files.", out: "One table.", prod: "versions/0.2/out/incident_index.csv",
@@ -1017,7 +1026,7 @@ function defs() {
     plain: scored
       ? ["Marks the model and the rules together against the answer key. Precision: of the records they would call multi-agent, the share that really are. Recall: of the multi-agent records in the key, the share they found.",
          "Read the number with care. The rules settle few records alone. In the last scored run, " + n(gold.classifier_review_items) + " of the " + n(gold.classifier_n) + " answer-key records needed a person, and they are scored on the answer the rules would give if a person confirmed the facts. On the " + n(gold.classifier_settled_n) + " records the rules settled alone, precision was " + pct(gold.classifier_settled_precision) + " and recall " + pct(gold.classifier_settled_recall) + ".",
-         "That run used the prompt " + (gold.classifier_prompt || "of an earlier version") + ". " + (gold.classifier_prompt && promptOf("extract", "").indexOf(gold.classifier_prompt) < 0 ? "The current prompt, " + promptOf("extract", "prompts/extract_gate.v4.md").replace(/^0\.2\/prompts\//, "").replace(/\.md$/, "") + ", has not been scored yet. " : "") + "For comparison, the project’s own earlier hand-picked list scored " + pct(gold.ceiling) + " precision on the same question."]
+         "That run used the prompt " + (gold.classifier_prompt || "of an earlier version") + ". " + (gold.classifier_prompt && promptOf("extract", "").indexOf(gold.classifier_prompt) < 0 ? "The current prompt, " + promptOf("extract", "prompts/extract_gate.v7.md").replace(/^0\.2\/prompts\//, "").replace(/\.md$/, "") + ", has not been scored yet. " : "") + "For comparison, the project’s own earlier hand-picked list scored " + pct(gold.ceiling) + " precision on the same question."]
       : "Marks the model and the rules against the answer key. No classifier run has been scored yet, so the only score so far is for the project’s own earlier hand-picked list: of the incidents it called multi-agent, this share survived a careful second look.",
     tech: scored
       ? "versions/0.2/gold/score_gate1.py → versions/0.2/out/gate1_accuracy.json. Classifier = " + (gold.classifier_prompt || "?") + " (" + (gold.classifier_input || "input not recorded") + ") + rules " + (gold.classifier_rules || "?") + " on " + n(gold.classifier_n) + " scorable gold rows: precision " + pct(gold.classifier_precision) + ", recall " + pct(gold.classifier_recall) + ", counting the " + n(gold.classifier_review_items) + " review items by labels_if_confirmed. classifier_settled: n " + n(gold.classifier_settled_n) + ", precision " + pct(gold.classifier_settled_precision) + ", recall " + pct(gold.classifier_settled_recall) + ". Earlier hand curation: precision " + pct(gold.ceiling) + " on " + n(gold.ceiling_n) + "."
@@ -1044,7 +1053,7 @@ function prefilterRules(box) {
   const q2 = el("li"); q2.appendChild(el("b", "", "Frozen (" + n(B.frozen) + "). "));
   q2.appendChild(document.createTextNode("A record dated before then that was a candidate when the rule was simplified. The list is kept by hand in versions/0.2/registry/frozen_pre2024.csv."));
   const q3 = el("li"); q3.appendChild(el("b", "", "Added by hand (" + n(B.manual) + "). "));
-  q3.appendChild(document.createTextNode("A write-up the curator added. It is in scope on the curator's word."));
+  q3.appendChild(document.createTextNode("A write-up the curator added. Its Gate MA is yes on the curator's word."));
   [q1, q2, q3].forEach(l => ql.appendChild(l)); box.appendChild(ql);
   box.appendChild(el("h3", "", "Why a queued record is flagged"));
   const ol = el("ol");
@@ -1105,8 +1114,8 @@ function reviewGuide(box) {
     ["Run ", ["code", "python versions/0.2/pipeline/run.py review"], ", then ", ["code", "python versions/0.2/pipeline/run.py check"], ". It must pass."],
   ].forEach(parts => ol.appendChild(line(parts, "li")));
   box.appendChild(ol);
-  box.appendChild(el("p", "note", "Out of scope does not delete anything. The dossier stays and the index lists it as out of scope: it records that someone looked, and why it was turned away."));
-  box.appendChild(el("p", "note", "An incident you added by hand is in scope on your word, but your write-up is not a primary source: leave checked_against at not_checked unless you check it against an outside source."));
+  box.appendChild(el("p", "note", "An out or review outcome does not delete anything. The dossier stays and the index lists it with that outcome: it records that someone looked, and why it was turned away."));
+  box.appendChild(el("p", "note", "An incident you added by hand has Gate MA yes on your word, but your write-up is not a primary source: leave checked_against at not_checked unless you check it against an outside source."));
   box.appendChild(el("p", "note", "Only a person writes “ours”. A machine’s suggestion or another database’s tag can nominate an incident, never put it in; the check refuses a dossier that tries."));
 }
 

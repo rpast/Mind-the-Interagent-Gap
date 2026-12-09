@@ -39,7 +39,7 @@ derive   rules in code (versions/0.2/pipeline/derive.py), run by `run.py derive`
            -> multi_agent      rule over gate 1 + interaction_present
            -> evidence_type    rule over setting, stakes, who controlled the environment
            -> failure_mode     rule: the gate 2 tree, over the FM definitions
-call 2   assign instance ids               (records in scope: by the rules, or by a person)
+call 2   assign instance ids               (records a person decided Gate MA yes)
            -> instances        descriptive detail, assigned independently
 ```
 
@@ -90,7 +90,7 @@ about the design assumes the in-session runner.
 
 ## Call 1 — extraction and gates
 
-Prompt: `versions/0.2/prompts/extract_gate.v6.md`. Older verdicts keep the version they were made with; the dataflow map counts them. Output, one JSON object per record:
+Prompt: `versions/0.2/prompts/extract_gate.v7.md`. Older verdicts keep the version they were made with; the dataflow map counts them. Output, one JSON object per record:
 
 ```json
 {
@@ -101,6 +101,7 @@ Prompt: `versions/0.2/prompts/extract_gate.v6.md`. Older verdicts keep the versi
   "setting": "deployed", "stakes": "real",
   "environment_controlled_by": "nobody",
   "single_agent_counterfactual": "could_not",
+  "harm_status": "done",
   "multiplicity_role": "unreported",
   "cooperation_occurred": "no",
   "cooperation_expected": "expected",
@@ -108,7 +109,7 @@ Prompt: `versions/0.2/prompts/extract_gate.v6.md`. Older verdicts keep the versi
   "confidence": "high",
   "uncertainty_reason": "",
   "quotes": {"interaction_present": "bots reverted each other's edits in a loop"},
-  "prompt_id": "extract_gate", "prompt_version": "v6",
+  "prompt_id": "extract_gate", "prompt_version": "v7",
   "model": "...", "run_date": "2026-11-12"
 }
 ```
@@ -117,6 +118,7 @@ Every extracted fact carries a verbatim quote from the record. A fact with no qu
 a fact; the field is left null and the confidence drops.
 
 Vocabularies: `single_agent_counterfactual` ∈ could / could_not / unclear ·
+`harm_status` ∈ done / could / none / unclear ·
 `multiplicity_role` ∈ load_bearing / incidental / unreported ·
 `cooperation_occurred` ∈ yes / no / unclear ·
 `cooperation_expected` ∈ expected / unexpected / unclear · `objective_relation` ∈ identical /
@@ -136,9 +138,9 @@ proposed with it).
 - a Gate MA field is `unclear` or null: `single_agent_counterfactual`, and
   `interaction_present` on a non-security record; or
 - its Gate MA is yes and Gate H is `unclear`, or `harm` was not read; or
-- it is in scope and a Classification field is `unclear` where it decides the branch
+- its Gate MA is yes and a Classification field is `unclear` where it decides the branch
   (below); or
-- it is in scope and its evidence type cannot be derived.
+- its Gate MA is yes and its evidence type cannot be derived.
 
 Gate MA is the weak link — it asks for a counterfactual that the project's own reading notes
 leave open — so the design never lets a model settle it silently.
@@ -201,13 +203,15 @@ call it, so the pipeline and the gold measurement apply the same rules. In words
   `identical` → FM1, `mixed` → FM2, `opposing` → none. An `unclear` routes to review only
   where it decides the branch: `cooperation_occurred` always, `cooperation_expected` only
   when cooperation occurred, `objective_relation` only off the FM3 branch. `opposing` yields
-  no failure mode and does **not** remove the record
+  no failure mode and does **not** remove the record. Classification is proposed for every
+  record with Gate MA yes, so a person has it before deciding Gate H; it is decided and
+  reported for admitted events, incidents and hazards
   from the index — Gate IN alone decides what is admitted
 
 ## Call 2 — instance assignment
 
-Prompt: `versions/0.2/prompts/assign_instances.v2.md`. Runs only after a person has decided scope,
-on the records a person has put in scope. They are listed by
+Prompt: `versions/0.2/prompts/assign_instances.v2.md`. Runs only after a person has decided Gate MA,
+on the records a person has put in scope (Gate MA yes). They are listed by
 `python versions/0.2/pipeline/run.py instances-due`, which writes `versions/0.2/state/instances_due.jsonl`:
 every dossier with `multi_agent: true` and label source `ours` whose `instances` list is
 empty and none of whose sources has an instance proposal, and every record a person

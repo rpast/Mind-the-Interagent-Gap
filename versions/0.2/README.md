@@ -88,7 +88,7 @@ Query it directly. See `ledger/README.md`.
 A person decides in two CSV sheets, each label proposed by the pipeline and decided with
 `ok` or a value of one's own in the columns named `input_*`: `review/1_records.csv` (Gate IN: does the
 failure need more than one agent, Gate MA, and did it do harm, Gate H; their outcome by
-rule is an incident, a hazard, or out; and is an admitted record a new incident or one the
+rule is incident, hazard, out_kept, out or review; and is an admitted record a new incident or one the
 index holds) and `review/2_incidents.csv` (each incident's Gate MA with its basis, Gate H,
 failure mode, instances, evidence type, facts and verification). `run.py review`,
 which the update's Review step also runs, reads the filled sheets, logs the decisions in

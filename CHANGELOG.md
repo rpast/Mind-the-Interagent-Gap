@@ -18,8 +18,9 @@ the method, the page. The commit history holds the detail.
   only in a demonstration, is a **hazard**. Until this version the index asked for harm
   done, so a stopped failure was left out.
 - The failure mode question keeps its rules and is now called Classification.
-- Every source behind an indexed incident, and every record still undecided past Gate MA,
-  was read again for harm. The model that extracts the facts was measured again on the
+- The sources behind the indexed incidents, and 61 records in all, were read again for
+  harm. Records whose multi-agent question is still open are mostly not read for harm yet
+  and wait for review. The model that extracts the facts was measured again on the
   gold set before it was used.
 - The rules now give one proposal per question. A reason to ask a person, such as a
   model's confidence below high, sends a record for review without changing what the
@@ -27,15 +28,26 @@ the method, the page. The commit history holds the detail.
 
 **Counts**
 - Hazards are counted apart: in a figure of their own, and in no incident count, figure
-  or chart. The 37 incidents stay 37 incidents. No hazard has been decided yet, so the
-  count is 0. The rules propose two, which wait for a person's decision.
+  or chart.
+- 35 incidents and 1 hazard, from 37 incidents before. A person re-decided the seven
+  indexed incidents where the new questions disagreed with the earlier decision, against
+  the primary sources. Five stay incidents. The injected CI agent that summoned a
+  privileged agent on Google's adk-python repository is now a hazard: its demonstration
+  showed the attack possible and it was fixed before use. The coding agents that published
+  internal screenshots are out: each leak was one agent's, with no agent acting on
+  another.
 - The incidents figure gives multi-agent *shown*, where the source shows the agents
   acting on each other, apart from *presumed*, an attack run by several agents whose
-  source does not say what their number added.
+  source does not say what their number added: 22 shown and 13 presumed. A person has
+  decided the split for two incidents; for the rest it is the rules' proposal.
+- The setup paragraph now says that a person decided out the 318 records the rules put
+  out, many of them in bulk after a spot check, not one by one.
 
 **Page**
 - The incident table has a switch for incidents, hazards or both, and two new columns,
   Outcome and Multi-agent. The CSV download carries outcome, ma_basis and harm.
+- Every label is shown. One a person has not yet decided shows the pipeline's proposal,
+  tagged "proposed"; the CSV says which with a status column after each label.
 - §5 Method and its flowchart describe the two questions.
 
 ## 0.2.43 — 2026-12-08

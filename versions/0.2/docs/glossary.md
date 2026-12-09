@@ -24,11 +24,11 @@ if the record does not show fewer than two AI agents and the model did not answe
 **Basis.** The queue row's field saying why a record is queued, one per row: `recent` (an AIID
 record dated 2024-01-01 or later), `frozen` (on the frozen list) or `manual` (added by hand).
 
-**Call 1.** The first model call, prompt `extract_gate.v3`: it extracts the gate facts from
+**Call 1.** The first model call, prompt `extract_gate.v7`: it extracts the gate facts from
 a record and its context row. It does not decide labels.
 
 **Call 2.** The second model call, prompt `assign_instances.v2`: it assigns instances, with
-a quote for each, to records in scope.
+a quote for each, to records with Gate MA yes.
 
 **Candidate.** A record worth a look. An outside label or a model may mark a candidate; only
 a person puts it in scope.
@@ -64,10 +64,12 @@ mid-2024.
 in scope on their word; its read depth is `curator`.
 
 **Decide records.** The map's box, and the sheet behind it, `versions/0.2/review/1_records.csv`,
-where a person decides each derived record's scope (`ok`, `in`, `out`, `unclear`) and, for
-`in`, its `duplicate_of`. The rules only propose (`scope_proposed`); a record is in scope only
-by a person's decision, which goes into the record decision log. `in` goes on to New or
-duplicate; `out` and `unclear` end there.
+where a person decides each derived record's Gate MA (`input_ma_decision`: `ok`, `yes`,
+`no`, `unclear`) and, where it is yes, Gate H (`input_harm_decision`: `ok`, `done`, `could`,
+`none`, `unclear`). The rules only propose (`ma_proposed`, `harm_proposed`); a person's
+decisions go into the record decision log and give the `outcome` by rule. For a record
+admitted, an incident or a hazard, `input_duplicate_of_decision` is `new` or the MIG key of
+the incident it already is. Out, out kept and review records end there.
 
 **Decide incidents.** The sheet `versions/0.2/review/2_incidents.csv`: each incident's labels
 (scope, failure mode, instances, evidence type) as proposal and decision, its facts and
@@ -122,7 +124,7 @@ queued with basis `frozen`.
 harm, and of the failure-mode tree. Files written before 0.2.5 still use them.
 
 **Gate H.** Did the failure produce its effect where the event happened: `done`, `could`,
-`none` or `unclear`. Asked only where Gate MA is `yes`. `none` needs a source that says so.
+`none` or `unclear`. Proposed wherever extract_gate v7 answered `harm_status`, decided only where Gate MA is `yes`. `none` needs a source that says so.
 
 **Gate IN.** The first stage, from 0.2.5: Gate MA and Gate H, whose outcome (incident,
 hazard, out kept, out, review) decides whether an event is in the index.
@@ -145,8 +147,8 @@ Gate H `could`. Classified like an incident, reported apart from incidents. From
 `versions/0.2/taxonomy/instances.csv`. Descriptive only: it never sets the failure mode. All of
 them with definitions: [taxonomy.md](taxonomy.md#instances).
 
-**Instances-due.** `run.py instances-due`: lists the records a person put in scope that
-have no risk-instance proposal yet. A record in scope by the rules alone is not listed. Writes `versions/0.2/state/instances_due.jsonl`.
+**Instances-due.** `run.py instances-due`: lists the records a person decided Gate MA yes that
+have no risk-instance proposal yet. A record the rules propose as yes alone is not listed. Writes `versions/0.2/state/instances_due.jsonl`.
 
 **Interaction.** One agent acting on, messaging, answering or using the output of another.
 Agents merely present in the same place do not count.

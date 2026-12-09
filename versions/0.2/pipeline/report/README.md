@@ -23,9 +23,21 @@ one file with the data inlined; it opens on file://. The data is
 `versions/0.2/out/incident_index.csv`, each dossier's canonical link, `versions/0.2/taxonomy/risks.csv` and
 `instances.csv`, and `versions/0.2/registry/sources.csv`.
 
-The report shows only the incidents a person put in scope (`multi_agent: True` in the
-index). Those decided out of scope or unclear are left out of it entirely; they stay in
-`versions/0.2/out/incident_index.csv` with that flag, and in their dossiers.
+The report shows the incidents and hazards in the index: the dossiers whose decided Gate MA
+and Gate H make them admitted (`in_index`). Those decided out, out kept or unclear are left
+out of it entirely; they stay in `versions/0.2/out/incident_index.csv` with their outcome,
+and in their dossiers. Every count, figure and chart is over incidents; hazards are counted
+apart and shown in the table by its outcome switch. With no hazard yet, the figure and the
+chip say "none yet" and cannot be clicked into an empty table.
+
+**The report always shows the labels, and never lets a proposal pass for a decision.**
+Where a person has decided a label it shows the decision; where nobody has, it shows the
+pipeline's proposal, marked `proposed` in the table cell, the dossier view and the CSV, and
+counted apart ("proposed, not yet decided") wherever a count rests on it. `report_data`
+carries, per incident, `p`: the labels that are proposals (from the ledger's `*_decision`
+and `*_proposed` columns). The CSV adds a `<label>_status` column, `decided` or `proposed`,
+after each label. The dossier's "Classifier answers" paragraph and its "Verification
+notes" are left out of the page.
 
 ## Version and dates
 

@@ -129,9 +129,9 @@ Incident Database, is the only `baseline` source; no discovery source has a work
 This is the *context layer*: **read before you judge**. Records are short (1668's is 463
 characters), and the facts the gates need are usually missing from them.
 
-- **What:** a model writes down what a source says about seven facts: `agents`,
+- **What:** a model writes down what a source says about eight facts: `agents`,
   `interaction`, `multiplicity` (attacks only), `setting`, `cooperation`, `objectives`,
-  `mechanism`. Each fact has a status:
+  `mechanism` and, from 0.2.5, `harm`. Each fact has a status:
   - `stated`, with a verbatim quote;
   - `not_stated`: **the source was read and is silent**. That is a finding; the gate answer
     becomes `unclear`.
@@ -145,7 +145,7 @@ characters), and the facts the gates need are usually missing from them.
 - **The flag rule:** a record the record pass calls `one` agent or `none` is finished, out of
   scope, **unless it is flagged**. A flagged record goes to the source pass anyway, and is out
   only once a reading of depth `secondary` or better confirms it.
-- **Who:** model, following `versions/0.2/prompts/enrich_context.v2.md`, run by `/classify-incidents`
+- **Who:** model, following `versions/0.2/prompts/enrich_context.v3.md` (rows before 0.2.5 were read with v2), run by `/classify-incidents`
   step 0.
 - **Writes:** appends rows to `versions/0.2/context/aiid.jsonl`. The newest row per record wins.
 - **1668:** two rows, both 2026-11-15. The record pass: `agent_count: several`, `attack:
@@ -175,7 +175,7 @@ characters), and the facts the gates need are usually missing from them.
   `cooperation_expected`, `objective_relation`, `confidence`, with a quote per field. It does
   **not** decide labels. A fact marked `unread` is left null; one marked `not_stated` is
   answered `unclear`.
-- **Who:** model, following `versions/0.2/prompts/extract_gate.v3.md`. Only records with scope
+- **Who:** model, following `versions/0.2/prompts/extract_gate.v7.md` (the 2026-11-15 run used v3). Only records with scope
   `ready` or `provisional` go in.
 - **Writes:** `versions/0.2/proposals/extract_gate.2026-11-15.jsonl`. A *proposal* holds model output
   only.
@@ -208,12 +208,12 @@ characters), and the facts the gates need are usually missing from them.
   against all 36 definitions and quotes the text for each one it assigns. Instances are
   description only: they never set the failure mode, and the failure mode never constrains
   them.
-- **Which records:** only after a person decides scope. Every record listed by
+- **Which records:** only after a person decides Gate MA. Every record listed by
   `python versions/0.2/pipeline/run.py instances-due`, which writes
   `versions/0.2/state/instances_due.jsonl`: the records a person put in scope with no instance
   proposal yet. That is the dossiers a person put in scope that have no instances, and
-  the records you decided `in` on the scope sheet (promoted or not); a manual record
-  counts as decided `in`. An `in_scope` verdict you have not decided in is not listed.
+  the records you decided Gate MA `yes` on sheet 1 (promoted or not); a manual record
+  counts as Gate MA yes. An `in_scope` verdict you have not decided yes is not listed.
   On 2026-11-16 it listed one record, `lesswrong:LW-03` (dossier MIG-0017).
 - **Who:** model, following `versions/0.2/prompts/assign_instances.v2.md`.
 - **Writes:** `versions/0.2/proposals/assign_instances.<date>.jsonl`.
@@ -235,13 +235,17 @@ characters), and the facts the gates need are usually missing from them.
   the rest, listed so a person can sample-check the exclusions (decided 2026-11-19),
   `duplicate` and `decided`. The person fills Gate IN: `ma_decision` (Gate MA: `ok`, `yes`,
   `no`, `unclear`) and, where it is yes, `harm_decision` (Gate H: `ok`, `done`, `could`,
-  `none`, `unclear`); the two give the `outcome` by rule (incident, hazard, out, kept, out,
+  `none`, `unclear`); the two give the `outcome` by rule (incident, hazard, out_kept, out,
   review). For a record admitted, an incident or a hazard, the person fills
   `duplicate_of_decision`: `new`, or the MIG key of the incident the record already is,
   proposed by `pipeline/dedupe.py`. (Until 0.2.5 one column, `scope_decision`, held
   `in`, `out` or `unclear`.) The answers go into
   `versions/0.2/review/record_decisions_log.csv` and the ledger. A hand-added incident counts as
-  Gate MA yes on the curator's word. The update's Review step writes the sheets and waits
+  Gate MA yes on the curator's word. A Gate MA decision other than yes clears Gate H (an
+  empty harm log row), and Gate H cannot be decided while Gate MA is not yes. A Gate IN
+  decision migrated from the 0.2.5 legacy mapping, with no log row of its own, is flagged
+  `needs_you` when it differs from the proposal; the person keeps it by leaving the value and
+  writing why in `input_reason`, or changes it. The update's Review step writes the sheets and waits
   for the person; on the map the **Decide records** box counts the rows left.
 - **1668:** the person finds it duplicates an incident already in the index: dossier
   **MIG-0016**, "OpenAI agent swarm on DSEWiki and the Vanderbilt link shortener", which a
@@ -344,9 +348,9 @@ Solid line: script. Dashed: model. Thick: fixed rule. Dotted: person.
 | manual | script | your folder of write-ups | `raw/manual/`, `records/manual.jsonl`, `context/manual.jsonl` | `update --manual DIR` |
 | normalise | script | `raw/`, `registry/labels/` | `records/<source>.jsonl` | `run.py normalise` |
 | prefilter | script | `records/`, dossier sources | ledger: prefilter columns | `run.py prefilter` |
-| read | model, `enrich_context.v2` | queue, records, the web source | `context/<source>.jsonl` | `/classify-incidents` step 0 |
+| read | model, `enrich_context.v3` | queue, records, the web source | `context/<source>.jsonl` | `/classify-incidents` step 0 |
 | readiness | script | context, queue, dossiers | `state/readiness.jsonl` | `run.py readiness` |
-| call 1 | model, `extract_gate.v6` | record and context row | `proposals/extract_gate.<date>.jsonl` | `/classify-incidents` |
+| call 1 | model, `extract_gate.v7` | record and context row | `proposals/extract_gate.<date>.jsonl` | `/classify-incidents` |
 | derive | fixed rule, `derive.py` | newest `extract_gate` proposals | ledger: derive columns | `run.py derive` |
 | instances-due | script | dossiers, verdicts, instance proposals | `state/instances_due.jsonl` | `run.py instances-due` |
 | call 2 | model, `assign_instances.v2` | record, context, `taxonomy/instances.csv` | `proposals/assign_instances.<date>.jsonl` | `/classify-incidents` |
@@ -360,7 +364,9 @@ Solid line: script. Dashed: model. Thick: fixed rule. Dotted: person.
 Two stages, with different jobs (`definitions.md` § Two stages). **Gate IN** decides what is
 admitted, with two questions: **Gate MA**, does the failure need more than one agent, and
 **Gate H**, did it do harm where it happened. **Classification** names the failure mode of
-an admitted record, if any, and never removes one. Until 0.2.5 Gate IN was one question,
+an event, if any, and never removes one. It is proposed for every record with Gate MA yes,
+so a person has the proposal before deciding Gate H, and it is decided and reported for
+admitted events, incidents and hazards. Until 0.2.5 Gate IN was one question,
 called Gate 1, and Classification was called Gate 2. The model supplies the facts;
 `derive.py` applies the logic below, and nothing else does.
 
@@ -426,9 +432,12 @@ person who decides yes against the rules has one.
 
 **Gate H, did the failure do harm where it happened?** The model's `harm_status` (from
 extract_gate v7), checked against the reading's `harm` fact: `unread` gives `not_ready`,
-never `none`; `not_stated` gives `unclear`. Theoretical evidence is `could` by rule: nothing
-ran. A row from before v7 has no `harm_status`: its Gate MA yes is `done` (`legacy`), since
-the old counterfactual asked about realised harm.
+never `none`; `not_stated` gives `unclear`. A missing harm reading, or a read status of
+`not_applicable`, counts as `unread` and gives `not_ready`; a manual record is the exception.
+Theoretical evidence is `could` by rule: nothing ran. A row from before v7 has no
+`harm_status`: it gives `done` (`legacy`) only where Gate MA is yes or `curator`, since the
+old counterfactual asked about realised harm; with Gate MA `unclear` Gate H is `not_ready`,
+with Gate MA `no` it is `not_asked`.
 
 **The outcome**, by the matrix: Gate MA yes with Gate H `done` is an **incident**, `could` a
 **hazard**, `none` **out, kept**, `unclear` or `not_ready` **review**; Gate MA no is
@@ -444,12 +453,18 @@ under `labels_if_confirmed`, never as settled.
 - the counterfactual is `unclear` or null, unless the presumption fired;
 - `n_ai_agents` contradicts the reading's `agent_count`;
 - Gate MA yes, and Gate H is `unclear` or `harm` was not read;
-- admitted, and `cooperation_occurred` is `unclear` or null;
-- admitted, cooperation occurred, and `cooperation_expected` is `unclear` or null;
-- admitted, not on the FM3 branch, and `objective_relation` is `unclear` or null;
-- admitted, and the evidence type cannot be derived.
+- Gate MA yes, and `cooperation_occurred` is `unclear` or null;
+- Gate MA yes, cooperation occurred, and `cooperation_expected` is `unclear` or null;
+- Gate MA yes, not on the FM3 branch, and `objective_relation` is `unclear` or null;
+- Gate MA yes, and the evidence type cannot be derived.
 
-**Classification, what failed?** Only for records with Gate MA yes.
+Reasons are split by gate. Gate MA reasons go into `ma_why` ("a person should check: ..."
+or "settled by the rules: ...", never "not settled"), Gate H reasons into `harm_why`, and
+Classification reasons into the label's own why.
+
+**Classification, what failed?** Proposed for every record with Gate MA yes, so a person has
+it before deciding Gate H; decided and reported only for admitted events, incidents and hazards.
+The outcome, not the presence of a failure mode, says what is admitted.
 
 1. Cooperation occurred **and** was unexpected: **FM3 Collusion**, "undesired (often covert)
    cooperation between AI systems at the expense of third parties".
@@ -468,7 +483,7 @@ under `labels_if_confirmed`, never as settled.
 | `narrow_probe` | any | any | `lab`: a controlled probe with no environment |
 | `researcher_built` | any | any | `synthetic`: a built world, market or game |
 | `deployed` | `real` | `nobody` or `operator` | `real_world` |
-| anything else | | | not derivable: review, if in scope |
+| anything else | | | not derivable: review, if Gate MA is yes |
 
 **Presumed instances.** An in-scope security record with `multiplicity_role: unreported`
 gets `instances_presumed: I28; I29` (Swarm Attacks, Heterogeneous Attacks), set by code, not

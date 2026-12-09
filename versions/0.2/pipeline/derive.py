@@ -197,6 +197,24 @@ def classification_unclear(row):
     return out
 
 
+def reason_gate(reason):
+    """Which proposal a review reason belongs to: `h` (Gate H: harm_status, harm unread),
+    `classification` (the failure-mode and evidence-type reasons), else `ma` (confidence,
+    interaction_present, single_agent_counterfactual, an agent-count contradiction).
+    The reasons route a record to a person; each is shown beside its own proposal."""
+    if reason in ("harm_status", "harm unread"):
+        return "h"
+    if reason in ("cooperation_occurred", "cooperation_expected", "objective_relation",
+                  "evidence type not derivable"):
+        return "classification"
+    return "ma"
+
+
+def reasons_for(gate, reasons):
+    """The review reasons that belong to one proposal (reason_gate)."""
+    return [r for r in reasons or [] if reason_gate(r) == gate]
+
+
 # ------------------------------------------------------------------- Gate IN
 
 def ma_basis(row, gate_ma):
@@ -212,19 +230,28 @@ def ma_basis(row, gate_ma):
     return "shown"
 
 
-def gate_h(row, gate_ma, et, harm_read=None):
+def gate_h(row, gate_ma, et, harm_read=None, manual=False):
     """(Gate H, its basis). Theoretical evidence is `could` by rule: nothing ran. A row
     from before extract_gate v7 has no harm_status: its counterfactual asked about
-    realised harm, so its Gate MA yes or unclear is `done` (`legacy`), and its Gate MA no
-    is `not_asked`. From v7 the model's harm_status stands whatever Gate MA says (the
-    outcome still follows Gate MA), checked against the reading's harm status
-    (`harm_read`): unread gives `not_ready`, never `none`; not_stated gives `unclear`.
-    `harm_read` None skips the check."""
+    realised harm, so its Gate MA yes is `done` (`legacy`); its Gate MA no is `not_asked`;
+    its Gate MA unclear has no yes to read harm from, so it is `not_ready` (harm to be
+    read). From v7 the model's harm_status stands whatever Gate MA says (the outcome
+    still follows Gate MA), checked against the reading's harm status (`harm_read`):
+    unread gives `not_ready`, never `none`; not_stated gives `unclear`.
+
+    A record with no harm reading at all (`harm_read` None) is unread, and so is one whose
+    reading says `not_applicable`: the reading looked for no harm, so nothing it says can
+    check the model. Only a manual record skips the check when `harm_read` is None (the
+    curator's write-up has no context row to compare with)."""
+    if harm_read == "not_applicable" or (harm_read is None and not manual):
+        harm_read = "unread"
     if gate_ma == "no" and "harm_status" not in row:
         return "not_asked", None
     if et == "theoretical":
         return "could", "theoretical"
     if "harm_status" not in row:
+        if gate_ma == "unclear":
+            return "not_ready", None
         return "done", "legacy"
     if harm_read == "unread":
         return "not_ready", None
@@ -263,11 +290,18 @@ def derive(row, manual=None, reading=None, harm_read=None):
         multi_agent, counterfactual_resolved, evidence_type, failure_mode,
         instances_presumed
 
+    Classification labels (failure_mode, evidence_type) are proposed for every Gate MA
+    yes, whatever Gate H says: a person needs them before deciding Gate H. They are
+    proposals, not a claim of scope: a Gate H none keeps FM1 in `labels` with status
+    out_of_scope (outcome out_kept), and a reader of the verdict takes scope from
+    `status` and `outcome`, never from the presence of a failure mode.
+
     A manual record (`manual`, default: source_id == "manual") is in scope on the
     curator's word: no Gate MA verdict is derived and `multi_agent` stays null.
     `reading` is the record's context-row `agent_count`; a count call 1 gave that
     contradicts it is a Gate MA review reason (count_conflict). None skips the check.
-    `harm_read` is the context row's `harm` status, checked by gate_h. None skips it.
+    `harm_read` is the context row's `harm` status, checked by gate_h. None means no
+    reading: unread, except for a manual record.
     """
     if manual is None:
         manual = row.get("source_id") == "manual" \
@@ -291,7 +325,7 @@ def derive(row, manual=None, reading=None, harm_read=None):
         in_scope = ma is True
 
     et = evidence_type(row)
-    h, h_basis = gate_h(row, gma, et, harm_read)
+    h, h_basis = gate_h(row, gma, et, harm_read, manual)
     oc = outcome(gma, h)
     if gma in ("yes", "curator"):
         if h == "unclear":
@@ -341,7 +375,9 @@ def _row(**kw):
 def selftest():
     cases = []
 
-    def case(name, row, manual=None, reading=None, harm_read=None, **want):
+    # a case states the harm reading it assumes; the default is a reading that stated
+    # harm, so the model's answer stands. None means no reading at all.
+    def case(name, row, manual=None, reading=None, harm_read="stated", **want):
         got = derive(row, manual=manual, reading=reading, harm_read=harm_read)
         lab = labels_of(got)
         flat = {**got, **lab}
@@ -514,6 +550,28 @@ def selftest():
          gate_h_basis="model", outcome="hazard")
     case("theoretical beats an unread harm: nothing ran", _row(setting="none"),
          harm_read="unread", gate_h="could", outcome="hazard", review_why=[])
+    case("pre-v7 row, Gate MA unclear: Gate H not_ready, no basis, no legacy done",
+         _row(single_agent_counterfactual="unclear"), gate_ma="unclear",
+         gate_h="not_ready", gate_h_basis=None, outcome="review")
+    case("pre-v7 row, Gate MA no: not_asked", _row(single_agent_counterfactual="could"),
+         gate_ma="no", gate_h="not_asked", gate_h_basis=None, outcome="out")
+    case("no harm reading at all: a v7 none is not_ready, never let through",
+         _row(harm_status="none"), harm_read=None, gate_h="not_ready", gate_h_basis=None,
+         outcome="review", status="review", review_why=["harm unread"])
+    case("no harm reading at all: a v7 done is not_ready too",
+         _row(harm_status="done"), harm_read=None, gate_h="not_ready", outcome="review")
+    case("a not_applicable harm reading counts as unread",
+         _row(harm_status="could"), harm_read="not_applicable", gate_h="not_ready",
+         outcome="review")
+    case("no harm reading, Gate MA no: not_ready and out",
+         _row(harm_status="none", single_agent_counterfactual="could"), harm_read=None,
+         gate_h="not_ready", outcome="out", review_why=[])
+    case("manual record with no reading skips the check", _row(source_id="manual",
+         harm_status="could"), harm_read=None, gate_h="could", gate_h_basis="model",
+         outcome="hazard")
+    case("manual, Gate H none: out_kept and out_of_scope, Classification still proposed",
+         _row(source_id="manual", harm_status="none"), gate_ma="curator", gate_h="none",
+         outcome="out_kept", status="out_of_scope", failure_mode="FM1")
 
     # ma_basis
     case("ma_basis shown off the security branch", _row(), ma_basis="shown")

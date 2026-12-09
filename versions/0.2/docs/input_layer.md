@@ -84,7 +84,7 @@ An `update` run walks: sources, discover, fetch, manual, normalise, prefilter, r
 readiness, judge, **derive**, review, check, index. `derive` comes right after judge: it
 applies the labelling rules (`versions/0.2/pipeline/derive.py`) to the newest `extract_gate`
 proposal of every record and writes the ledger's derive columns. The review step also runs
-`instances-due` and shows how many records in scope still have no instance proposal.
+`instances-due` and shows how many records with Gate MA yes still have no instance proposal.
 
 ### Who does each step
 

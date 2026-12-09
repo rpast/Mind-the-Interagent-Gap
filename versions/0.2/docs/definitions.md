@@ -27,8 +27,9 @@ Classification (does not filter)
 - **Gate IN decides whether the event is in the index at all,** and whether it is an
   incident or a hazard. It holds two questions with separate evidence and separate
   decisions, so a record that stops shows which question stopped it.
-- **Classification describes an event Gate IN admitted, incident or hazard alike.** It never
-  removes an event. An event can come out of the failure-mode tree with no failure mode and
+- **Classification describes an event Gate IN admitted, incident or hazard alike.** It is
+  proposed for every record with Gate MA yes, so a person has the proposal before deciding
+  Gate H, and decided and reported for admitted events. It never removes an event. An event can come out of the failure-mode tree with no failure mode and
   still belong here, carrying risk factors only.
 
 Keeping these apart matters. The failure-mode tree is about the relationship between the
@@ -74,7 +75,7 @@ not.
 > Does this failure arise from the interaction between two or more AI agents, such that a
 > single sufficiently capable agent could not have produced it or its effect?
 
-Answers: `yes`, `no`, `unclear`. Asked first; Gate H is asked only where Gate MA is `yes`.
+Answers: `yes`, `no`, `unclear`. Asked first; Gate H is proposed wherever extract_gate v7 answered `harm_status`, and decided only where Gate MA is `yes`.
 
 The paper restricts itself to risks arising among multiple AIs, or multiple instances of one
 AI, **which cannot be replicated by a single AI**. Where many agents run but one agent's
@@ -271,7 +272,10 @@ record goes to review, and it is never guessed.
 Decided where Gate MA is `yes`. Where Gate MA is `no` the event is out whatever Gate H
 says; where it is `unclear`, Gate MA is settled first. The rules still propose Gate H
 wherever extract_gate v7 answered `harm_status`, so a person who turns Gate MA to `yes`
-finds a proposal waiting.
+finds a proposal waiting. A row from before v7 gives `done` (`legacy`) only where Gate MA is
+`yes` or `curator`; with Gate MA `unclear` Gate H is `not_ready`, with `no` it is `not_asked`.
+A missing harm reading, or a read status of `not_applicable`, counts as unread and gives
+`not_ready`; a manual record is the exception.
 
 | value | meaning | example |
 |---|---|---|
@@ -309,8 +313,8 @@ finds a proposal waiting.
 
 ### Classification: the failure mode
 
-The failure-mode tree runs only on events Gate IN admitted, incidents and hazards, and it
-cannot send one back. Its job is to pick the failure mode, from three facts about the
+The failure-mode tree is proposed for every record with Gate MA yes and decided and reported
+for events Gate IN admitted, incidents and hazards; it cannot send one back. Its job is to pick the failure mode, from three facts about the
 setting:
 
 ```

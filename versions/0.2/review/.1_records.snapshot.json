@@ -12,7 +12,7 @@
  "rows": {
   "MIG-0054": {
    "ma_proposed": "unclear",
-   "harm_proposed": "done",
+   "harm_proposed": "",
    "duplicate_of_proposed": "new",
    "ma_decision": "no",
    "harm_decision": "",
@@ -28,7 +28,7 @@
   },
   "MIG-0056": {
    "ma_proposed": "unclear",
-   "harm_proposed": "done",
+   "harm_proposed": "",
    "duplicate_of_proposed": "new",
    "ma_decision": "no",
    "harm_decision": "",
@@ -36,7 +36,7 @@
   },
   "MIG-0057": {
    "ma_proposed": "unclear",
-   "harm_proposed": "done",
+   "harm_proposed": "",
    "duplicate_of_proposed": "new",
    "ma_decision": "no",
    "harm_decision": "",
@@ -60,7 +60,7 @@
   },
   "MIG-0060": {
    "ma_proposed": "unclear",
-   "harm_proposed": "done",
+   "harm_proposed": "",
    "duplicate_of_proposed": "new",
    "ma_decision": "no",
    "harm_decision": "",
@@ -68,7 +68,7 @@
   },
   "MIG-0061": {
    "ma_proposed": "unclear",
-   "harm_proposed": "done",
+   "harm_proposed": "",
    "duplicate_of_proposed": "new",
    "ma_decision": "no",
    "harm_decision": "",
@@ -212,7 +212,7 @@
   },
   "MIG-0079": {
    "ma_proposed": "unclear",
-   "harm_proposed": "done",
+   "harm_proposed": "",
    "duplicate_of_proposed": "new",
    "ma_decision": "no",
    "harm_decision": "",
@@ -236,7 +236,7 @@
   },
   "MIG-0082": {
    "ma_proposed": "unclear",
-   "harm_proposed": "done",
+   "harm_proposed": "",
    "duplicate_of_proposed": "new",
    "ma_decision": "no",
    "harm_decision": "",
@@ -548,7 +548,7 @@
   },
   "MIG-0120": {
    "ma_proposed": "unclear",
-   "harm_proposed": "done",
+   "harm_proposed": "",
    "duplicate_of_proposed": "new",
    "ma_decision": "no",
    "harm_decision": "",
@@ -604,7 +604,7 @@
   },
   "MIG-0127": {
    "ma_proposed": "unclear",
-   "harm_proposed": "done",
+   "harm_proposed": "",
    "duplicate_of_proposed": "new",
    "ma_decision": "no",
    "harm_decision": "",
@@ -652,7 +652,7 @@
   },
   "MIG-0133": {
    "ma_proposed": "unclear",
-   "harm_proposed": "done",
+   "harm_proposed": "",
    "duplicate_of_proposed": "new",
    "ma_decision": "no",
    "harm_decision": "",
@@ -676,7 +676,7 @@
   },
   "MIG-0136": {
    "ma_proposed": "unclear",
-   "harm_proposed": "done",
+   "harm_proposed": "",
    "duplicate_of_proposed": "new",
    "ma_decision": "no",
    "harm_decision": "",
@@ -716,7 +716,7 @@
   },
   "MIG-0141": {
    "ma_proposed": "unclear",
-   "harm_proposed": "done",
+   "harm_proposed": "",
    "duplicate_of_proposed": "new",
    "ma_decision": "no",
    "harm_decision": "",
@@ -796,7 +796,7 @@
   },
   "MIG-0151": {
    "ma_proposed": "unclear",
-   "harm_proposed": "done",
+   "harm_proposed": "",
    "duplicate_of_proposed": "new",
    "ma_decision": "no",
    "harm_decision": "",
@@ -1027,8 +1027,8 @@
    "ask": "decided"
   },
   "MIG-0036": {
-   "ma_proposed": "no",
-   "harm_proposed": "",
+   "ma_proposed": "yes",
+   "harm_proposed": "unclear",
    "duplicate_of_proposed": "MIG-0036",
    "ma_decision": "no",
    "harm_decision": "",
@@ -1068,7 +1068,7 @@
   },
   "MIG-0184": {
    "ma_proposed": "unclear",
-   "harm_proposed": "done",
+   "harm_proposed": "",
    "duplicate_of_proposed": "new",
    "ma_decision": "no",
    "harm_decision": "",
@@ -1084,7 +1084,7 @@
   },
   "MIG-0186": {
    "ma_proposed": "unclear",
-   "harm_proposed": "done",
+   "harm_proposed": "",
    "duplicate_of_proposed": "new",
    "ma_decision": "no",
    "harm_decision": "",
@@ -1188,7 +1188,7 @@
   },
   "MIG-0199": {
    "ma_proposed": "unclear",
-   "harm_proposed": "done",
+   "harm_proposed": "",
    "duplicate_of_proposed": "new",
    "ma_decision": "no",
    "harm_decision": "",
@@ -1236,7 +1236,7 @@
   },
   "MIG-0205": {
    "ma_proposed": "unclear",
-   "harm_proposed": "done",
+   "harm_proposed": "",
    "duplicate_of_proposed": "MIG-0002",
    "ma_decision": "no",
    "harm_decision": "",
@@ -1308,7 +1308,7 @@
   },
   "MIG-0037": {
    "ma_proposed": "yes",
-   "harm_proposed": "done",
+   "harm_proposed": "could",
    "duplicate_of_proposed": "MIG-0037",
    "ma_decision": "no",
    "harm_decision": "",
@@ -1356,7 +1356,7 @@
   },
   "MIG-0219": {
    "ma_proposed": "unclear",
-   "harm_proposed": "done",
+   "harm_proposed": "",
    "duplicate_of_proposed": "new",
    "ma_decision": "no",
    "harm_decision": "",
@@ -1668,7 +1668,7 @@
   },
   "MIG-0258": {
    "ma_proposed": "unclear",
-   "harm_proposed": "done",
+   "harm_proposed": "",
    "duplicate_of_proposed": "new",
    "ma_decision": "no",
    "harm_decision": "",
@@ -1916,7 +1916,7 @@
   },
   "MIG-0289": {
    "ma_proposed": "unclear",
-   "harm_proposed": "done",
+   "harm_proposed": "",
    "duplicate_of_proposed": "new",
    "ma_decision": "no",
    "harm_decision": "",
@@ -2012,7 +2012,7 @@
   },
   "MIG-0301": {
    "ma_proposed": "unclear",
-   "harm_proposed": "done",
+   "harm_proposed": "",
    "duplicate_of_proposed": "new",
    "ma_decision": "no",
    "harm_decision": "",
@@ -2044,7 +2044,7 @@
   },
   "MIG-0305": {
    "ma_proposed": "unclear",
-   "harm_proposed": "done",
+   "harm_proposed": "",
    "duplicate_of_proposed": "new",
    "ma_decision": "no",
    "harm_decision": "",
@@ -2308,7 +2308,7 @@
   },
   "MIG-0338": {
    "ma_proposed": "unclear",
-   "harm_proposed": "done",
+   "harm_proposed": "",
    "duplicate_of_proposed": "new",
    "ma_decision": "no",
    "harm_decision": "",
@@ -2388,7 +2388,7 @@
   },
   "MIG-0348": {
    "ma_proposed": "unclear",
-   "harm_proposed": "done",
+   "harm_proposed": "",
    "duplicate_of_proposed": "new",
    "ma_decision": "no",
    "harm_decision": "",
@@ -2636,7 +2636,7 @@
   },
   "MIG-0379": {
    "ma_proposed": "unclear",
-   "harm_proposed": "done",
+   "harm_proposed": "",
    "duplicate_of_proposed": "new",
    "ma_decision": "no",
    "harm_decision": "",
@@ -2644,7 +2644,7 @@
   },
   "MIG-0380": {
    "ma_proposed": "unclear",
-   "harm_proposed": "done",
+   "harm_proposed": "",
    "duplicate_of_proposed": "new",
    "ma_decision": "no",
    "harm_decision": "",
@@ -2660,7 +2660,7 @@
   },
   "MIG-0382": {
    "ma_proposed": "no",
-   "harm_proposed": "",
+   "harm_proposed": "done",
    "duplicate_of_proposed": "MIG-0382",
    "ma_decision": "no",
    "harm_decision": "",
@@ -2780,7 +2780,7 @@
   },
   "MIG-0397": {
    "ma_proposed": "unclear",
-   "harm_proposed": "done",
+   "harm_proposed": "",
    "duplicate_of_proposed": "new",
    "ma_decision": "no",
    "harm_decision": "",
@@ -2796,7 +2796,7 @@
   },
   "MIG-0400": {
    "ma_proposed": "unclear",
-   "harm_proposed": "done",
+   "harm_proposed": "",
    "duplicate_of_proposed": "new",
    "ma_decision": "no",
    "harm_decision": "",
@@ -2804,7 +2804,7 @@
   },
   "MIG-0401": {
    "ma_proposed": "unclear",
-   "harm_proposed": "done",
+   "harm_proposed": "",
    "duplicate_of_proposed": "new",
    "ma_decision": "no",
    "harm_decision": "",
@@ -2836,7 +2836,7 @@
   },
   "MIG-0405": {
    "ma_proposed": "unclear",
-   "harm_proposed": "done",
+   "harm_proposed": "",
    "duplicate_of_proposed": "new",
    "ma_decision": "no",
    "harm_decision": "",
@@ -2852,7 +2852,7 @@
   },
   "MIG-0407": {
    "ma_proposed": "unclear",
-   "harm_proposed": "done",
+   "harm_proposed": "",
    "duplicate_of_proposed": "new",
    "ma_decision": "no",
    "harm_decision": "",
@@ -2868,7 +2868,7 @@
   },
   "MIG-0409": {
    "ma_proposed": "unclear",
-   "harm_proposed": "done",
+   "harm_proposed": "",
    "duplicate_of_proposed": "new",
    "ma_decision": "no",
    "harm_decision": "",
@@ -2884,7 +2884,7 @@
   },
   "MIG-0411": {
    "ma_proposed": "unclear",
-   "harm_proposed": "done",
+   "harm_proposed": "",
    "duplicate_of_proposed": "new",
    "ma_decision": "no",
    "harm_decision": "",
@@ -2908,7 +2908,7 @@
   },
   "MIG-0414": {
    "ma_proposed": "unclear",
-   "harm_proposed": "done",
+   "harm_proposed": "",
    "duplicate_of_proposed": "new",
    "ma_decision": "no",
    "harm_decision": "",
@@ -2916,7 +2916,7 @@
   },
   "MIG-0415": {
    "ma_proposed": "unclear",
-   "harm_proposed": "done",
+   "harm_proposed": "",
    "duplicate_of_proposed": "new",
    "ma_decision": "no",
    "harm_decision": "",
@@ -2940,7 +2940,7 @@
   },
   "MIG-0418": {
    "ma_proposed": "unclear",
-   "harm_proposed": "done",
+   "harm_proposed": "",
    "duplicate_of_proposed": "new",
    "ma_decision": "no",
    "harm_decision": "",
@@ -2948,7 +2948,7 @@
   },
   "MIG-0419": {
    "ma_proposed": "unclear",
-   "harm_proposed": "done",
+   "harm_proposed": "",
    "duplicate_of_proposed": "new",
    "ma_decision": "no",
    "harm_decision": "",
@@ -2980,7 +2980,7 @@
   },
   "MIG-0423": {
    "ma_proposed": "unclear",
-   "harm_proposed": "done",
+   "harm_proposed": "",
    "duplicate_of_proposed": "new",
    "ma_decision": "no",
    "harm_decision": "",
@@ -2988,7 +2988,7 @@
   },
   "MIG-0424": {
    "ma_proposed": "unclear",
-   "harm_proposed": "done",
+   "harm_proposed": "",
    "duplicate_of_proposed": "new",
    "ma_decision": "no",
    "harm_decision": "",
@@ -3060,7 +3060,7 @@
   },
   "MIG-0433": {
    "ma_proposed": "unclear",
-   "harm_proposed": "done",
+   "harm_proposed": "",
    "duplicate_of_proposed": "MIG-0042",
    "ma_decision": "no",
    "harm_decision": "",
@@ -3076,7 +3076,7 @@
   },
   "MIG-0435": {
    "ma_proposed": "unclear",
-   "harm_proposed": "done",
+   "harm_proposed": "",
    "duplicate_of_proposed": "new",
    "ma_decision": "no",
    "harm_decision": "",
@@ -3092,15 +3092,23 @@
   },
   "MIG-0041": {
    "ma_proposed": "yes",
-   "harm_proposed": "done",
+   "harm_proposed": "could",
    "duplicate_of_proposed": "MIG-0041",
+   "ma_decision": "no",
+   "harm_decision": "",
+   "ask": "incident"
+  },
+  "MIG-0042": {
+   "ma_proposed": "no",
+   "harm_proposed": "done",
+   "duplicate_of_proposed": "MIG-0042",
    "ma_decision": "no",
    "harm_decision": "",
    "ask": "incident"
   },
   "MIG-0437": {
    "ma_proposed": "unclear",
-   "harm_proposed": "done",
+   "harm_proposed": "",
    "duplicate_of_proposed": "new",
    "ma_decision": "no",
    "harm_decision": "",
@@ -3108,7 +3116,7 @@
   },
   "MIG-0044": {
    "ma_proposed": "no",
-   "harm_proposed": "",
+   "harm_proposed": "done",
    "duplicate_of_proposed": "MIG-0044",
    "ma_decision": "no",
    "harm_decision": "",
@@ -3124,7 +3132,7 @@
   },
   "MIG-0049": {
    "ma_proposed": "yes",
-   "harm_proposed": "done",
+   "harm_proposed": "could",
    "duplicate_of_proposed": "MIG-0049",
    "ma_decision": "no",
    "harm_decision": "",
@@ -3140,7 +3148,7 @@
   },
   "MIG-0439": {
    "ma_proposed": "unclear",
-   "harm_proposed": "done",
+   "harm_proposed": "",
    "duplicate_of_proposed": "MIG-0048",
    "ma_decision": "no",
    "harm_decision": "",
@@ -3300,7 +3308,7 @@
   },
   "MIG-0011": {
    "ma_proposed": "unclear",
-   "harm_proposed": "done",
+   "harm_proposed": "",
    "duplicate_of_proposed": "MIG-0011",
    "ma_decision": "no",
    "harm_decision": "",
@@ -3324,7 +3332,7 @@
   },
   "MIG-0012": {
    "ma_proposed": "unclear",
-   "harm_proposed": "done",
+   "harm_proposed": "",
    "duplicate_of_proposed": "MIG-0012",
    "ma_decision": "no",
    "harm_decision": "",

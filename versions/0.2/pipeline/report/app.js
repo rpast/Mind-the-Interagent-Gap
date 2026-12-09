@@ -16,7 +16,16 @@ const MB = {shown: ["shown", "The source shows the agents acting on each other."
 const PRES = {id: "I28|I29", n: "Swarm or Heterogeneous Attacks", r: "RF7", p: "presumed",
   d: "Presumed by rule, not quoted: an attack run by a fleet of agents whose source does not say whether the number of agents or their mix did the work. It is I28 or I29, not known which, and is counted once, here, never under either."};
 let withPresumed = true;
-for (const x of ALL) { x.q = x.i; x.ip = x.ip || []; }
+for (const x of ALL) { x.q = x.i; x.ip = x.ip || []; x.p = x.p || []; }
+// x.p lists the labels nobody has decided yet: their value is the pipeline's proposal. Every
+// place that shows such a label marks it, so a proposal is never taken for a decision.
+const isProp = (x, c) => x.p.includes(c);
+const PROP_TIP = "Proposed by the pipeline; no person has decided it yet.";
+const pt = (x, c) => isProp(x, c) ? `<span class="prop" title="${PROP_TIP}">proposed</span>` : "";
+// "— proposed, not yet decided" after a count of labels, or how many of them are; empty when all are decided
+const pn = (list, c, what) => { const n = list.filter(x => isProp(x, c)).length;
+  const how = n === list.length ? "proposed, not yet decided" : `${n} of ${list.length} proposed, not yet decided`;
+  return !n ? "" : what ? ` · ${what}: ${how}` : ` — ${how}`; };
 const setInstances = () => ALL.forEach(x => { x.i = withPresumed && x.ip.length ? [...x.q, PRES.id] : x.q; });
 setInstances();
 const BASIS = {quoted: ["from source", "Every instance is quoted from the source."],
@@ -107,6 +116,7 @@ let sel = null;   // the active key, or null
 let tierChip = "all";
 // the table's outcome switch: incidents (the default), hazards, or both
 let ocChip = "incident";
+const setOcState = o => { ocChip = o; document.querySelectorAll("#filters button[data-o]").forEach(x => x.setAttribute("aria-pressed", x.dataset.o === o)); };
 const pool = () => ocChip === "all" ? ALL : ocChip === "hazard" ? haz : inc;
 const matches = x => (!sel || parts(sel).every(([k, v]) => PRED[k](v)(x))) && (tierChip === "all" || x.e === tierChip);
 const hit = (key, inner, cls = "") => `<span class="hit ${cls}" data-f="${key}" tabindex="0" role="button">${inner}</span>`;
@@ -142,10 +152,12 @@ const nMb = v => inc.filter(x => x.mb === v).length;
 const fmSub = FMs.map(f => [f.id, nFmOf(f.id)]).sort((a, b) => b[1] - a[1]).map(([id, n]) => `${hit("fm:" + id, id)} ${n}`).join(" · ");
 function drawFigs() {
 document.getElementById("figs").innerHTML =
-  fig("", inc.length, num(F.screened), "Incidents", `${hit("tier:real_world", nReal)} real world · ${inc.length - nReal} lab or synthetic · multi-agent ${hit("mb:shown", nMb("shown"))} shown, ${hit("mb:presumed", nMb("presumed"))} presumed`) +
-  `<div><span class="v"><span class="hit" data-oc="hazard" tabindex="0" role="button">${haz.length}</span></span><span class="lab">Hazards</span><span class="sub">harm possible, not done · counted apart, in no incident count or chart</span></div>` +
-  fig("atk:any", nAtk, inc.length, "Attacks", `${hit("atk:cyberattack", inc.filter(x => x.a === "cyberattack").length)} cyber · ${hit("atk:social_engineering", inc.filter(x => x.a === "social_engineering").length)} social engineering · ${hit("atk:any;fm:none", atkNoFm)} with no failure mode`) +
-  fig("hasfm:1", withFm, inc.length, "Have a failure mode", fmSub, true);
+  fig("", inc.length, num(F.screened), "Incidents", `${hit("tier:real_world", nReal)} real world · ${inc.length - nReal} lab or synthetic · multi-agent ${hit("mb:shown", nMb("shown"))} shown, ${hit("mb:presumed", nMb("presumed"))} presumed${pn(inc, "mb")}${pn(inc, "e", "evidence type")}`) +
+  (haz.length
+    ? `<div><span class="v"><span class="hit" data-oc="hazard" tabindex="0" role="button">${haz.length}</span></span><span class="lab">Hazards</span><span class="sub">harm possible, not done · counted apart, in no incident count or chart${pn(haz, "ma", "Gate MA")}${pn(haz, "h", "Gate H")}</span></div>`
+    : `<div><span class="v">none yet</span><span class="lab">Hazards</span><span class="sub">harm possible, not done · counted apart, in no incident count or chart</span></div>`) +
+  fig("atk:any", nAtk, inc.length, "Attacks", `${hit("atk:cyberattack", inc.filter(x => x.a === "cyberattack").length)} cyber · ${hit("atk:social_engineering", inc.filter(x => x.a === "social_engineering").length)} social engineering · ${hit("atk:any;fm:none", atkNoFm)} with no failure mode${pn(inc.filter(x => ATTACK.includes(x.a)), "a", "attack kind")}`) +
+  fig("hasfm:1", withFm, inc.length, "Have a failure mode", fmSub + pn(inc.filter(x => x.fm), "fm", "failure mode"), true);
 }
 drawFigs();
 // findings: the numbers computed, the reading of them the analyst's
@@ -161,7 +173,7 @@ document.getElementById("findings").innerHTML = [
 const nv = k => inc.filter(x => x.v === k).length;
 document.getElementById("quality").innerHTML = `<b>Checked against</b> the primary source in full: ${hit("v:primary_full", nv("primary_full"))} · in part: ${hit("v:primary_partial", nv("primary_partial"))} · only secondhand: ${hit("v:secondary_only", nv("secondary_only"))}` +
   (nv("not_checked") ? ` · not checked: ${hit("v:not_checked", nv("not_checked"))}` : "") +
-  `. The ${num(F.rules_out)} records the rules put out were spot-checked, not decided one by one.`;
+  `. The ${num(F.rules_out)} records the rules proposed out were decided out by a person, many in bulk after a spot check, not one by one.`;
 
 // §1 failure modes, by the derived failure mode only
 document.getElementById("key").innerHTML = TIERS.map(([t, l]) => hit("tier:" + t, `<i class="sw t-${t}"></i>${l}`, "keyitem")).join("");
@@ -173,7 +185,7 @@ document.getElementById("riskrows").innerHTML = fmRows.map(r => {
   return `<div class="nm"><span class="mono">${r.id === "none" ? "·" : r.id}</span>${hit("fm:" + r.id, esc(r.n), r.id === "none" ? "quiet" : "")}</div>
     <div class="track">${r.u.length ? bars : `<span class="none">no incident</span>`}</div>
     <div class="n${r.u.length ? "" : " z"}">${hit("fm:" + r.id, r.u.length)}</div>`; }).join("");
-const drawFmcap = () => document.getElementById("fmcap").innerHTML = `<b>Fig. 1</b> A count of incidents, not a score. ${inc.length - withFm} incidents have no failure mode. ${inc.filter(x => !x.fm && x.i.some(i => SEC.includes(i))).length} of them carry a security instance, I28 to I33: attacks, where none of the three modes fits.${withPresumed ? " Instances presumed by rule are counted." : " Instances presumed by rule are not counted."}`;
+const drawFmcap = () => document.getElementById("fmcap").innerHTML = `<b>Fig. 1</b> A count of incidents, not a score. ${inc.length - withFm} incidents have no failure mode. ${inc.filter(x => !x.fm && x.i.some(i => SEC.includes(i))).length} of them carry a security instance, I28 to I33: attacks, where none of the three modes fits.${withPresumed ? " Instances presumed by rule are counted." : " Instances presumed by rule are not counted."}${pn(inc, "fm") ? ` Failure modes${pn(inc, "fm")}.` : ""}`;
 drawFmcap();
 
 // §2 instance x failure-mode matrix
@@ -197,6 +209,7 @@ mx += `</tbody>`;
 document.getElementById("mx2").innerHTML = mx;
 }
 drawMatrix();
+document.getElementById("mxnote").textContent = pn(inc, "i") ? ` Instances${pn(inc, "i")}.` : "";
 // the one switch: presumed instances in or out of every count
 const presBtn = document.getElementById("presumed");
 const presLabel = () => { presBtn.setAttribute("aria-pressed", withPresumed); presBtn.textContent = `Presumed instances: ${withPresumed ? "counted" : "not counted"}`; };
@@ -243,12 +256,14 @@ document.getElementById("timecap").innerHTML = `<b>Fig. 3</b> Click a year to fi
 const fl = document.getElementById("filters");
 // the outcome switch first: incidents, hazards or both; then the evidence types
 const OCCHIPS = [["incident", "Incidents", () => inc.length], ["hazard", "Hazards", () => haz.length], ["all", "Both", () => ALL.length]];
-fl.innerHTML = OCCHIPS.map(([o, l, n]) => `<button class="chip" type="button" data-o="${o}" aria-pressed="${o === ocChip}">${l} · ${n()}</button>`).join("") +
+// a chip for an empty pool says "none yet" and cannot be clicked into an empty table
+fl.innerHTML = OCCHIPS.map(([o, l, n]) => n() || o === "incident" ? `<button class="chip" type="button" data-o="${o}" aria-pressed="${o === ocChip}">${l} · ${n()}</button>`
+    : o === "hazard" ? `<button class="chip" type="button" data-o="${o}" aria-pressed="false" disabled>${l} · none yet</button>` : "").join("") +
   `<span class="chipsep" aria-hidden="true"></span>` +
   [["all", "All"], ...TIERS].map(([t, l]) => `<button class="chip" type="button" id="f-${t}" data-t="${t}" aria-pressed="${t === "all"}">${l}<span class="tn"></span></button>`).join("");
 const tierCounts = () => fl.querySelectorAll("button[data-t]").forEach(b => b.querySelector(".tn").textContent =
   ` · ${b.dataset.t === "all" ? pool().length : pool().filter(x => x.e === b.dataset.t).length}`);
-const setOc = o => { ocChip = o; fl.querySelectorAll("button[data-o]").forEach(x => x.setAttribute("aria-pressed", x.dataset.o === o)); render(); };
+const setOc = o => { setOcState(o); render(); };
 // beside the evidence types, one chip for every incident with a failure mode: it sets the FM column's filter
 fl.insertAdjacentHTML("beforeend", `<span class="chipsep" aria-hidden="true"></span><button class="chip" type="button" id="f-hasfm" aria-pressed="false">Has a failure mode</button>`);
 const fmChip = () => document.getElementById("f-hasfm").setAttribute("aria-pressed", colq.fm === "any");
@@ -313,12 +328,14 @@ const colsActive = () => COLS.filter(c => colq[c.id]);
 // the rows the table shows, for the CSV download
 let shown = [];
 // the CSV: one row per incident shown, one fact per column, codes as in §6
+// a label is followed by its status: decided by a person, or the pipeline's proposal
+const lab = (name, code, f) => [[name, f], [`${name}_status`, x => isProp(x, code) ? "proposed" : f(x) ? "decided" : ""]];
 const CSV_COLS = [
   ["mig_key", x => x.k], ["title", x => x.t], ["date", x => x.d], ["outcome", x => x.o],
-  ["ma_basis", x => x.mb], ["harm", x => x.h], ["evidence_type", x => x.e],
-  ["failure_mode", x => x.fm || "none"], ["instances", x => x.i.filter(i => i !== PRES.id).join("; ") || "none"],
+  ...lab("ma_basis", "mb", x => x.mb), ...lab("harm", "h", x => x.h), ...lab("evidence_type", "e", x => x.e),
+  ...lab("failure_mode", "fm", x => x.fm || "none"), ...lab("instances", "i", x => x.i.filter(i => i !== PRES.id).join("; ") || "none"),
   ["instances_presumed", x => x.ip.join("; ")], ["instance_basis", x => basisOf(x)],
-  ["attack_kind", x => x.a], ["agents", x => x.ac], ["interaction", x => x.ik],
+  ...lab("attack_kind", "a", x => x.a), ...lab("agents", "ac", x => x.ac), ...lab("interaction", "ik", x => x.ik),
   ["environment", x => x.env], ["cooperated", x => x.co], ["cooperation_expected", x => x.ce],
   ["objectives", x => x.obj], ["model_confidence_in_source", x => x.conf],
   ["source", x => srcName(x.c)], ["url", x => x.u], ["checked_against", x => x.v],
@@ -360,15 +377,15 @@ function rows() {
     b.closest("th").setAttribute("aria-sort", on ? (sortDir > 0 ? "ascending" : "descending") : "none"); });
   document.getElementById("rows").innerHTML = list.map(x => `<tr>
       <td class="m">${D.dossiers?.[x.k] ? `<button type="button" class="dos" data-k="${x.k}" title="Open the dossier">${x.k}</button>` : x.k}</td>
-      <td>${tierMark(x.e)}${esc(x.t)}</td>
+      <td>${tierMark(x.e)}${esc(x.t)}${pt(x, "e")}</td>
       <td class="m">${x.d}</td>
       <td class="m"><span title="${esc(OUTCOME[x.o]?.[1] || "")}">${esc(OUTCOME[x.o]?.[0] || x.o || "")}</span></td>
-      <td class="m"><span title="${esc(MB[x.mb]?.[1] || "")}">${esc(MB[x.mb]?.[0] || dash)}</span></td>
-      <td class="m">${x.fm ? abbr(x.fm, riskOf[x.fm].n) : dash}</td>
-      <td class="m">${x.i.length ? x.i.map(i => abbr(instLabel(i), instOf[i]?.n || i)).join("") : dash}</td>
+      <td class="m"><span title="${esc(MB[x.mb]?.[1] || "")}">${esc(MB[x.mb]?.[0] || dash)}</span>${pt(x, "mb")}</td>
+      <td class="m">${x.fm ? abbr(x.fm, riskOf[x.fm].n) : dash}${pt(x, "fm")}</td>
+      <td class="m">${x.i.length ? x.i.map(i => abbr(instLabel(i), instOf[i]?.n || i)).join("") : dash}${pt(x, "i")}</td>
       <td class="m"><span title="${esc(BASIS[basisOf(x)][1])}">${BASIS[basisOf(x)][0]}</span></td>
-      <td class="m"><span title="${esc(KIND[x.a]?.[1] || "")}">${esc(KIND[x.a]?.[0] || x.a || "")}</span></td>
-      ${GATE.map(([f]) => `<td class="m g">${x[f] ? esc(gv(x[f])) : dash}</td>`).join("")}
+      <td class="m"><span title="${esc(KIND[x.a]?.[1] || "")}">${esc(KIND[x.a]?.[0] || x.a || "")}</span>${pt(x, "a")}</td>
+      ${GATE.map(([f]) => `<td class="m g">${x[f] ? esc(gv(x[f])) : dash}${pt(x, f)}</td>`).join("")}
       <td class="m"><a href="${esc(x.u)}" title="${esc(srcName(x.c))}">${esc(SHORT[x.c] || x.c)} ↗</a></td>
       <td>${checkCell(x)}</td>
       <td class="m"><span title="${esc(SK[x.pk || "none"]?.d || "")}">${esc(skName(x.pk || "none"))}</span></td>
@@ -427,18 +444,20 @@ function render() {
   document.body.classList.toggle("docked", minimised);
   if (minimised) { barf.classList.remove("flash"); void barf.offsetWidth; barf.classList.add("flash"); }
 }
-function pick(key) { sel = sel === key ? null : key; render(); }
+// every figure and chart that carries a filter counts incidents, so picking one leaves the hazard pool
+function pick(key) { sel = sel === key ? null : key; if (sel) setOcState("incident"); render(); }
 // the dossier, opened from its key in the table
 const dlg = document.getElementById("dossier");
 function openDossier(k) {
   const x = ALL.find(y => y.k === k);
   if (!x || !D.dossiers?.[k]) return;
-  const facts = [x.d, OUTCOME[x.o]?.[0], x.mb && `multi-agent ${MB[x.mb][0]}`, tierName(x.e), x.fm ? `${x.fm} ${riskOf[x.fm].n}` : "no failure mode",
-    KIND[x.a]?.[0], `checked: ${CHECKLBL[x.v]}`].filter(Boolean);
+  const facts = [x.d, OUTCOME[x.o]?.[0], x.mb && `multi-agent ${MB[x.mb][0]}` + pt(x, "mb"), tierName(x.e) + pt(x, "e"),
+    (x.fm ? `${x.fm} ${riskOf[x.fm].n}` : "no failure mode") + pt(x, "fm"),
+    KIND[x.a]?.[0] && KIND[x.a][0] + pt(x, "a"), `checked: ${CHECKLBL[x.v]}`].filter(Boolean);
   dlg.innerHTML = `<div class="d-head"><span class="lab">Dossier · ${esc(k)}</span>
       <button type="button" class="x" id="d-close" aria-label="Close the dossier" title="Close">×</button></div>
-    <div class="d-body"><h2>${esc(x.t)}</h2><p class="d-facts mono">${facts.map(esc).join(" · ")}</p>
-      ${x.i.length ? `<p class="d-facts mono">Instances: ${x.i.map(i => abbr(instLabel(i), instOf[i]?.n || i)).join(" ")} · ${BASIS[basisOf(x)][0]}</p>` : ""}
+    <div class="d-body"><h2>${esc(x.t)}</h2><p class="d-facts mono">${facts.join(" · ")}</p>
+      ${x.i.length ? `<p class="d-facts mono">Instances: ${x.i.map(i => abbr(instLabel(i), instOf[i]?.n || i)).join(" ")} · ${BASIS[basisOf(x)][0]}${pt(x, "i")}</p>` : ""}
       <div class="d-md">${D.dossiers[k]}</div>
       ${x.air?.length ? `<div class="d-cite"><span class="lab">Agent Incident Registry record${x.air.length === 1 ? "" : "s"}, cited as the registry asks</span>
         <ul>${x.air.map(c => `<li>Enkrypt AI. "${esc(c.t)}". AIR, ${esc(c.id)}. <a href="${esc(c.u)}">${esc(c.u)}</a> (accessed ${esc(c.a)}).</li>`).join("")}</ul></div>` : ""}</div>`;
@@ -454,7 +473,8 @@ document.addEventListener("click", e => {
   const csvb = e.target.closest("#csv-tbl");
   if (csvb) { saveCsv(csvb); return; }
   if (e.target.closest("#clear-tbl")) { for (const k in colq) delete colq[k]; thead.querySelectorAll("[data-q]").forEach(el => el.value = ""); fmChip(); }
-  if (e.target.closest("#p-close, #p-clear, #clear-tbl, #bf-x")) { sel = null; render(); return; }
+  // Clear goes back to the default pool, the incidents
+  if (e.target.closest("#p-close, #p-clear, #clear-tbl, #bf-x")) { sel = null; setOcState("incident"); render(); return; }
   if (e.target.closest("#p-min")) { minimised = true; render(); document.getElementById("bf-open")?.focus(); return; }
   if (e.target.closest("#bf-open")) { minimised = false; render(); document.getElementById("p-min")?.focus(); return; }
   const el = e.target.closest("[data-f]"); if (el) pick(el.dataset.f);
@@ -480,7 +500,8 @@ document.getElementById("defs").innerHTML =
     dd("FM", "The incident's failure mode, derived by rule. Blank when the facts read do not settle it."),
     dd("Instances", "The mechanisms assigned to the incident, each quoted from the source. Each instance sits under the risk where the paper discusses it; that placement gives the incident no label. Includes the instances presumed by rule unless they are switched off at the top of the page."),
     dd("Instance basis", "Where the incident's instances come from: from source, each quoted from the source; presumed, by rule, for an attack run by a fleet of agents whose mechanism the source does not state, I28 or I29, not known which; both; or none."),
-    dd("Kind", "Whether an adversary used the agents, or attacked them, and to what end: cyberattack, social engineering, or no attack. Set apart from scope and from the failure mode, which it does not change."),
+    dd("Kind", "Whether an adversary used the agents, or attacked them, and to what end: cyberattack, social engineering, or no attack. Set apart from Gate MA, Gate H and the failure mode, which it does not change."),
+    dd("Proposed", "A label tagged proposed has not been decided by a person yet: it is the pipeline's proposal, from fixed rules and the facts the model read, and can change. An untagged label is a person's decision."),
     ...GATE.map(([, label, d]) => dd(label, d)),
     dd("Source", "Link to the incident in its canonical source."),
     dd("Source kind", "The kind of source the incident rests on: the best one a person checked it against. A description, not a score."),
