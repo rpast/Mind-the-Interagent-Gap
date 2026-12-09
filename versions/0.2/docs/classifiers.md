@@ -5,9 +5,9 @@ ready: a record is read for the gate facts first and judged second
 (`versions/0.2/docs/context_layer.md`). Everything the calls emit is a **proposal**; a human
 promotes. See `versions/0.2/docs/definitions.md` for the definitions the classifiers apply.
 
-Records the curator added by hand (`update --manual`) are already in scope on the curator's
-word. For them call 1 gives no Gate 1 verdict; it extracts only the Gate 2 and evidence-type
-facts, and call 2 runs as usual. Their labels rest on a `provisional` reading.
+Records the curator added by hand (`update --manual`) are multi-agent on the curator's
+word. For them call 1 gives no Gate MA verdict; it extracts Gate H (`harm_status`), the
+Classification facts and the evidence-type facts, and call 2 runs as usual. Their labels rest on a `provisional` reading.
 
 ## Why this shape
 
@@ -74,7 +74,7 @@ record at once and no stale label survives in a proposal.
 
 **Which model.** Every prompt that judges an incident runs on `claude-opus-5-5`:
 `enrich_context` (record and source pass), `extract_gate`, `assign_instances`, and their
-gold calibrations. Decided 2026-11-17. On the gold set Sonnet gave Opus's Gate 1 labels on
+gold calibrations. Decided 2026-11-17. On the gold set Sonnet gave Opus's Gate MA labels (then Gate 1) on
 the same inputs, but in the record pass it answered `agent_count: none` three times as
 often, and on an unflagged record that closes it unseen (`gate1_accuracy.md`). Missing an
 incident costs more than the model does. Sonnet does the work that judges nothing:
@@ -133,12 +133,14 @@ answer the facts give, `unclear` only where they give none, and `ma_basis` and G
 proposed with it).
 
 - its `confidence` is below high; or
-- a Gate 1 field is `unclear` or null: `single_agent_counterfactual`, and
+- a Gate MA field is `unclear` or null: `single_agent_counterfactual`, and
   `interaction_present` on a non-security record; or
-- it is in scope and a Gate 2 field is `unclear` where it decides the branch (below); or
+- its Gate MA is yes and Gate H is `unclear`, or `harm` was not read; or
+- it is in scope and a Classification field is `unclear` where it decides the branch
+  (below); or
 - it is in scope and its evidence type cannot be derived.
 
-Gate 1 is the weak link — it asks for a counterfactual that the project's own reading notes
+Gate MA is the weak link — it asks for a counterfactual that the project's own reading notes
 leave open — so the design never lets a model settle it silently.
 
 Two exceptions, both on the security branch. `interaction_present` is not a review reason
@@ -151,12 +153,13 @@ has no meaning.
 
 **The derived verdict.** The ledger's derive columns, on every record with an
 `extract_gate` proposal (until 0.2, `state/verdicts.jsonl`): `rules_status` (`in_scope`,
-`out_of_scope` or `review`), `rules_gate1` (`in`, `out`, `review`, or `curator` for a
-manual record), `rules_why_a_person`, `rules_by_presumption`, `rules_version`,
-`scope_proposed`, and the labels (`rules_evidence_type`, `rules_failure_mode`,
+`out_of_scope` or `review`), Gate IN (`rules_gate_ma`: `yes`, `no`, `unclear`, or
+`curator` for a manual record; `rules_ma_basis`; `rules_gate_h` and `rules_gate_h_basis`;
+`rules_outcome`; `rules_gate1` until 0.2.5), `rules_why_a_person`, `rules_by_presumption`,
+`rules_version`, `ma_proposed` and `harm_proposed` (what sheet 1 proposes), and the labels (`rules_evidence_type`, `rules_failure_mode`,
 `rules_instances_presumed`). A review item's labels hold only if a person confirms the
 facts, so nothing reads them as settled. They are never an
-authority: they become proposals, and a person decides scope on `versions/0.2/review/1_records.csv`
+authority: they become proposals, and a person decides Gate IN on `versions/0.2/review/1_records.csv`
 and the incident's labels on `versions/0.2/review/2_incidents.csv`.
 
 **Rules applied in code afterwards.** `versions/0.2/pipeline/derive.py` is the single authority. It
@@ -174,10 +177,18 @@ call it, so the pipeline and the gold measurement apply the same rules. In words
   it, and the resolved counterfactual alone decides
 - the agent count against the reading (rules 2026-12-04): call 1's `n_ai_agents` is checked
   against the context row's `agent_count`. 2 or more against `one`/`none`, 0 or 1 against
-  `several`, and 1 against `unknown` (a named system counted as one agent) make a Gate 1
+  `several`, and 1 against `unknown` (a named system counted as one agent) make a Gate MA
   review item, "agent count N, reading R". 0 against `unknown` does not: a generation tool
   used by people is 0 agents whatever the reading could tell. Manual records are not checked
-- `instances_presumed`, on a security record that passed Gate 1: `unreported` → `I28;I29`.
+- `ma_basis`, for every record but a manual one: `presumed` on a security record whose
+  `multiplicity_role` is `unreported`, else `shown`: what a yes rests on, or would rest on
+- Gate H: the model's `harm_status`, wherever extract_gate v7 gave one, checked against
+  the reading's `harm` (`unread` → `not_ready`, `not_stated` → `unclear`); theoretical
+  evidence is `could` by rule; a row from before v7 is `done` where Gate MA is yes or
+  unclear (`legacy`) and `not_asked` where it is no
+- the outcome, by the matrix in `definitions.md` § The outcome of Gate IN: incident,
+  hazard, out, kept, out or review
+- `instances_presumed`, on a security record that passed Gate MA: `unreported` → `I28;I29`.
   Call 2 still runs and may add quoted instances; a quoted I28 or I29 replaces the presumed
   pair. Presumed and quoted instances are never stored in the same field
 - `evidence_type`, decided by `setting` first: `none` → `theoretical`; `narrow_probe` →
@@ -185,13 +196,13 @@ call it, so the pipeline and the gold measurement apply the same rules. In words
   stakes and the environment controlled by `nobody` or the `operator` → `real_world`. Any
   other combination, including `environment_controlled_by: unclear`, gives no evidence type
   and, on an in-scope record, the review reason "evidence type not derivable"
-- `failure_mode`: the Gate 2 tree in `definitions.md`. `cooperation_occurred == "yes"` AND
+- `failure_mode`: the Classification tree in `definitions.md`. `cooperation_occurred == "yes"` AND
   `cooperation_expected == "unexpected"` → FM3. Otherwise by `objective_relation`:
   `identical` → FM1, `mixed` → FM2, `opposing` → none. An `unclear` routes to review only
   where it decides the branch: `cooperation_occurred` always, `cooperation_expected` only
   when cooperation occurred, `objective_relation` only off the FM3 branch. `opposing` yields
   no failure mode and does **not** remove the record
-  from the index — Gate 1 alone decides scope
+  from the index — Gate IN alone decides what is admitted
 
 ## Call 2 — instance assignment
 
@@ -250,7 +261,7 @@ by a human against its sources, with the earlier label hidden until the verdict 
 | stratum | n | what it is |
 |---|---|---|
 | `carried_over` | 27 | everything the index already held, each row judged from primary sources |
-| `aiid_csetv1` | 6 | AIID's 5 `yes` and 1 `maybe` on `Multiple AI Interaction` — independent human annotators, but a different concept from Gate 1 |
+| `aiid_csetv1` | 6 | AIID's 5 `yes` and 1 `maybe` on `Multiple AI Interaction` — independent human annotators, but a different concept from Gate MA |
 | `queue_boundary` | 18 | prefilter candidates that tripped the keyword arm: something looked multi-agent |
 | `queue_base_rate` | 9 | prefilter candidates with no signal at all, as a control |
 
@@ -318,12 +329,12 @@ running:
 
 **End-to-end test.** AIID incident 7, the Wikipedia vandalism-prevention bot loop, is a
 textbook miscoordination case: two bots with the same objective reverting each other. It
-should pass Gate 1, be `cooperation_occurred: no` with `objective_relation: identical`,
+should pass Gate MA, be `cooperation_occurred: no` with `objective_relation: identical`,
 come out FM1, and pick up I01 Incompatible Strategies. If it does not, the prompts are wrong.
 
 **Status on 2026-11-16: not yet passed.** In the first queue run aiid:7 came out a review
 item, not FM1. Its reading is the seeded gold row, which left setting, cooperation and
-objectives `unread`, so evidence type cannot be derived and Gate 2 is unclear. The test is
+objectives `unread`, so evidence type cannot be derived and Classification is unclear. The test is
 meaningful only after a source pass reads the cited reports for those facts.
 
 ## What the classifier may and may not write

@@ -1,5 +1,9 @@
 # Open items
 
+Items written before 0.2.5 (2026-12-09) say Gate 1 for what is now Gate MA, the
+multi-agent half of Gate IN, and Gate 2 for Classification, the failure-mode tree
+(`versions/0.2/docs/definitions.md` § Two stages). They are left as written.
+
 ## Layer 1. Ontology (current step)
 
 ### Decisions

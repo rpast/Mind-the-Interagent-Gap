@@ -70,15 +70,15 @@ each change of state. `run.py runs` lists them; `run.py runs RUN` prints what ch
 - no option: refresh the AIID baseline from the snapshot saved in `raw/aiid/`
 - `--refetch`: fetch AIID afresh; needs the AIID token (`--token-file F`) and network
 - `--manual DIR`: add incidents the curator wrote up by hand, one `.txt` or `.md` per
-  incident; they go straight to the ready, in-scope list on the curator's word
+  incident; Gate MA is yes on the curator's word; Gate H is still judged
 - `--discover`: search the discovery sources. A placeholder: not built yet
 
 Reading sources and judging are not in `run.py`. They are the `/classify-incidents` skill,
 run in Claude Code. The labels are not the model's: `run.py derive` applies the rules in
 `pipeline/derive.py` to the model's extracted facts and writes the ledger's derive columns; an
 `update` runs it right after the Judge step. `run.py instances-due` lists the records a
-person put in scope that still need instances: they are proposed only after the scope
-decision.
+person admitted (an incident or a hazard) that still need instances: they are proposed only
+after a person decides Gate IN.
 
 Everything the pipeline knows about a record is one row of the ledger, `ledger/ledger.csv`:
 what was loaded, queued and read, the model's answers, the rules' labels, the person's
@@ -86,10 +86,11 @@ decisions, the incident it belongs to, and where it stopped and why (`stage`, `r
 Query it directly. See `ledger/README.md`.
 
 A person decides in two CSV sheets, each label proposed by the pipeline and decided with
-`ok` or a value of one's own in the columns named `input_*`: `review/1_records.csv` (is the
-record in scope, and if in, is it a new incident or one the index holds) and
-`review/2_incidents.csv` (each incident's
-scope, failure mode, instances, evidence type, facts and verification). `run.py review`,
+`ok` or a value of one's own in the columns named `input_*`: `review/1_records.csv` (Gate IN: does the
+failure need more than one agent, Gate MA, and did it do harm, Gate H; their outcome by
+rule is an incident, a hazard, or out; and is an admitted record a new incident or one the
+index holds) and `review/2_incidents.csv` (each incident's Gate MA with its basis, Gate H,
+failure mode, instances, evidence type, facts and verification). `run.py review`,
 which the update's Review step also runs, reads the filled sheets, logs the decisions in
 `review/record_decisions_log.csv` and `review/incident_decisions_log.csv`, makes or joins the
 dossiers, writes their labels from the ledger, and writes both sheets again. See
@@ -154,7 +155,7 @@ The things to know before extending it:
   word, which is a human verdict.
 - **Count agents, not systems.** One product or operator can hold several agents. A record
   the prefilter flagged by label or keyword is never dismissed on its record text alone.
-- **The failure mode comes only from the Gate 2 tree.** Instances are descriptive detail,
+- **The failure mode comes only from the Classification tree.** Instances are descriptive detail,
   assigned independently; neither is derived from the other. An FM–RF association is never
   inferred from two labels on one incident. See `docs/definitions.md` § Instances.
 - **Scoring is parked.** The evidence-scoring rubric is not applied anywhere here.

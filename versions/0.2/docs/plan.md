@@ -130,14 +130,14 @@ Grouped by the step that owns them, in pipeline order. **R** = on every record r
 |---|---|---|
 | identity (load) | R | `record_key`, `source_id`, `source_key`, `title`, `date`, `url`, `loaded_on`, `content_hash`, `external_ma_label` |
 | prefilter | R | `queued`, `queue_basis`, `flags`, `keyword_terms`, `label_values` |
-| reading (readiness, from what enrich_context wrote) | R | `read_depth`, `read_agent_count`, `read_<fact>_status` ×7, `read_ref` |
-| model (derive, from what extract_gate wrote) | R | `gate_prompt`, `gate_run_date`, the 13 answers as `gate_<field>`, `gate_ref` |
-| rules (derive) | R | `rules_version`, `rules_is_attack`, `rules_presumption_fires`, `rules_counterfactual`, `rules_by_presumption`, `rules_gate1`, `rules_status`, `rules_why_a_person`, and the record-level labels the rules derive: `rules_evidence_type`, `rules_failure_mode`, `rules_instances_presumed`. `scope_proposed` and `scope_why` are written here too. |
-| record scope label | R | `scope_proposed`, `scope_why`, `scope_decision`, `scope_decided_on` |
+| reading (readiness, from what enrich_context wrote) | R | `read_depth`, `read_agent_count`, `read_<fact>_status` ×8 (`harm` since 0.2.5), `read_ref` |
+| model (derive, from what extract_gate wrote) | R | `gate_prompt`, `gate_run_date`, the 14 answers as `gate_<field>` (`harm_status` since 0.2.5), `gate_ref` |
+| rules (derive) | R | `rules_version`, `rules_is_attack`, `rules_presumption_fires`, `rules_counterfactual`, `rules_by_presumption`, `rules_status`, `rules_why_a_person`, Gate IN (`rules_gate_ma`, `rules_ma_basis`, `rules_gate_h`, `rules_gate_h_basis`, `rules_outcome`; `rules_gate1` until 0.2.5), and the record-level labels the rules derive: `rules_evidence_type`, `rules_failure_mode`, `rules_instances_presumed`. `scope_proposed` and `scope_why` are written here too. |
+| record Gate IN labels | R | `ma_proposed`, `ma_why`, `ma_decision`, `ma_decided_on`, `harm_proposed`, `harm_why`, `harm_decision`, `harm_decided_on` (the `scope_*` columns until 0.2.5) |
 | duplicate label | R | `duplicate_of_proposed`, `duplicate_of_why`, `duplicate_of_decision`, `duplicate_of_decided_on` |
 | incident key (sheet 1) | R | `mig_key`, `incident_key`, `canonical` |
 | incident facts | I | `incident_title`, `occurrence_date`, `occurrence_date_precision`, `systems`, `primary_url`, `primary_source_kind`, `external_record_check`, `external_record_departure` |
-| labels | I | `<label>_proposed`, `_why`, `_decision` for `incident_scope`, `failure_mode`, `instances`, `evidence_type`, `attack_kind`, `actor_count`, `interaction_kind`; `instances_presumed` |
+| labels | I | `<label>_proposed`, `_why`, `_decision` for `incident_ma`, `incident_ma_basis`, `incident_harm` (`incident_scope` until 0.2.5), `failure_mode`, `instances`, `evidence_type`, `attack_kind`, `actor_count`, `interaction_kind`, `risk_factors`; `incident_outcome`, `instances_presumed` |
 | verification | I | `checked_against`, `check_note`, `last_verified` |
 | outcome (index) | R | `stage`, `reason`, `in_index` |
 

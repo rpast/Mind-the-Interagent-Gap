@@ -5,10 +5,12 @@ Companion to `versions/0.2/docs/gate1_accuracy.md`, which reports the figures.
 
 ## What the gold set is for
 
-One job: to measure whether an automatic screen can decide **Gate 1** — is an event in scope
-(multi-agent) or out of scope (not multi-agent) — as well as a careful human reading the
-primary sources. Gate 2 labels are recorded in the set but are not scored; a human analyst
-reviews those separately.
+One job: to measure whether an automatic screen can decide **Gate MA** — is an event
+multi-agent or not — as well as a careful human reading the primary sources. Until 0.2.5 the
+question was called Gate 1, and the rows were judged under it; the names below that say
+Gate 1 mean Gate MA. Gate H (harm) is not in the set. Classification labels (Gate 2 before
+0.2.5) are recorded in the set but are not scored; a human analyst reviews those
+separately.
 
 A set built for that job needs two things the index did not originally have: **negatives**,
 without which precision cannot be measured at all, and **verdicts formed independently of
@@ -79,7 +81,7 @@ leaving **55 scorable**. The 22 in-scope rows cover 21 distinct incidents.
 | `queue_base_rate` | 9 |
 
 `unclear` is a real verdict, not a failure to answer. It means the sources do not settle
-Gate 1, and `definitions.md` requires that it never be guessed.
+Gate MA, and `definitions.md` requires that it never be guessed.
 
 ## The ceiling calculation
 
@@ -122,7 +124,7 @@ precision = 19 / 23 = 82.6%
 
 The four the review rejected, and why:
 
-| row | reason it failed Gate 1 |
+| row | reason it failed Gate MA |
 |---|---|
 | G-002 | A capability that exists and is sold. No event, no victim, and no interaction between its models. |
 | G-005 | One agent moving laterally through merged identities. No second agent acts; the risk is a privilege-architecture flaw. |
@@ -154,7 +156,7 @@ the figure by about 4 points.
 
 The `aiid_csetv1` stratum gives the same precision-only test on an outside rater's positives:
 independent human annotators, 5 scorable rows, **1 true positive — 20% precision.** Four of
-their five positives fail our Gate 1. This is not a criticism of their annotation; their
+their five positives fail our Gate MA. This is not a criticism of their annotation; their
 attribute answers a different question, which is exactly the point `definitions.md` makes
 about external labels. It bounds how much an inherited label can be trusted as a verdict.
 

@@ -153,7 +153,7 @@ record with its `record_key`.
 | `not_needed` | the record is out of scope | — |
 
 Scope `ready` has two meanings that are kept apart in the counts: settled **out** by the
-shortcut (finished), or ready **to be judged** by Gate 1. Only the second is "can be judged".
+shortcut (finished), or ready **to be judged** at Gate MA. Only the second is "can be judged".
 
 ## Manual records
 
@@ -173,8 +173,8 @@ Each manual record gets a context row written by the pipeline, not by a model:
 | scope | `ready` | added by hand: in scope on the curator's word |
 | evidence type, failure mode, instances | `provisional` | to be judged from the curator's write-up |
 
-The classifier skips the record pass and the Gate 1 verdict for them, and still proposes
-evidence type, failure mode and instances from the write-up. `curator` is not a primary
+The classifier skips the record pass and the Gate MA verdict for them, and still proposes
+Gate H, evidence type, failure mode and instances from the write-up. `curator` is not a primary
 reading: it ranks below `primary_partial`, and a dossier that rests on it may claim
 `checked_against: primary_full` or `primary_partial` only with a `primary_url`.
 

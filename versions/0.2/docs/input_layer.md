@@ -123,9 +123,9 @@ requests only from its own page, and runs no shell commands. Run state is kept i
 - Each record goes straight into the queue (`basis: "manual"`, whatever the prefilter says)
   and gets a context row in `versions/0.2/context/manual.jsonl` with read depth `curator`.
 
-They land on the **ready, in-scope** list on the curator's word: the curator is the human
-whose verdict puts an incident in scope. The classifier skips Gate 1 for them and proposes
-only the failure mode, evidence type and instances, marked provisional. A dossier still
+They land on the **ready** list with Gate MA yes on the curator's word: the curator is the
+human whose verdict puts an incident in scope. The classifier skips Gate MA for them and
+proposes only Gate H, the failure mode, evidence type and instances, marked provisional. A dossier still
 needs `run.py promote` and a hand write-up, and it may not be `verified` on the write-up
 alone. See `context_layer.md` § Manual records.
 

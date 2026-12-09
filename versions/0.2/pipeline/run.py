@@ -793,6 +793,13 @@ def rules_say_ma(verdict):
     return gma if gma in ("yes", "no") else "unclear"
 
 
+# a dossier's outcome as the map names it, in the order the map lists them
+DOSSIER_OUTCOME_WORDS = {"incident": "Incident", "hazard": "Hazard",
+                         "out_kept": "Out, kept: multi-agent, no harm possible",
+                         "out": "Out: not multi-agent",
+                         "review": "Review: Gate MA or Gate H unclear",
+                         "not decided": "Not decided yet"}
+
 # why a record with no extract_gate answer has no Gate IN proposal
 NO_GATE_WHY = "no extract_gate answer for this record: the rules have nothing to propose from"
 
@@ -3034,10 +3041,11 @@ def map_flow(reg, records, queue, context, index_rows, new_keys=None):
         meta = dmeta.get(dossier_of.get(k), {})
         d_scope[scope_word.get(meta.get("multi_agent"), "unclear")] += 1
     # the same facts counted per dossier file, the unit a person reads
-    f_scope, f_ver, f_claude = {"in": 0, "out": 0, "unclear": 0}, {}, 0
+    f_outcome, f_ver, f_claude = {}, {}, 0
     for path in all_dossiers():
         meta, body = read_dossier(path)
-        f_scope[scope_word.get(meta.get("multi_agent"), "unclear")] += 1
+        oc = meta.get("outcome") or "not decided"
+        f_outcome[oc] = f_outcome.get(oc, 0) + 1
         v = meta.get("checked_against") or "not set"
         f_ver[v] = f_ver.get(v, 0) + 1
         f_claude += "Written by Claude" in (body or "")
@@ -3454,13 +3462,16 @@ def map_flow(reg, records, queue, context, index_rows, new_keys=None):
                          ("Unique incidents: dossiers", len(d_keys), "incidents/<mig_key>.md"),
                          ("Records merged into an incident already counted", merged,
                           "records - incidents"))},
-             {"title": "Dossiers, by the person's verdict",
-              "note": "Every dossier is a row of the index, whatever the verdict: an "
-                      "\"out\" dossier records that someone looked, and why it was turned away.",
+             {"title": "Dossiers, by the outcome of the person's Gate IN decisions",
+              "note": "Every dossier is a row of the index, whatever the outcome: an "
+                      "\"out\" dossier records that someone looked, and why it was turned "
+                      "away. Incidents and hazards are admitted and counted apart.",
               "rows": rows(
-                  ("In scope", f_scope["in"], "incident_scope in (ledger)"),
-                  ("Out of scope", f_scope["out"], "incident_scope out (ledger)"),
-                  ("Unclear", f_scope["unclear"], "incident_scope unclear (ledger)"))},
+                  *[(DOSSIER_OUTCOME_WORDS.get(v, v), f_outcome[v],
+                     f"incident_outcome {v} (ledger)")
+                    for v in sorted(f_outcome, key=lambda v: (
+                        list(DOSSIER_OUTCOME_WORDS).index(v)
+                        if v in DOSSIER_OUTCOME_WORDS else 99))])},
              {"title": "Dossiers, by how well they were checked",
               "note": "What a person checked the dossier against: the primary source in "
                       "full or in part, or only a secondhand account. Not checked: not yet "
@@ -3566,7 +3577,7 @@ def map_flow(reg, records, queue, context, index_rows, new_keys=None):
     check("in scope = proposed + already listed + waiting", len(in_scope),
           len(has_inst) + len(listed) + len(due))
     check("dossier verdicts add up", len(in_dossiers), sum(d_scope.values()))
-    check("dossier files by verdict = dossiers", len(index_rows), sum(f_scope.values()))
+    check("dossier files by outcome = dossiers", len(index_rows), sum(f_outcome.values()))
     # fails when a queued record got a dossier before reaching review: rerun prefilter
     check("records behind a dossier = the Dossiers box", len(attested), len(in_dossiers))
     check("incidents on the map = dossier files", len(d_keys), len(index_rows))

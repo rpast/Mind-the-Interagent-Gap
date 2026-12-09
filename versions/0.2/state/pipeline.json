@@ -1,6 +1,6 @@
 {
   "generated": "2026-12-09",
-  "generated_at": "2026-12-09T08:18",
+  "generated_at": "2026-12-09T10:34",
   "incidents": [
     {
       "actor_count": "2+",
@@ -2635,7 +2635,7 @@
         "rhs": 65
       },
       {
-        "eq": "dossier files by verdict = dossiers",
+        "eq": "dossier files by outcome = dossiers",
         "lhs": 57,
         "ok": true,
         "rhs": 57
@@ -4134,25 +4134,25 @@
             "title": "Records and incidents"
           },
           {
-            "note": "Every dossier is a row of the index, whatever the verdict: an \"out\" dossier records that someone looked, and why it was turned away.",
+            "note": "Every dossier is a row of the index, whatever the outcome: an \"out\" dossier records that someone looked, and why it was turned away. Incidents and hazards are admitted and counted apart.",
             "rows": [
               {
-                "label": "In scope",
+                "label": "Incident",
                 "n": 37,
-                "tech": "incident_scope in (ledger)"
+                "tech": "incident_outcome incident (ledger)"
               },
               {
-                "label": "Out of scope",
+                "label": "Out: not multi-agent",
                 "n": 16,
-                "tech": "incident_scope out (ledger)"
+                "tech": "incident_outcome out (ledger)"
               },
               {
-                "label": "Unclear",
+                "label": "Review: Gate MA or Gate H unclear",
                 "n": 4,
-                "tech": "incident_scope unclear (ledger)"
+                "tech": "incident_outcome review (ledger)"
               }
             ],
-            "title": "Dossiers, by the person's verdict"
+            "title": "Dossiers, by the outcome of the person's Gate IN decisions"
           },
           {
             "note": "What a person checked the dossier against: the primary source in full or in part, or only a secondhand account. Not checked: not yet checked facts.",
@@ -4554,7 +4554,7 @@
         "yes"
       ],
       "recent_from": "2024-01-01",
-      "where": "versions/0.2/pipeline/run.py:1541"
+      "where": "versions/0.2/pipeline/run.py:1548"
     },
     "queue": 1132,
     "queue_basis": {

@@ -30,7 +30,7 @@ Project-level files stay at the root: `resources/` (source documents),
   2025. Ground every classification and incident claim in these files and cite file and page.
 - **Two keys name every incident and every record a person reviews.** `mig_key`, MIG-nnnn,
   is ours: unique, given once in `versions/0.2/registry/mig_keys.csv` when a record first reaches the
-  decide-scope sheet, kept by its dossier (`versions/0.2/incidents/<mig_key>.md`), never changed or
+  records sheet (sheet 1), kept by its dossier (`versions/0.2/incidents/<mig_key>.md`), never changed or
   reused. `source_key` is the key the source itself uses (AIID's `794`), blank when it has
   none. Never name an incident by its source (no `AIID-nnnn` ids). `record_key`
   (`aiid:794`) is only the pipeline's internal join key on its own files, the ledger
@@ -51,8 +51,8 @@ Project-level files stay at the root: `resources/` (source documents),
   `versions/0.2/records/manual.jsonl` holds the incidents added by hand.
 - `versions/0.2/context/<source>.jsonl` is what each source says about the facts the gates need: a
   reading, with quotes and the depth read. Machine-written. See `versions/0.2/docs/context_layer.md`.
-- `versions/0.2/review/` holds the two sheets a person fills in, CSV files (`1_records.csv`: scope
-  and duplicate_of per record; `2_incidents.csv`: each incident's labels and facts;
+- `versions/0.2/review/` holds the two sheets a person fills in, CSV files (`1_records.csv`: Gate MA,
+  Gate H and duplicate_of per record; `2_incidents.csv`: each incident's labels and facts;
   generated, committed with their snapshot and help; every column a person fills in is named `input_<column>`, the
   rest are for reading) and their logs (`record_decisions_log.csv`,
   `incident_decisions_log.csv`; data, committed, append-only, written only by
@@ -61,7 +61,7 @@ Project-level files stay at the root: `resources/` (source documents),
   `versions/0.2/review/README.md`.
 - `versions/0.2/incidents/<ID>.md` is the incident's dossier: one per incident. Its prose (the
   sections, `multi_agent_basis`, `sources`) is written by hand, or by Claude when the
-  curator asks (see Rules). Its labels and facts (scope, failure mode, instances,
+  curator asks (see Rules). Its labels and facts (Gate MA with its basis, Gate H, failure mode, instances,
   evidence type, title, date, actors, systems, checked_against, check_note) are a copy written from the
   ledger by `run.py review`: never edit them in the dossier, change them on sheet 2.
   `check` fails on a dossier whose labels differ from the ledger.
@@ -90,11 +90,16 @@ On the Raspberry Pi host, run every command below with `.venv/bin/python` instea
    (`versions/0.2/pipeline/derive.py`) into the ledger, and assigns instances to the
    records `python versions/0.2/pipeline/run.py instances-due` lists.
 3. Decide records on `versions/0.2/review/1_records.csv` (`python versions/0.2/pipeline/run.py review`
-   writes it): `input_scope_decision` (in, out, unclear) and, for every record decided in,
-   `input_duplicate_of_decision` (`new`, or the MIG key of the incident it already is; the
-   pipeline proposes one from `pipeline/dedupe.py`, and `OPEN.md` lists known overlaps).
-   Run `review`: `in` + `new` makes the dossier, with its labels proposed from the
-   record; `in` + a MIG key adds the record to that incident's sources.
+   writes it): Gate IN, `input_ma_decision` (yes, no, unclear: does the failure need more
+   than one agent) and, where it is yes, `input_harm_decision` (done, could, none,
+   unclear). The pair gives the outcome by rule (`versions/0.2/docs/definitions.md` § The
+   outcome of Gate IN): yes + done is an incident, yes + could a hazard; both are admitted
+   and reported apart. For every record admitted, `input_duplicate_of_decision` (`new`, or
+   the MIG key of the incident it already is; the pipeline proposes one from
+   `pipeline/dedupe.py`, and `OPEN.md` lists known overlaps). Run `review`: admitted +
+   `new` makes the dossier, with its labels proposed from the record; admitted + a MIG key
+   adds the record to that incident's sources. `ma_basis` (shown, presumed) is decided on
+   sheet 2.
 4. Write each new dossier's prose by hand, or ask Claude to (see Rules). Decide each
    incident's labels and facts on `versions/0.2/review/2_incidents.csv` (the proposed value or yours) and
    run `review`: they go into the ledger and the incident log, and the dossier's
@@ -149,7 +154,7 @@ On the Raspberry Pi host, run every command below with `.venv/bin/python` instea
 - Multi-value fields hold `;`-separated IDs. Dates are ISO, partial allowed (`2026`,
   `2026-06`, `2026-06-18`). Use the event date, or the publication date for studies.
 - `evidence_type` is one of: `real_world` · `synthetic` · `lab` · `theoretical`.
-- The failure mode comes only from the Gate 2 tree. Instances are descriptive and assigned
+- The failure mode comes only from the Classification tree. Instances are descriptive and assigned
   independently; neither is derived from the other (`versions/0.2/docs/definitions.md` § Instances).
 - Never infer an FM–RF link from two tags on one row; associations come only from Hammond
   et al., with `basis` recording which.

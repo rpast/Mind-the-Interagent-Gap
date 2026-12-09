@@ -69,9 +69,8 @@ The report (`versions/0.2/out/index_report.html`) is what step 1 publishes. It a
 
 ## Classification structure
 
-Agreed 2026-12-08; built after the first publication (see Plan). Until then the rules in
-`versions/0.2/docs/definitions.md` hold, where Gate IN is still one question that asks about the
-realised harm.
+Agreed 2026-12-08; built in 0.2.5 (2026-12-09). The rules are in
+`versions/0.2/docs/definitions.md`.
 
 ```
 Gate IN: scope (filters)
@@ -112,9 +111,10 @@ Classification (does not filter)
 - **Hazards get the full classification,** so that they can be analysed like incidents.
 - **Classification** never removes an event. FM and I are assigned independently. RF takes
   candidates from I and is decided on the text: a documented baseline assumption.
-- **Naming.** Gate IN and Classification are the names from now on. Older files, code,
-  prompts and ledger columns still say Gate 1 for Gate IN and Gate 2 for the FM decision
-  tree; the build renames them.
+- **Naming.** Gate IN and Classification are the names. Code, ledger columns, sheets and
+  pages use them since 0.2.5. Dated files, logs, prompts before extract_gate v7 and the
+  gate1_accuracy measurement keep the old names, Gate 1 for Gate IN and Gate 2 for the FM
+  decision tree.
 
 ## Method
 
@@ -144,8 +144,8 @@ Classification (does not filter)
 **After the first publication:**
 1. Build Gate IN (Gate MA, Gate H, `ma_basis`) and Classification: the `extract_gate`
    prompt, the rules in `derive.py`, the ledger columns, sheet 1. Move the existing
-   decisions: an `in` today is Gate H `done` as a rule, since today's Gate IN asks for
-   realised harm.
+   decisions: an `in` before 0.2.5 is Gate H `done` as a rule, since that Gate IN asked
+   for realised harm. Done in 0.2.5 (`versions/0.2/docs/plan_0.2.5.md`).
 2. Strengthen the sources:
    - document how AIID selects incidents against our criteria;
    - add sources that close other gaps: OECD AI Incidents Monitor, MITRE ATLAS, AVID,

@@ -30,12 +30,12 @@ Take it from the ledger row (column `record_key`).
 
 ## Step 0 — enrich
 
-1. `python versions/0.2/pipeline/run.py readiness`. It says, per record, whether scope can be
-   decided, and writes `versions/0.2/state/readiness.jsonl`.
+1. `python versions/0.2/pipeline/run.py readiness`. It says, per record, whether Gate MA
+   and Gate H can be decided, and writes `versions/0.2/state/readiness.jsonl`.
 2. **Record pass.** For every queued record with no context row, apply
-   `versions/0.2/prompts/enrich_context.v2.md` to the record text alone, no fetching, and append the
+   `versions/0.2/prompts/enrich_context.v3.md` to the record text alone, no fetching, and append the
    row to `versions/0.2/context/<source_id>.jsonl` with `record_key`,
-   `provenance.method: enrich_context@v2`, `model` and `run_date`. Tell the prompt whether
+   `provenance.method: enrich_context@v3`, `model` and `run_date`. Tell the prompt whether
    the record is **flagged**: its ledger row's `flags` is non-empty (`label`, `keyword` or both). Count
    agents, not AI systems: one product or operator can hold several agents.
    - An unflagged record (its ledger row's `flags` is empty) that comes out `agent_count` `one` or `none` is
@@ -44,12 +44,20 @@ Take it from the ledger row (column `record_key`).
      source pass like any other.
 3. **Source pass.** For records that came out `several` or `unknown`, and for flagged
    records that came out `one` or `none`, fetch the record's page and the primary source it
-   cites, apply the same prompt, and append the fuller row. A flagged record is out of scope
-   only once a reading of depth `secondary` or better confirms `one` or `none`. Say how many
-   fetches this will take and get the user's go-ahead first. A source that cannot be fetched
-   is recorded as `unreadable`; never fill it in from memory.
-4. Run `readiness` again. Only records whose scope is `ready` or `provisional` go on to
-   call 1. The rest are reported as awaiting enrichment, with the reason.
+   cites, apply the same prompt, and append the fuller row: eight facts, `harm` among them.
+   A flagged record is out of scope only once a reading of depth `secondary` or better
+   confirms `one` or `none`. Say how many fetches this will take and get the user's
+   go-ahead first. A source that cannot be fetched is recorded as `unreadable`; never fill
+   it in from memory.
+4. **Harm pass.** For records read under `enrich_context` v2, whose newest context row has
+   no `harm` fact, and whose Gate MA (`rules_gate_ma` in the ledger) is `yes` or `unclear`:
+   apply the harm pass of `enrich_context.v3.md`. Read the same sources again for `harm`
+   alone, at least as deep as before, and copy the other seven facts unchanged. The row
+   carries `provenance.pass: "harm"` and `provenance.facts_from`, the earlier row's method.
+   A record whose harm is `unread` gets no Gate H answer (`not_ready`), never `none`.
+5. Run `readiness` again. Only records whose Gate MA readiness (`scope` in the file) is
+   `ready` or `provisional` go on to call 1. The rest are reported as awaiting enrichment,
+   with the reason.
 
 Before the record pass is run over the whole queue for the first time, run it on the gold
 rows and confirm that no row judged `in` comes out `one` or `none`.
@@ -62,22 +70,24 @@ on the curator's word. For them:
 
 - Skip the record pass and the source pass. Their context row is already written, with read
   depth `curator`.
-- Skip the Gate 1 verdict. `run.py derive` leaves their `multi_agent` null, marks Gate 1
-  `curator`, and never sends them to review for an `unclear` counterfactual.
-- Still run call 1 for the Gate 2 facts and the evidence-type facts, and still run call 2
-  for instances, reading the curator's write-up in `versions/0.2/records/manual.jsonl`.
+- Skip the Gate MA verdict. `run.py derive` leaves their `multi_agent` null, marks Gate MA
+  `curator`, and never sends them to review for an `unclear` counterfactual. Their
+  `ma_basis` is the curator's to decide on sheet 2.
+- Still run call 1 for Gate H (`harm_status`), the Classification facts and the
+  evidence-type facts, and still run call 2 for instances, reading the curator's write-up
+  in `versions/0.2/records/manual.jsonl`.
 - Mark every label on them as resting on a `provisional` reading: the write-up is not the
   primary source.
 
 ## Call 1 — extract and gate
 
-For each batch of 10–20 records that passed step 0 (manual records: Gate 2 and evidence
-type only, see above):
+For each batch of 10–20 records that passed step 0 (manual records: Gate H,
+Classification and evidence type only, see above):
 
 1. Read the full record from `versions/0.2/records/<source_id>.jsonl` **and its context row** from
    `versions/0.2/context/<source_id>.jsonl`. Judge from both. A fact the context row marks `unread`
    may not be answered; a fact it marks `not_stated` is answered `unclear`.
-2. Apply `versions/0.2/prompts/extract_gate.v6.md` to each record. Follow that prompt exactly — it
+2. Apply `versions/0.2/prompts/extract_gate.v7.md` to each record. Follow that prompt exactly — it
    is the versioned artifact, not a summary of one.
 3. Append one JSON object per record to
    `versions/0.2/proposals/extract_gate.<YYYY-MM-DD>.jsonl`, adding `record_key`, `prompt_id`,
@@ -93,9 +103,10 @@ python versions/0.2/pipeline/run.py derive
 It applies the rules to the newest `extract_gate` proposal of every record and writes the
 ledger's derive columns in `versions/0.2/ledger/ledger.csv`: per record `rules_status`
 (`in_scope`, `out_of_scope` or `review`), `rules_why_a_person`, `rules_by_presumption`,
-`scope_proposed` and the labels (`rules_evidence_type`, `rules_failure_mode`,
-`rules_instances_presumed`), which nothing reads as settled while `rules_status` is
-`review`. extract_gate's answers go into the `gate_*` columns, the reading's into `read_*`. **Do not derive labels by hand**, never copy them into a
+Gate IN (`rules_gate_ma`, `rules_ma_basis`, `rules_gate_h`, `rules_gate_h_basis`,
+`rules_outcome`; the sheet proposals `ma_proposed` and `harm_proposed` with their why) and
+the labels (`rules_evidence_type`, `rules_failure_mode`, `rules_instances_presumed`), which
+nothing reads as settled while `rules_status` is `review`. extract_gate's answers go into the `gate_*` columns, the reading's into `read_*`. **Do not derive labels by hand**, never copy them into a
 proposal, and never write the ledger yourself: only `run.py` writes it, and these
 columns are rewritten on every run.
 
@@ -109,37 +120,51 @@ that file disagree, the file is what runs. A security record is one whose
    agents (`n_ai_agents` null or 2 or more) **and** the model did not itself answer
    `could`. Otherwise the model's counterfactual stands. Changed 2026-11-16; see
    `versions/0.2/docs/definitions.md`.
-2. **`multi_agent`.**
-   - Security record: true when the counterfactual resolves to `could_not`.
-     `interaction_present` is not required; multiplicity stands in for it.
-   - Any other record: `single_agent_counterfactual == "could_not"` and
-     `interaction_present`.
-3. **`evidence_type`** from `setting` / `stakes` / `environment_controlled_by`, against
+2. **Gate MA** (`multi_agent`): one answer, the one the facts give (rules 2026-12-09).
+   - Security record: `yes` when the counterfactual resolves to `could_not`, `no` when it
+     resolves to `could`, else `unclear`. `interaction_present` is not required;
+     multiplicity stands in for it.
+   - Any other record: `yes` on `single_agent_counterfactual == "could_not"` and
+     `interaction_present` true; `no` on `could`, or `interaction_present` false; else
+     `unclear`.
+   - `ma_basis`, proposed for every record: `presumed` on a security record whose
+     `multiplicity_role` is `unreported`, else `shown`.
+3. **Gate H** from `harm_status`, checked against the reading's `harm`: `unread` →
+   `not_ready`, `not_stated` → `unclear`; theoretical evidence is `could` by rule. Proposed
+   wherever v7 answered it; the outcome still follows Gate MA.
+4. **The outcome**, by the matrix in `definitions.md` § The outcome of Gate IN: Gate MA
+   `yes` with Gate H `done` → incident, `could` → hazard, `none` → out, kept, `unclear` →
+   review; Gate MA `no` → out; Gate MA `unclear` → review. Incidents and hazards go on to
+   Classification.
+5. **`evidence_type`** from `setting` / `stakes` / `environment_controlled_by`, against
    `versions/0.2/taxonomy/evidence_types.csv`.
-4. **`failure_mode`** from the Gate 2 tree in `versions/0.2/docs/definitions.md`:
+6. **`failure_mode`** from the Classification tree in `versions/0.2/docs/definitions.md`:
    `cooperation_occurred == "yes"` and `cooperation_expected == "unexpected"` → FM3;
    otherwise `objective_relation` decides — `identical` → FM1, `mixed` → FM2. `opposing` yields
-   no failure mode and does not remove the record: Gate 1 alone decides scope.
-5. **`instances_presumed`.** On a security record that passed Gate 1 with
+   no failure mode and does not remove the record: Gate IN alone decides what is admitted.
+7. **`instances_presumed`.** On a security record that passed Gate MA with
    `multiplicity_role: unreported` → `["I28", "I29"]`. Otherwise empty.
 
-**Review items.** `confidence` below `high`, or an `unclear` in a Gate 1 field, makes a
+**Review items.** `confidence` below `high`, or an `unclear` in a Gate MA field, makes a
 review item. Two exceptions, both on security records: `interaction_present` is not a
 review reason there, and an `unclear` counterfactual that the presumption resolved is not
-one either. Gate 2 fields count only on a record in scope, and only where they decide the
-branch. An in-scope record whose evidence type cannot be derived is a review item too. So is
-one whose `n_ai_agents` contradicts its reading's `agent_count` (2 or more against `one` or
-`none`, 0 or 1 against `several`, 1 against `unknown`).
+one either. On a record whose Gate MA is `yes`, an `unclear` Gate H (`harm_status`) or an
+unread `harm` is a review reason. Classification fields count only on a record in scope,
+and only where they decide the branch. An in-scope record whose evidence type cannot be
+derived is a review item too. So is one whose `n_ai_agents` contradicts its reading's
+`agent_count` (2 or more against `one` or `none`, 0 or 1 against `several`, 1 against
+`unknown`). A review reason sends the record to a person; it never changes the rules'
+answers.
 
 ## Call 2 — assign instances
 
-Only after a person has decided scope, never before or beside it. Call 2 runs on every
+Only after a person has decided Gate IN, never before or beside it. Call 2 runs on every
 record `python versions/0.2/pipeline/run.py instances-due` lists, including those with no failure
-mode: the records a person has put in scope — a scope decision `in` on sheet 1
-(`versions/0.2/review/`), promoted or not, or a dossier with `multi_agent: true` and label source
-`ours` — that have no instances and no instance proposal. A record `derive` settles
-`in_scope` that no person has decided in is not listed and gets no call 2. Run it after
-`run.py review` has read the scope sheet.
+mode: the records a person has admitted — Gate MA `yes` with Gate H `done` or `could` on
+sheet 1 (`versions/0.2/review/`), promoted or not, or a dossier with `multi_agent: true` and
+label source `ours` — that have no instances and no instance proposal. A record `derive`
+settles `in_scope` that no person has decided is not listed and gets no call 2. Run it
+after `run.py review` has read sheet 1.
 
 An instance proposal for a record a person put in scope is a proposal like any other. It
 does not touch the dossier; a person copies what passes into it.
@@ -182,20 +207,25 @@ When the run finishes, report:
   called `one` or `none` and were sent on to the source pass anyway; how many manual records
   were taken on the curator's word
 - every label that rests on a `provisional` reading, marked as such
-- the split: in scope / out of scope / review, as `run.py derive` printed it
+- the split: in scope / out of scope / review, as `run.py derive` printed it, and the
+  outcomes: incident / hazard / out, kept / out / review
 - how many records `run.py instances-due` listed, and how many of them got an instance
   proposal in this run
-- the gate-1 breakdown: `could` / `could_not` / `unclear`
+- the Gate MA breakdown: `yes` / `no` / `unclear`, with `shown` and `presumed` apart; the
+  Gate H breakdown: `done` / `could` / `none` / `unclear` / `not_ready`; how many records
+  the harm pass read
 - for security records, the `multiplicity_role` breakdown, and how many are in scope by the
   presumption alone (`unreported`)
 - how many records carry presumed instances, and how many had the pair replaced by a quote
 - the strongest few candidates, with the quote that carried them
 
 Then say what to do next, which is normally: fill in `versions/0.2/review/1_records.csv`
-(`run.py derive` has just written it): `input_scope_decision` (in, out or unclear) and, for
-every record decided in, `input_duplicate_of_decision` (new, or the MIG key of the incident it
-already is); then run `python versions/0.2/pipeline/run.py review`. Do not decide scope yourself,
-and never fill in either sheet.
+(`run.py derive` has just written it): `input_ma_decision` (yes, no or unclear),
+`input_harm_decision` where Gate MA is yes (done, could, none or unclear) and, for every
+record admitted (an incident or a hazard), `input_duplicate_of_decision` (new, or the MIG
+key of the incident it already is); then run `python versions/0.2/pipeline/run.py review`.
+`ma_basis` is decided on sheet 2. Do not decide Gate IN yourself, and never fill in either
+sheet.
 
 The pipeline proposes `duplicate_of` itself (`run.py dedupe`). Point out any candidate whose
 event `OPEN.md` names against a dossier and the proposal missed; linking stays the

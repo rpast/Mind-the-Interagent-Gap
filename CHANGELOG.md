@@ -21,6 +21,9 @@ the method, the page. The commit history holds the detail.
 - Every source behind an indexed incident, and every record still undecided past Gate MA,
   was read again for harm. The model that extracts the facts was measured again on the
   gold set before it was used.
+- The rules now give one proposal per question. A reason to ask a person, such as a
+  model's confidence below high, sends a record for review without changing what the
+  rules propose for it.
 
 **Counts**
 - Hazards are counted apart: in a figure of their own, and in no incident count, figure

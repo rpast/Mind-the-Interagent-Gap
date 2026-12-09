@@ -31,32 +31,38 @@ produced for it. It is the source of truth for every column it holds. The design
 | | `keyword_terms`, `label_values` | what set the flags |
 | readiness | `read_depth` | how far the source was read: `record` … `primary_full`, `curator`, `unreadable` |
 | | `read_agent_count` | `none`, `one`, `several`, `unknown` |
-| | `read_<fact>_status` | for each of the seven facts: `stated`, `not_stated`, `not_applicable`, `unread` |
+| | `read_<fact>_status` | for each of the eight facts (`harm` since 0.2.5): `stated`, `not_stated`, `not_applicable`, `unread` |
 | | `read_ref` | the context file holding the reading and its quotes |
 | derive | `gate_prompt`, `gate_run_date`, `gate_ref` | which extract_gate proposal the answers come from |
 | | `gate_n_ai_agents` … `gate_confidence` | the model's extract_gate answers (quotes stay in `gate_ref`). `gate_confidence` is the model's confidence in what the source says: `high` only when it states the facts rather than implies them; not a measure of the evidence |
 | | `rules_version` | the version of `pipeline/derive.py` that derived the rest |
 | | `rules_is_attack`, `rules_presumption_fires`, `rules_counterfactual`, `rules_by_presumption` | the rules' intermediate steps |
-| | `rules_gate1`, `rules_status`, `rules_why_a_person` | the Gate 1 verdict, the overall status, and why a person must look. A `review` item's labels hold only if a person confirms the facts |
+| | `rules_status`, `rules_why_a_person` | the overall status (`in_scope`, `out_of_scope`, `review`) and why a person must look. A review reason sends the record to a person; it never changes the rules' answers. A `review` item's labels hold only if a person confirms the facts |
+| | `rules_gate_ma`, `rules_ma_basis` | Gate MA as the facts give it (`yes`, `no`, `unclear` only where they give none, `curator` for a hand-added record), and what a yes rests on or would rest on (`shown`, `presumed`; blank for a hand-added record) |
+| | `rules_gate_h`, `rules_gate_h_basis` | Gate H (`done`, `could`, `none`, `unclear`, `not_ready` where harm was not read, `not_asked` where Gate MA is no and extract_gate before v7 did not ask), and what it rests on (`model`, `theoretical`, `legacy`) |
+| | `rules_outcome` | the outcome matrix over the two: `incident`, `hazard`, `out_kept`, `out`, `review` |
 | | `rules_evidence_type`, `rules_failure_mode`, `rules_instances_presumed` | the labels the rules derive |
-| | `scope_proposed`, `scope_why` | the scope the rules propose (`in`, `out`, `unclear`) and why |
+| | `ma_proposed`, `ma_why`, `harm_proposed`, `harm_why` | what sheet 1 proposes for Gate MA and Gate H, and why |
 | dedupe (`review`, `dedupe`) | `duplicate_of_proposed` | for every record sheet 1 can show (judged by the rules, or added by hand; one the rules put out too, since a person may decide it in) that is in no incident yet: the existing incident it most likely reports, or `new` (`pipeline/dedupe.py`) |
 | | `duplicate_of_why` | the evidence: same url, or how close the text is and how far apart the dates |
-| decisions (`review`) | `scope_decision`, `_decided_on` | a person's newest scope decision on sheet 1, the value decided (the log keeps what was written, such as `ok`) |
-| | `duplicate_of_decision`, `_decided_on` | for a record decided in: `new`, or the incident it already is |
+| decisions (`review`) | `ma_decision`, `_decided_on` | a person's newest Gate MA decision on sheet 1, the value decided (the log keeps what was written, such as `ok`) |
+| | `harm_decision`, `_decided_on` | a person's newest Gate H decision on sheet 1 |
+| | `duplicate_of_decision`, `_decided_on` | for a record admitted (an incident or a hazard): `new`, or the incident it already is |
 | | `dossier_decision`, `_decided_on` | `no` where a person said the record gets no dossier (0.1's promote `no`) |
-| outcome (`index`) | `in_index` | `true` if the record's incident is in the index (its scope is in) |
+| outcome (`index`) | `in_index` | `true` if the record's incident is in the index (admitted: an incident or a hazard) |
+| | `outcome` | the Gate IN outcome of a person's decisions on sheet 1: `incident`, `hazard`, `out_kept`, `out`, `review`; blank where nobody decided |
 | | `stage` | where the record ended: `1 Prefilter` … `7 Incident: in the index` (`run.STAGES`) |
 | | `reason` | why, in a sentence; the evidence is in the files the other columns name |
-| incidents (`review`, `index`) | `mig_key` | the record's own key, MIG-nnnn, as the sheets show it; blank until it reaches the decide-scope sheet |
+| incidents (`review`, `index`) | `mig_key` | the record's own key, MIG-nnnn, as the sheets show it; blank until it reaches sheet 1 |
 | | `incident_key` | the incident (dossier) the record belongs to; one incident, many records |
 | | `canonical` | `true` on the one record that carries the incident's columns |
 | *incident level, canonical row only* | `incident_title`, `occurrence_date`, `occurrence_date_precision`, `systems`, `primary_url`, `primary_source_kind`, `external_record_check`, `external_record_departure` | the incident's facts |
-| | `<label>_proposed`, `_why`, `_decision` | for `incident_scope`, `failure_mode`, `instances`, `evidence_type`, `attack_kind`, `actor_count`, `interaction_kind`: the proposal and its reason, and the value a person decided |
+| | `<label>_proposed`, `_why`, `_decision` | for `incident_ma`, `incident_ma_basis`, `incident_harm`, `failure_mode`, `instances`, `evidence_type`, `attack_kind`, `actor_count`, `interaction_kind`, `risk_factors`: the proposal and its reason, and the value a person decided. A Gate IN label with no proposal says why |
+| | `incident_outcome` | the outcome matrix over the incident's Gate MA and Gate H as a person decided them; blank where Gate MA is not decided, `review` where Gate H is not |
 | | `instances_presumed`, `checked_against`, `check_note`, `last_verified` | as in the dossier |
 
-`gate_*`, `rules_*` and `scope_proposed` are proposals. Only a person's decision puts a record in
-scope.
+`gate_*`, `rules_*`, `ma_proposed` and `harm_proposed` are proposals. Only a person's decision
+admits a record.
 
 **Counting incidents**: filter `canonical = true`; each incident is counted once. A label
 is decided when `<label>_decision` is filled, and holds the value; otherwise

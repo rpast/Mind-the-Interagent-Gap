@@ -176,6 +176,9 @@ Strategy-induced miscoordination (either case):
 
 ## Proposed hierarchical definition of multi-agent risk
 
+*Since 0.2.5 (2026-12-09) Gate 1 below is Gate MA, half of Gate IN, and Gate 2 is
+Classification: `versions/0.2/docs/definitions.md` § Two stages.*
+
 Gate 1 (main filter): Is the risk emergent only from multi-agent interaction, or can it happen in a single-agent setting? Only risks that are emergent from multi-agent interaction pass.
 
 Gate 2 (setting): Was cooperation expected or unexpected in this context?

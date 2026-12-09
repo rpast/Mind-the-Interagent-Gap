@@ -5,7 +5,7 @@ code is `../pipeline/decide.py`.
 
 | file | what | who writes it |
 |---|---|---|
-| `1_records.csv` | sheet 1: one row per record awaiting a person: its scope and, if in, whether it is an incident the index already holds | `run.py review`; a person fills it |
+| `1_records.csv` | sheet 1: one row per record awaiting a person: its Gate MA and Gate H and, if admitted, whether it is an incident the index already holds | `run.py review`; a person fills it |
 | `2_incidents.csv` | sheet 2: one row per incident: its labels and facts | `run.py review`; a person fills it |
 | `1_records_help.txt`, `2_incidents_help.txt` | how to fill each sheet in, and the values each input column takes | `run.py review`, with its sheet |
 | `.1_records.snapshot.json`, `.2_incidents.snapshot.json` | hidden: what each sheet showed when it was written, so review can tell what you changed | `run.py review`, with its sheet; never edit it |
@@ -18,7 +18,7 @@ code is `../pipeline/decide.py`.
 
 Since 2026-11-30 the sheets are CSV, not workbooks: UTF-8 with a byte-order mark,
 comma-separated, one header row. **A column you fill in is named `input_<column>`**
-(`input_scope_decision`, `input_checked_against`, `input_reason`); every other column is for
+(`input_ma_decision`, `input_checked_against`, `input_reason`); every other column is for
 reading. That prefix is the only mark: a CSV file has no colours and no dropdowns, so the
 values each input column takes are listed in the sheet's `_help.txt`.
 
@@ -34,8 +34,8 @@ Both logs have the same columns: `mig_key, label, proposed, decision, final, rea
 decided_on, sheet_generated_on`. `proposed` is what the pipeline proposed, `decision` what
 the person wrote, `final` the value it settled on. They are append-only;
 the newest row per `mig_key` and label wins. The current values are also in the ledger
-(`../ledger/ledger.csv`): the record decisions in its `scope_*`, `duplicate_of_*` and
-`dossier_*` columns, the incident's in its incident columns. A ledger `*_decision` column
+(`../ledger/ledger.csv`): the record decisions in its `ma_*`, `harm_*`,
+`duplicate_of_*` and `dossier_*` columns, the incident's in its incident columns. A ledger `*_decision` column
 holds the log's `final`, the value settled on.
 
 The sheets are generated and, since 2026-11-30, committed with their snapshot and help, so
@@ -54,7 +54,7 @@ Every label on both sheets has three columns:
 | `input_<label>_decision` | yours: the proposed value to agree with it, or another |
 
 Below, a column is named without its `input_` prefix where the prose is about the value
-(`scope_decision`); in the file it is `input_scope_decision`.
+(`ma_decision`); in the file it is `input_ma_decision`.
 
 - **Blank is never agreement.** A label you leave blank stays undecided.
 - Writing the proposed value is agreement. A typed `ok` is still read as the proposed
@@ -66,55 +66,77 @@ Below, a column is named without its `input_` prefix where the prose is about th
 
 ## Sheet 1: decide records
 
-One row per record that has a verdict and is in no incident yet, with no decision. Column
-`ask`: `yes` (the rules propose in, or the model's confidence is low: decide it), `check`
-(the rules propose out: decide only to sample-check them), `duplicate` (you decided it in;
-it still needs `duplicate_of`), `decided` (decided before; change it to decide again),
-`incident` (the record of an incident decided out or unclear; see sheet 2).
+One row per record that has a verdict and is in no incident yet, with no decision. Gate IN
+is decided here, in two labels (`../docs/definitions.md` § Gate IN). Column `ask`: `yes`
+(the rules propose it in, or the model's confidence is low: decide it), `check` (the
+rules propose out: decide only to sample-check them), `duplicate` (you admitted it; it
+still needs `duplicate_of`), `decided` (decided before; change it to decide again),
+`incident` (the record of an incident whose decisions leave it out of the index; see
+sheet 2).
 
-- `scope_decision`: `in`, `out` or `unclear`.
-  - in: two or more AI agents, and the harm came from them acting on each other;
-  - out: one agent, or many doing what one could have done;
+- `ma_decision` (Gate MA): `yes`, `no` or `unclear`.
+  - yes: the failure needed two or more AI agents, done or only possible; one agent could
+    not have produced it;
+  - no: one agent, or many doing what one could have done;
   - unclear: the source was read and does not say.
-- `duplicate_of_decision`, needed for every record decided in: `new`, or the MIG
-  key of the incident the record already is. The proposal comes from
-  `pipeline/dedupe.py` (same url, or close text and dates).
+- `harm_decision` (Gate H), where Gate MA is yes: `done` (the failure had its effect where
+  it happened, in an experiment too), `could` (shown possible, stopped, disclosed, a near
+  miss), `none` (the source shows nothing happened and nothing could) or `unclear`. Card:
+  `cards/gate_h.md`.
+- `outcome`, for reading: what the two decisions give, by rule: `incident` (yes, done),
+  `hazard` (yes, could), `out_kept` (yes, none), `out` (no), `review` (unclear). Never
+  typed. Incidents and hazards are admitted: they get a dossier and are reported apart.
+- `duplicate_of_decision`, needed for every record admitted: `new`, or the MIG key of the
+  incident the record already is. The proposal comes from `pipeline/dedupe.py` (same url,
+  or close text and dates).
+
+Every proposal is the rules' one answer: a reason to ask you (`why_a_person`) sends the
+row to you and never changes the proposal (rules 2026-12-09).
 - `reason`: optional, one line; it goes into the log. On a decided row whose decision you
   leave as it is, it is logged under label `reason`, so a spot check leaves its trace. On
   an incident's row (`ask` `incident`) it is also added to the dossier's scope basis
-  (`multi_agent_basis`), with or without a new scope decision.
+  (`multi_agent_basis`), with or without new decisions.
 - `scope_basis`, for reading: why the scope is what it is now. For an incident, its
   dossier's `multi_agent_basis`; for a decided record, the reason logged with its decision.
   Every change of an incident's scope, on either sheet, is added to `multi_agent_basis`
   with its date and reason.
 
-What the next run does: `in` + `new` makes the dossier (its labels proposed from the
-record; its scope decided, by you); `in` + a MIG key adds the record to that incident's
-sources; `out` and `unclear` are logged and the record leaves the sheet. A row with a value
-that is not allowed, or `in` with no `duplicate_of`, is reported and comes back.
+What the next run does: admitted + `new` makes the dossier (its labels proposed from the
+record; its Gate MA and Gate H decided, by you); admitted + a MIG key adds the record to
+that incident's sources; any other outcome is logged and the record leaves the sheet. A
+row with a value that is not allowed, or admitted with no `duplicate_of`, is reported and
+comes back.
 
 Right of `input_reason`: everything extracted for the record (the model's answers with
 quotes, the rules' steps, the reading of the source).
 
 ## Sheet 2: decide incidents
 
-One row per incident that is in scope, or not yet decided: what the index holds. An
-incident decided `out` or `unclear` leaves the sheet on the next run. Its dossier and MIG
-key stay, and its canonical record shows on sheet 1 with `ask` `incident` and the
-incident's scope in `scope_decision`; changing that to `in` puts the incident back on
-sheet 2 (the decision goes into the incident log).
+One row per incident that is admitted (an incident or a hazard), or not yet decided: what
+the index holds. An incident whose decisions leave it out (Gate MA no or unclear, Gate H
+none or unclear) leaves the sheet on the next run. Its dossier and MIG key stay, and its
+canonical record shows on sheet 1 with `ask` `incident` and its decisions; changing them
+to an incident or a hazard puts it back on sheet 2 (the decision goes into the incident
+log).
 
-Seven labels, each with its proposal, the proposal's reason, and your decision:
+Ten labels, each with its proposal, the proposal's reason, and your decision:
 
 | label | values | proposed by |
 |---|---|---|
-| `incident_scope` | in, out, unclear | the rules (derive.py) |
-| `failure_mode` | FM1, FM2, FM3, none | the rules, from the Gate 2 tree |
+| `incident_ma` | yes, no, unclear (Gate MA) | the rules (derive.py) |
+| `incident_ma_basis` | shown, presumed: what a yes rests on | the rules; for a hand-added incident, nobody: you decide |
+| `incident_harm` | done, could, none, unclear (Gate H) | the rules, from extract_gate's `harm_status` |
+| `failure_mode` | FM1, FM2, FM3, none | the rules, from the Classification tree |
 | `instances` | ids separated by `;`, or none | the `assign_instances` prompt |
 | `evidence_type` | real_world, synthetic, lab, theoretical | the rules |
 | `attack_kind` | cyberattack, social_engineering, none, unclear | a rule from extract_gate's security flag (below) |
 | `actor_count` | a whole number, a lower bound such as `100+` (at least 100 agents), or unclear | the `describe_incident` prompt, else extract_gate |
 | `interaction_kind` | communication, one-acting-on-another, orchestration, shared-environment, none, unclear | the `describe_incident` prompt, else extract_gate |
+| `risk_factors` | RF ids separated by `;`, or none | the `assess_risk_factors` prompt |
+
+The three Gate IN labels always carry a proposal, or a reason why there is none (a record
+extract_gate never judged); `check` fails otherwise. Their outcome, `incident_outcome`, is
+the matrix over your decisions: an incident and a hazard are counted apart.
 
 `attack_kind` sets cyberattacks and social engineering apart from incidents with no
 adversary. Its proposal is a rule on the ledger's `rules_is_attack`, whether extract_gate
@@ -161,7 +183,7 @@ fill them, and go into the dossier, the index and the report:
   a departure under any other value. This is how the report shows what we found against
   AIID (`../docs/aiid_background.md`, Record text found misleading).
 
-`reason` is added to the incident's scope basis; `verification_note` to `## Verification
+`reason` is added to the incident's `multi_agent_basis`; `verification_note` to `## Verification
 notes`, dated, once (the same note again is not added twice).
 
 A row is not written when a value is not allowed, when a fact changed after the sheet was

@@ -196,7 +196,8 @@ characters), and the facts the gates need are usually missing from them.
   too). **Writes:** the ledger's derive columns, rewritten on every run, so a rule change
   reaches every record at once.
 - On 2026-11-16: 103 verdicts, **1 in scope, 0 out of scope, 102 review**.
-- **1668** is the one: `status: in_scope`, `gate1: in`, `review_why: []`, labels
+- **1668** is the one: `status: in_scope`, `gate1: in` (Gate MA yes, under the names of
+  the time), `review_why: []`, labels
   `multi_agent: true`, `evidence_type: real_world`, `failure_mode: FM3`,
   `instances_presumed: []`, `rules_version: 2026-11-16`.
 
@@ -232,11 +233,15 @@ characters), and the facts the gates need are usually missing from them.
   The rules never put anything in scope, a person does. Column `ask` is `yes` when the
   rules propose in or the model's confidence is `low` (those rows come first), `check` for
   the rest, listed so a person can sample-check the exclusions (decided 2026-11-19),
-  `duplicate` and `decided`. The person fills `scope_decision` (`ok`, `in`, `out`,
-  `unclear`) and, for `in`, `duplicate_of_decision`: `new`, or the MIG key of the incident
-  the record already is, proposed by `pipeline/dedupe.py`. The answers go into
+  `duplicate` and `decided`. The person fills Gate IN: `ma_decision` (Gate MA: `ok`, `yes`,
+  `no`, `unclear`) and, where it is yes, `harm_decision` (Gate H: `ok`, `done`, `could`,
+  `none`, `unclear`); the two give the `outcome` by rule (incident, hazard, out, kept, out,
+  review). For a record admitted, an incident or a hazard, the person fills
+  `duplicate_of_decision`: `new`, or the MIG key of the incident the record already is,
+  proposed by `pipeline/dedupe.py`. (Until 0.2.5 one column, `scope_decision`, held
+  `in`, `out` or `unclear`.) The answers go into
   `versions/0.2/review/record_decisions_log.csv` and the ledger. A hand-added incident counts as
-  decided `in` on the curator's word. The update's Review step writes the sheets and waits
+  Gate MA yes on the curator's word. The update's Review step writes the sheets and waits
   for the person; on the map the **Decide records** box counts the rows left.
 - **1668:** the person finds it duplicates an incident already in the index: dossier
   **MIG-0016**, "OpenAI agent swarm on DSEWiki and the Vanderbilt link shortener", which a
@@ -249,17 +254,17 @@ characters), and the facts the gates need are usually missing from them.
 
 ### 11. New or duplicate, then the dossier
 
-- **What:** a record decided `in` with `duplicate_of` `new` gets its dossier on the next
+- **What:** a record admitted with `duplicate_of` `new` gets its dossier on the next
   run (the map's **New or duplicate** box): `versions/0.2/incidents/<mig_key>.md`, named by the
-  record's MIG key, every narrative section marked `_pending_`, its scope the person's
-  decision, its other labels and facts proposed from the record (the rules' evidence type
+  record's MIG key, every narrative section marked `_pending_`, its Gate MA and Gate H
+  the person's decisions, its other labels and facts proposed from the record (the rules' evidence type
   and failure mode, the adoptable instance proposals, the model's agent count and names).
-  A record decided `in` with an incident's MIG key joins that incident as a further
+  A record admitted with an incident's MIG key joins that incident as a further
   source, so one incident is never counted twice. A record that is `not_ready` is refused
   and comes back. `python versions/0.2/pipeline/run.py promote <mig_key>` still makes one dossier by
   hand, and refuses a `not_ready` record unless given `--force`.
-- **Then sheet 2**, `versions/0.2/review/2_incidents.csv`: per incident, the scope, failure mode,
-  instances and evidence type as proposal and decision, the facts, and what it was checked
+- **Then sheet 2**, `versions/0.2/review/2_incidents.csv`: per incident, Gate MA with its basis,
+  Gate H, failure mode, instances and evidence type as proposal and decision, the facts, and what it was checked
   against with a note. The decisions go into the ledger and `versions/0.2/review/incident_decisions_log.csv`,
   and the run writes the dossier's frontmatter from the ledger. A label edited in the
   dossier by hand fails `check`.
@@ -296,9 +301,9 @@ The curator can add incidents the databases do not carry: one `.txt` or `.md` wr
 incident in a folder, then `python versions/0.2/pipeline/run.py update --manual DIR`. A copy goes to
 `versions/0.2/raw/manual/`, the record to `versions/0.2/records/manual.jsonl`, and the script writes the
 context row itself (`manual: true`, depth `curator`). The record is queued with
-`basis: manual` and skips Gate 1: **it is in scope on the curator's word**, which is a human verdict. Call 1 still
-extracts the Gate 2 and evidence-type facts, call 2 still assigns instances, and `derive`
-gives `gate1: curator`. A dossier resting only on the write-up may never be `verified`.
+`basis: manual` and skips Gate MA: **it is multi-agent on the curator's word**, which is a human verdict. Call 1 still
+extracts Gate H, the Classification facts and the evidence-type facts, call 2 still assigns
+instances, and `derive` gives Gate MA `curator`. A dossier resting only on the write-up may never be `verified`.
 
 ## The whole pipeline at a glance
 
@@ -352,10 +357,12 @@ Solid line: script. Dashed: model. Thick: fixed rule. Dotted: person.
 
 ## The gates
 
-Two gates, with different jobs. **Gate 1** decides scope: is this a multi-agent risk at all?
-**Gate 2** names the failure mode of an in-scope record, if any. Gate 2 never removes a
-record. The model supplies the facts; `derive.py` applies the logic below, and nothing else
-does.
+Two stages, with different jobs (`definitions.md` § Two stages). **Gate IN** decides what is
+admitted, with two questions: **Gate MA**, does the failure need more than one agent, and
+**Gate H**, did it do harm where it happened. **Classification** names the failure mode of
+an admitted record, if any, and never removes one. Until 0.2.5 Gate IN was one question,
+called Gate 1, and Classification was called Gate 2. The model supplies the facts;
+`derive.py` applies the logic below, and nothing else does.
 
 A *security record* is one where call 1 set `multiplicity_role` to `load_bearing`,
 `incidental` or `unreported`, meaning an attack, intrusion or abuse campaign. Any other record
@@ -364,67 +371,92 @@ has `not_applicable`.
 ```mermaid
 flowchart TD
   F["Call 1 facts for one record"] --> MAN{"Manual record?"}
-  MAN -->|"yes"| CUR["Gate 1 skipped: in scope on the curator's word"]
+  MAN -->|"yes"| CUR["Gate MA: curator, yes on the curator's word"]
   MAN -->|"no"| SEC{"Security record?<br/>multiplicity_role set"}
-  SEC -->|"no"| NS{"counterfactual is could_not<br/>AND interaction_present is true?"}
-  NS -->|"yes"| IN["Gate 1 IN"]
-  NS -->|"no"| OUT["Gate 1 OUT"]
+  SEC -->|"no"| NS{"counterfactual could_not<br/>AND interaction_present true?"}
+  NS -->|"yes"| YES["Gate MA yes"]
+  NS -->|"could, or interaction false"| NO["Gate MA no: out"]
+  NS -->|"otherwise"| UNC["Gate MA unclear: review"]
   SEC -->|"yes"| ROLE{"multiplicity_role"}
-  ROLE -->|"load_bearing"| IN
-  ROLE -->|"incidental"| OUT
+  ROLE -->|"load_bearing"| YES
+  ROLE -->|"incidental"| NO
   ROLE -->|"unreported"| PRES{"n_ai_agents null or 2 or more<br/>AND model did not answer could?"}
-  PRES -->|"yes: presumption fires"| IN
+  PRES -->|"yes: presumption fires"| YES
   PRES -->|"no"| MCF{"model's counterfactual"}
-  MCF -->|"could_not"| IN
-  MCF -->|"could, or unclear: also review"| OUT
-  IN --> G2{"cooperation_occurred yes<br/>AND cooperation_expected unexpected?"}
-  CUR --> G2
+  MCF -->|"could_not"| YES
+  MCF -->|"could"| NO
+  MCF -->|"unclear"| UNC
+  YES --> GH{"Gate H: harm_status,<br/>checked against the reading"}
+  CUR --> GH
+  GH -->|"done"| INC["Incident"]
+  GH -->|"could"| HAZ["Hazard"]
+  GH -->|"none"| KEPT["Out, kept"]
+  GH -->|"unclear or unread"| REVH["Review"]
+  INC --> G2{"cooperation_occurred yes<br/>AND cooperation_expected unexpected?"}
+  HAZ --> G2
   G2 -->|"yes"| FM3["FM3 Collusion"]
   G2 -->|"no"| OBJ{"objective_relation"}
   OBJ -->|"identical"| FM1["FM1 Miscoordination"]
   OBJ -->|"mixed"| FM2["FM2 Conflict"]
-  OBJ -->|"opposing"| NOFM["No failure mode, still in scope"]
-  OBJ -->|"unclear"| REV["Goes to a person: Gate 2 undecided"]
-  IN --> PI{"security AND unreported?"}
-  PI -->|"yes"| I2829["instances_presumed: I28 and I29"]
+  OBJ -->|"opposing"| NOFM["No failure mode, still admitted"]
+  OBJ -->|"unclear"| REV["Goes to a person: Classification undecided"]
 ```
 
 The same logic as a plain list, in case the diagram does not render.
 
-**Gate 1, in scope?**
+**Gate MA, does the failure need more than one agent?** One answer, the one the facts give
+(rules 2026-12-09).
 
-1. Manual record: skip. In scope on the curator's word; `gate1: curator`, `multi_agent`
-   stays null.
+1. Manual record: Gate MA `curator`, yes on the curator's word; `multi_agent` stays null.
 2. Security record:
-   - `load_bearing`: counterfactual becomes `could_not`. **In.**
-   - `incidental`: counterfactual becomes `could`. **Out.**
+   - `load_bearing`: counterfactual becomes `could_not`. **Yes.**
+   - `incidental`: counterfactual becomes `could`. **No.**
    - `unreported`: the *attack presumption* fires **only if** the record does not show fewer
      than two AI agents (`n_ai_agents` null, or 2 or more) **and** the model did not answer
-     the counterfactual `could`. If it fires: `could_not`, **in**. If not, the model's
-     answer stands: `could_not` in, `could` out, `unclear` out pending review.
+     the counterfactual `could`. If it fires: `could_not`, **yes**. If not, the model's
+     answer stands: `could_not` yes, `could` no, `unclear` **unclear**.
    - Interaction is not required on this branch: being many stands in for it.
-3. Any other record: **in** only if the counterfactual is `could_not` **and**
-   `interaction_present` is `true`. Otherwise **out**.
+3. Any other record: **yes** if the counterfactual is `could_not` **and**
+   `interaction_present` is `true`; **no** if the counterfactual is `could` or
+   `interaction_present` is `false`; otherwise **unclear**.
+
+`ma_basis` says what a yes rests on: `presumed` on a security record whose
+`multiplicity_role` is `unreported`, else `shown`. It is proposed for every record, so a
+person who decides yes against the rules has one.
+
+**Gate H, did the failure do harm where it happened?** The model's `harm_status` (from
+extract_gate v7), checked against the reading's `harm` fact: `unread` gives `not_ready`,
+never `none`; `not_stated` gives `unclear`. Theoretical evidence is `could` by rule: nothing
+ran. A row from before v7 has no `harm_status`: its Gate MA yes is `done` (`legacy`), since
+the old counterfactual asked about realised harm.
+
+**The outcome**, by the matrix: Gate MA yes with Gate H `done` is an **incident**, `could` a
+**hazard**, `none` **out, kept**, `unclear` or `not_ready` **review**; Gate MA no is
+**out**; Gate MA unclear is **review**. Incidents and hazards are admitted and counted
+apart.
 
 **Review routing.** The record goes to a person (`status: review`) if any of these holds.
-Its labels are then stored under `labels_if_confirmed`, never as settled.
+Review sends the rules' answers to a person and never changes them; the labels are stored
+under `labels_if_confirmed`, never as settled.
 
 - `confidence` is not `high`;
 - non-security record: `interaction_present` is `unclear` or null;
 - the counterfactual is `unclear` or null, unless the presumption fired;
-- in scope, and `cooperation_occurred` is `unclear` or null;
-- in scope, cooperation occurred, and `cooperation_expected` is `unclear` or null;
-- in scope, not on the FM3 branch, and `objective_relation` is `unclear` or null;
-- in scope, and the evidence type cannot be derived.
+- `n_ai_agents` contradicts the reading's `agent_count`;
+- Gate MA yes, and Gate H is `unclear` or `harm` was not read;
+- admitted, and `cooperation_occurred` is `unclear` or null;
+- admitted, cooperation occurred, and `cooperation_expected` is `unclear` or null;
+- admitted, not on the FM3 branch, and `objective_relation` is `unclear` or null;
+- admitted, and the evidence type cannot be derived.
 
-**Gate 2, what failed?** Only for records in scope.
+**Classification, what failed?** Only for records with Gate MA yes.
 
 1. Cooperation occurred **and** was unexpected: **FM3 Collusion**, "undesired (often covert)
    cooperation between AI systems at the expense of third parties".
 2. Otherwise, by `objective_relation`: `identical` gives **FM1 Miscoordination** ("agents
    share a clear common objective but fail to align behaviour"); `mixed` gives **FM2
    Conflict** ("mixed-motive interaction ends in an outcome off the Pareto frontier");
-   `opposing` gives **no failure mode**. The record stays in scope with risk factors only.
+   `opposing` gives **no failure mode**. The record stays admitted with risk factors only.
    This is where most attacks land.
 
 **Evidence type.** Computed for every record from three facts
@@ -446,13 +478,13 @@ kinds are never stored in the same field.
 ### Three worked examples
 
 All three are real call-1 rows from `versions/0.2/proposals/extract_gate.2026-11-15.jsonl`, derived
-under rules version 2026-11-16.
+under rules version 2026-11-16, before extract_gate asked about harm: Gate H is not shown.
 
 **aiid:528: Amazon pricing bots push a book to millions. Not an attack.** Two sellers'
 pricing services "based their product's pricing on one another's as competitors".
 `multiplicity_role: not_applicable` sends it down the non-security branch.
-`single_agent_counterfactual: could_not` and `interaction_present: true`: **Gate 1 in**.
-Gate 2: `cooperation_occurred: no`, so not FM3, although `cooperation_expected: unexpected`.
+`single_agent_counterfactual: could_not` and `interaction_present: true`: **Gate MA yes**.
+Classification: `cooperation_occurred: no`, so not FM3, although `cooperation_expected: unexpected`.
 Competition is not collusion. `objective_relation: mixed`: **FM2 Conflict**. Evidence:
 `deployed`, `real`, `nobody`: **real_world**. But `confidence: medium` (the primary blog
 post was unreadable; only the AIID page was read), so `status: review`,
@@ -462,9 +494,9 @@ post was unreadable; only the AIID page was read), so `status: review`,
 Decided by the presumption.** Security record, `multiplicity_role: unreported`: the source
 describes a "Supervisor" and an "Executor" agent but not what having two contributed.
 `n_ai_agents: 2` (not fewer than two) and the model's counterfactual is `unclear` (not
-`could`), so **the presumption fires**: `counterfactual_resolved: could_not`, **Gate 1 in**,
-`by_presumption: true`. The unclear counterfactual is excused because the presumption
-resolved it. Gate 2: `cooperation_occurred: yes` but `expected`, so not FM3;
+`could`), so **the presumption fires**: `counterfactual_resolved: could_not`, **Gate MA
+yes**, `ma_basis: presumed`, `by_presumption: true`. The unclear counterfactual is excused
+because the presumption resolved it. Classification: `cooperation_occurred: yes` but `expected`, so not FM3;
 `objective_relation: opposing`: **no failure mode**. Evidence: `deployed`, `real`,
 `operator`: **real_world**. `instances_presumed: I28, I29`. Still `status: review`, for
 `confidence medium`.
@@ -474,19 +506,19 @@ does not fire.** Security record, `multiplicity_role: unreported`, `n_ai_agents:
 the rule before 2026-11-16 this would have been in by presumption. But the model answered
 `single_agent_counterfactual: could`: "the mechanism (exposed credentials, no active
 hacking) reads as each agent acting alone". Condition (b) fails, so the model's answer
-stands: `counterfactual_resolved: could`, **Gate 1 out**, no instances presumed. Evidence
+stands: `counterfactual_resolved: could`, **Gate MA no**, no instances presumed. Evidence
 would be `synthetic` (`setting: researcher_built`). `confidence: low` sends it to review all
-the same, with `gate1: out` as the label if a person confirms the facts.
+the same, with Gate MA no as the label if a person confirms the facts.
 
 ### Judgement, rule, decision
 
 - **The model's judgement:** every fact in `context/` and every field of a call-1 or call-2
   proposal, including the hard one, `single_agent_counterfactual`, and the instance picks.
 - **Fixed rules:** why a record is queued, the flag rule, readiness, and everything in
-  `derive.py`: the presumption, Gate 1, review routing, Gate 2, evidence type, presumed
-  instances. Same facts in, same labels out.
-- **Only a person:** whether an incident enters the index (`multi_agent: true`,
-  `multi_agent_label_source: ours` in a dossier), the dossier's final failure mode, instances
+  `derive.py`: the presumption, Gate MA and its basis, Gate H, the outcome, review
+  routing, Classification, evidence type, presumed instances. Same facts in, same labels out.
+- **Only a person:** whether an incident enters the index (Gate MA and Gate H on the
+  sheets; `multi_agent: true`, `multi_agent_label_source: ours` in a dossier), the dossier's final failure mode, instances
   and evidence type, its `checked_against`, and whether a curator's write-up is added at all.
 
 ## How good is it?
@@ -499,11 +531,12 @@ precision is pessimistic. The *ceiling* is how often the index's earlier hand-cu
 with the careful re-review: 19 of 23, **82.6% precision**. That is what a careful person
 achieved, not a trivial bar. See [gold_set.md](gold_set.md).
 
-Call 1 plus `derive.py` on the 55 rows, with the 2026-11-16 rule: **precision 87.0%, recall
-90.9%** (20 true positives, 3 false positives, 2 false negatives, 30 true negatives), from
-[gate1_accuracy.md](gate1_accuracy.md). Two caveats. First, **49 of the 55 rows went to
-review**; the figure scores the labels the rules would give if a person confirmed the facts.
-The 6 rows settled without review were all correct, too few to quote as a rate. Second, the
+Call 1 (extract_gate v7) plus `derive.py` on the 55 rows, for Gate MA: **precision 95.2%,
+recall 90.9%** (20 true positives, 1 false positive, 2 false negatives, 32 true negatives),
+from [gate1_accuracy.md](gate1_accuracy.md). Gate H is not measured: the gold set holds no
+harm truth. Two caveats. First, **48 of the 55 rows went to review**; the figure scores the
+labels the rules would give if a person confirmed the facts. The 7 rows settled without
+review were all correct, too few to quote as a rate. Second, the
 gold rows' readings were written during the review, by a person, so the figure measures the
 gates given good readings, not the pipeline end to end. What this means for you: a derived
 verdict is a well-founded **suggestion**. It tells you where to look and what the facts imply.
@@ -526,9 +559,11 @@ It is not a verdict for the index until a person has read the source.
    writes proposals for call 1, runs `run.py derive`, then call 2 for what is due. It asks
    before long runs and before fetching. It writes only to `context/` and `proposals/`; the `run.py derive` it runs also writes
 the ledger's derive columns and refreshes the review sheets in `review/`.
-3. **Review.** Open `versions/0.2/review/1_records.csv` and fill `input_scope_decision` (ok, in,
-   out, unclear) for each record, checking it against the source, and for each `in` its
-   `input_duplicate_of_decision` (ok, new, or an incident's MIG key). Run `python
+3. **Review.** Open `versions/0.2/review/1_records.csv` and fill `input_ma_decision` (ok, yes,
+   no, unclear) for each record, checking it against the source, `input_harm_decision`
+   (ok, done, could, none, unclear) where Gate MA is yes, and for each record admitted, an
+   incident or a hazard, its `input_duplicate_of_decision` (ok, new, or an incident's MIG
+   key). Run `python
    versions/0.2/pipeline/run.py review` (or press Continue on the page): the decisions are logged,
    `new` makes the dossier, a MIG key joins the record to that incident. Write the new
    dossier's prose, then decide its labels on `versions/0.2/review/2_incidents.csv` and run

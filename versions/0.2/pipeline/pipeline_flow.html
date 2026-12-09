@@ -953,8 +953,8 @@ function defs() {
   { id: "instances", status: ran("instances"), by: "model", x: 780, y: 680, title: "Propose risk instances",
     num: n(fl("instances").n), cap: "with risk instances, of " + nIn("instances") + " decided in" + (row("instances", "Records a person decided in", "neither") ? " · " + n(row("instances", "Records a person decided in", "neither")) + " none yet" : ""),
     plain: ["The finer description of an incident a person has put in scope. A model says which of the repo's risk instances it shows, for example “Swarm Attacks”, and must quote the words that show each. A proposal may also name none at all.",
-            "It comes after Decide scope, never before or beside it: only the records you decided in get a proposal. The rules' own answer is not enough.",
-            "Where it is used: the proposal is shown beside the decided record on the scope sheet, and when Claude fills a dossier it adopts the instances quoted with high or medium confidence; low ones only go in the notes. Through the dossiers they reach the index. It never changes scope, nor the failure type.",
+            "It comes after Decide records, never before or beside it: only the records you admitted, as an incident or a hazard, get a proposal. The rules' own answer is not enough.",
+            "Where it is used: the proposal is shown beside the decided record on sheet 1, and when Claude fills a dossier it adopts the instances quoted with high or medium confidence; low ones only go in the notes. Through the dossiers they reach the index. It never changes Gate IN, nor the failure type.",
             "A dossier you put in scope that has no risk instances is proposed for too; the Dossiers box counts those."],
     tech: "Classifier call 2: " + promptOf("instances", "prompts/assign_instances.v2.md") + ". Descriptive only; does not set scope or failure mode. In: the records whose newest scope decision is in (review/record_decisions_log.csv), in an incident or not. instances_due() also lists dossiers with multi_agent true, label source ours and empty instances; a verdict in_scope with no person's decision is not due. Consumers: sheet 1, on decided rows (scope_sheet_rows reads proposal_rows('assign_instances')) and Claude-filled dossiers (high/medium adopted, low in the notes). The presumed I28/I29 pair comes from derive.py, not from this call. A proposal row can hold instances [] (considered and rejected only). The count: decided-in records with an assign_instances proposal or instances in their dossier.",
     byNote: "Instructions: " + promptOf("instances", "prompts/assign_instances.v2.md") + ". Run in Claude Code: /classify-incidents, call 2.",
@@ -972,19 +972,19 @@ function defs() {
     extra: scopeGuide, cmd: "python versions/0.2/pipeline/run.py review" },
   { id: "review", kind: "hand", status: (edgeN("review", "dossiers") || fstop("review")) ? "run" : "waiting", by: "person", x: 1030, y: 680, title: "New or duplicate",
     num: n(fl("review").held), cap: "awaiting duplicate_of, of " + nIn("review") + " decided in · " + n(edgeN("review", "dossiers")) + " in an incident, " + n(fstop("review")) + " no dossier",
-    plain: ["A person has decided these records are in scope. Now: is each one a new incident, or one the index already holds? The pipeline proposes an answer from the url, the text and the dates; the person confirms it with ok, or writes new, or the incident's MIG key.",
-            "New: a dossier is made, its labels proposed from the record, its scope the person's. A MIG key: the record joins that incident as a further source, so one incident is never counted twice.",
-            "How to do it: on the same sheet, versions/0.2/review/1_records.xlsx, fill duplicate_of_decision for every record you decide in."],
-    tech: "run.py review reads duplicate_of_decision from versions/0.2/review/1_records.xlsx: required for every record decided in. duplicate_of_proposed comes from pipeline/dedupe.py (same url, or TF-IDF text cosine helped by close dates; measured on the curator's merges). new runs the promote logic (scaffolds versions/0.2/incidents/<mig_key>.md; a record that is not ready is refused and comes back); a MIG key adds the record to that dossier's sources. Logged in versions/0.2/review/record_decisions_log.csv, label duplicate_of. 0.1's promote no is kept as label dossier, no.",
+    plain: ["A person has admitted these records, as incidents or hazards. Now: is each one a new incident, or one the index already holds? The pipeline proposes an answer from the url, the text and the dates; the person confirms it with ok, or writes new, or the incident's MIG key.",
+            "New: a dossier is made, its labels proposed from the record, its Gate MA and Gate H the person's. A MIG key: the record joins that incident as a further source, so one incident is never counted twice.",
+            "How to do it: on the same sheet, versions/0.2/review/1_records.csv, fill input_duplicate_of_decision for every record you admit."],
+    tech: "run.py review reads input_duplicate_of_decision from versions/0.2/review/1_records.csv: required for every record whose decisions make it an incident or a hazard. duplicate_of_proposed comes from pipeline/dedupe.py (same url, or TF-IDF text cosine helped by close dates; measured on the curator's merges). new runs the promote logic (scaffolds versions/0.2/incidents/<mig_key>.md; a record that is not ready is refused and comes back); a MIG key adds the record to that dossier's sources. Logged in versions/0.2/review/record_decisions_log.csv, label duplicate_of. 0.1's promote no is kept as label dossier, no.",
     byNote: "The proposal and the blank file are made by a script; the person decides.",
-    inp: "A record a person decided in.", out: "A new incident, or a further source of one.", prod: "versions/0.2/incidents/<mig_key>.md",
+    inp: "A record a person admitted.", out: "A new incident, or a further source of one.", prod: "versions/0.2/incidents/<mig_key>.md",
     extra: reviewGuide, cmd: "python versions/0.2/pipeline/run.py review" },
   { id: "dossiers", kind: "doc", status: M.dossiers ? "run" : "waiting", by: "person", x: 1280, y: 680, title: "Dossiers",
     num: n(fl("dossiers").n), cap: "incidents, from " + n(fl("dossiers").in) + " source records · " + n(verified) + " checked against the primary in full",
-    plain: ["A dossier is our own file on one incident. It says what happened, how, which agents were involved, the person's verdict (in scope, out of scope or unclear) and how well it was checked against the original source.",
-            "Every dossier is a row of the index, whatever its verdict: an “out of scope” dossier records that someone looked, and why it was turned away. Each says what a person checked it against: the original source in full or in part, or only a secondhand account; " + n(verified) + " of " + n(M.dossiers) + " were checked against the original in full so far.",
+    plain: ["A dossier is our own file on one incident. It says what happened, how, which agents were involved, the person's Gate IN decisions and their outcome (incident, hazard, or out) and how well it was checked against the original source.",
+            "Every dossier is a row of the index, whatever its outcome: an “out” dossier records that someone looked, and why it was turned away. Each says what a person checked it against: the original source in full or in part, or only a secondhand account; " + n(verified) + " of " + n(M.dossiers) + " were checked against the original in full so far.",
             "From this box on, the map counts incidents, not records: one dossier is one incident, however many sources tell it. The " + n(fl("dossiers").in) + " records that reach this box become " + n(fl("dossiers").n) + " incidents; the rest are other sources' reports of an incident already counted."],
-    tech: "versions/0.2/incidents/<mig_key>.md. YAML frontmatter plus seven fixed sections. The labels and facts (scope, failure mode, instances, evidence type, title, date, actors, systems, checked_against, check_note) live in the ledger, versions/0.2/ledger/ledger.csv, on the incident's canonical record; they are proposed by the pipeline and decided on versions/0.2/review/2_incidents.xlsx, logged in versions/0.2/review/incident_decisions_log.csv, and written into the frontmatter by run.py review. The prose (sections, multi_agent_basis, sources) is written by hand, or by Claude on the curator's request (notes open “Written by Claude”). The count: dossiers with a record behind them, one per incident; in = records listed in a dossier's sources (dossier_source_refs ∩ records).",
+    tech: "versions/0.2/incidents/<mig_key>.md. YAML frontmatter plus seven fixed sections. The labels and facts (Gate MA with its basis, Gate H, failure mode, instances, evidence type, title, date, actors, systems, checked_against, check_note) live in the ledger, versions/0.2/ledger/ledger.csv, on the incident's canonical record; they are proposed by the pipeline and decided on versions/0.2/review/2_incidents.csv, logged in versions/0.2/review/incident_decisions_log.csv, and written into the frontmatter by run.py review. The prose (sections, multi_agent_basis, sources) is written by hand, or by Claude on the curator's request (notes open “Written by Claude”). The count: dossiers with a record behind them, one per incident; in = records listed in a dossier's sources (dossier_source_refs ∩ records).",
     byNote: "Made by a script; labels proposed by the pipeline and decided by a person on sheet 2; prose written by a person, or by Claude when the curator asks.",
     inp: "A person’s decision.", out: "The curated record.", prod: "versions/0.2/incidents/<mig_key>.md",
     cmd: "python versions/0.2/pipeline/run.py review  (sheet 2: decide incidents)" },
@@ -996,9 +996,9 @@ function defs() {
     inp: "All the incident files and logs.", out: "Pass, or a list of problems.", prod: "nothing: it only reports",
     cmd: "python versions/0.2/pipeline/run.py check" },
   { id: "index", kind: "doc", status: kept("index"), by: "script", x: 1780, y: 680, title: "Index",
-    num: n(fl("index").n), cap: "incidents · " + n(O(O(fl("index").stop)[0]).n) + " in scope, in the report",
-    plain: ["The finished table of incidents, rebuilt from the dossiers every time: one row per incident, whatever its verdict. This is what the rest of the project reads.",
-            "Only the incidents a person put in scope go into the report. Those decided out of scope or unclear stay in the table with that flag, as the record that someone looked and why they were turned away."],
+    num: n(fl("index").n), cap: "incidents · " + n(O(O(fl("index").stop)[0]).n) + " admitted, in the report",
+    plain: ["The finished table of incidents, rebuilt from the dossiers every time: one row per incident, whatever its outcome. This is what the rest of the project reads.",
+            "Only the incidents and hazards a person admitted go into the report, counted apart. Those decided out, out kept or unclear stay in the table with their outcome, as the record that someone looked and why they were turned away."],
     tech: "run.py index sets every record's stage, reason and in_index in the ledger (ledger_outcome), and writes versions/0.2/out/incident_index.csv and versions/0.2/state/pipeline.json, the counts this page is drawn from; run.py viz renders this page. Generated; never edited by hand.",
     inp: "All the incident files.", out: "One table.", prod: "versions/0.2/out/incident_index.csv",
     cmd: "python versions/0.2/pipeline/run.py index" },
@@ -1067,22 +1067,23 @@ function prefilterRules(box) {
 // CLAUDE.md § Rules and versions/0.2/docs/input_layer.md; run.py check enforces them.
 function scopeGuide(box) {
   const line = (parts, tag) => { const p = el(tag || "p"); parts.forEach(x => p.appendChild(Array.isArray(x) ? el(x[0], "", x[1]) : document.createTextNode(x))); return p; };
-  box.appendChild(el("h3", "", "How to decide scope"));
+  box.appendChild(el("h3", "", "How to decide Gate IN"));
   const ol = el("ol");
   [
-    ["Open ", ["code", "versions/0.2/review/1_records.xlsx"], ". One row is one record. Read the title and the quote; open the link when you need more."],
-    ["The columns ", ["code", "scope_proposed"], " and ", ["code", "scope_why"], " are the rules’ proposal and its reason. They are not an answer."],
-    ["Fill the yellow column ", ["code", "scope_decision"], ": ", ["code", "ok"], " to agree with the proposal, or ", ["code", "in"], ", ", ["code", "out"], " or ", ["code", "unclear"], ". For in, also ", ["code", "duplicate_of_decision"], ". Add a ", ["code", "reason"], " if you can."],
+    ["Open ", ["code", "versions/0.2/review/1_records.csv"], ". One row is one record. Read the title and the quote; open the link when you need more."],
+    ["The columns ", ["code", "ma_proposed"], ", ", ["code", "harm_proposed"], " and their ", ["code", "_why"], " are the rules’ proposals and their reasons. They are not an answer."],
+    ["Fill ", ["code", "input_ma_decision"], " (Gate MA): ", ["code", "ok"], " to agree with the proposal, or ", ["code", "yes"], ", ", ["code", "no"], " or ", ["code", "unclear"], ". Where it is yes, fill ", ["code", "input_harm_decision"], " (Gate H): ", ["code", "done"], ", ", ["code", "could"], ", ", ["code", "none"], " or ", ["code", "unclear"], ". For an incident or a hazard, also ", ["code", "input_duplicate_of_decision"], ". Add an ", ["code", "input_reason"], " if you can."],
     ["Save, then press Continue, or run ", ["code", "python versions/0.2/pipeline/run.py review"], ". Your answers go into the log versions/0.2/review/record_decisions_log.csv. A row you left blank stays on the next sheet; a row filled wrongly is reported and comes back blank."],
   ].forEach(parts => ol.appendChild(line(parts, "li")));
   box.appendChild(ol);
   const scope = el("ul", "scope");
-  [[["b", "in: "], "two or more AI agents, and the harm came from them acting on each other. It goes on to New or duplicate."],
-   [["b", "out: "], "one agent, or many doing what one could have done. It ends here."],
-   [["b", "unclear: "], "the source was read and does not say. It ends here."]]
+  [[["b", "Gate MA yes: "], "the failure needed two or more AI agents, done or only possible; one agent could not have produced it."],
+   [["b", "Gate MA no: "], "one agent, or many doing what one could have done. It ends here."],
+   [["b", "Gate MA unclear: "], "the source was read and does not say. It ends here."],
+   [["b", "Gate H: "], "done is an incident, could a hazard; both go on to New or duplicate, and are counted apart. none is out, kept; unclear ends here."]]
     .forEach(parts => scope.appendChild(line(parts, "li")));
   box.appendChild(scope);
-  box.appendChild(el("p", "note", "Only a person puts an incident in scope. A rule, a model or another database’s tag can only suggest it."));
+  box.appendChild(el("p", "note", "Only a person admits an incident. A rule, a model or another database’s tag can only suggest it."));
 }
 
 function reviewGuide(box) {
@@ -1090,7 +1091,7 @@ function reviewGuide(box) {
   box.appendChild(el("h3", "", "How to decide new or duplicate"));
   const sh = el("ol");
   [
-    ["In ", ["code", "versions/0.2/review/1_records.xlsx"], ", every record you decide ", ["code", "in"], " needs ", ["code", "duplicate_of_decision"], ": ", ["code", "ok"], " to take the proposal, ", ["code", "new"], " for a new incident, or the MIG key of the incident it already is."],
+    ["In ", ["code", "versions/0.2/review/1_records.csv"], ", every record your Gate IN decisions make an incident or a hazard needs ", ["code", "input_duplicate_of_decision"], ": ", ["code", "ok"], " to take the proposal, ", ["code", "new"], " for a new incident, or the MIG key of the incident it already is."],
     ["Save, then press Continue, or run ", ["code", "python versions/0.2/pipeline/run.py review"], ". new makes the dossier; a MIG key adds the record to that incident's sources. The answers go into versions/0.2/review/record_decisions_log.csv."],
   ].forEach(parts => sh.appendChild(line(parts, "li")));
   box.appendChild(sh);
@@ -1099,7 +1100,7 @@ function reviewGuide(box) {
   [
     ["Write the prose of the new dossier in versions/0.2/incidents/ (its sections and ", ["code", "multi_agent_basis"], "), or ask Claude to write it from the pipeline's readings: its notes open “Written by Claude”, and you check it against the original source."],
     ["Read the original source, not only the summary or the machine’s suggestion."],
-    ["Decide its labels in ", ["code", "versions/0.2/review/2_incidents.xlsx"], ": for incident_scope, failure_mode, instances and evidence_type, ", ["code", "ok"], " takes the proposal, a value replaces it. Change the facts (date, actors, systems) in their cells. Never edit labels in the dossier itself: they are written there from the ledger."],
+    ["Decide its labels in ", ["code", "versions/0.2/review/2_incidents.csv"], ": for incident_ma, incident_ma_basis, incident_harm, failure_mode, instances and evidence_type, ", ["code", "ok"], " takes the proposal, a value replaces it. Change the facts (date, actors, systems) in their cells. Never edit labels in the dossier itself: they are written there from the ledger."],
     ["Say what you checked it against: set ", ["code", "checked_against"], " (primary_full, primary_partial, secondary_only, not_checked), say in one sentence in ", ["code", "check_note"], " what you read and what is unconfirmed, and write the detail in ", ["code", "verification_note"], "; it is added to ", ["code", "## Verification notes"], ", dated."],
     ["Run ", ["code", "python versions/0.2/pipeline/run.py review"], ", then ", ["code", "python versions/0.2/pipeline/run.py check"], ". It must pass."],
   ].forEach(parts => ol.appendChild(line(parts, "li")));
