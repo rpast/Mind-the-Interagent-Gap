@@ -1,6 +1,6 @@
 {
   "generated": "2026-12-09",
-  "generated_at": "2026-12-09T00:29",
+  "generated_at": "2026-12-09T08:18",
   "incidents": [
     {
       "actor_count": "2+",
@@ -122,7 +122,7 @@
       "instances_presumed": "",
       "interaction_kind": "orchestration",
       "last_verified": "2026-11-30",
-      "ma_basis": "",
+      "ma_basis": "shown",
       "mig_key": "MIG-0030",
       "multi_agent": "True",
       "multi_agent_label_source": "ours",
@@ -156,7 +156,7 @@
       "instances_presumed": "",
       "interaction_kind": "unclear",
       "last_verified": "2026-12-01",
-      "ma_basis": "",
+      "ma_basis": "shown",
       "mig_key": "MIG-0032",
       "multi_agent": "True",
       "multi_agent_label_source": "ours",
@@ -802,7 +802,7 @@
       "instances_presumed": "",
       "interaction_kind": "shared-environment",
       "last_verified": "2026-12-01",
-      "ma_basis": "",
+      "ma_basis": "shown",
       "mig_key": "MIG-0039",
       "multi_agent": "True",
       "multi_agent_label_source": "ours",
@@ -1346,7 +1346,7 @@
       "instances_presumed": "",
       "interaction_kind": "shared-environment",
       "last_verified": "2026-12-01",
-      "ma_basis": "",
+      "ma_basis": "shown",
       "mig_key": "MIG-0042",
       "multi_agent": "True",
       "multi_agent_label_source": "ours",
@@ -1380,7 +1380,7 @@
       "instances_presumed": "",
       "interaction_kind": "orchestration",
       "last_verified": "2026-11-30",
-      "ma_basis": "",
+      "ma_basis": "shown",
       "mig_key": "MIG-0019",
       "multi_agent": "True",
       "multi_agent_label_source": "ours",
@@ -1516,7 +1516,7 @@
       "instances_presumed": "",
       "interaction_kind": "communication",
       "last_verified": "2026-12-01",
-      "ma_basis": "",
+      "ma_basis": "presumed",
       "mig_key": "MIG-0040",
       "multi_agent": "True",
       "multi_agent_label_source": "ours",
@@ -1890,7 +1890,7 @@
       "instances_presumed": "",
       "interaction_kind": "communication",
       "last_verified": "2026-12-02",
-      "ma_basis": "",
+      "ma_basis": "presumed",
       "mig_key": "MIG-0053",
       "multi_agent": "True",
       "multi_agent_label_source": "ours",
@@ -3533,17 +3533,17 @@
             "rows": [
               {
                 "label": "No: one agent could have done it, or the agents did not act on each other",
-                "n": 232,
+                "n": 318,
                 "tech": "gate_ma no"
               },
               {
                 "label": "Unclear: a fact Gate MA turns on is unclear",
-                "n": 134,
+                "n": 47,
                 "tech": "gate_ma unclear"
               },
               {
                 "label": "Yes: more than one agent was needed",
-                "n": 31,
+                "n": 32,
                 "tech": "gate_ma yes"
               }
             ],
@@ -3556,6 +3556,11 @@
                 "label": "Presumed: an attack by several agents, what their number added not reported",
                 "n": 31,
                 "tech": "ma_basis presumed"
+              },
+              {
+                "label": "Shown: the source shows the agents acting on each other",
+                "n": 1,
+                "tech": "ma_basis shown"
               }
             ],
             "title": "What a Gate MA yes rests on"
@@ -3565,7 +3570,7 @@
             "rows": [
               {
                 "label": "Done: the failure did harm",
-                "n": 31,
+                "n": 32,
                 "tech": "gate_h done"
               }
             ],
@@ -3576,17 +3581,17 @@
             "rows": [
               {
                 "label": "Incident: multi-agent, harm done",
-                "n": 31,
+                "n": 32,
                 "tech": "outcome incident"
               },
               {
                 "label": "Out: not multi-agent",
-                "n": 232,
+                "n": 318,
                 "tech": "outcome out"
               },
               {
                 "label": "Needs a person on Gate MA or Gate H",
-                "n": 134,
+                "n": 47,
                 "tech": "outcome review"
               }
             ],
@@ -3648,7 +3653,7 @@
             "to": "evtype"
           }
         ],
-        "rule": "ledger/ledger.csv columns rules_gate_ma, rules_ma_basis, rules_gate_h, rules_outcome, rules 2026-12-08",
+        "rule": "ledger/ledger.csv columns rules_gate_ma, rules_ma_basis, rules_gate_h, rules_outcome, rules 2026-12-09",
         "run_ended": 0,
         "run_here": [],
         "run_new": 10,
@@ -3817,7 +3822,7 @@
             "to": "scope"
           }
         ],
-        "rule": "labels_of(verdict).failure_mode and status, rules 2026-12-08",
+        "rule": "labels_of(verdict).failure_mode and status, rules 2026-12-09",
         "run_ended": 0,
         "run_here": [],
         "run_new": 10,
@@ -3854,13 +3859,23 @@
               },
               {
                 "label": "The rules said out: a person decided out",
-                "n": 360,
+                "n": 317,
                 "tech": "rules_say out; out"
               },
               {
                 "label": "The rules said out: a person decided unclear",
-                "n": 5,
+                "n": 1,
                 "tech": "rules_say out; unclear"
+              },
+              {
+                "label": "The rules said unclear: a person decided out",
+                "n": 43,
+                "tech": "rules_say unclear; out"
+              },
+              {
+                "label": "The rules said unclear: a person decided unclear",
+                "n": 4,
+                "tech": "rules_say unclear; unclear"
               }
             ],
             "title": "What the rules said, and what a person decided"
@@ -4539,7 +4554,7 @@
         "yes"
       ],
       "recent_from": "2024-01-01",
-      "where": "versions/0.2/pipeline/run.py:1520"
+      "where": "versions/0.2/pipeline/run.py:1541"
     },
     "queue": 1132,
     "queue_basis": {
@@ -4577,7 +4592,7 @@
       "out_of_scope": 93,
       "review": 304
     },
-    "verdicts_rules": "2026-12-08",
+    "verdicts_rules": "2026-12-09",
     "waits": []
   },
   "modes": {

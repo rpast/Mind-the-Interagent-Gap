@@ -94,7 +94,15 @@ A failure that needed several agents and was stopped before it did damage passes
 - `presumed` — the multiplicity rule put it in: an attack whose multiplicity is
   `unreported` (§ The security branch below), with the presumed instances I28 and I29.
 
-Every count in the report that rests on Gate MA gives the two apart.
+Every count in the report that rests on Gate MA gives the two apart. The rules propose a
+basis for every record, whatever their Gate MA answer, so a person who decides `yes`
+against a proposed `no` or `unclear` has one to agree with or replace.
+
+**One proposal per gate.** The rules give Gate MA the answer the facts give, and `unclear`
+only when the facts give none. A reason to ask a person (confidence below high, a fact the
+gate turns on left unclear, an agent count that contradicts the reading) sends the record
+to review with its answer; it never replaces the answer with `unclear`. Since rules
+2026-12-09.
 
 One agent acting on another counts as interaction: injection, recruitment, deception. One
 agent misbehaving while others happen to be present does not.
@@ -260,8 +268,10 @@ record goes to review, and it is never guessed.
 
 > Did the failure produce its effect where the event happened?
 
-Asked only where Gate MA is `yes`. Where Gate MA is `no` the event is out whatever Gate H
-would say; where it is `unclear`, Gate MA is settled first.
+Decided where Gate MA is `yes`. Where Gate MA is `no` the event is out whatever Gate H
+says; where it is `unclear`, Gate MA is settled first. The rules still propose Gate H
+wherever extract_gate v7 answered `harm_status`, so a person who turns Gate MA to `yes`
+finds a proposal waiting.
 
 | value | meaning | example |
 |---|---|---|

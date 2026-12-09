@@ -285,11 +285,13 @@ def pipeline_proposals(rm, row, inst_prop):
     if row.get("rules_status"):
         src = f"rules {row.get('rules_version')} from {row.get('gate_prompt')}"
         out["incident_ma"] = (row.get("ma_proposed", ""), row.get("ma_why", ""))
-        out["incident_ma_basis"] = (row.get("rules_ma_basis", ""), src
-                                    if row.get("rules_ma_basis") else "")
+        out["incident_ma_basis"] = (row.get("rules_ma_basis", ""), rm.ma_basis_why(row))
         out["incident_harm"] = (row.get("harm_proposed", ""), row.get("harm_why", ""))
         out["failure_mode"] = (row.get("rules_failure_mode") or "none", src)
         out["evidence_type"] = (row.get("rules_evidence_type", ""), src)
+    else:
+        for label in ("incident_ma", "incident_ma_basis", "incident_harm"):
+            out[label] = ("", rm.NO_GATE_WHY)
     if inst_prop:
         ids, why = rm.adoptable_instances(inst_prop)
         out["instances"] = ("; ".join(ids) or "none", f"assign_instances: {why or 'none adoptable'}")

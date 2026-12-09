@@ -367,7 +367,7 @@
   },
   "MIG-0019": {
    "incident_ma_proposed": "yes",
-   "incident_ma_basis_proposed": "",
+   "incident_ma_basis_proposed": "shown",
    "incident_harm_proposed": "done",
    "failure_mode_proposed": "none",
    "instances_proposed": "I28",
@@ -664,7 +664,7 @@
   },
   "MIG-0030": {
    "incident_ma_proposed": "yes",
-   "incident_ma_basis_proposed": "",
+   "incident_ma_basis_proposed": "shown",
    "incident_harm_proposed": "done",
    "failure_mode_proposed": "none",
    "instances_proposed": "I30",
@@ -730,7 +730,7 @@
   },
   "MIG-0032": {
    "incident_ma_proposed": "yes",
-   "incident_ma_basis_proposed": "",
+   "incident_ma_basis_proposed": "shown",
    "incident_harm_proposed": "done",
    "failure_mode_proposed": "FM1",
    "instances_proposed": "I30",
@@ -861,8 +861,8 @@
    "external_record_departure": ""
   },
   "MIG-0039": {
-   "incident_ma_proposed": "no",
-   "incident_ma_basis_proposed": "",
+   "incident_ma_proposed": "unclear",
+   "incident_ma_basis_proposed": "shown",
    "incident_harm_proposed": "done",
    "failure_mode_proposed": "none",
    "instances_proposed": "I14",
@@ -895,8 +895,8 @@
   },
   "MIG-0040": {
    "incident_ma_proposed": "no",
-   "incident_ma_basis_proposed": "",
-   "incident_harm_proposed": "",
+   "incident_ma_basis_proposed": "presumed",
+   "incident_harm_proposed": "could",
    "failure_mode_proposed": "none",
    "instances_proposed": "none",
    "evidence_type_proposed": "synthetic",
@@ -928,7 +928,7 @@
   },
   "MIG-0042": {
    "incident_ma_proposed": "no",
-   "incident_ma_basis_proposed": "",
+   "incident_ma_basis_proposed": "shown",
    "incident_harm_proposed": "done",
    "failure_mode_proposed": "none",
    "instances_proposed": "none",
@@ -1159,8 +1159,8 @@
   },
   "MIG-0053": {
    "incident_ma_proposed": "no",
-   "incident_ma_basis_proposed": "",
-   "incident_harm_proposed": "",
+   "incident_ma_basis_proposed": "presumed",
+   "incident_harm_proposed": "could",
    "failure_mode_proposed": "none",
    "instances_proposed": "none",
    "evidence_type_proposed": "synthetic",

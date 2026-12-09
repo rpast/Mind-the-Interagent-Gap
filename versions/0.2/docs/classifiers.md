@@ -127,7 +127,10 @@ campaigns. It is never null there: a fleet with no statement of its contribution
 `unreported`, not blank. `incidental` is the only value that requires evidence, and like
 every other fact it requires a verbatim quote.
 
-**Routing to review.** A record goes to review, rather than producing a label, when:
+**Routing to review.** A record goes to review when the following hold. Review sends the
+rules' answers to a person; it never changes them (rules 2026-12-09: Gate MA is the
+answer the facts give, `unclear` only where they give none, and `ma_basis` and Gate H are
+proposed with it).
 
 - its `confidence` is below high; or
 - a Gate 1 field is `unclear` or null: `single_agent_counterfactual`, and
@@ -165,8 +168,10 @@ call it, so the pipeline and the gold measurement apply the same rules. In words
   `multiplicity_role`: `load_bearing` → `could_not`; `incidental` → `could`; `unreported` →
   `could_not` when the presumption fires, else the model's answer stands. The presumption
   is applied here, in code, not asked of the model
-- `multi_agent` = `single_agent_counterfactual == "could_not"` AND `interaction_present`.
-  On a security record `interaction_present` is not required: multiplicity stands in for it
+- `multi_agent` = `single_agent_counterfactual == "could_not"` AND `interaction_present`;
+  false on `could`, or `interaction_present` false; null (Gate MA `unclear`) otherwise.
+  On a security record `interaction_present` is not required: multiplicity stands in for
+  it, and the resolved counterfactual alone decides
 - the agent count against the reading (rules 2026-12-04): call 1's `n_ai_agents` is checked
   against the context row's `agent_count`. 2 or more against `one`/`none`, 0 or 1 against
   `several`, and 1 against `unknown` (a named system counted as one agent) make a Gate 1

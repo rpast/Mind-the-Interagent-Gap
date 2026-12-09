@@ -27,7 +27,11 @@ import sys
 # The in and out of every earlier verdict are unchanged: a pre-v7 row's Gate MA yes is
 # Gate H done (the old counterfactual asked about realised harm), except theoretical
 # evidence, which is could and so a hazard.
-RULES_VERSION = "2026-12-08"
+# 2026-12-09: one proposal per gate. Gate MA is the answer the facts give, unclear only
+# when they give none; a review reason routes the record to a person and no longer
+# overwrites the answer with unclear. ma_basis is proposed for every record; Gate H is
+# the model's harm_status wherever extract_gate v7 gave one, whatever Gate MA says.
+RULES_VERSION = "2026-12-09"
 
 UNCLEAR = ("unclear", None)
 NOT_SECURITY = ("not_applicable", None)
@@ -104,14 +108,21 @@ def resolve_counterfactual(row):
 
 
 def multi_agent(row, cf=None):
-    """Gate MA. Security record: the counterfactual resolves to could_not; interaction
-    is not required, multiplicity stands in for it. Any other record: could_not AND
-    interaction_present is true."""
+    """Gate MA as the facts give it: True, False, or None where they give no answer.
+    Security record: the resolved counterfactual decides (could_not True, could False);
+    interaction is not required, multiplicity stands in for it. Any other record: True
+    on could_not AND interaction_present true; False on could, or interaction_present
+    false; else None."""
     if cf is None:
         cf, _ = resolve_counterfactual(row)
     if is_security(row):
-        return cf == "could_not"
-    return cf == "could_not" and row.get("interaction_present") is True
+        return {"could_not": True, "could": False}.get(cf)
+    interaction = row.get("interaction_present")
+    if cf == "could" or interaction is False:
+        return False
+    if cf == "could_not" and interaction is True:
+        return True
+    return None
 
 
 def evidence_type(row):
@@ -189,10 +200,12 @@ def classification_unclear(row):
 # ------------------------------------------------------------------- Gate IN
 
 def ma_basis(row, gate_ma):
-    """What a Gate MA yes rests on: `presumed` where the multiplicity rule put an attack
-    in (multiplicity_role unreported, the presumed pair I28 and I29), else `shown`. None
-    where Gate MA is not yes; a manual record's basis is the curator's to decide."""
-    if gate_ma != "yes":
+    """What a Gate MA yes rests on, or would rest on if a person decides yes: `presumed`
+    where the multiplicity rule puts an attack in (multiplicity_role unreported, the
+    presumed pair I28 and I29), else `shown`. Proposed for every record whatever Gate
+    MA says, so a person who decides yes has one; a manual record's basis is the
+    curator's to decide (None)."""
+    if gate_ma == "curator":
         return None
     if is_security(row) and row.get("multiplicity_role") == "unreported":
         return "presumed"
@@ -200,13 +213,14 @@ def ma_basis(row, gate_ma):
 
 
 def gate_h(row, gate_ma, et, harm_read=None):
-    """(Gate H, its basis). Not asked where Gate MA is no. Theoretical evidence is
-    `could` by rule: nothing ran. A row from before extract_gate v7 has no harm_status;
-    its counterfactual asked about realised harm, so its Gate MA yes is `done`
-    (`legacy`). From v7 the model's harm_status stands, checked against the reading's
-    harm status (`harm_read`): unread gives `not_ready`, never `none`; not_stated gives
-    `unclear`. `harm_read` None skips the check."""
-    if gate_ma == "no":
+    """(Gate H, its basis). Theoretical evidence is `could` by rule: nothing ran. A row
+    from before extract_gate v7 has no harm_status: its counterfactual asked about
+    realised harm, so its Gate MA yes or unclear is `done` (`legacy`), and its Gate MA no
+    is `not_asked`. From v7 the model's harm_status stands whatever Gate MA says (the
+    outcome still follows Gate MA), checked against the reading's harm status
+    (`harm_read`): unread gives `not_ready`, never `none`; not_stated gives `unclear`.
+    `harm_read` None skips the check."""
+    if gate_ma == "no" and "harm_status" not in row:
         return "not_asked", None
     if et == "theoretical":
         return "could", "theoretical"
@@ -268,13 +282,13 @@ def derive(row, manual=None, reading=None, harm_read=None):
     else:
         cf, presumed = resolve_counterfactual(row)
         ma = multi_agent(row, cf)
-        g1 = gate_ma_unclear(row)
+        # the reasons to ask a person; they route the record, never change the answer
+        why += gate_ma_unclear(row)
         conflict = count_conflict(row, reading)
         if conflict:
-            g1 = g1 + [conflict]
-        why += g1
-        gma = "unclear" if g1 else ("yes" if ma else "no")
-        in_scope = ma
+            why.append(conflict)
+        gma = {True: "yes", False: "no"}.get(ma, "unclear")
+        in_scope = ma is True
 
     et = evidence_type(row)
     h, h_basis = gate_h(row, gma, et, harm_read)
@@ -361,7 +375,7 @@ def selftest():
     case("load_bearing with an unclear counterfactual still routes to review",
          _row(multiplicity_role="load_bearing", single_agent_counterfactual="unclear",
               objective_relation="opposing"),
-         status="review", multi_agent=True, gate_ma="unclear",
+         status="review", multi_agent=True, gate_ma="yes", ma_basis="shown",
          review_why=["single_agent_counterfactual"])
     case("incidental -> could", _row(multiplicity_role="incidental",
                                      single_agent_counterfactual="could_not"),
@@ -382,7 +396,7 @@ def selftest():
     case("NEW: unreported, n 1 -> presumption does not fire",
          _row(multiplicity_role="unreported", n_ai_agents=1,
               single_agent_counterfactual="unclear"),
-         status="review", multi_agent=False, by_presumption=False,
+         status="review", multi_agent=None, gate_ma="unclear", by_presumption=False,
          review_why=["single_agent_counterfactual"], instances_presumed=[])
     case("NEW: unreported, n 0, cf could -> out",
          _row(multiplicity_role="unreported", n_ai_agents=0,
@@ -458,15 +472,22 @@ def selftest():
                                    else ("review", "review"))
             case(f"matrix: Gate MA {gma}, Gate H {h} -> {oc}",
                  _row(harm_status=h, **extra), gate_ma=gma, outcome=oc, status=st,
-                 gate_h="not_asked" if gma == "no" else h)
+                 gate_h=h)
     case("Gate H unclear is a review reason where Gate MA is yes",
          _row(harm_status="unclear"), review_why=["harm_status"])
     case("Gate H unclear is no extra reason where Gate MA is unclear",
          _row(harm_status="unclear", single_agent_counterfactual="unclear"),
          review_why=["single_agent_counterfactual"])
-    case("Gate H is not asked where Gate MA is no", _row(harm_status="done",
-                                                         single_agent_counterfactual="could"),
-         gate_h="not_asked", gate_h_basis=None, ma_basis=None, review_why=[])
+    case("Gate H is the model's where Gate MA is no; the outcome stays out",
+         _row(harm_status="could", single_agent_counterfactual="could"),
+         gate_ma="no", gate_h="could", gate_h_basis="model", outcome="out",
+         status="out_of_scope", review_why=[])
+    case("Gate H is not asked where Gate MA is no on a pre-v7 row",
+         _row(single_agent_counterfactual="could"),
+         gate_h="not_asked", gate_h_basis=None, outcome="out")
+    case("Gate MA no, harm unread: not_ready, and no extra review reason",
+         _row(harm_status="done", single_agent_counterfactual="could"), harm_read="unread",
+         gate_h="not_ready", outcome="out", status="out_of_scope", review_why=[])
     case("an unknown harm_status is unclear", _row(harm_status="maybe"),
          gate_h="unclear", outcome="review")
     case("harm_status null is unclear", _row(harm_status=None), gate_h="unclear")
@@ -507,8 +528,37 @@ def selftest():
          _row(multiplicity_role="unreported", n_ai_agents=3,
               objective_relation="opposing"),
          gate_ma="yes", ma_basis="presumed", by_presumption=False)
-    case("ma_basis none where Gate MA is unclear",
-         _row(single_agent_counterfactual="unclear"), gate_ma="unclear", ma_basis=None)
+    case("ma_basis proposed where Gate MA is unclear",
+         _row(single_agent_counterfactual="unclear"), gate_ma="unclear", ma_basis="shown")
+    case("ma_basis proposed where Gate MA is no",
+         _row(single_agent_counterfactual="could"), gate_ma="no", ma_basis="shown")
+    case("ma_basis presumed where an unreported attack is no",
+         _row(multiplicity_role="unreported", single_agent_counterfactual="could"),
+         gate_ma="no", ma_basis="presumed")
+
+    # one proposal per gate: review reasons route, never overwrite the answer
+    case("confidence medium keeps Gate MA yes and its basis",
+         _row(confidence="medium", harm_status="done"), status="review", gate_ma="yes",
+         ma_basis="shown", gate_h="done", outcome="incident",
+         review_why=["confidence medium"])
+    case("load_bearing, cf unclear, harm done: yes, shown, incident, for a person",
+         _row(multiplicity_role="load_bearing", single_agent_counterfactual="unclear",
+              objective_relation="opposing", harm_status="done"),
+         status="review", gate_ma="yes", ma_basis="shown", gate_h="done",
+         outcome="incident", failure_mode=None)
+    case("non-security cf unclear: Gate MA unclear, not no",
+         _row(single_agent_counterfactual="unclear", interaction_present=True),
+         gate_ma="unclear", multi_agent=None, outcome="review")
+    case("non-security no interaction settles no even with cf unclear",
+         _row(single_agent_counterfactual="unclear", interaction_present=False),
+         gate_ma="no", multi_agent=False, status="review")
+    case("non-security interaction unclear, cf could: no, for a person",
+         _row(single_agent_counterfactual="could", interaction_present=None),
+         gate_ma="no", status="review", review_why=["interaction_present"])
+    case("security cf unclear, no rule resolves it: unclear",
+         _row(multiplicity_role="unreported", n_ai_agents=1,
+              single_agent_counterfactual="unclear"),
+         gate_ma="unclear", outcome="review")
 
     # manual records
     case("manual: Gate MA is the curator's, Gate H as any row",
@@ -529,7 +579,7 @@ def selftest():
                    single_agent_counterfactual="could", interaction_present=False)
     case("count: 1 against unknown, a named system counted as one agent",
          _row(**attack1), reading="unknown",
-         status="review", gate_ma="unclear", review_why=["agent count 1, reading unknown"])
+         status="review", gate_ma="no", review_why=["agent count 1, reading unknown"])
     case("count: the same row with no reading settles out",
          _row(**attack1), status="out_of_scope", gate_ma="no", review_why=[])
     case("count: 0 against unknown is no conflict",

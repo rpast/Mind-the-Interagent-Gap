@@ -778,19 +778,37 @@ HARM_WHY = {
     "theoretical": "theoretical evidence: no AI system ran, so nothing happened; could by rule",
     "legacy": "extract_gate before v7 asked whether one agent could have done the realised "
               "harm, so a yes there is a harm done",
-    "not_asked": "not asked: Gate MA is no",
+    "not_asked": "not asked: Gate MA is no, and extract_gate before v7 did not ask about harm",
     "not_ready": "the reading has not looked for harm: read the source for it (harm pass)",
 }
 
 
 def rules_say_ma(verdict):
-    """The rules' Gate MA as sheet 1 proposes it: yes, no or unclear. A manual record is
-    yes, on the curator's word; a record the rules send to a person gets the answer its
-    facts would give if confirmed."""
-    if verdict.get("gate_ma") == "curator":
+    """The rules' Gate MA as sheet 1 proposes it: yes, no or unclear, the one answer the
+    facts give (rules 2026-12-09: a review reason no longer overwrites it). A manual
+    record is yes, on the curator's word."""
+    gma = verdict.get("gate_ma")
+    if gma == "curator":
         return "yes"
-    return {True: "yes", False: "no"}.get(rules.labels_of(verdict).get("multi_agent"),
-                                          "unclear")
+    return gma if gma in ("yes", "no") else "unclear"
+
+
+# why a record with no extract_gate answer has no Gate IN proposal
+NO_GATE_WHY = "no extract_gate answer for this record: the rules have nothing to propose from"
+
+
+def ma_basis_why(row):
+    """Why the rules propose the ma_basis they do, from a ledger row's rules columns."""
+    basis = row.get("rules_ma_basis", "")
+    if row.get("rules_gate_ma") == "curator":
+        return "added by hand: the basis is the curator's to decide"
+    if not basis:
+        return ""
+    why = ("an attack whose multiplicity is not reported: in by the presumption"
+           if basis == "presumed" else "the facts show more than one agent was needed")
+    if row.get("rules_gate_ma") != "yes":
+        why = f"if Gate MA is yes: {why}"
+    return f"rules {row.get('rules_version')}: {why}"
 
 
 def rules_say_harm(verdict):
@@ -891,7 +909,7 @@ def incident_columns(meta, body, row, inst_prop):
     ids, ids_why = adoptable_instances(inst_prop)
     rules_prop = {
         "incident_ma": (row.get("ma_proposed", ""), row.get("ma_why", "")),
-        "incident_ma_basis": (row.get("rules_ma_basis", ""), ""),
+        "incident_ma_basis": (row.get("rules_ma_basis", ""), ma_basis_why(row)),
         "incident_harm": (row.get("harm_proposed", ""), row.get("harm_why", "")),
         "failure_mode": ((row.get("rules_failure_mode") or "none") if row.get("rules_status")
                          else "", f"rules {row.get('rules_version')} from "
@@ -902,6 +920,9 @@ def incident_columns(meta, body, row, inst_prop):
                           f"rules {row.get('rules_version')} from {row.get('gate_prompt')}"
                           if row.get("rules_status") else ""),
     }
+    if not row.get("rules_status"):
+        for label in ("incident_ma", "incident_ma_basis", "incident_harm"):
+            rules_prop[label] = ("", NO_GATE_WHY)
     out = {"incident_title": meta.get("title", ""),
            "occurrence_date": str(meta.get("occurrence_date") or ""),
            "occurrence_date_precision": meta.get("occurrence_date_precision", ""),
@@ -3093,7 +3114,7 @@ def map_flow(reg, records, queue, context, index_rows, new_keys=None):
                             "not reported"}
     mb = {}
     for k in derived:
-        if verdicts[k].get("ma_basis"):
+        if verdicts[k].get("gate_ma") == "yes" and verdicts[k].get("ma_basis"):
             mb[verdicts[k]["ma_basis"]] = mb.get(verdicts[k]["ma_basis"], 0) + 1
     GH_WORDS = {"done": "Done: the failure did harm", "could": "Could: harm was possible, "
                 "not done", "none": "None: no harm, and none was possible",
@@ -4038,6 +4059,16 @@ def check_sheet_guard(rows, problems):
                 bad.append(f"{key} outcome {r['outcome']!r}, decisions give {want!r}")
     for b in bad[:5]:
         problems.append(f"ledger: {b}")
+    # one proposal per gate (plan_0.2.5.md B6a): a Gate IN label with no proposal says why
+    empty = [f"{r['incident_key']} {label}" for r in rows.values()
+             if r["canonical"] == "true" and r["incident_key"]
+             for label in ("incident_ma", "incident_ma_basis", "incident_harm")
+             if not r[f"{label}_proposed"] and not r[f"{label}_why"]]
+    for e in empty[:5]:
+        problems.append(f"ledger: {e} has no proposal and no reason why")
+    if len(empty) > 5:
+        problems.append(f"ledger: {len(empty) - 5} more Gate IN labels with no proposal "
+                        f"and no reason why")
 
 
 def check_ledger(records, problems, warnings):
