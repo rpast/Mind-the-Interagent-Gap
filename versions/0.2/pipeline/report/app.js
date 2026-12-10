@@ -42,6 +42,8 @@ const CHECK = {primary_full: "Checked against the primary source, read in full."
   primary_partial: "Checked against the primary source, read only in part: a paywall, a gated report or a section that would not load.",
   secondary_only: "Checked only against reports of the primary source; the primary itself was not read.",
   not_checked: "Not yet checked against any source by a person."};
+// the Gate IN labels a person's reason can stand behind, as the dossier names them
+const WHYLBL = {ma: "multi-agent", mb: "multi-agent basis", h: "harm"};
 const CHECKLBL = {primary_full: "primary · full", primary_partial: "primary · part", secondary_only: "secondhand", not_checked: "not checked"};
 const ATTACK = ["cyberattack", "social_engineering"];
 const KIND = {cyberattack: ["cyberattack", "Agents used to break into, steal from or disrupt computer systems, or an attack on the agents themselves, such as prompt injection."],
@@ -459,6 +461,8 @@ function openDossier(k) {
     <div class="d-body"><h2>${esc(x.t)}</h2><p class="d-facts mono">${facts.join(" · ")}</p>
       ${x.i.length ? `<p class="d-facts mono">Instances: ${x.i.map(i => abbr(instLabel(i), instOf[i]?.n || i)).join(" ")} · ${BASIS[basisOf(x)][0]}${pt(x, "i")}</p>` : ""}
       <div class="d-md">${D.dossiers[k]}</div>
+      ${x.why?.length ? `<div class="d-cite"><span class="lab">Why a person decided it so</span>
+        <ul>${x.why.map(w => `<li><span class="mono">${w.l.map(([c, v]) => esc(`${WHYLBL[c]} ${v}`)).join(" · ")}</span>: ${esc(w.r)} <span class="mono">(${esc(w.d)})</span></li>`).join("")}</ul></div>` : ""}
       ${x.air?.length ? `<div class="d-cite"><span class="lab">Agent Incident Registry record${x.air.length === 1 ? "" : "s"}, cited as the registry asks</span>
         <ul>${x.air.map(c => `<li>Enkrypt AI. "${esc(c.t)}". AIR, ${esc(c.id)}. <a href="${esc(c.u)}">${esc(c.u)}</a> (accessed ${esc(c.a)}).</li>`).join("")}</ul></div>` : ""}</div>`;
   dlg.showModal();

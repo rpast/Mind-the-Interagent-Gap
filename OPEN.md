@@ -679,6 +679,23 @@ multi-agent half of Gate IN, and Gate 2 for Classification, the failure-mode tre
       breach on the clone, apart from the single-agent probes of the live site.
     - Prompt wording: extract_gate v7 and enrich_context v3 say "scope" for Gate MA in six
       places; fix in the next versions.
+    - The card lesson is done (2026-12-10): an incident's proposal can rest on its weakest
+      record (MIG-0020: Gate MA basis proposed presumed from Hugging Face's post, while
+      OpenAI's report, another source of the incident, shows a credential handoff). The
+      proposal should come from the incident's best reading, not its canonical record's.
+
+68. **Are simple social-media bots agents for Gate MA? 2026-12-10.** Found in the ma_basis
+    review on sheet 2. Four incidents admitted on the curator's Gate MA yes of 2026-11-23
+    rest on bot networks whose sources do not say the bots used AI: MIG-0030 (CMU: "66
+    percent of tweets came from real people using bot accounts"), MIG-0032 (ABC News: only
+    the detection tool, Botometer, is machine learning; secondary reading only), MIG-0038
+    and MIG-0444 (the sources barely show two AI agents). Their ma_basis is decided (shown,
+    shown, presumed, presumed), but that does not settle Gate MA. Decide what counts as an
+    agent here (`versions/0.2/docs/definitions.md` § Gate MA, "Count agents, not systems"),
+    then re-decide Gate MA for the four; a no takes each out of the report.
+    - Also from this review: the Vanderbilt link-shortener activity stays in MIG-0016 by the
+      curator's decision of 2026-12-10 (one swarm, on 391 shared addresses). The merge of
+      2026-11-14 had been made by Claude with no logged reason; the reason is now on sheet 2.
 
 ## Layer 2. Detection
 17. Write the one-page coding protocol: the definition of coverage and the 0–3 validity weight.

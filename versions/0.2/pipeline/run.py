@@ -4915,9 +4915,29 @@ def report_data():
                     "a": "attack_kind", "ac": "actor_count", "ik": "interaction_kind"}
     proposed = lambda r: [code for code, label in shown_labels.items()
                           if not r.get(f"{label}_decision") and r.get(f"{label}_proposed")]
+    # the reason a person gave for each Gate IN decision the incident stands on, from the
+    # incident log: the newest row of the label, only while its value is still the
+    # decision. One reason written for several labels is shown once, with all of them.
+    said = decide.newest(decide.read_log(THIS, "incident"))
+
+    def reasons(r):
+        out = []
+        for code, label in (("ma", "incident_ma"), ("mb", "incident_ma_basis"),
+                            ("h", "incident_harm")):
+            row = said.get((r["incident_key"], label))
+            final = r.get(f"{label}_decision", "")
+            text = re.sub(r"^ma_basis \w+: ", "", (row or {}).get("reason", "").strip())
+            if not (row and final and row["final"] == final and text):
+                continue
+            same = next((w for w in out if w["r"] == text), None)
+            if same:
+                same["l"].append([code, final])
+            else:
+                out.append(dict(l=[[code, final]], r=text, d=row["decided_on"]))
+        return out
     inc = [dict(k=r["incident_key"], t=r["incident_title"], d=r["occurrence_date"],
                 o=r["incident_outcome"], mb=eff(r, "incident_ma_basis"),
-                h=eff(r, "incident_harm"), p=proposed(r),
+                h=eff(r, "incident_harm"), p=proposed(r), why=reasons(r),
                 e=eff(r, "evidence_type"),
                 fm="" if eff(r, "failure_mode") in ("", "none") else eff(r, "failure_mode"),
                 i=[] if eff(r, "instances") in ("", "none") else ledger.as_list(eff(r, "instances")),

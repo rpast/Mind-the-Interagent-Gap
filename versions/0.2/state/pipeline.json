@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-09",
-  "generated_at": "2026-12-09T22:11",
+  "generated": "2026-12-10",
+  "generated_at": "2026-12-10T13:54",
   "incidents": [
     {
       "actor_count": "2+",
@@ -224,7 +224,7 @@
       "instances_presumed": "",
       "interaction_kind": "orchestration",
       "last_verified": "2026-12-01",
-      "ma_basis": "presumed",
+      "ma_basis": "shown",
       "mig_key": "MIG-0035",
       "multi_agent": "True",
       "multi_agent_label_source": "ours",
@@ -1380,7 +1380,7 @@
       "instances_presumed": "",
       "interaction_kind": "orchestration",
       "last_verified": "2026-11-30",
-      "ma_basis": "shown",
+      "ma_basis": "presumed",
       "mig_key": "MIG-0019",
       "multi_agent": "True",
       "multi_agent_label_source": "ours",
@@ -1414,7 +1414,7 @@
       "instances_presumed": "",
       "interaction_kind": "communication",
       "last_verified": "2026-11-30",
-      "ma_basis": "presumed",
+      "ma_basis": "shown",
       "mig_key": "MIG-0020",
       "multi_agent": "True",
       "multi_agent_label_source": "ours",

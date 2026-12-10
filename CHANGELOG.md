@@ -38,8 +38,11 @@ the method, the page. The commit history holds the detail.
   another.
 - The incidents figure gives multi-agent *shown*, where the source shows the agents
   acting on each other, apart from *presumed*, an attack run by several agents whose
-  source does not say what their number added: 22 shown and 13 presumed. A person has
-  decided the split for two incidents; for the rest it is the rules' proposal.
+  source does not say what their number added: 23 shown and 12 presumed, each decided by a
+  person. Most were agreed with the rules' proposal after a check of the pipeline's
+  readings, not of each primary source; three were changed. A network of bot accounts
+  counts as shown where the source says the network did what one account could not, such
+  as accounts amplifying each other.
 - The setup paragraph now says that a person decided out the 318 records the rules put
   out, many of them in bulk after a spot check, not one by one.
 
@@ -48,6 +51,8 @@ the method, the page. The commit history holds the detail.
   Outcome and Multi-agent. The CSV download carries outcome, ma_basis and harm.
 - Every label is shown. One a person has not yet decided shows the pipeline's proposal,
   tagged "proposed"; the CSV says which with a status column after each label.
+- An incident's dossier shows the reason a person gave for its multi-agent answer, its
+  basis and its harm answer, with the date.
 - §5 Method and its flowchart describe the two questions.
 
 ## 0.2.43 — 2026-12-08
