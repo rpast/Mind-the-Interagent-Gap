@@ -71,5 +71,8 @@ report too.
   its instances or its failure mode, and no figure links the two. §1 counts them in rows of
   their own below the failure modes; an incident with several counts in each.
 - The four result figures sit in one row; two by two below 860px, one column below 480px.
-- The instance × failure-mode matrix lists instances flat, in id order, so no block of
-  risk-factor instances crosses the failure-mode columns.
+- The instance matrix (§2) lists instances flat, in id order, against two groups of columns
+  ruled apart: failure modes, then risk factors, each with its own None. An incident has at
+  most one failure mode and can have several risk factors, so the groups are counted apart
+  and shaded on their own scales. Failure modes and risk factors map one to many in Hammond
+  et al.; the page says so and draws no such link.

@@ -164,7 +164,10 @@ svg .ar { fill: var(--ink); opacity: .07; }
 .cell .ours { font: 10px var(--mono); letter-spacing: .08em; }
 @media (max-width: 620px) { .ig .row, .risks { grid-template-columns: 1fr; } .risks .n { text-align: left; } .risks .track { margin-bottom: 4px; } }
 
-/* §2 instance x failure-mode matrix */
+/* §2 instance x risk matrix: a failure-mode group and a risk-factor group of columns, ruled apart */
+.mxw { overflow-x: auto; }
+.mx2 thead tr.grp th { text-align: center; border-bottom: 1px solid var(--rule); padding-bottom: 4px; }
+.mx2 .g0 { border-left: 2px solid var(--ink); }
 table.mx2 { border-collapse: collapse; width: 100%; font-size: 13.5px; table-layout: auto; }
 @media (max-width: 620px) {
   table.mx2 { font-size: 12.5px; }
@@ -176,7 +179,7 @@ table.mx2 { border-collapse: collapse; width: 100%; font-size: 13.5px; table-lay
 }
 .mx2 th, .mx2 td { padding: 5px 8px; text-align: left; font-weight: 400; }
 .mx2 thead th { font: 500 10.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); vertical-align: bottom; border-bottom: 1px solid var(--ink); }
-.mx2 thead th.num, .mx2 td.num { text-align: center; width: 64px; }
+.mx2 thead th.num, .mx2 td.num { text-align: center; width: 44px; }
 .mx2 tbody.fam th[colspan] { font: 500 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink); padding-top: 18px; }
 .mx2 tbody.fam { border: 1px solid var(--ink); }
 .mx2 tr.risk th { font-size: 13px; padding-top: 10px; color: var(--ink-2); border-top: 1px solid var(--rule); }

@@ -56,6 +56,10 @@ the method, the page. The commit history holds the detail.
   row, two by two on a narrow screen. Risk factors are also in the dossier and the CSV.
 - §1 is now Failure modes and risk factors: below the failure modes, incidents per risk
   factor, split by evidence type. An incident with several risk factors counts in each.
+- §2 is now Which mechanisms show up, by risk: the instance matrix has a second group of
+  columns, the risk factors, ruled apart from the failure modes. The caption notes that
+  failure modes and risk factors map one to many in Hammond et al., and that no cell is
+  such a link.
 - An incident's dossier shows the reason a person gave for its multi-agent answer, its
   basis and its harm answer, with the date.
 - §5 Method and its flowchart describe the two questions.

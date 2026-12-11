@@ -205,13 +205,19 @@ document.getElementById("rfcap").innerHTML = `<b>Fig. 1b</b> A count of incident
 const drawFmcap = () => document.getElementById("fmcap").innerHTML = `<b>Fig. 1</b> A count of incidents, not a score. ${inc.length - withFm} incidents have no failure mode. ${inc.filter(x => !x.fm && x.i.some(i => SEC.includes(i))).length} of them carry a security instance, I28 to I33: attacks, where none of the three modes fits.${withPresumed ? " Instances presumed by rule are counted." : " Instances presumed by rule are not counted."}${pn(inc, "fm") ? ` Failure modes${pn(inc, "fm")}.` : ""}`;
 drawFmcap();
 
-// §2 instance x failure-mode matrix
-const cols = [...FMs.map(f => ({id: f.id, n: f.n})), {id: "none", n: "No failure mode"}];
-const inCol = (x, c) => c.id === "none" ? !x.fm : x.fm === c.id;
+// §2 instance x risk matrix: failure-mode columns, then risk-factor columns, each group with its own None
+const cols = [...FMs.map(f => ({g: "fm", id: f.id, n: f.n})), {g: "fm", id: "none", n: "No failure mode"},
+  ...RFs.map(f => ({g: "rf", id: f.id, n: f.n})), {g: "rf", id: "none", n: "No risk factor"}];
+const inCol = (x, c) => c.g === "fm" ? (c.id === "none" ? !x.fm : x.fm === c.id) : (c.id === "none" ? !x.rf.length : x.rf.includes(c.id));
+// the first column of each group is ruled off
+const gcls = c => c === cols.find(d => d.g === c.g) ? " g0" : "";
 function drawMatrix() {
-const cmax = Math.max(...instRows().flatMap(i => cols.map(c => inc.filter(x => inCol(x, c) && x.i.includes(i.id)).length)));
-const dens = n => n === 0 ? "" : n >= Math.ceil(cmax * 2 / 3) ? "d3" : n >= Math.ceil(cmax / 3) ? "d2" : "d1";
-let mx = `<thead><tr><th colspan="2">Instance</th>${cols.map(c => `<th class="num">${hit("fm:" + c.id, c.id === "none" ? "None" : c.id)}</th>`).join("")}<th class="num">All</th></tr></thead>`;
+// shading is scaled within each group: risk-factor counts overlap, failure-mode counts do not
+const gmax = g => Math.max(1, ...instRows().flatMap(i => cols.filter(c => c.g === g).map(c => inc.filter(x => inCol(x, c) && x.i.includes(i.id)).length)));
+const cmax = {fm: gmax("fm"), rf: gmax("rf")};
+const dens = (n, g) => n === 0 ? "" : n >= Math.ceil(cmax[g] * 2 / 3) ? "d3" : n >= Math.ceil(cmax[g] / 3) ? "d2" : "d1";
+let mx = `<thead><tr class="grp"><th colspan="2"></th><th class="g0" colspan="${cols.filter(c => c.g === "fm").length}">Failure mode</th><th class="g0" colspan="${cols.filter(c => c.g === "rf").length}">Risk factor</th><th class="g0"></th></tr>` +
+  `<tr><th colspan="2">Instance</th>${cols.map(c => `<th class="num${gcls(c)}" title="${esc(c.n)}">${hit(`${c.g}:${c.id}`, c.id === "none" ? "None" : c.id)}</th>`).join("")}<th class="num g0">All</th></tr></thead>`;
 // one flat list in id order: grouping rows by the paper's FM/RF placement would cross RF blocks with FM columns
 const placed = i => i.p === "ours" ? `Proposed: not in the paper. Added by this index, placed under ${i.r} ${riskOf[i.r].n}` : `Discussed under ${i.r} ${riskOf[i.r].n} in the paper`;
 mx += `<tbody>`;
@@ -219,8 +225,8 @@ for (const i of instRows()) {
   const tot = nInst(i.id);
   mx += `<tr class="${tot ? "" : "z"}${i === PRES ? " pres" : ""}"><td class="id">${instLabel(i.id)}</td><td class="nm" title="${esc(i === PRES ? PRES.d : placed(i))}">${tot ? hit("inst:" + i.id, esc(i.n)) : esc(i.n)}${i.p === "ours" ? `<span class="ours">proposed</span>` : i === PRES ? `<span class="ours">presumed</span>` : ""}</td>` +
     cols.map(c => { const n = inc.filter(x => inCol(x, c) && x.i.includes(i.id)).length;
-      return `<td class="num${n ? "" : " zero"}">${n ? hit(`inst:${i.id};fm:${c.id}`, n, dens(n)) : "<span>·</span>"}</td>`; }).join("") +
-    `<td class="num tot">${tot ? hit("inst:" + i.id, tot) : "<span>0</span>"}</td></tr>`;
+      return `<td class="num${n ? "" : " zero"}${gcls(c)}">${n ? hit(`inst:${i.id};${c.g}:${c.id}`, n, dens(n, c.g)) : "<span>·</span>"}</td>`; }).join("") +
+    `<td class="num tot g0">${tot ? hit("inst:" + i.id, tot) : "<span>0</span>"}</td></tr>`;
 }
 mx += `</tbody>`;
 document.getElementById("mx2").innerHTML = mx;

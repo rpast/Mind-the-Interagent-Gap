@@ -47,10 +47,10 @@
 
   <section id="matrix">
     <details class="fold" open><summary><span class="lab">§2 · Instances</span>
-    <h2>Which mechanisms show up, by failure mode.</h2></summary>
-    <p class="note">Rows are the <span id="ninst"></span> instances, in id order. Columns are the incident's failure mode. A cell counts incidents that carry both. Instances are assigned on their own and give an incident no failure mode or risk factor. An attack whose source does not state its mechanism is presumed I28 or I29, not known which: it is counted once, in its own row after I29, never under either, unless switched off at the top of the page. Hover an instance to see where the paper discusses it.</p>
+    <h2>Which mechanisms show up, by risk.</h2></summary>
+    <p class="note">Rows are the <span id="ninst"></span> instances, in id order. Columns come in two groups, counted apart: the incident's failure mode, of which it has at most one, and its risk factors, of which it can have several, so an incident counts in each of its risk-factor columns. A cell counts incidents that carry both the instance and the column's label. Instances are assigned on their own and give an incident no failure mode or risk factor. An attack whose source does not state its mechanism is presumed I28 or I29, not known which: it is counted once, in its own row after I29, never under either, unless switched off at the top of the page. Hover an instance to see where the paper discusses it.</p>
     <div class="mxw"><table class="mx2" id="mx2"></table></div>
-    <p class="cap"><b>Fig. 2</b> Two labels on one incident are a count, not a link. Rows are not grouped by failure mode or risk factor, so no cell reads as a link between the two. Red marks an instance with no incident. Instances marked <span class="mono">proposed</span> are not in the paper. This index added them because incidents showed behaviour the paper's Table 1 does not name.<span id="mxnote"></span></p>
+    <p class="cap"><b>Fig. 2</b> Two labels on one incident are a count, not a link. Failure modes and risk factors map one to many: Hammond et al. associate each failure mode with several risk factors, and a risk factor can recur under more than one mode. The columns follow no such link, and no cell reads as one. Rows are not grouped by failure mode or risk factor, so no cell reads as a link between the two. Red marks an instance with no incident. Instances marked <span class="mono">proposed</span> are not in the paper. This index added them because incidents showed behaviour the paper's Table 1 does not name.<span id="mxnote"></span></p>
   </details></section>
 
   <section id="time">
