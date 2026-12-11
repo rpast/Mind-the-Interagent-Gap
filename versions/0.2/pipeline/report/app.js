@@ -96,7 +96,7 @@ const PRED = {
   hasfm: () => x => !!x.fm,
   hasinst: () => x => x.i.length > 0,
   mb: v => x => x.mb === v,
-  rf: v => x => v === "any" ? x.rf.length > 0 : x.rf.includes(v),
+  rf: v => x => v === "any" ? x.rf.length > 0 : v === "none" ? !x.rf.length : x.rf.includes(v),
 };
 const DESC = {
   fm: v => v === "none" ? ["No failure mode", "The facts read so far do not settle the Classification tree."] : [`${v} ${riskOf[v].n}`, riskOf[v].d],
@@ -113,7 +113,7 @@ const DESC = {
   hasfm: () => ["Has a failure mode", "Incidents with a failure mode derived by the Classification tree."],
   hasinst: () => ["Has an instance", "Incidents with at least one instance assigned."],
   mb: v => [`Multi-agent ${MB[v][0]}`, MB[v][1]],
-  rf: v => v === "any" ? ["Has a risk factor", "Incidents a person gave at least one risk factor of Hammond et al. 2025, decided on its own, not derived from the failure mode or the instances."] : [`${v} ${riskOf[v].n}`, riskOf[v].d],
+  rf: v => v === "none" ? ["No risk factor", "Incidents a person gave no risk factor of Hammond et al. 2025."] : v === "any" ? ["Has a risk factor", "Incidents a person gave at least one risk factor of Hammond et al. 2025, decided on its own, not derived from the failure mode or the instances."] : [`${v} ${riskOf[v].n}`, riskOf[v].d],
 };
 const parts = key => key.split(";").map(p => { const k = p.indexOf(":"); return [p.slice(0, k), p.slice(k + 1)]; });
 let sel = null;   // the active key, or null
@@ -191,6 +191,17 @@ document.getElementById("riskrows").innerHTML = fmRows.map(r => {
   return `<div class="nm"><span class="mono">${r.id === "none" ? "·" : r.id}</span>${hit("fm:" + r.id, esc(r.n), r.id === "none" ? "quiet" : "")}</div>
     <div class="track">${r.u.length ? bars : `<span class="none">no incident</span>`}</div>
     <div class="n${r.u.length ? "" : " z"}">${hit("fm:" + r.id, r.u.length)}</div>`; }).join("");
+// §1 risk factors: each decided risk factor of an incident, so one incident can count in several rows
+const rfRows = [...RFs.map(f => ({id: f.id, n: f.n, u: inc.filter(x => x.rf.includes(f.id))})), {id: "none", n: "No risk factor", u: inc.filter(x => !x.rf.length)}];
+const rfMax = Math.max(...rfRows.map(r => r.u.length));
+document.getElementById("rfrows").innerHTML = rfRows.map(r => {
+  const key = r.id === "none" ? "rf:none" : "rf:" + r.id;
+  const bars = TIERS.map(([t]) => { const n = r.u.filter(x => x.e === t).length;
+    return n ? `<i class="t-${t}" data-f="${key};tier:${t}" style="width:${n / rfMax * 100}%" title="${n} ${t}"></i>` : ""; }).join("");
+  return `<div class="nm"><span class="mono">${r.id === "none" ? "·" : r.id}</span>${hit(key, esc(r.n), r.id === "none" ? "quiet" : "")}</div>
+    <div class="track">${r.u.length ? bars : `<span class="none">no incident</span>`}</div>
+    <div class="n${r.u.length ? "" : " z"}">${hit(key, r.u.length)}</div>`; }).join("");
+document.getElementById("rfcap").innerHTML = `<b>Fig. 1b</b> A count of incidents, not a score. ${nRf} of ${inc.length} incidents have a risk factor, ${inc.filter(x => x.rf.length > 1).length} of them more than one, so the rows add up to more than ${nRf}. Red marks a risk factor with no incident.${pn(inc, "rf") ? ` Risk factors${pn(inc, "rf")}.` : ""}`;
 const drawFmcap = () => document.getElementById("fmcap").innerHTML = `<b>Fig. 1</b> A count of incidents, not a score. ${inc.length - withFm} incidents have no failure mode. ${inc.filter(x => !x.fm && x.i.some(i => SEC.includes(i))).length} of them carry a security instance, I28 to I33: attacks, where none of the three modes fits.${withPresumed ? " Instances presumed by rule are counted." : " Instances presumed by rule are not counted."}${pn(inc, "fm") ? ` Failure modes${pn(inc, "fm")}.` : ""}`;
 drawFmcap();
 

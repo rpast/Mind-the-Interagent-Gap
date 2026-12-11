@@ -54,6 +54,8 @@ the method, the page. The commit history holds the detail.
 - A new result figure counts the incidents a person gave a risk factor, with each
   factor's count; it takes the place of the hazards figure. The four figures sit in one
   row, two by two on a narrow screen. Risk factors are also in the dossier and the CSV.
+- §1 is now Failure modes and risk factors: below the failure modes, incidents per risk
+  factor, split by evidence type. An incident with several risk factors counts in each.
 - An incident's dossier shows the reason a person gave for its multi-agent answer, its
   basis and its harm answer, with the date.
 - §5 Method and its flowchart describe the two questions.

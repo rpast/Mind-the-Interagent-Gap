@@ -68,7 +68,8 @@ report too.
 - Counts only. No score or grounding, since scoring is parked.
 - Failure modes come only from the dossier's `failure_mode`. Risk factors come only from the
   incident's `risk_factors`, decided by a person on sheet 2; no incident is given one through
-  its instances or its failure mode, and no figure links the two.
+  its instances or its failure mode, and no figure links the two. §1 counts them in rows of
+  their own below the failure modes; an incident with several counts in each.
 - The four result figures sit in one row; two by two below 860px, one column below 480px.
 - The instance × failure-mode matrix lists instances flat, in id order, so no block of
   risk-factor instances crosses the failure-mode columns.
