@@ -205,6 +205,12 @@ document.getElementById("rfcap").innerHTML = `<b>Fig. 1b</b> A count of incident
 const drawFmcap = () => document.getElementById("fmcap").innerHTML = `<b>Fig. 1</b> A count of incidents, not a score. ${inc.length - withFm} incidents have no failure mode. ${inc.filter(x => !x.fm && x.i.some(i => SEC.includes(i))).length} of them carry a security instance, I28 to I33: attacks, where none of the three modes fits.${withPresumed ? " Instances presumed by rule are counted." : " Instances presumed by rule are not counted."}${pn(inc, "fm") ? ` Failure modes${pn(inc, "fm")}.` : ""}`;
 drawFmcap();
 
+// the top bar's height, for the boxes the tables scroll in (head.html: --barh)
+const barEl = document.querySelector(".bar");
+const setBarh = () => document.documentElement.style.setProperty("--barh", `${barEl.offsetHeight}px`);
+setBarh();
+const barRo = new ResizeObserver(setBarh);
+barRo.observe(barEl);
 // §2 instance x risk matrix: failure-mode columns, then risk-factor columns, each group with its own None
 const cols = [...FMs.map(f => ({g: "fm", id: f.id, n: f.n})), {g: "fm", id: "none", n: "No failure mode"},
   ...RFs.map(f => ({g: "rf", id: f.id, n: f.n})), {g: "rf", id: "none", n: "No risk factor"}];

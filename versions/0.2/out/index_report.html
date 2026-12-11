@@ -165,9 +165,8 @@ svg .ar { fill: var(--ink); opacity: .07; }
 @media (max-width: 620px) { .ig .row, .risks { grid-template-columns: 1fr; } .risks .n { text-align: left; } .risks .track { margin-bottom: 4px; } }
 
 /* §2 instance x risk matrix: a failure-mode group and a risk-factor group of columns, ruled apart */
-.mxw { overflow-x: auto; }
 .mx2 thead tr.grp th { text-align: center; border-bottom: 1px solid var(--rule); padding-bottom: 4px; }
-.mx2 .g0 { border-left: 2px solid var(--ink); }
+.mx2 .g0 { border-left: 1px solid var(--rule); }
 table.mx2 { border-collapse: collapse; width: 100%; font-size: 13.5px; table-layout: auto; }
 @media (max-width: 620px) {
   table.mx2 { font-size: 12.5px; }
@@ -312,7 +311,13 @@ body.docked .bar .wrap { padding-right: max(16px, calc(808px - 50vw)); }
 .chip:hover { border-color: var(--accent); color: var(--accent); }
 .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .chip:focus-visible { outline: 2px dotted var(--accent); outline-offset: 2px; }
-.tbl-wrap { overflow-x: auto; border-top: 1px solid var(--ink); scrollbar-width: none; }
+.tbl-wrap { border-top: 1px solid var(--ink); scrollbar-width: none; }
+/* both tables scroll in a box no taller than the screen under the top bar, so their header row
+   stays in sight: a header can stick only inside the box that scrolls it sideways */
+.mxw, .tbl-wrap { overflow: auto; max-height: calc(100dvh - var(--barh, 40px) - 24px); overscroll-behavior-y: auto; }
+.mx2 thead, table.inc thead { position: sticky; top: 0; z-index: 2; }
+.mx2 thead th, table.inc thead th { background: var(--paper); box-shadow: inset 0 -1px 0 var(--ink); }
+.mx2 thead tr.grp th { box-shadow: inset 0 -1px 0 var(--rule); }
 .tbl-wrap::-webkit-scrollbar { display: none; }
 /* the table's one scroll indicator: a hairline track, the visible share as a teal bar; drag or click it */
 .sbar { position: relative; height: 3px; background: var(--rule); margin: 0 0 8px; cursor: pointer; touch-action: none; }
@@ -696,6 +701,12 @@ document.getElementById("rfcap").innerHTML = `<b>Fig. 1b</b> A count of incident
 const drawFmcap = () => document.getElementById("fmcap").innerHTML = `<b>Fig. 1</b> A count of incidents, not a score. ${inc.length - withFm} incidents have no failure mode. ${inc.filter(x => !x.fm && x.i.some(i => SEC.includes(i))).length} of them carry a security instance, I28 to I33: attacks, where none of the three modes fits.${withPresumed ? " Instances presumed by rule are counted." : " Instances presumed by rule are not counted."}${pn(inc, "fm") ? ` Failure modes${pn(inc, "fm")}.` : ""}`;
 drawFmcap();
 
+// the top bar's height, for the boxes the tables scroll in (head.html: --barh)
+const barEl = document.querySelector(".bar");
+const setBarh = () => document.documentElement.style.setProperty("--barh", `${barEl.offsetHeight}px`);
+setBarh();
+const barRo = new ResizeObserver(setBarh);
+barRo.observe(barEl);
 // §2 instance x risk matrix: failure-mode columns, then risk-factor columns, each group with its own None
 const cols = [...FMs.map(f => ({g: "fm", id: f.id, n: f.n})), {g: "fm", id: "none", n: "No failure mode"},
   ...RFs.map(f => ({g: "rf", id: f.id, n: f.n})), {g: "rf", id: "none", n: "No risk factor"}];
