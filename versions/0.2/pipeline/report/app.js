@@ -161,9 +161,9 @@ const fmSub = FMs.map(f => [f.id, nFmOf(f.id)]).sort((a, b) => b[1] - a[1]).map(
 function drawFigs() {
 document.getElementById("figs").innerHTML =
   fig("", inc.length, num(F.screened), "Multi-agent incidents",`${hit("tier:real_world", nReal)} real world · ${inc.length - nReal} lab or synthetic · multi-agent ${hit("mb:shown", nMb("shown"))} shown, ${hit("mb:presumed", nMb("presumed"))} presumed${pn(inc, "mb")}${pn(inc, "e", "evidence type")}`) +
+  fig("hasfm:1", withFm, inc.length, "Have a failure mode", fmSub + pn(inc.filter(x => x.fm), "fm", "failure mode"), true) +
   fig("rf:any", nRf, inc.length, "Have a risk factor", rfSub + pn(inc.filter(x => x.rf.length), "rf", "risk factors")) +
-  fig("atk:any", nAtk, inc.length, "Attacks", `${hit("atk:cyberattack", inc.filter(x => x.a === "cyberattack").length)} cyber · ${hit("atk:social_engineering", inc.filter(x => x.a === "social_engineering").length)} social engineering · ${hit("atk:any;fm:none", atkNoFm)} with no failure mode${pn(inc.filter(x => ATTACK.includes(x.a)), "a", "attack kind")}`) +
-  fig("hasfm:1", withFm, inc.length, "Have a failure mode", fmSub + pn(inc.filter(x => x.fm), "fm", "failure mode"), true);
+  fig("atk:any", nAtk, inc.length, "Attacks", `${hit("atk:cyberattack", inc.filter(x => x.a === "cyberattack").length)} cyber · ${hit("atk:social_engineering", inc.filter(x => x.a === "social_engineering").length)} social engineering · ${hit("atk:any;fm:none", atkNoFm)} with no failure mode${pn(inc.filter(x => ATTACK.includes(x.a)), "a", "attack kind")}`);
 }
 drawFigs();
 // findings: the numbers computed, the reading of them the analyst's
