@@ -149,12 +149,12 @@ const SEC = ["I28", "I29", PRES.id, "I30", "I31", "I32", "I33"];
 const fig = (key, v, of, l, sub, gap) => `<div class="${gap ? "gap" : ""}"><span class="v">${key ? hit(key, v) : v}${of ? `<small> / ${of}</small>` : ""}</span><span class="lab">${l}</span><span class="sub">${sub}</span></div>`;
 document.querySelectorAll(".nscreened").forEach(el => el.textContent = num(F.screened));
 document.querySelectorAll(".nrulesout").forEach(el => el.textContent = num(F.rules_out));
-document.getElementById("lede").innerHTML = `Of ${num(F.screened)} records, ${inc.length} fell into the index as multi-agent incidents, and ${haz.length} as ${haz.length === 1 ? "a hazard" : "hazards"}: multi-agent failures that could have done harm and did not, counted apart.`;
+document.getElementById("lede").innerHTML = `Of ${num(F.screened)} records, ${inc.length} fell into the index as multi-agent incidents, and ${haz.length} as ${haz.length === 1 ? "a hazard" : "hazards"}.`;
 const nMb = v => inc.filter(x => x.mb === v).length;
 const fmSub = FMs.map(f => [f.id, nFmOf(f.id)]).sort((a, b) => b[1] - a[1]).map(([id, n]) => `${hit("fm:" + id, id)} ${n}`).join(" · ");
 function drawFigs() {
 document.getElementById("figs").innerHTML =
-  fig("", inc.length, num(F.screened), "Incidents", `${hit("tier:real_world", nReal)} real world · ${inc.length - nReal} lab or synthetic · multi-agent ${hit("mb:shown", nMb("shown"))} shown, ${hit("mb:presumed", nMb("presumed"))} presumed${pn(inc, "mb")}${pn(inc, "e", "evidence type")}`) +
+  fig("", inc.length, num(F.screened), "Multi-agent incidents",`${hit("tier:real_world", nReal)} real world · ${inc.length - nReal} lab or synthetic · multi-agent ${hit("mb:shown", nMb("shown"))} shown, ${hit("mb:presumed", nMb("presumed"))} presumed${pn(inc, "mb")}${pn(inc, "e", "evidence type")}`) +
   (haz.length
     ? `<div><span class="v"><span class="hit" data-oc="hazard" tabindex="0" role="button">${haz.length}</span></span><span class="lab">Hazards</span><span class="sub">harm possible, not done · counted apart, in no incident count or chart${pn(haz, "ma", "Gate MA")}${pn(haz, "h", "Gate H")}</span></div>`
     : `<div><span class="v">none yet</span><span class="lab">Hazards</span><span class="sub">harm possible, not done · counted apart, in no incident count or chart</span></div>`) +
