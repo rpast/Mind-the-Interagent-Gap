@@ -71,6 +71,14 @@ report too.
   its instances or its failure mode, and no figure links the two. §1 counts them in rows of
   their own below the failure modes; an incident with several counts in each.
 - The four result figures sit in one row; two by two below 860px, one column below 480px.
+- One set of filters for the whole page, the global filters: the evidence type, a label picked
+  by a click on any label, number, bar or year, and one filter per table column. They are set
+  in the Filters menu under the top bar's button and apply to every chart and to the table.
+  Each chart and the table has its own switch that sets them aside for it alone. The table's
+  outcome switch (incidents, hazards or both) and the presumed-instances switch live in the
+  same menu; the outcome switch filters the table only, since every chart counts incidents.
+  The table itself carries no filters. The lede, the findings and the check line describe the
+  whole index and are not filtered.
 - The instance matrix (§2) lists instances flat, in id order, against two groups of columns
   ruled apart: failure modes, then risk factors, each with its own None. An incident has at
   most one failure mode and can have several risk factors, so the groups are counted apart

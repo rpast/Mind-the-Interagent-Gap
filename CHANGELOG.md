@@ -60,6 +60,10 @@ the method, the page. The commit history holds the detail.
   columns, the risk factors, ruled apart from the failure modes. The caption notes that
   failure modes and risk factors map one to many in Hammond et al., and that no cell is
   such a link.
+- One set of filters for the whole page, opened from Filters in the top bar: evidence type,
+  a picked label and every table column. They filter every chart and the table; each chart,
+  and the table, has a switch to set them aside for itself. The filters under the table's
+  headings, its switches and the floating filter window are gone: the menu holds them.
 - An incident's dossier shows the reason a person gave for its multi-agent answer, its
   basis and its harm answer, with the date.
 - §5 Method and its flowchart describe the two questions.

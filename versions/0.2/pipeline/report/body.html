@@ -1,12 +1,22 @@
 <div class="bar"><div class="wrap">
   <b>Mind the Interagent Gap <span class="ver" id="ver"></span></b>
   <nav aria-label="Sections"><a href="#results">Results</a><a href="#fms">§1 Failure modes</a><a href="#matrix">§2 Instances</a><a href="#time">§3 Time</a><a href="#incidents">§4 All incidents</a><a href="#method">§5 Method</a><a href="#dictionary">§6 Data dictionary</a><a href="#sources">§7 Sources</a></nav>
-  <span class="barfilter" id="barfilter" hidden></span>
-</div></div>
+  <button type="button" class="fbtn" id="fbtn" aria-expanded="false" aria-controls="fmenu">Filters</button>
+</div>
+  <div class="fmenu" id="fmenu" hidden role="dialog" aria-label="Filters">
+    <p class="fm-note">These filters apply to every chart and to the table. Each chart, and the table, has its own switch to set them aside. <span id="f-n"></span></p>
+    <div class="fm-sec"><span class="lab">Evidence type</span><div class="chips" id="f-tier"></div></div>
+    <div class="fm-sec"><span class="lab">Picked label</span><div id="f-sel"></div></div>
+    <div class="fm-sec"><span class="lab">Columns</span><div class="fm-cols" id="f-cols"></div></div>
+    <div class="fm-sec"><span class="lab">The table shows</span><div class="chips" id="f-oc"></div><p class="fm-note">Hazards are listed in the table only: every chart counts incidents.</p></div>
+    <div class="fm-sec"><span class="lab">Counting</span><div class="chips"><button type="button" class="chip" id="presumed" aria-pressed="true" title="I28 or I29, presumed by rule for an attack whose mechanism the source does not state: counted once, as its own row, or not at all">Presumed instances: counted</button></div></div>
+    <div class="fm-act"><button type="button" class="chip" id="f-clear">Clear all filters</button><button type="button" class="chip" id="f-close">Close</button></div>
+  </div>
+</div>
 
 <div class="wrap">
   <p class="wip" role="note"><b>Work in progress.</b> This report is still being built. The incidents, their labels and every count shown here can change from one version to the next, as sources are added, records are re-read and the method is refined. Each version's changes are in the <a href="https://github.com/rpast/Mind-the-Interagent-Gap/blob/main/CHANGELOG.md">changelog</a>.</p>
-  <p class="proposal">Click any label, number, bar or year to filter the incident table. <button type="button" class="chip" id="presumed" aria-pressed="true" title="I28 or I29, presumed by rule for an attack whose mechanism the source does not state: counted once, as its own row, or not at all">Presumed instances: counted</button></p>
+  <p class="proposal">Click any label, number, bar or year to filter. Filters apply to every chart and to the table; set them in Filters in the top bar. Each chart and the table has a switch to set them aside for itself.</p>
 
   <header class="hero">
     <span class="lab">Evidence index of multi-agent AI risks · <span id="dates"></span></span>
@@ -21,12 +31,14 @@
   <section id="results" class="results">
     <details class="fold" open><summary><span class="lab">Headline results</span></summary>
     <p class="lede" id="lede"></p>
+    <div class="gt" data-g="figs"></div>
     <div class="figs" id="figs"></div>
     <ul class="findings" id="findings"></ul>
     <p class="cap quality" id="quality"></p>
     <div class="srcfig">
       <span class="lab">Incidents by source</span>
       <div class="key" id="srckey"></div>
+      <div class="gt" data-g="src"></div>
       <div class="srcs" id="srcs"></div>
       <p class="cap"><b>Fig. 0</b> The solid part counts incidents whose canonical source this is. The outlined part counts incidents this source also reports.</p>
     </div>
@@ -37,10 +49,12 @@
     <h2>Where the incidents land.</h2></summary>
     <p class="note">Incidents per failure mode, split by evidence type. The failure mode is derived by rule from the facts read in each source, and each incident has at most one. Incidents whose facts do not settle it are counted apart, not forced into a mode.</p>
     <div class="key" id="key"></div>
+    <div class="gt" data-g="fm"></div>
     <div class="risks" id="riskrows"></div>
     <p class="cap" id="fmcap"></p>
     <h3 class="subhead">Risk factors</h3>
     <p class="note">Incidents per risk factor of Hammond et al. 2025, split by evidence type. A person decides an incident's risk factors on their own: they are not derived from the failure mode or the instances, and an incident can carry several or none.</p>
+    <div class="gt" data-g="rf"></div>
     <div class="risks" id="rfrows"></div>
     <p class="cap" id="rfcap"></p>
   </details></section>
@@ -49,6 +63,7 @@
     <details class="fold" open><summary><span class="lab">§2 · Instances</span>
     <h2>Which mechanisms show up, by risk.</h2></summary>
     <p class="note">Rows are the <span id="ninst"></span> instances, in id order. Columns come in two groups, counted apart: the incident's failure mode, of which it has at most one, and its risk factors, of which it can have several, so an incident counts in each of its risk-factor columns. A cell counts incidents that carry both the instance and the column's label. Instances are assigned on their own and give an incident no failure mode or risk factor. An attack whose source does not state its mechanism is presumed I28 or I29, not known which: it is counted once, in its own row after I29, never under either, unless switched off at the top of the page. Hover an instance to see where the paper discusses it.</p>
+    <div class="gt" data-g="mx"></div>
     <div class="mxw"><table class="mx2" id="mx2"></table></div>
     <p class="cap"><b>Fig. 2</b> Two labels on one incident are a count, not a link. Failure modes and risk factors map one to many: Hammond et al. associate each failure mode with several risk factors, and a risk factor can recur under more than one mode. The columns follow no such link, and no cell reads as one. Rows are not grouped by failure mode or risk factor, so no cell reads as a link between the two. Red marks an instance with no incident. Instances marked <span class="mono">proposed</span> are not in the paper. This index added them because incidents showed behaviour the paper's Table 1 does not name.<span id="mxnote"></span></p>
   </details></section>
@@ -57,6 +72,7 @@
     <details class="fold" open><summary><span class="lab">§3 · Time</span>
     <h2>When they happened.</h2></summary>
     <p class="note">Incidents in the index by event date, cumulative. Studies are placed at their publication date.</p>
+    <div class="gt" data-g="time"></div>
     <div class="chart" id="chart"></div>
     <p class="cap" id="timecap"></p>
   </details></section>
@@ -64,8 +80,8 @@
   <section id="incidents">
     <details class="fold" open><summary><span class="lab">§4 · All incidents</span>
     <h2>All incidents.</h2></summary>
-    <p class="note">One row per dossier. A label a person has not yet decided shows the pipeline's proposal, marked <span class="prop">proposed</span>; an unmarked label is decided. The switch on the left shows incidents, hazards or both. Click a key to open its dossier. Click a column heading to sort, type or pick under it to filter. Hover a code for its name. Codes are listed in <a href="#dictionary">§6</a>. Download CSV saves the rows shown, with the codes as in §6.</p>
-    <div class="filters" id="filters" role="group" aria-label="Filter by evidence type"></div>
+    <p class="note">One row per dossier. A label a person has not yet decided shows the pipeline's proposal, marked <span class="prop">proposed</span>; an unmarked label is decided. Click a key to open its dossier. Click a column heading to sort. Filter the rows, and choose incidents, hazards or both, in Filters in the top bar. Hover a code for its name. Codes are listed in <a href="#dictionary">§6</a>. Download CSV saves the rows shown, with the codes as in §6.</p>
+    <div class="gt" data-g="tbl"></div>
     <p class="tblstate cap" id="tblstate" aria-live="polite"></p>
     <div class="sbar" id="sbar" hidden aria-hidden="true"><i></i></div>
     <div class="tbl-wrap" id="tblwrap"><table class="inc"><thead id="thead"></thead><tbody id="rows"></tbody></table></div>
@@ -99,5 +115,4 @@
 
   <footer class="cap">Mind the Interagent Gap, report <span id="footver"></span>, by <a href="https://github.com/rpast">@rpast</a>. The data, the dossiers and the method are on <a href="https://github.com/rpast/Mind-the-Interagent-Gap">GitHub</a>; <a href="https://github.com/rpast/Mind-the-Interagent-Gap/blob/main/CHANGELOG.md">changelog</a>. Found a mistake, or an incident we missed? <a href="https://github.com/rpast/Mind-the-Interagent-Gap/issues">Open an issue</a>.</footer>
 </div>
-<aside class="panel" id="panel" hidden aria-live="polite" aria-label="Active filter"></aside>
 <dialog class="dossier" id="dossier" aria-label="Dossier"></dialog>
