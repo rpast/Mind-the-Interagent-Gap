@@ -27,8 +27,8 @@ The report shows the incidents and hazards in the index: the dossiers whose deci
 and Gate H make them admitted (`in_index`). Those decided out, out kept or unclear are left
 out of it entirely; they stay in `versions/0.2/out/incident_index.csv` with their outcome,
 and in their dossiers. Every count, figure and chart is over incidents; hazards are counted
-apart and shown in the table by its outcome switch. With no hazard yet, the figure and the
-chip say "none yet" and cannot be clicked into an empty table.
+apart: the lede names their number, and the table's outcome switch shows them. With no
+hazard yet, the chip says "none yet" and cannot be clicked into an empty table.
 
 **The report always shows the labels, and never lets a proposal pass for a decision.**
 Where a person has decided a label it shows the decision; where nobody has, it shows the
@@ -66,7 +66,9 @@ report too.
 ## Design decisions
 
 - Counts only. No score or grounding, since scoring is parked.
-- Failure modes come only from the dossier's `failure_mode`. Risk factors are not classified,
-  and no incident is given one through its instances.
+- Failure modes come only from the dossier's `failure_mode`. Risk factors come only from the
+  incident's `risk_factors`, decided by a person on sheet 2; no incident is given one through
+  its instances or its failure mode, and no figure links the two.
+- The four result figures sit in one row; two by two below 860px, one column below 480px.
 - The instance × failure-mode matrix lists instances flat, in id order, so no block of
   risk-factor instances crosses the failure-mode columns.

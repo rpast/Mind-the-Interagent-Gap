@@ -4912,7 +4912,8 @@ def report_data():
     # never lets a reader take a proposal for a decision.
     shown_labels = {"ma": "incident_ma", "mb": "incident_ma_basis", "h": "incident_harm",
                     "e": "evidence_type", "fm": "failure_mode", "i": "instances",
-                    "a": "attack_kind", "ac": "actor_count", "ik": "interaction_kind"}
+                    "a": "attack_kind", "ac": "actor_count", "ik": "interaction_kind",
+                    "rf": "risk_factors"}
     proposed = lambda r: [code for code, label in shown_labels.items()
                           if not r.get(f"{label}_decision") and r.get(f"{label}_proposed")]
     # the reason a person gave for each Gate IN decision the incident stands on, from the
@@ -4946,6 +4947,8 @@ def report_data():
                 x=r["external_record_check"] or "not_checked",
                 xd=r["external_record_departure"],
                 ip=ledger.as_list(r["instances_presumed"]),
+                rf=[] if eff(r, "risk_factors") in ("", "none")
+                else ledger.as_list(eff(r, "risk_factors")),
                 # the incident's agent count and interaction, as decided on sheet 2; the
                 # rest is what extract_gate read in the canonical record's sources
                 ac=eff(r, "actor_count"), ik=eff(r, "interaction_kind"),

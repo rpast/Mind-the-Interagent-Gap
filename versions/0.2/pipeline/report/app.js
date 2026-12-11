@@ -96,6 +96,7 @@ const PRED = {
   hasfm: () => x => !!x.fm,
   hasinst: () => x => x.i.length > 0,
   mb: v => x => x.mb === v,
+  rf: v => x => v === "any" ? x.rf.length > 0 : x.rf.includes(v),
 };
 const DESC = {
   fm: v => v === "none" ? ["No failure mode", "The facts read so far do not settle the Classification tree."] : [`${v} ${riskOf[v].n}`, riskOf[v].d],
@@ -112,6 +113,7 @@ const DESC = {
   hasfm: () => ["Has a failure mode", "Incidents with a failure mode derived by the Classification tree."],
   hasinst: () => ["Has an instance", "Incidents with at least one instance assigned."],
   mb: v => [`Multi-agent ${MB[v][0]}`, MB[v][1]],
+  rf: v => v === "any" ? ["Has a risk factor", "Incidents a person gave at least one risk factor of Hammond et al. 2025, decided on its own, not derived from the failure mode or the instances."] : [`${v} ${riskOf[v].n}`, riskOf[v].d],
 };
 const parts = key => key.split(";").map(p => { const k = p.indexOf(":"); return [p.slice(0, k), p.slice(k + 1)]; });
 let sel = null;   // the active key, or null
@@ -151,13 +153,15 @@ document.querySelectorAll(".nscreened").forEach(el => el.textContent = num(F.scr
 document.querySelectorAll(".nrulesout").forEach(el => el.textContent = num(F.rules_out));
 document.getElementById("lede").innerHTML = `Of ${num(F.screened)} records, ${inc.length} fell into the index as multi-agent incidents, and ${haz.length} as ${haz.length === 1 ? "a hazard" : "hazards"}.`;
 const nMb = v => inc.filter(x => x.mb === v).length;
+// incidents with a risk factor, and each factor's count, most first
+const nRf = inc.filter(x => x.rf.length).length;
+const rfSub = [...new Set(inc.flatMap(x => x.rf))].map(id => [id, inc.filter(x => x.rf.includes(id)).length])
+  .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([id, n]) => `${hit("rf:" + id, id)} ${n}`).join(" · ");
 const fmSub = FMs.map(f => [f.id, nFmOf(f.id)]).sort((a, b) => b[1] - a[1]).map(([id, n]) => `${hit("fm:" + id, id)} ${n}`).join(" · ");
 function drawFigs() {
 document.getElementById("figs").innerHTML =
   fig("", inc.length, num(F.screened), "Multi-agent incidents",`${hit("tier:real_world", nReal)} real world · ${inc.length - nReal} lab or synthetic · multi-agent ${hit("mb:shown", nMb("shown"))} shown, ${hit("mb:presumed", nMb("presumed"))} presumed${pn(inc, "mb")}${pn(inc, "e", "evidence type")}`) +
-  (haz.length
-    ? `<div><span class="v"><span class="hit" data-oc="hazard" tabindex="0" role="button">${haz.length}</span></span><span class="lab">Hazards</span><span class="sub">harm possible, not done · counted apart, in no incident count or chart${pn(haz, "ma", "Gate MA")}${pn(haz, "h", "Gate H")}</span></div>`
-    : `<div><span class="v">none yet</span><span class="lab">Hazards</span><span class="sub">harm possible, not done · counted apart, in no incident count or chart</span></div>`) +
+  fig("rf:any", nRf, inc.length, "Have a risk factor", rfSub + pn(inc.filter(x => x.rf.length), "rf", "risk factors")) +
   fig("atk:any", nAtk, inc.length, "Attacks", `${hit("atk:cyberattack", inc.filter(x => x.a === "cyberattack").length)} cyber · ${hit("atk:social_engineering", inc.filter(x => x.a === "social_engineering").length)} social engineering · ${hit("atk:any;fm:none", atkNoFm)} with no failure mode${pn(inc.filter(x => ATTACK.includes(x.a)), "a", "attack kind")}`) +
   fig("hasfm:1", withFm, inc.length, "Have a failure mode", fmSub + pn(inc.filter(x => x.fm), "fm", "failure mode"), true);
 }
@@ -337,6 +341,7 @@ const CSV_COLS = [
   ...lab("ma_basis", "mb", x => x.mb), ...lab("harm", "h", x => x.h), ...lab("evidence_type", "e", x => x.e),
   ...lab("failure_mode", "fm", x => x.fm || "none"), ...lab("instances", "i", x => x.i.filter(i => i !== PRES.id).join("; ") || "none"),
   ["instances_presumed", x => x.ip.join("; ")], ["instance_basis", x => basisOf(x)],
+  ...lab("risk_factors", "rf", x => x.rf.join("; ") || "none"),
   ...lab("attack_kind", "a", x => x.a), ...lab("agents", "ac", x => x.ac), ...lab("interaction", "ik", x => x.ik),
   ["environment", x => x.env], ["cooperated", x => x.co], ["cooperation_expected", x => x.ce],
   ["objectives", x => x.obj], ["model_confidence_in_source", x => x.conf],
@@ -455,6 +460,7 @@ function openDossier(k) {
   if (!x || !D.dossiers?.[k]) return;
   const facts = [x.d, OUTCOME[x.o]?.[0], x.mb && `multi-agent ${MB[x.mb][0]}` + pt(x, "mb"), tierName(x.e) + pt(x, "e"),
     (x.fm ? `${x.fm} ${riskOf[x.fm].n}` : "no failure mode") + pt(x, "fm"),
+    (x.rf.length ? `risk factors ${x.rf.join(" ")}` : "no risk factor") + pt(x, "rf"),
     KIND[x.a]?.[0] && KIND[x.a][0] + pt(x, "a"), `checked: ${CHECKLBL[x.v]}`].filter(Boolean);
   dlg.innerHTML = `<div class="d-head"><span class="lab">Dossier · ${esc(k)}</span>
       <button type="button" class="x" id="d-close" aria-label="Close the dossier" title="Close">×</button></div>

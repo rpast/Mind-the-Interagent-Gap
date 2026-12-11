@@ -27,8 +27,8 @@ the method, the page. The commit history holds the detail.
   rules propose for it.
 
 **Counts**
-- Hazards are counted apart: in a figure of their own, and in no incident count, figure
-  or chart.
+- Hazards are counted apart, in no incident count, figure or chart; the opening sentence
+  names their number and the table's switch shows them.
 - 35 incidents and 1 hazard, from 37 incidents before. A person re-decided the seven
   indexed incidents where the new questions disagreed with the earlier decision, against
   the primary sources. Five stay incidents. The injected CI agent that summoned a
@@ -51,6 +51,9 @@ the method, the page. The commit history holds the detail.
   Outcome and Multi-agent. The CSV download carries outcome, ma_basis and harm.
 - Every label is shown. One a person has not yet decided shows the pipeline's proposal,
   tagged "proposed"; the CSV says which with a status column after each label.
+- A new result figure counts the incidents a person gave a risk factor, with each
+  factor's count; it takes the place of the hazards figure. The four figures sit in one
+  row, two by two on a narrow screen. Risk factors are also in the dossier and the CSV.
 - An incident's dossier shows the reason a person gave for its multi-agent answer, its
   basis and its harm answer, with the date.
 - §5 Method and its flowchart describe the two questions.
