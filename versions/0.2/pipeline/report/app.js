@@ -193,11 +193,12 @@ document.getElementById("figs").innerHTML =
 // findings: the numbers computed, the reading of them the analyst's
 const fm3 = inc.filter(x => x.fm === "FM3"), fm3w = fm3.filter(x => x.e === "real_world");
 const yrs = l => [...new Set(l.map(x => x.d.slice(0, 4)))].sort().join(", ");
+const fm3o = fm3w.filter(x => x.i.includes("I35"));   // I35 is this index's own instance, not the paper's
 const fm2 = inc.filter(x => x.fm === "FM2");
 const xs = inc.filter(x => x.x !== "not_checked"), dep = xs.filter(x => x.x === "departs").length;
 document.getElementById("findings").innerHTML = [
-  `${hit("fm:FM3;tier:real_world", `FM3 collusion in the real world`)}: ${fm3w.length} of ${fm3.length} FM3 incidents, all from ${yrs(fm3w)}.`,
-  `${hit("fm:FM2", "FM2 conflict")} has no case among LLM agents: its ${fm2.length} incidents are pre-LLM trading bots, from ${yrs(fm2)}.`,
+  `${hit("fm:FM3;tier:real_world", `FM3 collusion in the real world`)}: ${fm3w.length} of ${fm3.length} FM3 incidents in this sample, dated ${yrs(fm3w)}. AIID is screened in full only from 2024, so the dates do not show that collusion is new.${fm3o.length ? ` ${fm3o.length === fm3w.length ? `All ${fm3w.length}` : `${fm3o.length} of the ${fm3w.length}`} carry ${hit("inst:I35", `I35 ${esc(instOf.I35.n)}`)}, an instance this index added to the paper's; the failure mode does not depend on it.` : ""}`,
+  `${hit("fm:FM2", "FM2 conflict")} has no case among LLM agents in this sample. It rests on ${fm2.length} incidents among pre-LLM trading and pricing bots, from ${yrs(fm2)}: too few to say that LLM agents do not come into conflict.`,
   `${hit("x:departs", "The external record departs from the primary source")} in ${dep} of the ${xs.length} incidents where the two were compared: AIID and the Agent Incident Registry are leads, not evidence.`,
 ].map(t => `<li>${t}</li>`).join("");
 const nv = k => inc.filter(x => x.v === k).length;
@@ -205,6 +206,9 @@ document.getElementById("quality").innerHTML = `<b>Checked against</b> the prima
   (nv("not_checked") ? ` · not checked: ${hit("v:not_checked", nv("not_checked"))}` : "") +
   `. The ${num(F.rules_out)} records the rules proposed out were decided out by a person, many in bulk after a spot check, not one by one.`;
 
+// the sample leans to attacks: said under the figures whose shape it drives
+const atkNote = L => { const n = L.filter(x => ATTACK.includes(x.a)).length;
+  return ` ${n} of the ${L.length} incidents counted here are attacks${n * 2 > L.length ? ", so the pattern leans to them" : ""}.`; };
 // §1 failure modes, by the derived failure mode only
 document.getElementById("key").innerHTML = document.getElementById("rfkey").innerHTML = TIERS.map(([t, l]) => hit("tier:" + t, `<i class="sw t-${t}"></i>${l}`, "keyitem")).join("");
 // one bar row per label, split by evidence type; key is the row's filter
@@ -227,7 +231,7 @@ const L = view("rf");
 const rfRows = [...RFs.map(f => ({id: f.id, key: "rf:" + f.id, n: f.n, u: L.filter(x => x.rf.includes(f.id))})), {id: "none", key: "rf:none", n: "No risk factor", u: L.filter(x => !x.rf.length)}];
 document.getElementById("rfrows").innerHTML = barRows(rfRows, Math.max(1, ...rfRows.map(r => r.u.length)));
 const nRf = L.filter(x => x.rf.length).length;
-document.getElementById("rfcap").innerHTML = `<b>Fig. 1b</b> A count of incidents, not a score. ${nRf} of ${L.length} incidents have a risk factor, ${L.filter(x => x.rf.length > 1).length} of them more than one, so the rows add up to more than ${nRf}. Red marks a risk factor with no incident.${pn(L, "rf") ? ` Risk factors${pn(L, "rf")}.` : ""}`;
+document.getElementById("rfcap").innerHTML = `<b>Fig. 1b</b> A count of incidents, not a score. ${nRf} of ${L.length} incidents have a risk factor, ${L.filter(x => x.rf.length > 1).length} of them more than one, so the rows add up to more than ${nRf}. Red marks a risk factor with no incident.${atkNote(L)}${pn(L, "rf") ? ` Risk factors${pn(L, "rf")}.` : ""}`;
 }
 
 // the top bar's height, for the boxes the tables scroll in (head.html: --barh)
@@ -262,7 +266,7 @@ for (const i of instRows()) {
 }
 mx += `</tbody>`;
 document.getElementById("mx2").innerHTML = mx;
-document.getElementById("mxnote").textContent = pn(L, "i") ? ` Instances${pn(L, "i")}.` : "";
+document.getElementById("mxnote").textContent = atkNote(L) + (pn(L, "i") ? ` Instances${pn(L, "i")}.` : "");
 }
 // the one switch: presumed instances in or out of every count
 const presBtn = document.getElementById("presumed");

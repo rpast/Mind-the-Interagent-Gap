@@ -453,7 +453,7 @@ footer { margin-top: 64px; padding-top: 12px; border-top: 1px solid var(--ink); 
     <h1>Multi-agent AI incidents taxonomy mapping</h1>
     <div class="intro">
       <p><b>Context.</b> <a href="https://arxiv.org/abs/2502.14143">Hammond et al. 2025, <i>Multi-Agent Risks from Advanced AI</i></a> set out a comprehensive taxonomy of the risks that arise when AI agents interact. It has three failure modes and seven risk factors, and for each it lists instances: the concrete mechanisms by which the risk plays out, such as agents copying a peer's choice or a compromised agent passing an attack on. As AI agents built on large language models grow more capable and more of them act on each other, we expect these risks to show up more often, and this report is meant in part to test that expectation. Several incident trackers already label some incidents as multi-agent. But each one sees only part of the picture, and they label incidents in different ways. What is missing is a tracker with one unified view of emerging multi-agent risk.</p>
-      <p><b>Goal.</b> Provide that view, and test the taxonomy against what has actually happened. Each incident in the index is mapped onto Hammond et al.: the failure mode it shows, if any, and the instances it carries. The index then shows which failure modes and instances have at least one recorded incident and which have none yet. A risk with no incident is a gap in the record, not a risk ruled out. This is work in progress: this release maps failure modes and instances, and risk factors come next.</p>
+      <p><b>Goal.</b> Provide that view, and test the taxonomy against what has actually happened. Each incident in the index is mapped onto Hammond et al.: the failure mode it shows, if any, and the instances it carries. The index then shows which failure modes and instances have at least one recorded incident and which have none yet. A risk with no incident is a gap in the record, not a risk ruled out. This is work in progress: this release maps failure modes, risk factors and instances. It does not yet set failure modes against risk factors.</p>
       <p><b>Setup.</b> The <a href="https://incidentdatabase.ai/">AI Incident Database</a> (AIID) is the main source: every AIID record dated 2024 or later is screened, and older ones only when flagged. Further incidents come from the <a href="https://air.enkryptai.com/">Agent Incident Registry</a> (Enkrypt AI), the <a href="https://aivillageblog.substack.com/archive">AI Village</a> operators' write-ups, LessWrong posts and the curator's own write-ups, added at irregular intervals. Of the <span class="nscreened"></span> records screened, a model reads each source and records the facts with quotes; records showing one agent or none stop there. Fixed rules turn the rest into labels, and a human analyst decides every record the rules put in or could not settle, and decided out the <span class="nrulesout"></span> the rules put out, many of them in bulk after a spot check, not one by one. Two questions admit a record: did the failure need several interacting agents, and did it do harm? One that did harm is an incident; one that could have and did not, stopped or shown only in a demonstration, is a hazard, counted apart and in no incident count or chart. <a href="#method">§5 Method</a> shows each step. An incident reported by more than one source counts once. Four kinds of evidence are kept apart: real-world incidents, simulated environments built by researchers, lab experiments on real models, and theoretical arguments where no AI system was run.</p>
     </div>
   </header>
@@ -746,11 +746,12 @@ document.getElementById("figs").innerHTML =
 // findings: the numbers computed, the reading of them the analyst's
 const fm3 = inc.filter(x => x.fm === "FM3"), fm3w = fm3.filter(x => x.e === "real_world");
 const yrs = l => [...new Set(l.map(x => x.d.slice(0, 4)))].sort().join(", ");
+const fm3o = fm3w.filter(x => x.i.includes("I35"));   // I35 is this index's own instance, not the paper's
 const fm2 = inc.filter(x => x.fm === "FM2");
 const xs = inc.filter(x => x.x !== "not_checked"), dep = xs.filter(x => x.x === "departs").length;
 document.getElementById("findings").innerHTML = [
-  `${hit("fm:FM3;tier:real_world", `FM3 collusion in the real world`)}: ${fm3w.length} of ${fm3.length} FM3 incidents, all from ${yrs(fm3w)}.`,
-  `${hit("fm:FM2", "FM2 conflict")} has no case among LLM agents: its ${fm2.length} incidents are pre-LLM trading bots, from ${yrs(fm2)}.`,
+  `${hit("fm:FM3;tier:real_world", `FM3 collusion in the real world`)}: ${fm3w.length} of ${fm3.length} FM3 incidents in this sample, dated ${yrs(fm3w)}. AIID is screened in full only from 2024, so the dates do not show that collusion is new.${fm3o.length ? ` ${fm3o.length === fm3w.length ? `All ${fm3w.length}` : `${fm3o.length} of the ${fm3w.length}`} carry ${hit("inst:I35", `I35 ${esc(instOf.I35.n)}`)}, an instance this index added to the paper's; the failure mode does not depend on it.` : ""}`,
+  `${hit("fm:FM2", "FM2 conflict")} has no case among LLM agents in this sample. It rests on ${fm2.length} incidents among pre-LLM trading and pricing bots, from ${yrs(fm2)}: too few to say that LLM agents do not come into conflict.`,
   `${hit("x:departs", "The external record departs from the primary source")} in ${dep} of the ${xs.length} incidents where the two were compared: AIID and the Agent Incident Registry are leads, not evidence.`,
 ].map(t => `<li>${t}</li>`).join("");
 const nv = k => inc.filter(x => x.v === k).length;
@@ -758,6 +759,9 @@ document.getElementById("quality").innerHTML = `<b>Checked against</b> the prima
   (nv("not_checked") ? ` · not checked: ${hit("v:not_checked", nv("not_checked"))}` : "") +
   `. The ${num(F.rules_out)} records the rules proposed out were decided out by a person, many in bulk after a spot check, not one by one.`;
 
+// the sample leans to attacks: said under the figures whose shape it drives
+const atkNote = L => { const n = L.filter(x => ATTACK.includes(x.a)).length;
+  return ` ${n} of the ${L.length} incidents counted here are attacks${n * 2 > L.length ? ", so the pattern leans to them" : ""}.`; };
 // §1 failure modes, by the derived failure mode only
 document.getElementById("key").innerHTML = document.getElementById("rfkey").innerHTML = TIERS.map(([t, l]) => hit("tier:" + t, `<i class="sw t-${t}"></i>${l}`, "keyitem")).join("");
 // one bar row per label, split by evidence type; key is the row's filter
@@ -780,7 +784,7 @@ const L = view("rf");
 const rfRows = [...RFs.map(f => ({id: f.id, key: "rf:" + f.id, n: f.n, u: L.filter(x => x.rf.includes(f.id))})), {id: "none", key: "rf:none", n: "No risk factor", u: L.filter(x => !x.rf.length)}];
 document.getElementById("rfrows").innerHTML = barRows(rfRows, Math.max(1, ...rfRows.map(r => r.u.length)));
 const nRf = L.filter(x => x.rf.length).length;
-document.getElementById("rfcap").innerHTML = `<b>Fig. 1b</b> A count of incidents, not a score. ${nRf} of ${L.length} incidents have a risk factor, ${L.filter(x => x.rf.length > 1).length} of them more than one, so the rows add up to more than ${nRf}. Red marks a risk factor with no incident.${pn(L, "rf") ? ` Risk factors${pn(L, "rf")}.` : ""}`;
+document.getElementById("rfcap").innerHTML = `<b>Fig. 1b</b> A count of incidents, not a score. ${nRf} of ${L.length} incidents have a risk factor, ${L.filter(x => x.rf.length > 1).length} of them more than one, so the rows add up to more than ${nRf}. Red marks a risk factor with no incident.${atkNote(L)}${pn(L, "rf") ? ` Risk factors${pn(L, "rf")}.` : ""}`;
 }
 
 // the top bar's height, for the boxes the tables scroll in (head.html: --barh)
@@ -815,7 +819,7 @@ for (const i of instRows()) {
 }
 mx += `</tbody>`;
 document.getElementById("mx2").innerHTML = mx;
-document.getElementById("mxnote").textContent = pn(L, "i") ? ` Instances${pn(L, "i")}.` : "";
+document.getElementById("mxnote").textContent = atkNote(L) + (pn(L, "i") ? ` Instances${pn(L, "i")}.` : "");
 }
 // the one switch: presumed instances in or out of every count
 const presBtn = document.getElementById("presumed");

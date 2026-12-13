@@ -70,6 +70,8 @@ the method, the page. The commit history holds the detail.
   months and unfold the sampled years before 2024, drawn dashed. Incidents whose source
   gives the year only stand in a step of their own. The caption says that the latest
   period is partial and that the counts are not rates.
+- The findings on FM2 conflict and FM3 collusion say how few incidents they rest on and what
+  the sample cannot show. The captions of Fig. 1b and Fig. 2 give the share of attacks.
 - The risk-factor bars have their own colour key, and the parts of a bar stand slightly apart.
 - An incident's dossier shows the reason a person gave for its multi-agent answer, its
   basis and its harm answer, with the date.
