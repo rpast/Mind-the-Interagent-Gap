@@ -162,7 +162,7 @@ const scr = s => { const m = s === "aiid" && D.funnel.by_src?.[s]; if (!m) retur
   return `<span class="scr">${k} of ${m.toLocaleString("en")} records screened · ${(k / m * 100).toFixed(k / m < 0.1 ? 1 : 0)}%</span>`; };
 document.getElementById("srcs").innerHTML = srcRows.map(r => `
   <div>${hit("src:" + r.s, esc(srcName(r.s)))} <a class="ext" href="${esc(src[r.s]?.u || "#")}" title="Open ${esc(srcName(r.s))}">↗</a>${scr(r.s)}</div>
-  <div class="track"><i class="t-real_world" data-f="canon:${r.s}" style="width:${r.canon / smax * 100}%"></i>${r.also ? `<i class="t-lab" data-f="also:${r.s}" style="width:${r.also / smax * 100}%"></i>` : ""}</div>
+  <div class="track">${r.canon ? `<i class="t-real_world" data-f="canon:${r.s}" style="width:${r.canon / smax * 100}%"></i>` : ""}${r.also ? `<i class="t-lab" data-f="also:${r.s}" style="width:${r.also / smax * 100}%"></i>` : ""}</div>
   <div class="n">${hit("canon:" + r.s, r.canon)}${r.also ? ` <small>${hit("also:" + r.s, "+" + r.also)}</small>` : ""}</div>`).join("");
 }
 
@@ -340,11 +340,12 @@ chartEl.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" rol
   ${ticksY.map(n => `<line class="ax" x1="${L}" x2="${W - R}" y1="${Y(n)}" y2="${Y(n)}"/><text x="${L - 8}" y="${Y(n) + 4}" text-anchor="end">${n}</text>`).join("")}
   <defs><clipPath id="tc-s"><rect x="0" y="0" width="${xF}" height="${H}"/></clipPath>
     <clipPath id="tc-f"><rect x="${xF}" y="0" width="${W - xF}" height="${H}"/></clipPath></defs>
+  ${iPart >= 0 ? `<rect class="part" x="${X(iPart)}" y="${T}" width="${w.toFixed(1)}" height="${H - T - B}"/><text x="${X(iPart + 1)}" y="${T - 22}" text-anchor="end">partial</text>` : ""}
+  ${years}
   ${early ? `<path class="ar sampled" clip-path="url(#tc-s)" d="${area}"/><path class="ln sampled" clip-path="url(#tc-s)" d="${d}"/>` : ""}
   <path class="ar" clip-path="url(#tc-f)" d="${area}"/><path class="ln" clip-path="url(#tc-f)" d="${d}"/>
-  ${cum0 ? `<text x="${X(0) + 4}" y="${Y(0) - Y(cum0) >= 16 ? Y(cum0) + 14 : Y(cum0) - 6}">${cum0} before ${FULL}</text>` : ""}
-  ${iPart >= 0 ? `<rect class="part" x="${X(iPart)}" y="${T}" width="${w.toFixed(1)}" height="${H - T - B}"/><text x="${X(iPart + 1)}" y="${T - 22}" text-anchor="end">partial</text>` : ""}
-  ${years}${bands}
+  ${cum0 ? `<text x="${X(0) + 4}" y="${Y(0) - Y(cum0) >= 16 ? Y(cum0) + 14 : Y(cum0) - 6}">${cum0} earlier</text>` : ""}
+  ${bands}
   ${early ? `<line class="mark" x1="${xF}" x2="${xF}" y1="${T - 14}" y2="${H - B}"/>
   <text class="marktx" x="${xF - 6}" y="${T - 4}" text-anchor="end">${xF > 200 ? `Full AIID sourcing from ${FULL}` : `AIID from ${FULL}`}</text>` : ""}
   <circle cx="${X(S)}" cy="${Y(cum)}" r="3.5" fill="var(--ink)"/>
@@ -529,7 +530,7 @@ function menuSync() {
   fmenu.querySelectorAll("[data-q]").forEach(el => { if (el.value !== (colq[el.dataset.q] || "")) el.value = colq[el.dataset.q] || ""; });
   document.getElementById("f-sel").innerHTML = sel
     ? parts(sel).map(([kk, v]) => DESC[kk](v)).map(([tt, d]) => `<p><b>${esc(tt)}</b> <span>${esc(d)}</span></p>`).join("") + `<button type="button" class="chip" id="f-sel-x">Clear the picked label</button>`
-    : `<p class="quiet">None. Click a label, number, bar or year anywhere in the report to pick one.</p>`;
+    : `<p class="quiet">None. Click a label, number, bar, quarter or year anywhere in the report to pick one.</p>`;
   document.getElementById("f-n").textContent = `${inc.filter(matches).length} of ${inc.length} incidents match.`;
   // each chart's and the table's own switch
   document.querySelectorAll(".gt").forEach(el => { const g = el.dataset.g, on = USE[g];

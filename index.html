@@ -83,9 +83,9 @@ header.hero { padding-block: 48px 0; }
 a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
 .srcfig { margin-top: 32px; }
-.srcs { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr) 64px; gap: 0 14px; align-items: center; }
+.srcs { display: grid; grid-template-columns: minmax(0, 290px) minmax(0, 1fr) 64px; gap: 0 14px; align-items: stretch; }
 .srcs > * { padding-block: 7px; border-top: 1px solid var(--rule); }
-.srcs .track { display: flex; gap: 2px; height: 26px; align-items: center; }
+.srcs .track { display: flex; gap: 2px; height: 38px; align-items: center; }
 .srcs .track i { display: block; height: 12px; }
 .srcs .n { font: 500 13px var(--mono); text-align: right; font-variant-numeric: tabular-nums; }
 .srcs .n small { color: var(--ink-2); font-weight: 400; }
@@ -101,14 +101,14 @@ a:hover { text-decoration-thickness: 2px; }
 .fmcol li .mono { font-size: 11px; color: var(--ink-2); display: block; }
 .undet { margin-top: 14px; border: 1px dashed var(--ink-2); padding: 10px 12px; font-size: 13px; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; }
 .undet b { font: 500 20px var(--mono); color: var(--ink); }
-@media (max-width: 700px) { .fmcols { grid-template-columns: 1fr; } .srcs { grid-template-columns: minmax(0, 1fr) 56px; grid-auto-flow: row dense; } .srcs .track { grid-column: 1 / -1; border-top: 0; padding-top: 0; } }
+@media (max-width: 700px) { .fmcols { grid-template-columns: 1fr; } .srcs { grid-template-columns: minmax(0, 1fr) 56px; grid-auto-flow: row dense; } .srcs .track { grid-column: 1 / -1; height: 26px; border-top: 0; padding-top: 0; } }
 .chart svg { display: block; max-width: 100%; }
 svg .mark { stroke: var(--accent); stroke-dasharray: 3 3; stroke-width: 1.2; }
 svg .marktx { fill: var(--accent); }
 h1 { font: 500 clamp(32px, 6vw, 52px)/1.08 var(--sans); letter-spacing: -.02em; margin: 14px 0 16px; text-wrap: balance; }
 .lede { max-width: 60ch; color: var(--ink-2); margin: 0; }
 .figs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); margin-top: 36px; }
-.figs > div { padding: 14px 14px 14px 0; display: grid; gap: 4px; }
+.figs > div { padding: 14px 14px 14px 0; display: grid; gap: 4px; align-content: start; }
 .figs > div + div { padding-left: 14px; border-left: 1px solid var(--rule); }
 .figs .v { font: 500 30px/1 var(--mono); font-variant-numeric: tabular-nums; }
 .figs .v small { font-size: 15px; color: var(--ink-2); }
@@ -197,6 +197,7 @@ svg .part { fill: var(--hatch); opacity: .5; }
 @media (max-width: 620px) { .ig .row { grid-template-columns: 1fr; } }
 /* on a narrow screen a §1 row reads as Fig. 0's does: name and count on one line, the bar below with room around it */
 @media (max-width: 700px) {
+  .risks { align-items: stretch; }
   .risks { grid-template-columns: minmax(0, 1fr) 56px; grid-auto-flow: row dense; }
   .risks .n { padding-block: 7px; border-top: 1px solid var(--rule); }
   .risks .track { grid-column: 1 / -1; height: 26px; align-items: center; margin-bottom: 7px; }
@@ -271,7 +272,7 @@ table.mx2 { border-collapse: collapse; width: 100%; font-size: 13.5px; table-lay
 
 /* the data dictionary: each group folds on its own */
 .subs { display: grid; border-top: 1px solid var(--ink); }
-.sub { border-bottom: 1px solid var(--rule); }
+details.sub { border-bottom: 1px solid var(--rule); }
 .sub summary { list-style: none; cursor: pointer; display: flex; align-items: baseline; gap: 10px; padding: 10px 0; }
 .sub summary::-webkit-details-marker { display: none; }
 .sub summary::before { content: "+"; font: 500 14px var(--mono); width: 12px; color: var(--ink-2); }
@@ -715,7 +716,7 @@ const scr = s => { const m = s === "aiid" && D.funnel.by_src?.[s]; if (!m) retur
   return `<span class="scr">${k} of ${m.toLocaleString("en")} records screened · ${(k / m * 100).toFixed(k / m < 0.1 ? 1 : 0)}%</span>`; };
 document.getElementById("srcs").innerHTML = srcRows.map(r => `
   <div>${hit("src:" + r.s, esc(srcName(r.s)))} <a class="ext" href="${esc(src[r.s]?.u || "#")}" title="Open ${esc(srcName(r.s))}">↗</a>${scr(r.s)}</div>
-  <div class="track"><i class="t-real_world" data-f="canon:${r.s}" style="width:${r.canon / smax * 100}%"></i>${r.also ? `<i class="t-lab" data-f="also:${r.s}" style="width:${r.also / smax * 100}%"></i>` : ""}</div>
+  <div class="track">${r.canon ? `<i class="t-real_world" data-f="canon:${r.s}" style="width:${r.canon / smax * 100}%"></i>` : ""}${r.also ? `<i class="t-lab" data-f="also:${r.s}" style="width:${r.also / smax * 100}%"></i>` : ""}</div>
   <div class="n">${hit("canon:" + r.s, r.canon)}${r.also ? ` <small>${hit("also:" + r.s, "+" + r.also)}</small>` : ""}</div>`).join("");
 }
 
@@ -893,11 +894,12 @@ chartEl.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" rol
   ${ticksY.map(n => `<line class="ax" x1="${L}" x2="${W - R}" y1="${Y(n)}" y2="${Y(n)}"/><text x="${L - 8}" y="${Y(n) + 4}" text-anchor="end">${n}</text>`).join("")}
   <defs><clipPath id="tc-s"><rect x="0" y="0" width="${xF}" height="${H}"/></clipPath>
     <clipPath id="tc-f"><rect x="${xF}" y="0" width="${W - xF}" height="${H}"/></clipPath></defs>
+  ${iPart >= 0 ? `<rect class="part" x="${X(iPart)}" y="${T}" width="${w.toFixed(1)}" height="${H - T - B}"/><text x="${X(iPart + 1)}" y="${T - 22}" text-anchor="end">partial</text>` : ""}
+  ${years}
   ${early ? `<path class="ar sampled" clip-path="url(#tc-s)" d="${area}"/><path class="ln sampled" clip-path="url(#tc-s)" d="${d}"/>` : ""}
   <path class="ar" clip-path="url(#tc-f)" d="${area}"/><path class="ln" clip-path="url(#tc-f)" d="${d}"/>
-  ${cum0 ? `<text x="${X(0) + 4}" y="${Y(0) - Y(cum0) >= 16 ? Y(cum0) + 14 : Y(cum0) - 6}">${cum0} before ${FULL}</text>` : ""}
-  ${iPart >= 0 ? `<rect class="part" x="${X(iPart)}" y="${T}" width="${w.toFixed(1)}" height="${H - T - B}"/><text x="${X(iPart + 1)}" y="${T - 22}" text-anchor="end">partial</text>` : ""}
-  ${years}${bands}
+  ${cum0 ? `<text x="${X(0) + 4}" y="${Y(0) - Y(cum0) >= 16 ? Y(cum0) + 14 : Y(cum0) - 6}">${cum0} earlier</text>` : ""}
+  ${bands}
   ${early ? `<line class="mark" x1="${xF}" x2="${xF}" y1="${T - 14}" y2="${H - B}"/>
   <text class="marktx" x="${xF - 6}" y="${T - 4}" text-anchor="end">${xF > 200 ? `Full AIID sourcing from ${FULL}` : `AIID from ${FULL}`}</text>` : ""}
   <circle cx="${X(S)}" cy="${Y(cum)}" r="3.5" fill="var(--ink)"/>
@@ -1082,7 +1084,7 @@ function menuSync() {
   fmenu.querySelectorAll("[data-q]").forEach(el => { if (el.value !== (colq[el.dataset.q] || "")) el.value = colq[el.dataset.q] || ""; });
   document.getElementById("f-sel").innerHTML = sel
     ? parts(sel).map(([kk, v]) => DESC[kk](v)).map(([tt, d]) => `<p><b>${esc(tt)}</b> <span>${esc(d)}</span></p>`).join("") + `<button type="button" class="chip" id="f-sel-x">Clear the picked label</button>`
-    : `<p class="quiet">None. Click a label, number, bar or year anywhere in the report to pick one.</p>`;
+    : `<p class="quiet">None. Click a label, number, bar, quarter or year anywhere in the report to pick one.</p>`;
   document.getElementById("f-n").textContent = `${inc.filter(matches).length} of ${inc.length} incidents match.`;
   // each chart's and the table's own switch
   document.querySelectorAll(".gt").forEach(el => { const g = el.dataset.g, on = USE[g];
