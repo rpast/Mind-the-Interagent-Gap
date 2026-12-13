@@ -11,8 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
-/* Layout: one narrow column of numbered sections (§), each a short declarative headline,
-   one figure, one caption. Two bits of ink on paper; tiers are fill patterns, not colours;
+/* Layout: one narrow column of numbered sections (§), each a window with its label on a title
+   tab, and in it a short declarative headline, one figure, one caption. Two bits of ink on paper; tiers are fill patterns, not colours;
    red is spent on one thing only: the gap (a risk or instance nothing backs); the teal
    accent only on what a reader acts on: links, filters, what is selected. */
 :root {
@@ -98,7 +98,6 @@ a:hover { text-decoration-thickness: 2px; }
 .srcs .n { font: 500 13px var(--mono); text-align: right; font-variant-numeric: tabular-nums; }
 .srcs .n small { color: var(--ink-2); font-weight: 400; }
 .srcs .scr { display: block; margin-top: 2px; font: 12px var(--mono); color: var(--ink-2); font-variant-numeric: tabular-nums; }
-.results { padding-top: 48px; }
 .figs .sub { font-size: 12px; color: var(--ink-2); }
 .fmcols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .fmcol { border: 1px solid var(--ink); padding: 12px; display: grid; gap: 8px; align-content: start; min-width: 0; }
@@ -125,16 +124,26 @@ h1 { font: 500 clamp(32px, 6vw, 52px)/1.08 var(--sans); letter-spacing: -.02em; 
 @media (max-width: 860px) { .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .figs > div:nth-child(odd) { padding-left: 0; border-left: 0; } .figs > div:nth-child(n+3) { border-top: 1px solid var(--rule); } }
 @media (max-width: 480px) { .figs { grid-template-columns: 1fr; } .figs > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); } }
 
-section { padding-top: 64px; scroll-margin-top: calc(var(--barh, 92px) - 36px); }
-/* each report section folds: the § label and headline are the toggle */
+section { padding-top: 84px; scroll-margin-top: calc(var(--barh, 92px) - 36px); }
+/* each report section is a window that folds: the § label, on the tab above its frame, and the
+   headline are the toggle. On a wide screen the frame stands outside the column, so what is in
+   it keeps the column's full width */
+.fold { position: relative; border: 1px solid var(--ink); padding: 14px 20px 24px; }
+@media (min-width: 940px) { .fold { margin-inline: -21px; } }
+@media (max-width: 620px) { .fold { padding: 10px 12px 18px; } }
+.fold:not([open]) { padding-block: 10px; }
+.fold:not([open]) > summary h2 { margin-block: 0; }
+/* a folded window with no headline is its tab on a line */
+.fold:not([open]):not(:has(> summary h2)) { padding-block: 0; border-width: 1px 0 0; }
 .fold > summary { list-style: none; cursor: pointer; }
 .fold > summary::-webkit-details-marker { display: none; }
-.fold > summary .lab { display: flex; gap: 10px; align-items: center; }
-.fold > summary .lab::before { content: "−"; font: 500 14px var(--mono); width: 12px; color: var(--ink); }
+.fold > summary .lab { position: absolute; left: -1px; bottom: 100%; max-width: calc(100% + 2px); display: flex; gap: 8px; align-items: center; background: var(--ink); color: var(--paper); padding: 7px 14px 7px 10px; }
+.fold:not([open]):not(:has(> summary h2)) > summary .lab { left: 0; }
+.fold > summary .lab::before { content: "−"; font: 500 14px/1 var(--mono); width: 12px; }
 .fold:not([open]) > summary .lab::before { content: "+"; }
-.fold > summary .lab::after { content: ""; flex: 1; border-top: 1px solid var(--rule); }
-.fold > summary:hover .lab, .fold > summary:hover h2 { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
-.fold > summary:focus-visible { outline: 2px dotted var(--ink); outline-offset: 4px; }
+.fold > summary:hover .lab, .fold > summary:hover h2 { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.fold > summary:focus-visible { outline: none; }
+.fold > summary:focus-visible .lab { outline: 2px dotted var(--ink); outline-offset: 3px; }
 .fold:not([open]) > summary h2 { color: var(--ink-2); }
 .fold > summary h2 { margin-bottom: 8px; }
 .results .figs { margin-top: 12px; }
@@ -380,6 +389,9 @@ table.inc thead { position: sticky; top: var(--headtop, 0px); z-index: 2; }
 }
 .mx2 thead th, table.inc thead th { background: var(--paper); box-shadow: inset 0 -1px 0 var(--ink); }
 .mx2 thead tr.grp th { box-shadow: inset 0 -1px 0 var(--rule); }
+/* a strip of paper closes the gap between the two header rows, where passing rows showed through */
+:where(.mx2 thead tr.grp th) { position: relative; }
+.mx2 thead tr.grp th::after { content: ""; position: absolute; left: 1px; right: 0; top: 100%; height: 4px; background: var(--paper); }
 .tbl-wrap::-webkit-scrollbar { display: none; }
 /* the table's one scroll indicator: a hairline track, the visible share as a teal bar; drag or click it */
 .sbar { position: sticky; top: calc(var(--barh, 40px) + 6px); z-index: 3; box-shadow: 0 3px 0 var(--paper), 0 6px 0 var(--paper), 0 -3px 0 var(--paper), 0 -6px 0 var(--paper); height: 3px; background: var(--rule); margin: 0 0 6px; cursor: pointer; touch-action: none; }

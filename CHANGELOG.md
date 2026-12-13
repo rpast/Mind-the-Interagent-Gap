@@ -51,6 +51,8 @@ the method, the page. The commit history holds the detail.
   using up a shared quota. No incident in the index now shows I04.
 
 **Page**
+- Each section stands in its own window: a frame with the section's name on a tab above it.
+  A click on the tab or the headline still folds the section.
 - The incident table has a switch for incidents, hazards or both, and two new columns,
   Outcome and Multi-agent. The CSV download carries outcome, ma_basis and harm.
 - Every label is shown. One a person has not yet decided shows the pipeline's proposal,

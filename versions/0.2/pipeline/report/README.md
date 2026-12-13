@@ -86,4 +86,6 @@ report too.
   et al.; the page says so and draws no such link. It stands at full height, its header stuck
   under the top bar; below 900px it scrolls sideways with the instance's id and name pinned.
   The incident table (§4) stands at full height too, with its header stuck the same way.
+- Each section is a window (`.fold`): a frame with the § label on a tab above it. The tab and
+  the headline fold it.
 - The top bar folds to its title and Filters; the choice is kept in the reader's browser.
