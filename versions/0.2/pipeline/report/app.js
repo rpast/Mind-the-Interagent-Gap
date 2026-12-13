@@ -266,8 +266,20 @@ for (const i of instRows()) {
 }
 mx += `</tbody>`;
 document.getElementById("mx2").innerHTML = mx;
+pinHead();
 document.getElementById("mxnote").textContent = atkNote(L) + (pn(L, "i") ? ` Instances${pn(L, "i")}.` : "");
 }
+// on a narrow screen the matrix scrolls sideways in a box, and its header can stick only to that
+// box: this moves it down as the page scrolls, so it stays under the top bar
+const mxEl = document.getElementById("mx2");
+const pinHead = () => {
+  const h = mxEl.tHead; if (!h) return;
+  const r = mxEl.getBoundingClientRect(), room = r.height - h.offsetHeight - 60;
+  mxEl.style.setProperty("--mxtop", `${Math.max(0, Math.min(room, barEl.getBoundingClientRect().bottom - r.top))}px`);
+  mxEl.style.setProperty("--idw", `${mxEl.querySelector("td.id").offsetWidth}px`);
+};
+window.addEventListener("scroll", pinHead, {passive: true});
+window.addEventListener("resize", pinHead);
 // the one switch: presumed instances in or out of every count
 const presBtn = document.getElementById("presumed");
 const presLabel = () => { presBtn.setAttribute("aria-pressed", withPresumed); presBtn.textContent = `Presumed instances: ${withPresumed ? "counted" : "not counted"}`; };
@@ -372,6 +384,8 @@ const COLS = [
     opts: Object.keys(MB).map(k => [k, MB[k][0]]), test: (x, q) => x.mb === q},
   {id: "fm", label: "FM", sort: x => x.fm || "~", filter: "select",
     opts: [["any", "any failure mode"], ...FMs.map(f => [f.id, `${f.id} ${f.n}`]), ["none", "none"]], test: (x, q) => q === "any" ? !!x.fm : q === "none" ? !x.fm : x.fm === q},
+  {id: "rf", label: "RF", sort: x => x.rf.length ? x.rf.join(" ") : "~", filter: "select",
+    opts: [["any", "any risk factor"], ...RFs.map(f => [f.id, `${f.id} ${f.n}`]), ["none", "none"]], test: (x, q) => PRED.rf(q)(x)},
   {id: "i", label: "Instances", sort: x => x.i.length ? x.i.join(" ") : "~", filter: "select",
     opts: inst.filter(i => ALL.some(x => x.q.includes(i.id))).map(i => [i.id, `${i.id} ${i.n}`]).concat([[PRES.id, `I28 or I29, presumed`], ["none", "none"]]), test: (x, q) => q === "none" ? !x.i.length : x.i.includes(q)},
   {id: "ib", label: "Instance basis", sort: x => Object.keys(BASIS).indexOf(basisOf(x)), filter: "select",
@@ -460,12 +474,13 @@ function rows() {
     b.closest("th").setAttribute("aria-sort", on ? (sortDir > 0 ? "ascending" : "descending") : "none"); });
   document.getElementById("rows").innerHTML = list.map(x => `<tr>
       <td class="m">${D.dossiers?.[x.k] ? `<button type="button" class="dos" data-k="${x.k}" title="Open the dossier">${x.k}</button>` : x.k}</td>
-      <td>${tierMark(x.e)}${esc(x.t)}${pt(x, "e")}</td>
+      <td class="t">${tierMark(x.e)}${esc(x.t)}${pt(x, "e")}</td>
       <td class="m">${x.d}</td>
       <td class="m"><span title="${esc(OUTCOME[x.o]?.[1] || "")}">${esc(OUTCOME[x.o]?.[0] || x.o || "")}</span></td>
       <td class="m"><span title="${esc(MB[x.mb]?.[1] || "")}">${esc(MB[x.mb]?.[0] || dash)}</span>${pt(x, "mb")}</td>
       <td class="m">${x.fm ? abbr(x.fm, riskOf[x.fm].n) : dash}${pt(x, "fm")}</td>
-      <td class="m">${x.i.length ? x.i.map(i => abbr(instLabel(i), instOf[i]?.n || i)).join("") : dash}${pt(x, "i")}</td>
+      <td class="m ins">${x.rf.length ? x.rf.map(f => abbr(f, riskOf[f].n)).join(" ") : dash}${pt(x, "rf")}</td>
+      <td class="m ins">${x.i.length ? x.i.map(i => abbr(instLabel(i), instOf[i]?.n || i)).join(" ") : dash}${pt(x, "i")}</td>
       <td class="m"><span title="${esc(BASIS[basisOf(x)][1])}">${BASIS[basisOf(x)][0]}</span></td>
       <td class="m"><span title="${esc(KIND[x.a]?.[1] || "")}">${esc(KIND[x.a]?.[0] || x.a || "")}</span>${pt(x, "a")}</td>
       ${GATE.map(([f]) => `<td class="m g">${x[f] ? esc(gv(x[f])) : dash}${pt(x, f)}</td>`).join("")}
@@ -593,14 +608,15 @@ render();
 
 // §5 data dictionary, one foldable group per kind of code
 const dd = (t, d) => `<dt>${t}</dt><dd>${d}</dd>`;
-const group = (title, items) => `<details class="sub"><summary><span class="lab">${title}</span><span class="cnt">${items.length}</span></summary><dl class="defs">${items.join("")}</dl></details>`;
+const group = (title, items, n = items.length) => `<details class="sub"><summary><span class="lab">${title}</span><span class="cnt">${n}</span></summary><dl class="defs">${items.join("")}</dl></details>`;
 document.getElementById("defs").innerHTML =
   group("Columns", [
     dd("Outcome", "Incident: a multi-agent failure that did harm where it happened. Hazard: one that could have done harm and did not, counted apart from incidents and in no incident count or chart. Both are decided by a person, from two questions: Gate MA, did the failure need several interacting agents, and Gate H, did it do harm."),
     dd("Multi-agent", "What the multi-agent answer rests on: shown, the source shows the agents acting on each other; presumed, an attack run by several agents whose source does not say what their number added."),
     dd("Key", "MIG-nnnn, the index's own incident key. Given once, never changed or reused. Click it to open the incident's dossier: what happened, the mechanism, the agents and the sources."),
     dd("FM", "The incident's failure mode, derived by rule. Blank when the facts read do not settle it."),
-    dd("Instances", "The mechanisms assigned to the incident, each quoted from the source. Each instance sits under the risk where the paper discusses it; that placement gives the incident no label. Includes the instances presumed by rule unless they are switched off at the top of the page."),
+    dd("RF", "The incident's risk factors, decided by a person on their own, not derived from the failure mode or the instances. An incident can have several or none."),
+    dd("Instances", "The mechanisms assigned to the incident, each quoted from the source. Each instance sits under the risk where the paper discusses it; that placement gives the incident no label. Includes the instances presumed by rule unless they are switched off in the Filters menu."),
     dd("Instance basis", "Where the incident's instances come from: from source, each quoted from the source; presumed, by rule, for an attack run by a fleet of agents whose mechanism the source does not state, I28 or I29, not known which; both; or none."),
     dd("Kind", "Whether an adversary used the agents, or attacked them, and to what end: cyberattack, social engineering, or no attack. Set apart from Gate MA, Gate H and the failure mode, which it does not change."),
     dd("Proposed", "A label tagged proposed has not been decided by a person yet: it is the pipeline's proposal, from fixed rules and the facts the model read, and can change. An untagged label is a person's decision."),
@@ -616,7 +632,7 @@ document.getElementById("defs").innerHTML =
   group("Failure modes · Hammond et al. 2025", FMs.map(r => dd(r.id, `${esc(r.n)}. <span style="color:var(--ink-2)">${esc(r.d)}</span>`))) +
   group("Risk factors · Hammond et al. 2025", RFs.map(r => dd(r.id, `${esc(r.n)}. <span style="color:var(--ink-2)">${esc(r.d)}</span>`))) +
   group("Instances", [...inst.map(i => dd(i.id, `${esc(i.n)} <span class="mono" style="font-size:11px">· ${i.r}${i.p === "ours" ? " · proposed" : ""}</span>`)),
-    dd("I28 or I29", `Presumed, not an instance of its own. ${esc(PRES.d)}`)]);
+    dd("I28 or I29", `Presumed, not an instance of its own. ${esc(PRES.d)}`)], inst.length);
 
 // Folded report sections: a link to a section, or into one, opens it first.
 const openFor = hash => {

@@ -208,14 +208,6 @@ svg .part { fill: var(--hatch); opacity: .5; }
 .mx2 thead tr.grp th { text-align: center; border-bottom: 1px solid var(--rule); padding-bottom: 4px; }
 .mx2 .g0 { border-left: 1px solid var(--rule); }
 table.mx2 { border-collapse: collapse; width: 100%; font-size: 13.5px; table-layout: auto; }
-@media (max-width: 620px) {
-  table.mx2 { font-size: 12.5px; }
-  .mx2 th, .mx2 td { padding: 4px 3px; }
-  .mx2 thead th.num, .mx2 td.num { width: 34px; }
-  .mx2 td.id { width: 30px; padding-left: 0; font-size: 11px; }
-  .mx2 td.num span, .mx2 td.num .hit { min-width: 22px; }
-  .mx2 .ours { display: block; margin-left: 0; }
-}
 .mx2 th, .mx2 td { padding: 5px 8px; text-align: left; font-weight: 400; }
 .mx2 thead th { font: 500 10.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); vertical-align: bottom; border-bottom: 1px solid var(--ink); }
 .mx2 thead th.num, .mx2 td.num { text-align: center; width: 44px; }
@@ -250,6 +242,9 @@ table.mx2 { border-collapse: collapse; width: 100%; font-size: 13.5px; table-lay
 /* §5 method flowchart. Actor is the encoding: script outline, model dashed, rule grey, person ink. */
 .flow { margin: 8px 0 0; }
 .flow svg.fc { display: block; width: 100%; max-width: 640px; height: auto; }
+/* shrunk to a phone its text cannot be read: there it keeps its size and scrolls sideways */
+.flow .fcw { overflow-x: auto; }
+@media (max-width: 620px) { .flow svg.fc { width: 640px; } }
 .fc text { font-family: var(--sans); }
 .fc .fc-t { font-size: 13px; font-weight: 500; fill: var(--ink); }
 .fc .fc-s { font-size: 11px; fill: var(--ink-2); }
@@ -352,10 +347,28 @@ body.docked .bar .wrap { padding-right: max(16px, calc(808px - 50vw)); }
 .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .chip:focus-visible { outline: 2px dotted var(--accent); outline-offset: 2px; }
 .tbl-wrap { border-top: 1px solid var(--ink); scrollbar-width: none; }
-/* both tables scroll in a box no taller than the screen under the top bar, so their header row
-   stays in sight: a header can stick only inside the box that scrolls it sideways */
-.mxw, .tbl-wrap { overflow: auto; max-height: calc(100dvh - var(--barh, 40px) - 24px); overscroll-behavior-y: auto; }
-.mx2 thead, table.inc thead { position: sticky; top: 0; z-index: 2; }
+/* the incident table scrolls in a box no taller than the screen under the top bar, so its header
+   row stays in sight: a header can stick only inside the box that scrolls it sideways */
+.tbl-wrap { overflow: auto; max-height: calc(100dvh - var(--barh, 40px) - 24px); overscroll-behavior-y: auto; }
+table.inc thead { position: sticky; top: 0; z-index: 2; }
+/* the matrix stands at full height, so no row hides in a box. Its header sticks under the top
+   bar; on a narrow screen the matrix scrolls sideways, the script sets how far the header has
+   to come down (--mxtop), and the instance's id and name stay at the left edge */
+.mx2 thead { position: sticky; top: var(--barh, 40px); z-index: 2; }
+@media (max-width: 899px) {
+  .mxw { overflow-x: auto; }
+  .mx2 thead { top: var(--mxtop, 0px); }
+  .mx2 td.id, .mx2 td.nm, .mx2 thead th:first-child { position: sticky; left: 0; z-index: 1; background: var(--paper); }
+  .mx2 td.nm { left: var(--idw, 30px); box-shadow: inset -1px 0 0 var(--rule); }
+}
+@media (max-width: 620px) {
+  table.mx2 { font-size: 12.5px; }
+  .mx2 th, .mx2 td { padding: 4px 3px; }
+  .mx2 thead th.num, .mx2 td.num { width: 34px; }
+  .mx2 td.id { width: 30px; padding-left: 0; font-size: 11px; }
+  .mx2 td.num span, .mx2 td.num .hit { min-width: 22px; }
+  .mx2 .ours { display: block; margin-left: 0; }
+}
 .mx2 thead th, table.inc thead th { background: var(--paper); box-shadow: inset 0 -1px 0 var(--ink); }
 .mx2 thead tr.grp th { box-shadow: inset 0 -1px 0 var(--rule); }
 .tbl-wrap::-webkit-scrollbar { display: none; }
@@ -397,6 +410,12 @@ table.inc { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width
 .inc th { font: 500 10.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); text-align: left; padding: 8px 10px 8px 0; }
 .inc td { padding: 8px 10px 8px 0; border-top: 1px solid var(--rule); vertical-align: top; }
 .inc td.m { font: 12px var(--mono); white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* the title gets the room; an incident's codes wrap, each code whole */
+.inc td.t { min-width: 300px; }
+.inc td.m.ins { white-space: normal; min-width: 92px; }
+.inc td.m.ins abbr { white-space: nowrap; }
+.inc td.m.ins abbr + abbr { margin-left: 0; }
+@media (max-width: 620px) { .inc td.t { min-width: 190px; } }
 /* the model's columns: a long heading wraps over its column, never past it, and a wider
    gap keeps each heading over its own values */
 .inc th.w { min-width: 9ch; max-width: 13ch; padding-right: 18px; }

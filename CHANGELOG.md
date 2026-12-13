@@ -53,7 +53,8 @@ the method, the page. The commit history holds the detail.
   tagged "proposed"; the CSV says which with a status column after each label.
 - A new result figure counts the incidents a person gave a risk factor, with each
   factor's count; it takes the place of the hazards figure. The four figures sit in one
-  row, two by two on a narrow screen. Risk factors are also in the dossier and the CSV.
+  row, two by two on a narrow screen. Risk factors are also in the dossier, the CSV
+  and a table column with its own filter.
 - §1 is now Failure modes and risk factors: below the failure modes, incidents per risk
   factor, split by evidence type. An incident with several risk factors counts in each.
 - §2 is now Which mechanisms show up, by risk: the instance matrix has a second group of
@@ -73,6 +74,10 @@ the method, the page. The commit history holds the detail.
 - The findings on FM2 conflict and FM3 collusion say how few incidents they rest on and what
   the sample cannot show. The captions of Fig. 1b and Fig. 2 give the share of attacks.
 - The risk-factor bars have their own colour key, and the parts of a bar stand slightly apart.
+- The instance matrix stands at full height, where its lower rows were hidden in a scrolling
+  box; on a narrow screen the instance names stay in sight as it scrolls sideways. The table
+  gives titles more room, and the §5 flowchart keeps a readable size on a phone.
+- §7 also names AI Village and LessWrong.
 - An incident's dossier shows the reason a person gave for its multi-agent answer, its
   basis and its harm answer, with the date.
 - §5 Method and its flowchart describe the two questions.

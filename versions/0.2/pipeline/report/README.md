@@ -83,4 +83,5 @@ report too.
   ruled apart: failure modes, then risk factors, each with its own None. An incident has at
   most one failure mode and can have several risk factors, so the groups are counted apart
   and shaded on their own scales. Failure modes and risk factors map one to many in Hammond
-  et al.; the page says so and draws no such link.
+  et al.; the page says so and draws no such link. It stands at full height, its header stuck
+  under the top bar; below 900px it scrolls sideways with the instance's id and name pinned.
