@@ -1,12 +1,21 @@
 """The two review sheets and their logs (versions/0.2/docs/plan.md, 3.5-3.7).
 
-Sheet 1, 1_records.csv: one row per record awaiting a person. Labels `scope` (in, out,
-unclear) and, for a record decided in, `duplicate_of` (new, or an existing MIG key).
-Sheet 2, 2_incidents.csv: one row per incident. Labels `incident_scope`, `failure_mode`,
-`instances`, `evidence_type`; then the incident's facts and what it was checked against.
+Sheet 1, 1_records.csv: one row per record awaiting a person. Labels `ma` (Gate MA: yes,
+no, unclear), `harm` (Gate H: done, could, none, unclear; asked where Gate MA is yes) and,
+for a record whose two decisions put it in the index (an incident or a hazard),
+`duplicate_of` (new, or an existing MIG key).
+Sheet 2, 2_incidents.csv: one row per incident. Labels `incident_ma`, `incident_ma_basis`,
+`incident_harm`, `failure_mode`, `instances`, `evidence_type`, ...; then the incident's
+facts and what it was checked against. The outcome (incident, hazard, out kept, out,
+review) follows from the two gates by rule (derive.outcome) and is never typed.
+
+Until 0.2.5 sheet 1 asked `scope` and sheet 2 `incident_scope` (in, out, unclear). Their
+log rows stay as they were written, and read as the gates: in is Gate MA yes and Gate H
+done (that scope asked about realised harm), out is Gate MA no, unclear is Gate MA
+unclear (SCOPE_AS_GATES).
 
 The sheets are CSV files. A column a person fills in is named `input_<column>` in the
-file (input_scope_decision, input_checked_against, input_reason); every other column is for
+file (input_ma_decision, input_checked_against, input_reason); every other column is for
 reading. Beside each sheet: `.<sheet>.snapshot.json`, what the sheet showed when it was
 written, and `<sheet>_help.txt`, how to fill it in.
 
@@ -45,17 +54,25 @@ INCIDENTS = {"file": "2_incidents.csv", "title": "Decide incidents"}
 # says it
 INPUT = "input_"
 SCOPES = ("in", "out", "unclear")
-LABELS = ["incident_scope", "failure_mode", "instances", "evidence_type", "attack_kind",
-          "actor_count", "interaction_kind", "risk_factors"]
+# Gate IN since 0.2.5 (docs/definitions.md § Gate IN)
+GATE_MA = ("yes", "no", "unclear")
+GATE_H = ("done", "could", "none", "unclear")
+MA_BASIS = ("shown", "presumed")
+# how a scope decision made before 0.2.5 reads: (Gate MA, Gate H)
+SCOPE_AS_GATES = {"in": ("yes", "done"), "out": ("no", ""), "unclear": ("unclear", "")}
+LABELS = ["incident_ma", "incident_ma_basis", "incident_harm", "failure_mode", "instances",
+          "evidence_type", "attack_kind", "actor_count", "interaction_kind", "risk_factors"]
 # labels added after sheets were in use: a sheet written before them lacks their columns,
 # and is read without them
-LATER_LABELS = ("attack_kind", "actor_count", "interaction_kind", "risk_factors")
+LATER_LABELS = ("incident_ma", "incident_ma_basis", "incident_harm", "attack_kind",
+                "actor_count", "interaction_kind", "risk_factors")
 # the attack kinds that make an incident a multi-agent attack: it keeps RF7, presumed
 # where no RF7 property is decided (definitions.md, An attack keeps RF7; 2026-12-05)
 ATTACKS = ("cyberattack", "social_engineering")
 # labels sheet 2 no longer shows (harm_domain and intent since 2026-11-27, verification
-# since 2026-12-02, replaced by checked_against): their older log rows stay valid
-RETIRED_LABELS = ("harm_domain", "intent", "verification")
+# since 2026-12-02, replaced by checked_against; incident_scope since 0.2.5, read as the
+# gates): their older log rows stay valid
+RETIRED_LABELS = ("harm_domain", "intent", "verification", "incident_scope")
 # Facts a person may change on sheet 2, as run.parse_edit knows them (dossier field name).
 FACTS = {"checked_against": "checked_against", "check_note": "check_note",
          "last_verified": "last_verified",
@@ -94,8 +111,33 @@ def read_log(rm, kind):
     return rm.read_csv(p) if p.exists() else []
 
 
-# reason: a reason written on a decided record's row with its decision left as it was
-RECORD_LABELS = {"scope": SCOPES, "duplicate_of": None, "dossier": ("no",), "reason": None}
+# the reason of a log row that takes a Gate H decision away because Gate MA is no longer
+# yes (an empty final): Gate H is asked only where Gate MA is yes
+CLEARED = "opened again"
+
+
+def cleared_reason(ma):
+    return f"{CLEARED}: Gate MA decided {ma}, so Gate H is asked again if it is yes"
+
+
+# reason: a reason written on a decided record's row with its decision left as it was.
+# scope: the label before 0.2.5, read as the gates (SCOPE_AS_GATES)
+RECORD_LABELS = {"ma": GATE_MA, "harm": GATE_H, "scope": SCOPES, "duplicate_of": None,
+                 "dossier": ("no",), "reason": None}
+
+
+def outcome(rm, ma, harm):
+    """The Gate IN outcome of two decisions (derive.outcome): incident, hazard, out_kept,
+    out or review. None where Gate MA is not decided. Gate H counts only where Gate MA
+    is yes."""
+    if not ma:
+        return None
+    return rm.rules.outcome(ma, harm if ma == "yes" else "")
+
+
+def admitted(rm, ma, harm):
+    """The two decisions put the event in the index: an incident or a hazard."""
+    return outcome(rm, ma, harm) in rm.rules.ADMITTED
 
 
 def check_logs(rm, problems):
@@ -125,7 +167,9 @@ def check_logs(rm, problems):
                 if r["label"] not in RECORD_LABELS:
                     problems.append(f"{where}: label {r['label']!r} is not one of "
                                     f"{', '.join(RECORD_LABELS)}")
-                elif RECORD_LABELS[r["label"]] and r["final"] not in RECORD_LABELS[r["label"]]:
+                elif RECORD_LABELS[r["label"]] and r["final"] not in RECORD_LABELS[r["label"]] \
+                        and not (r["label"] == "harm" and r["decision"] == r["final"] == ""
+                                 and r["reason"].startswith(CLEARED)):
                     problems.append(f"{where}: {r['label']} {r['final']!r} is not allowed")
                 elif r["label"] == "duplicate_of" and r["final"] != "new" \
                         and not re.fullmatch(rm.MIG_PATTERN, r["final"]):
@@ -167,22 +211,59 @@ def newest(rows):
     return {(r["mig_key"], r["label"]): r for r in rows}
 
 
+def gate_rows(r):
+    """A record log row as the Gate IN rows it stands for: an `ma` or `harm` row as
+    itself; a `scope` row, written before 0.2.5, as an `ma` row and, for in, a `harm`
+    row done (SCOPE_AS_GATES); out and unclear leave Gate H undecided. Other rows: []."""
+    if r["label"] in ("ma", "harm"):
+        return [r]
+    if r["label"] != "scope" or r["final"] not in SCOPE_AS_GATES:
+        return []
+    ma, harm = SCOPE_AS_GATES[r["final"]]
+    old = SCOPE_AS_GATES.get(r["proposed"], ("", ""))
+    out = [{**r, "label": "ma", "proposed": old[0], "final": ma, "decision": ma,
+            "_from_scope": True}]
+    out.append({**r, "label": "harm", "proposed": old[1], "final": harm, "decision": harm,
+                "_from_scope": True})
+    return out
+
+
 def record_decisions(rm):
-    """{record_key: {label: newest row}} from the record log, with a hand-added record's
-    scope `in` on the curator's word unless the log says otherwise."""
+    """{record_key: {label: newest row}} from the record log, in the order it was written:
+    a later row wins. A `scope` row reads as the gates (gate_rows); a `harm` row it gives
+    with no value (out, unclear) takes an earlier Gate H away. A hand-added record is
+    Gate MA yes and Gate H done on the curator's word unless the log says otherwise."""
     _, by_key = rm.mig_index()
     out = {}
-    for (mig, label), r in newest(read_log(rm, "record")).items():
-        pair = by_key.get(mig)
-        if pair:
-            out.setdefault(rm.record_key(*pair), {})[label] = r
+    for r in read_log(rm, "record"):
+        pair = by_key.get(r["mig_key"])
+        if not pair:
+            continue
+        labels = out.setdefault(rm.record_key(*pair), {})
+        rows = gate_rows(r) if r["label"] in ("ma", "harm", "scope") else [r]
+        for x in rows:
+            if x["label"] == "harm" and not x["final"]:
+                labels.pop("harm", None)
+            else:
+                labels[x["label"]] = x
+            if x["label"] == "ma" and x["final"] != "yes":
+                # Gate H is asked only where Gate MA is yes: a later yes asks it afresh
+                labels.pop("harm", None)
     for sid, rid in rm.latest_records():
         if sid == rm.MANUAL:
-            out.setdefault(rm.record_key(sid, rid), {}).setdefault("scope", {
-                "mig_key": "", "label": "scope", "proposed": "", "decision": "in",
-                "final": "in", "reason": rm.HAND_ADDED_REASON, "decided_on": "",
-                "sheet_generated_on": ""})
+            labels = out.setdefault(rm.record_key(sid, rid), {})
+            if "ma" not in labels:
+                base = {"mig_key": "", "proposed": "", "reason": rm.HAND_ADDED_REASON,
+                        "decided_on": "", "sheet_generated_on": ""}
+                labels["ma"] = {**base, "label": "ma", "decision": "yes", "final": "yes"}
+                labels["harm"] = {**base, "label": "harm", "decision": "done", "final": "done"}
     return out
+
+
+def record_outcome(rm, labels):
+    """The outcome of a record's newest decisions (outcome), None if undecided."""
+    return outcome(rm, (labels.get("ma") or {}).get("final", ""),
+                   (labels.get("harm") or {}).get("final", ""))
 
 
 def write_decision_columns(rm):
@@ -194,7 +275,7 @@ def write_decision_columns(rm):
         if key not in rows:
             continue
         u = {}
-        for label in ("scope", "duplicate_of", "dossier"):
+        for label in ("ma", "harm", "duplicate_of", "dossier"):
             r = labels.get(label)
             if r:
                 u[f"{label}_decision"] = r["final"]
@@ -218,10 +299,16 @@ def pipeline_proposals(rm, row, inst_prop):
     """The proposals the pipeline makes for an incident from its canonical record."""
     out = {}
     if row.get("rules_status"):
-        src = f"rules {row.get('rules_version')} from {row.get('gate_prompt')}"
-        out["incident_scope"] = (row.get("scope_proposed", ""), row.get("scope_why", ""))
-        out["failure_mode"] = (row.get("rules_failure_mode") or "none", src)
-        out["evidence_type"] = (row.get("rules_evidence_type", ""), src)
+        out["incident_ma"] = (row.get("ma_proposed", ""), row.get("ma_why", ""))
+        out["incident_ma_basis"] = (row.get("rules_ma_basis", ""), rm.ma_basis_why(row))
+        out["incident_harm"] = (row.get("harm_proposed", ""), row.get("harm_why", ""))
+        out["failure_mode"] = (row.get("rules_failure_mode") or "none",
+                               rm.classification_why(row, "failure_mode"))
+        out["evidence_type"] = (row.get("rules_evidence_type", ""),
+                                rm.classification_why(row, "evidence_type"))
+    else:
+        for label in ("incident_ma", "incident_ma_basis", "incident_harm"):
+            out[label] = ("", rm.NO_GATE_WHY)
     if inst_prop:
         ids, why = rm.adoptable_instances(inst_prop)
         out["instances"] = ("; ".join(ids) or "none", f"assign_instances: {why or 'none adoptable'}")
@@ -240,11 +327,10 @@ def presumed_risk_factors(values):
     return "RF7" if effective(values, "attack_kind") in ATTACKS and "RF7" not in rfs else ""
 
 
-def pipeline_made(why):
-    return not why or why.startswith(("rules ", "assign_instances", "not settled",
-                                      "settled by the rules",
-                                      "describe_incident", "assess_risk_factors",
-                                      "extract_gate", "attack_kind rule"))
+def pipeline_made(rm, why):
+    """Did the pipeline write this why? Then its proposal may be refreshed. The prefixes
+    come from the constants that write the texts (rm.pipeline_why_prefixes)."""
+    return not why or why.startswith(rm.pipeline_why_prefixes())
 
 
 def new_incident(rm, pair, row, inst_prop, rec):
@@ -259,9 +345,11 @@ def new_incident(rm, pair, row, inst_prop, rec):
            "checked_against": "not_checked", "check_note": "", "last_verified": ""}
     for label, (p, why) in pipeline_proposals(rm, row, inst_prop).items():
         out[f"{label}_proposed"], out[f"{label}_why"] = p, why
-    scope = record_decisions(rm).get(rm.record_key(*pair), {}).get("scope")
-    if scope:
-        out["incident_scope_decision"] = scope["final"]
+    said = record_decisions(rm).get(rm.record_key(*pair), {})
+    for gate, label in (("ma", "incident_ma"), ("harm", "incident_harm")):
+        if said.get(gate):
+            out[f"{label}_decision"] = said[gate]["final"]
+    out["incident_outcome"] = incident_outcome(rm, out) or ""
     return out
 
 
@@ -305,11 +393,12 @@ def place_incidents(rm, fresh=None):
                     f"dossier")
             values = rm.incident_columns(meta, body, rows.get(ck, {}), inst.get(canon))
         for label, (p, why) in pipeline_proposals(rm, rows.get(ck, {}), inst.get(canon)).items():
-            if pipeline_made(values.get(f"{label}_why", "")) or not values.get(f"{label}_proposed"):
+            if pipeline_made(rm, values.get(f"{label}_why", "")) or not values.get(f"{label}_proposed"):
                 values[f"{label}_proposed"], values[f"{label}_why"] = p, why
         reopened += drop_retired(rm, inc, values, retired)
         restore_decisions(inc, values, logged)
         values["risk_factors_presumed"] = presumed_risk_factors(values)
+        values["incident_outcome"] = incident_outcome(rm, values) or ""
         updates[ck].update(values)
         n += 1
     ledger.write(rm.LEDGER, "incidents", updates)
@@ -360,17 +449,20 @@ def drop_retired(rm, inc, values, retired):
 def frontmatter_from(rm, meta, row):
     """A dossier's frontmatter with its labels and facts as the ledger row says."""
     new = dict(meta)
-    # only a person's decision puts an incident in or out: an undecided scope is shown
-    # as unclear, never as its proposal (a machine label never sets scope)
-    scope = row.get("incident_scope_decision") or "unclear"
-    new["multi_agent"] = {"in": True, "out": False}.get(scope, scope or "unclear")
-    new["multi_agent_label_source"] = "ours" if row.get("incident_scope_decision") else ""
+    # only a person's decision puts an incident in or out: an undecided Gate MA or Gate H
+    # is shown as unclear, never as its proposal (a machine label never sets scope)
+    ma = row.get("incident_ma_decision") or "unclear"
+    new["multi_agent"] = {"yes": True, "no": False}.get(ma, "unclear")
+    new["multi_agent_label_source"] = "ours" if row.get("incident_ma_decision") else ""
+    new["ma_basis"] = effective(row, "incident_ma_basis") if ma == "yes" else ""
+    new["harm"] = (row.get("incident_harm_decision") or "unclear") if ma == "yes" else ""
+    new["outcome"] = incident_outcome(rm, row) or "review"
     fm = effective(row, "failure_mode")
     new["failure_mode"] = None if fm in ("", "none") else fm
     why = row.get("failure_mode_why", "")
     new["failure_mode_source"] = "ours" if row.get("failure_mode_decision") else (
         why if why.startswith("classifier:") else
-        f"classifier:{why.split(' from ', 1)[1]}" if why.startswith("rules ") and " from " in why
+        f"classifier:{why.split(' from ', 1)[1].split('; ')[0]}" if why.startswith("rules ") and " from " in why
         and new["failure_mode"] else "")
     inst = effective(row, "instances")
     new["instances"] = [] if inst in ("", "none") else ledger.as_list(inst)
@@ -416,7 +508,7 @@ def frontmatter_from(rm, meta, row):
 
 RENDERED = ["title", "occurrence_date", "occurrence_date_precision", "actor_count",
             "interaction_kind", "systems", "evidence_type", "multi_agent",
-            "multi_agent_label_source", "failure_mode", "failure_mode_source", "instances",
+            "multi_agent_label_source", "ma_basis", "harm", "outcome", "failure_mode", "failure_mode_source", "instances",
             "instances_presumed", "checked_against", "check_note", "last_verified",
             "attack_kind", "primary_url",
             "primary_source_kind", "external_record_check", "external_record_departure",
@@ -559,55 +651,80 @@ def read_book(rm, cfg, needed):
 
 # ------------------------------------------------------------- sheet 1: records
 
-RECORDS_LEAD = ["mig_key", "source_id", "source_key", "ask", "title", "date", "url",
-                "scope_proposed", "scope_why", "scope_decision",
+RECORDS_LEAD = ["mig_key", "source_id", "source_key", "ask", "needs_you", "title", "date",
+                "url",
+                "ma_proposed", "ma_why", "ma_decision",
+                "harm_proposed", "harm_why", "harm_decision", "outcome",
                 "duplicate_of_proposed", "duplicate_of_why", "duplicate_of_decision",
                 "reason", "scope_basis"]
-RECORDS_EDIT = ["scope_decision", "duplicate_of_decision", "reason"]
-RECORDS_SNAP = ["scope_proposed", "duplicate_of_proposed", "scope_decision", "ask"]
+RECORDS_EDIT = ["ma_decision", "harm_decision", "duplicate_of_decision", "reason"]
+RECORDS_SNAP = ["ma_proposed", "harm_proposed", "duplicate_of_proposed", "ma_decision",
+                "harm_decision", "ask"]
 SAVE_HELP = (
     "Save it as CSV, UTF-8, keeping the header row as it is (comma- or semicolon-separated "
     "both read). Close it, then run `python versions/0.2/pipeline/run.py review` or press Continue "
     "on the page. Excel turns a date such as 2026-06 into its own format when it saves: "
     "LibreOffice, or a text editor, keeps what you typed.")
 RECORDS_HELP = [
-    "Decide records: is each record a multi-agent incident, and is it one the index "
-    "already holds?",
+    "Decide records: does each record show a multi-agent failure (Gate MA), did it do "
+    "harm (Gate H), and is it one the index already holds?",
     "Fill in only the columns whose name starts with input_; every other column is for "
     "reading. Each label has a proposal (`*_proposed`), the reason for it (`*_why`) and "
     "your decision (`input_*_decision`). Write the proposed value to agree with it, or "
     "another. A blank decision is not agreement: the row comes back next time.",
-    "input_scope_decision: in, out or unclear. in: two or more AI agents, and the harm "
-    "came from them acting on each other. out: one agent, or many doing what one could. "
-    "unclear: the source was read and does not say.",
-    "input_duplicate_of_decision, needed for every record you decide in: new (a new "
-    "incident, a dossier is made) or the MIG key of the incident it already is (the "
-    "record joins that dossier); write the proposed one to agree with it.",
+    "input_ma_decision (Gate MA): yes, no or unclear. yes: the failure needed two or more "
+    "AI agents, done or only possible; one agent could not have produced it. no: one "
+    "agent, or many doing what one could. unclear: the source was read and does not say. "
+    "docs/definitions.md, Gate MA.",
+    "input_harm_decision (Gate H), needed where Gate MA is yes: done (the failure had its "
+    "effect where it happened, in an experiment too), could (shown possible, stopped, "
+    "disclosed, a near miss), none (the source shows nothing happened and nothing could) "
+    "or unclear (the source does not say). Not read where Gate MA is no or unclear. "
+    "docs/definitions.md, Gate H; review/cards/gate_h.md.",
+    "outcome, for reading: what your two decisions give, by rule: incident (yes, done), "
+    "hazard (yes, could), out_kept (yes, none), out (no), review (unclear). You never "
+    "type it.",
+    "input_duplicate_of_decision, needed for every record whose decisions make it an "
+    "incident or a hazard: new (a dossier is made) or the MIG key of the incident it "
+    "already is (the record joins that dossier); write the proposed one to agree with it.",
     "input_reason is optional; a line is worth writing. It goes into the log, also on a "
     "decided row whose decision you leave as it is (label reason); on an incident's row "
-    "(ask incident) it is added to the dossier's scope basis, with or without a new "
-    "scope decision.",
+    "(ask incident) it is added to the dossier's scope basis, with or without new "
+    "decisions.",
     "scope_basis, for reading: why the scope is what it is now. For an incident, its "
     "dossier's multi_agent_basis; for a decided record, the reason logged with the "
     "decision.",
+    "needs_you: a decided Gate H (done, inferred from an older scope `in`, no log row of "
+    "its own) that differs from the pipeline's current proposal; a Gate MA from an older "
+    "scope decision was your own judgement and is not flagged. Decide it again, to the proposed value or to another, and it is logged as "
+    "yours. To keep the migrated value, leave the cell as it shows and write why in "
+    "input_reason: that is logged as your decision and the flag clears. Without a reason "
+    "a cell left as it shows is no decision, and the flag stays.",
     "ask: yes = decide this; check = the rules leave it out, decide only to sample-check "
     "them; duplicate = you decided it in, it still needs duplicate_of; decided = decided "
     "before and in no incident: its decision shows, change it to decide again (the log "
-    "keeps the old one); incident = the record of an incident decided out or unclear, "
-    "which is not on sheet 2: its scope shows, change input_scope_decision to in to put "
-    "the incident back on sheet 2 (duplicate_of is not asked: it already is that "
-    "incident).",
+    "keeps the old one); incident = the record of an incident whose decisions leave it out "
+    "of the index, which is not on sheet 2: its decisions show, change them to make it an "
+    "incident or a hazard and put it back on sheet 2 (duplicate_of is not asked: it "
+    "already is that incident).",
     "Right of input_reason: everything the pipeline extracted for the record (the "
     "model's answers with quotes, the rules' steps, the reading of the source).",
     SAVE_HELP,
 ]
 
 
+def incident_outcome(rm, row):
+    """The outcome of an incident's decided gates (its canonical ledger row), None where
+    Gate MA is not decided. Gate MA yes with Gate H undecided is review."""
+    return outcome(rm, row.get("incident_ma_decision", ""), row.get("incident_harm_decision", ""))
+
+
 def incident_left(row):
-    """Did a person decide this incident (its canonical ledger row) out of scope, or
-    unclear? Then it is not in the index and not on sheet 2."""
-    return bool(row.get("incident_scope_decision")) and \
-        row.get("incident_scope_decision") in ("out", "unclear")
+    """Did a person decide this incident (its canonical ledger row) out of the index: Gate
+    MA no or unclear, or Gate MA yes and Gate H none or unclear? Then it is not in the
+    index and not on sheet 2. Gate MA yes with Gate H undecided stays: sheet 2 asks it."""
+    ma, harm = row.get("incident_ma_decision"), row.get("incident_harm_decision")
+    return ma in ("no", "unclear") or (ma == "yes" and harm in ("none", "unclear"))
 
 
 def records_state(rm, records=None):
@@ -629,12 +746,12 @@ def records_state(rm, records=None):
         if not (r["rules_status"] or r["source_id"] == rm.MANUAL):
             continue
         d = dec.get(key, {})
-        scope = d.get("scope")
-        if scope is None:
-            say = r["scope_proposed"]
+        if d.get("ma") is None:
+            say = r["ma_proposed"]
             conf = (gates.get(rm.split_key(key)) or {}).get("confidence")
-            out[key] = "yes" if say == "in" or conf == "low" else "check"
-        elif scope["final"] == "in" and "duplicate_of" not in d and "dossier" not in d:
+            out[key] = "yes" if say == "yes" or conf == "low" else "check"
+        elif record_outcome(rm, d) in rm.rules.ADMITTED and "duplicate_of" not in d \
+                and "dossier" not in d:
             out[key] = "duplicate"
         else:
             out[key] = "decided"
@@ -648,17 +765,27 @@ def records_rows(rm, state, records):
     dec = record_decisions(rm)
     out = []
     order = {"yes": 0, "duplicate": 0, "check": 1, "decided": 2, "incident": 2}
+    inc_log = newest(read_log(rm, "incident"))
     for key in sorted(state, key=lambda k: (order[state[k]], rm.natural(k))):
         r, pair = rows[key], rm.split_key(key)
         row = dict(evidence.get(pair, {}))
         row.update({**rm.key_fields(pair), "ask": state[key], "title": r["title"],
                     "date": r["date"], "url": r["url"],
-                    "scope_proposed": r["scope_proposed"], "scope_why": r["scope_why"],
+                    "ma_proposed": r["ma_proposed"], "ma_why": r["ma_why"],
+                    "harm_proposed": r["harm_proposed"], "harm_why": r["harm_why"],
                     "duplicate_of_proposed": r["duplicate_of_proposed"],
                     "duplicate_of_why": r["duplicate_of_why"]})
         if state[key] in ("duplicate", "decided"):
-            row["scope_decision"] = dec[key]["scope"]["final"]
-            said = dec[key]["scope"]
+            row["ma_decision"] = dec[key]["ma"]["final"]
+            row["harm_decision"] = (dec[key].get("harm") or {}).get("final", "")
+            row["outcome"] = record_outcome(rm, dec[key]) or ""
+            said = dec[key]["ma"]
+            # only Gate H is flagged: a Gate MA from an old scope row was the curator's
+            # own judgement; the harm `done` was inferred from scope `in`
+            row["needs_you"] = " | ".join(migrated_gate_disagreements(
+                [("harm", (dec[key].get("harm") or {}).get("final", ""), r["harm_proposed"],
+                  not (dec[key].get("harm") or {}).get("_from_scope")
+                  and (dec[key].get("harm") or {}).get("reason") != rm.HAND_ADDED_REASON)]))
             row["scope_basis"] = (f"{said['final']} on {said['decided_on'] or 'an earlier '
                                   'sheet'}: {said['reason']}" if said.get("reason")
                                   else f"{said['final']}, no reason given")
@@ -670,13 +797,19 @@ def records_rows(rm, state, records):
         elif state[key] == "incident":
             meta, _ = rm.read_dossier(rm.dossier_path(r["incident_key"]))
             row["scope_basis"] = meta.get("multi_agent_basis") or "no basis written"
-            # the incident's scope, decided on sheet 2 or here; it already is an incident,
+            # the incident's gates, decided on sheet 2 or here; it already is an incident,
             # so there is no duplicate_of to decide
-            row["scope_decision"] = r["incident_scope_decision"]
+            row["ma_proposed"] = r["incident_ma_proposed"]
+            row["harm_proposed"] = r["incident_harm_proposed"]
+            row["ma_decision"] = r["incident_ma_decision"]
+            row["harm_decision"] = r["incident_harm_decision"]
+            row["outcome"] = incident_outcome(rm, r) or ""
+            row["needs_you"] = " | ".join(migrated_gate_disagreements(
+                [i for i in incident_gate_items(r, inc_log) if i[0] == "harm"]))
             row["duplicate_of_proposed"] = r["incident_key"]
             row["duplicate_of_why"] = (f"it is incident {r['incident_key']}, decided "
-                                       f"{r['incident_scope_decision']}: change scope_decision "
-                                       f"to in to put it back on sheet 2")
+                                       f"{row['outcome']}: change its decisions to make it an "
+                                       f"incident or a hazard and put it back on sheet 2")
         out.append(row)
     return out
 
@@ -691,7 +824,7 @@ def write_records_sheet(rm, records, typed=None):
     state = records_state(rm, records)
     rows = records_rows(rm, state, records)
     book(rm, RECORDS["title"], records_columns(rm), rows, RECORDS_EDIT,
-         {"scope_decision": SCOPES}, RECORDS_HELP, RECORDS_SNAP,
+         {"ma_decision": GATE_MA, "harm_decision": GATE_H}, RECORDS_HELP, RECORDS_SNAP,
          rm.REVIEW / RECORDS["file"], typed)
     return state
 
@@ -760,16 +893,20 @@ def read_records_sheet(rm, records):
     for r in rows:
         c, mig = r["cells"], r["id"]
         # A decision shown because it was made before is not made again by being there.
-        scope_cell = c.get("scope_decision", "")
-        scope_then = (snapshot.get(mig) or {}).get("scope_decision", "")
+        ma_cell, harm_cell = c.get("ma_decision", ""), c.get("harm_decision", "")
+        ma_then = (snapshot.get(mig) or {}).get("ma_decision", "")
+        harm_then = (snapshot.get(mig) or {}).get("harm_decision", "")
         # an incident's row (ask incident) is also read for a reason alone
-        if scope_cell == scope_then and not c.get("duplicate_of_decision") and not (
+        if ma_cell == ma_then and harm_cell == harm_then \
+                and not c.get("duplicate_of_decision") and not (
                 c.get("reason") and (snapshot.get(mig) or {}).get("ask") == "incident"):
             # a reason written on a decided record, its decision kept, is still logged
-            if c.get("reason") and scope_then:
-                logged += [None] * log_record_reason(
-                    rm, mig, c["reason"], by_key, state, generated,
-                    f"{RECORDS['file']} row {r['row']} {mig}")
+            if c.get("reason") and ma_then:
+                where = f"{RECORDS['file']} row {r['row']} {mig}"
+                kept = keep_migrated_record_gates(rm, by_key.get(mig), state, ledger_rows,
+                                                  c["reason"], mig, generated, where)
+                logged += [None] * (kept or log_record_reason(
+                    rm, mig, c["reason"], by_key, state, generated, where))
             continue
         where = f"{RECORDS['file']} row {r['row']} {mig}"
         pair = by_key.get(mig)
@@ -782,23 +919,22 @@ def read_records_sheet(rm, records):
         seen.add(key)
         lr = ledger_rows[key]
         if state[key] == "incident":
-            n = decide_incident_scope(rm, lr, scope_cell, snap, c, generated, where)
+            n = decide_incident_gates(rm, lr, ma_cell, harm_cell, snap, c, generated, where)
             logged += [None] * n
             continue
         try:
-            if scope_then and scope_cell == scope_then:
-                scope, scope_dec = scope_then, None
-                if scope != "in":
-                    raise ValueError(f"duplicate_of is only for a record decided in; this "
-                                     f"one is {scope}")
-            else:
-                scope, scope_dec = resolve(scope_cell, lr["scope_proposed"],
-                                           snap.get("scope_proposed", ""), SCOPES)
+            ma, ma_dec, harm, harm_dec = read_gates(ma_cell, ma_then, harm_cell, harm_then,
+                                                    lr, snap)
+            result = outcome(rm, ma, harm)
+            in_index = result in rm.rules.ADMITTED
+            if not (ma_dec or harm_dec) and not in_index:
+                raise ValueError(f"duplicate_of is only for a record whose decisions make it "
+                                 f"an incident or a hazard; this one is {result}")
             dup = dup_dec = None
-            if scope == "in":
+            if in_index:
                 if not c.get("duplicate_of_decision"):
-                    raise ValueError("decided in, but duplicate_of_decision is blank: write "
-                                     "new, an existing MIG key, or ok")
+                    raise ValueError(f"decided {result}, but duplicate_of_decision is blank: "
+                                     f"write new, an existing MIG key, or ok")
                 dup, dup_dec = resolve(c["duplicate_of_decision"], lr["duplicate_of_proposed"],
                                        snap.get("duplicate_of_proposed", ""))
                 dup = dup.upper() if dup.upper().startswith("MIG-") else dup.lower()
@@ -810,40 +946,48 @@ def read_records_sheet(rm, records):
         base = {"mig_key": mig, "reason": c.get("reason", ""), "decided_on": rm.TODAY,
                 "sheet_generated_on": generated}
         new_rows = []
-        if scope_dec is not None:
-            new_rows.append({**base, "label": "scope", "proposed": lr["scope_proposed"],
-                             "decision": scope_dec, "final": scope})
+        if ma_dec is not None:
+            new_rows.append({**base, "label": "ma", "proposed": lr["ma_proposed"],
+                             "decision": ma_dec, "final": ma})
+        if harm_dec is not None:
+            new_rows.append({**base, "label": "harm", "proposed": lr["harm_proposed"],
+                             "decision": harm_dec, "final": harm})
+        if ma_dec is not None and ma != "yes" and harm_dec is None \
+                and record_decisions(rm).get(key, {}).get("harm"):
+            new_rows.append({**base, "label": "harm", "proposed": lr["harm_proposed"],
+                             "decision": "", "final": "", "reason": cleared_reason(ma)})
+        gates = [x for x in new_rows if x["label"] in ("ma", "harm")]
         if dup is not None:
             new_rows.append({**base, "label": "duplicate_of",
                              "proposed": lr["duplicate_of_proposed"], "decision": dup_dec,
                              "final": dup})
         # act before logging: a refused promote leaves the record on the sheet
         if dup == "new":
-            append_log(rm, "record", [x for x in new_rows if x["label"] == "scope"])
+            append_log(rm, "record", gates)
             try:
                 doc_id = rm.promote_one(key, records, context, made)
             except rm.PromoteRefused as e:
                 rm.info(f"  warn  {where}: no dossier made: {e} Its duplicate_of is not "
                         f"logged; it comes back.")
-                logged += [x for x in new_rows if x["label"] == "scope"]
+                logged += gates
                 continue
             if not doc_id:
                 # its dossier exists already (made by hand, say): `new` made nothing, so
                 # it is not logged, and the record comes back once review has placed it
                 rm.info(f"  warn  {where}: its dossier exists already, so no new one was "
                         f"made. Its duplicate_of is not logged; it comes back.")
-                logged += [x for x in new_rows if x["label"] == "scope"]
+                logged += gates
                 continue
             else:
                 made.append(doc_id)
                 incidents.add(doc_id)   # a later row of this sheet may name it
                 dpath = rm.dossier_path(doc_id)
                 dmeta, dbody = rm.read_dossier(dpath)
-                said = record_decisions(rm).get(key, {}).get("scope", {})
+                said = record_decisions(rm).get(key, {}).get("ma", {})
                 why = (c.get("reason") or said.get("reason") or "").strip()
                 dmeta["multi_agent_basis"] = sentence(
-                    f"Scope decided `in` by a person on sheet 1 on "
-                    f"{said.get('decided_on') or rm.TODAY}"
+                    f"Gate MA `{ma}`, Gate H `{harm}` ({result}) decided by a person on "
+                    f"sheet 1 on {said.get('decided_on') or rm.TODAY}"
                     + (f": {why}" if why else "; no reason given"))
                 rm.write_dossier_body(dpath, dmeta, dbody)
                 fresh[doc_id] = new_incident(rm, pair, lr,
@@ -859,6 +1003,49 @@ def read_records_sheet(rm, records):
     return len(logged), fresh
 
 
+def read_gates(ma_cell, ma_then, harm_cell, harm_then, lr, snap):
+    """Sheet 1's two gate cells -> (ma, its decision as logged or None, harm, its decision
+    or None). A cell left as the sheet showed it is no new decision. Gate H is read only
+    where Gate MA is yes, and is then required. Raises ValueError."""
+    if ma_then and ma_cell == ma_then:
+        ma, ma_dec = ma_then, None
+    else:
+        ma, ma_dec = resolve(ma_cell, lr["ma_proposed"], snap.get("ma_proposed", ""), GATE_MA)
+    if ma != "yes":
+        return ma, ma_dec, "", None
+    if harm_then and harm_cell == harm_then:
+        return ma, ma_dec, harm_then, None
+    if not harm_cell.strip():
+        raise ValueError("Gate MA is yes, but harm_decision is blank: write done, could, "
+                         "none, unclear, or ok")
+    harm, harm_dec = resolve(harm_cell, lr["harm_proposed"], snap.get("harm_proposed", ""),
+                             GATE_H)
+    return ma, ma_dec, harm, harm_dec
+
+
+def keep_migrated_record_gates(rm, pair, state, ledger_rows, reason, mig, generated, where):
+    """Sheet 1, a decided record whose Gate MA or Gate H came from the 0.2.5 migration and
+    differs from the proposal (needs_you names it), left as it shows with a reason: each
+    such decision is logged as the person's own, with the reason, so it is no longer
+    migrated. Returns the number of log rows written; 0 where nothing is migrated."""
+    key = rm.record_key(*pair) if pair else ""
+    if state.get(key) not in ("decided", "duplicate"):
+        return 0
+    lr, dec = ledger_rows[key], record_decisions(rm).get(key, {})
+    rows = []
+    for label in ("harm",):      # a Gate MA from an old scope row was the curator's own
+        x = dec.get(label) or {}
+        if x.get("_from_scope") and migrated_gate_disagreements(
+                [(label, x["final"], lr[f"{label}_proposed"], False)]):
+            rows.append({"mig_key": mig, "label": label, "proposed": lr[f"{label}_proposed"],
+                         "decision": x["final"], "final": x["final"], "reason": reason.strip(),
+                         "decided_on": rm.TODAY, "sheet_generated_on": generated})
+    append_log(rm, "record", rows)
+    for x in rows:
+        rm.info(f"  ok    {mig}: {x['label']} {x['final']} kept, logged as a decision")
+    return len(rows)
+
+
 def log_record_reason(rm, mig, reason, by_key, state, generated, where):
     """Sheet 1, a decided record whose decision was left as it was but given a reason: the
     reason is logged under label `reason`, unless it is the newest one already logged for
@@ -870,7 +1057,7 @@ def log_record_reason(rm, mig, reason, by_key, state, generated, where):
                 f"not read")
         return 0
     said = [r["reason"].strip() for r in read_log(rm, "record")
-            if r["mig_key"] == mig and r["label"] in ("scope", "reason")]
+            if r["mig_key"] == mig and r["label"] in ("scope", "ma", "harm", "reason")]
     if said and said[-1] == reason:
         rm.info(f"  note  {where}: the reason is the one already written; not added again")
         return 0
@@ -881,37 +1068,50 @@ def log_record_reason(rm, mig, reason, by_key, state, generated, where):
     return 1
 
 
-def decide_incident_scope(rm, lr, cell, snap, c, generated, where):
-    """Sheet 1, the row of an incident decided out or unclear. A new scope decision is the
-    incident's: it goes into the incident log and the incident's ledger columns (render
-    writes the dossier's labels); `in` puts the incident back on sheet 2. A reason, with
-    or without a new decision, is added to the dossier's scope basis and logged. Returns
-    the number of log rows written."""
+def decide_incident_gates(rm, lr, ma_cell, harm_cell, snap, c, generated, where):
+    """Sheet 1, the row of an incident whose decisions leave it out of the index. New
+    gate decisions are the incident's: they go into the incident log and the incident's
+    ledger columns (render writes the dossier's labels); an incident or a hazard puts it
+    back on sheet 2. A reason, with or without new decisions, is added to the dossier's
+    scope basis and logged. Returns the number of log rows written."""
     inc = lr["incident_key"]
-    if lr["incident_scope_decision"] != snap.get("scope_decision", ""):
-        rm.info(f"  warn  {where}: the scope of {inc} was decided again after the sheet was "
+    if lr["incident_ma_decision"] != snap.get("ma_decision", "") \
+            or lr["incident_harm_decision"] != snap.get("harm_decision", ""):
+        rm.info(f"  warn  {where}: the gates of {inc} were decided again after the sheet was "
                 f"written; not read, the record comes back")
         return 0
     if c.get("duplicate_of_decision"):
         rm.info(f"  warn  {where}: it already is incident {inc}, so duplicate_of_decision is "
                 f"not read")
-    if not cell.strip():
-        rm.info(f"  warn  {where}: a decision is not taken back by blanking it; write in, "
-                f"out or unclear. Not read")
+    if not ma_cell.strip():
+        rm.info(f"  warn  {where}: a decision is not taken back by blanking it; write yes, "
+                f"no or unclear. Not read")
         return 0
-    final = lr["incident_scope_decision"]
-    changed = cell.strip().lower() != final
-    if changed:
-        try:
-            final, dec = resolve(cell, lr["scope_proposed"], snap.get("scope_proposed", ""),
-                                 SCOPES)
-        except ValueError as e:
-            rm.info(f"  warn  {where}: {e}. Not logged; the record comes back.")
-            return 0
-        changed = final != lr["incident_scope_decision"]
+    lr_view = {"ma_proposed": lr["incident_ma_proposed"],
+               "harm_proposed": lr["incident_harm_proposed"]}
+    try:
+        ma, ma_dec, harm, harm_dec = read_gates(
+            ma_cell, lr["incident_ma_decision"], harm_cell, lr["incident_harm_decision"],
+            lr_view, snap)
+    except ValueError as e:
+        rm.info(f"  warn  {where}: {e}. Not logged; the record comes back.")
+        return 0
+    if ma_dec is not None and ma == lr["incident_ma_decision"]:
+        ma_dec = None
+    if harm_dec is not None and harm == lr["incident_harm_decision"]:
+        harm_dec = None
+    changed = ma_dec is not None or harm_dec is not None
     reason = (c.get("reason") or "").strip()
     said = {k: r["final"] for k, r in newest(read_log(rm, "incident")).items()}
-    if reason and not changed and reason == said.get((inc, "reason"), "").strip():
+    # a migrated decision left as it shows, with a reason: the person's, logged
+    kept = [(label, value, ma_dec if label == "incident_ma" else harm_dec)
+            for label, value in (("incident_harm", harm),)   # sheet 1 flags only Gate H
+            if reason and value and migrated_gate_disagreements(
+                [(label, value, lr[f"{label}_proposed"], (inc, label) in said)])
+            and value == lr[f"{label}_decision"]
+            and (ma_dec if label == "incident_ma" else harm_dec) is None]
+    if reason and not changed and not kept \
+            and reason == said.get((inc, "reason"), "").strip():
         rm.info(f"  note  {where}: the reason is the one already written; not added again")
         reason = ""
     if not changed and not reason:
@@ -919,39 +1119,62 @@ def decide_incident_scope(rm, lr, cell, snap, c, generated, where):
     base = {"mig_key": inc, "reason": reason, "decided_on": rm.TODAY,
             "sheet_generated_on": generated}
     rows = []
+    result = outcome(rm, ma, harm)
     if changed:
-        ledger.write(rm.LEDGER, "incidents",
-                     {lr[ledger.KEY]: {**{col: lr[col] for col in ledger.INCIDENT_COLUMNS},
-                                       "incident_scope_decision": final}},
-                     keep_absent=True)
-        rows.append({**base, "label": "incident_scope",
-                     "proposed": lr["incident_scope_proposed"], "decision": dec,
-                     "final": final})
+        values = {col: lr[col] for col in ledger.INCIDENT_COLUMNS}
+        values.update(incident_ma_decision=ma, incident_harm_decision=harm)
+        values["incident_outcome"] = incident_outcome(rm, values) or ""
+        ledger.write(rm.LEDGER, "incidents", {lr[ledger.KEY]: values}, keep_absent=True)
+        if ma_dec is not None:
+            rows.append({**base, "label": "incident_ma", "proposed": lr["incident_ma_proposed"],
+                         "decision": ma_dec, "final": ma})
+        if harm_dec is not None:
+            rows.append({**base, "label": "incident_harm",
+                         "proposed": lr["incident_harm_proposed"], "decision": harm_dec,
+                         "final": harm})
+        elif ma_dec is not None and ma != "yes" and lr["incident_harm_decision"]:
+            rows.append({**base, "label": "incident_harm",
+                         "proposed": lr["incident_harm_proposed"], "decision": "",
+                         "final": "", "reason": cleared_reason(ma)})
+    for label, value, _ in kept:
+        rows.append({**base, "label": label, "proposed": lr[f"{label}_proposed"],
+                     "decision": value, "final": value})
     if reason:
         rows.append({**base, "label": "reason", "proposed": "", "decision": reason,
                      "final": reason})
     append_log(rm, "incident", rows)
     path = rm.dossier_path(inc)
     meta, body = rm.read_dossier(path)
-    meta["multi_agent_basis"] = scope_basis(rm, meta.get("multi_agent_basis"), 1,
-                                            final if changed else None, reason)
+    meta["multi_agent_basis"], retired = scope_basis(
+        rm, meta.get("multi_agent_basis"), 1,
+        gates_said(ma, harm, result) if changed else None, reason)
+    body = rm.to_history(body, "multi_agent_basis", retired)
     rm.write_dossier_body(path, meta, body)
     rm.info(f"  ok    {inc}: " + ", ".join(
-        [f"incident_scope {final}, decided on sheet 1"
-         + (": back on sheet 2" if final == "in" else "")] * changed
+        [f"{gates_said(ma, harm, result)}, decided on sheet 1"
+         + (": back on sheet 2" if result in rm.rules.ADMITTED else "")] * changed
         + ["scope reason added to the dossier"] * bool(reason)))
     return len(rows)
 
 
+def gates_said(ma, harm, result):
+    """'Gate MA `yes`, Gate H `could` (hazard)': the gates as a dossier's basis says them."""
+    return f"Gate MA `{ma}`" + (f", Gate H `{harm}`" if ma == "yes" else "") + f" ({result})"
+
+
 def scope_basis(rm, basis, sheet, scope, reason):
-    """A dossier's multi_agent_basis with what a person said on a sheet added: the new
-    scope decision, if there is one, and the reason, if one was given."""
+    """(basis, retired): a dossier's multi_agent_basis as it stands now, and the text it
+    takes out of force. A new scope decision starts the basis afresh, with the reason if one
+    was given, and retires the old one, which goes to ## Notes history; a reason alone is
+    added to the decision in force."""
     if scope:
-        said = f"Scope decided `{scope}` by a person on sheet {sheet} on {rm.TODAY}"
+        said = f"{scope} decided by a person on sheet {sheet} on {rm.TODAY}"
         said += f": {reason.strip()}" if reason and reason.strip() else "; no reason given"
     else:
         said = f"Scope reason given by a person on sheet {sheet} on {rm.TODAY}: {reason.strip()}"
-    return f"{sentence(basis or '')} {sentence(said)}".strip()
+    if scope:
+        return sentence(said), (basis or "").strip()
+    return f"{sentence(basis or '')} {sentence(said)}".strip(), ""
 
 
 def sentence(text):
@@ -983,21 +1206,29 @@ def join_incident(rm, inc, pair, rec):
 
 INCIDENT_HELP = [
     "Decide incidents: confirm or correct each incident's labels and facts.",
-    "Only incidents that are in scope, or not yet decided, are listed. Decide one out or "
-    "unclear and it leaves this sheet on the next run: its record shows on sheet 1 (ask "
-    "= incident), where its scope can be changed back to in.",
+    "Only incidents and hazards, or events not yet decided, are listed. Decide Gate MA no "
+    "or unclear, or Gate H none or unclear, and it leaves this sheet on the next run: its "
+    "record shows on sheet 1 (ask = incident), where its decisions can be changed back.",
     "needs_you: start here. It names what on the row wants your judgement: a label with "
-    "no proposal, or risk factors that rest on less than a quoted finding (an "
+    "no proposal, a Gate MA or Gate H decided in the 0.2.5 migration (no log row of its "
+    "own) that differs from the proposal (to keep that decision, leave its cell as it shows "
+    "and write why in input_reason; that is logged as your decision and clears the flag), "
+    "or risk factors that rest on less than a quoted finding (an "
     "instance's factor the classifier did not find, factors found only possible). RF7 "
     "presumed on an attack is the rule's answer and asks nothing by itself. A blank needs_you means every open proposal can be agreed as "
     "it stands: write ok, or the proposed value, in its decision cell.",
     "Fill in only the columns whose name starts with input_; every other column is for "
-    "reading. For each label - incident_scope, failure_mode, instances, evidence_type, "
+    "reading. For each label - incident_ma, incident_ma_basis, incident_harm, "
+    "failure_mode, instances, evidence_type, "
     "attack_kind, actor_count, interaction_kind - the proposal (`*_proposed`), its "
     "reason (`*_why`), and your decision (`input_*_decision`). Write the proposed value "
     "to agree with it, or another. A decision you made before shows as its value; change "
     "it to change the label. A blank decision is not agreement.",
-    "incident_scope: in, out or unclear. failure_mode: FM1, FM2, FM3, or none. "
+    "incident_ma (Gate MA): yes, no or unclear. incident_ma_basis: shown (the source "
+    "shows the agents needed) or presumed (the multiplicity rule on an attack whose "
+    "multiplicity is unreported). incident_harm (Gate H): done, could, none or unclear. "
+    "The outcome follows by rule: yes and done an incident, yes and could a hazard. "
+    "failure_mode: FM1, FM2, FM3, or none. "
     "instances: ids separated by ';' (versions/0.2/taxonomy/instances.csv), or none. "
     "evidence_type: real_world, synthetic, lab, theoretical.",
     "attack_kind: cyberattack, social_engineering, none (no adversary) or unclear; "
@@ -1042,8 +1273,9 @@ INCIDENT_HELP = [
     "not_checked. It says what was read, not how sure we are. input_check_note: one "
     "sentence on one line, about 160 characters, saying what was read and what is still "
     "unconfirmed; the report shows it beside the check.",
-    "input_reason goes into the incident's scope basis; input_verification_note is added "
-    "to ## Verification notes with the date. Raising checked_against sets last_verified "
+    "input_reason goes into the incident's scope basis, or only into the log when the row "
+    "changes other labels. input_verification_note is the whole note in force: it replaces "
+    "## Verification notes, and the note before it moves to ## Notes history. Raising checked_against sets last_verified "
     "to today unless you set it.",
     "A row that would break a dossier rule (run.py check) is not written. An edit to a value "
     "or a decision that changed after the sheet was written is refused. A refused row "
@@ -1092,13 +1324,35 @@ def shown_decision(label, r, names):
     return with_names(v, names) if label in NAMED_DECISION else v
 
 
-def needs_you(rm, inc, r):
+def migrated_gate_disagreements(items):
+    """A decided Gate IN label that differs from the current proposal, where the decision
+    has no log row of its own: it came from the 0.2.5 migration's reading of a scope
+    decision (SCOPE_AS_GATES), which a person never made for this label. `items` is
+    [(name, decided, proposed, has_own_row)]; the phrases name each: "harm: decided done
+    (migrated), proposed could". A blank proposal is no disagreement."""
+    return [f"{name}: decided {d} (migrated), proposed {p}; to keep it, write why in "
+            f"input_reason"
+            for name, d, p, own in items if d and p and d != p and not own]
+
+
+def incident_gate_items(r, logged):
+    """The Gate IN labels of an incident's ledger row, for migrated_gate_disagreements."""
+    inc = r["incident_key"]
+    return [(name, r[f"{label}_decision"], r[f"{label}_proposed"],
+             (inc, label) in logged)
+            for name, label in (("ma", "incident_ma"), ("harm", "incident_harm"))]
+
+
+def needs_you(rm, inc, r, logged=None):
     """What on this row wants a person's judgement, in short phrases; blank when every
     open label has a proposal that can be agreed as it stands (write ok or the value).
-    An open label with no proposal, and risk factors resting on less than quoted
-    contributions (rm.risk_factor_attention), are named."""
+    An open label with no proposal, a decided Gate MA or Gate H that has no log row and
+    differs from the proposal (migrated, never decided on this sheet), and risk factors
+    resting on less than quoted contributions (rm.risk_factor_attention), are named."""
     out = [f"{label}: no proposal" for label in LABELS
            if not r[f"{label}_decision"] and not r[f"{label}_proposed"]]
+    logged = newest(read_log(rm, "incident")) if logged is None else logged
+    out += migrated_gate_disagreements(incident_gate_items({**r, "incident_key": inc}, logged))
     if not r["risk_factors_decision"]:
         insts = [i for i in ledger.as_list(effective(r, "instances")) if i != "none"]
         said = rm.risk_factor_attention(inc, insts)
@@ -1114,11 +1368,12 @@ def incident_rows(rm):
         m, _ = rm.read_dossier(p)
         srcs[m.get("mig_key")] = (m.get("sources") or [{}])[0].get("url", "")
     names = taxonomy_names(rm)
+    logged = newest(read_log(rm, "incident"))
     for inc, r in sorted(canonical_rows(rm).items()):
         row = {"mig_key": inc, "title": r["incident_title"], "url": srcs.get(inc, "")}
         if incident_left(r):
             continue        # out or unclear: not in the index; its record is on sheet 1
-        row["needs_you"] = needs_you(rm, inc, r)
+        row["needs_you"] = needs_you(rm, inc, r, logged)
         for label in LABELS:
             row[f"{label}_proposed"] = r[f"{label}_proposed"]
             if label in NAMED:
@@ -1140,7 +1395,9 @@ def write_incidents_sheet(rm, typed=None):
         + list(FACTS)
     book(rm, INCIDENTS["title"], sheet2_columns(), rows,
          [f"{l}_decision" for l in LABELS] + list(FACTS) + NOTES,
-         {"incident_scope_decision": list(SCOPES),
+         {"incident_ma_decision": list(GATE_MA),
+          "incident_ma_basis_decision": list(MA_BASIS),
+          "incident_harm_decision": list(GATE_H),
           "failure_mode_decision": [*fms, "none"],
           "evidence_type_decision": list(rm.EVIDENCE_TYPES),
           "attack_kind_decision": list(rm.ATTACK_KINDS),
@@ -1154,9 +1411,11 @@ def write_incidents_sheet(rm, typed=None):
 
 def label_value(rm, label, text, insts, fms):
     t = text.strip()
-    if label == "incident_scope":
-        if t.lower() not in SCOPES:
-            raise ValueError(f"incident_scope {t!r} is not in, out or unclear")
+    gate_values = {"incident_ma": GATE_MA, "incident_ma_basis": MA_BASIS,
+                   "incident_harm": GATE_H, "incident_scope": SCOPES}
+    if label in gate_values:
+        if t.lower() not in gate_values[label]:
+            raise ValueError(f"{label} {t!r} is not one of {', '.join(gate_values[label])}")
         return t.lower()
     if label == "failure_mode":
         if t.lower() == "none":
@@ -1222,8 +1481,8 @@ def read_incidents_sheet(rm):
     logged, updates, seen, refused, dossiers = [], {}, set(), {}, []
     # a note is written once: the same text again (a sheet saved before the last run
     # still holds it) is not added a second time
-    noted = {k: r["final"] for k, r in newest(read_log(rm, "incident")).items()
-             if k[1] in NOTES}
+    own_rows = newest(read_log(rm, "incident"))
+    noted = {k: r["final"] for k, r in own_rows.items() if k[1] in NOTES}
 
     def refuse(inc, c):
         # what was typed, a cell emptied included: one that differs from the snapshot
@@ -1247,6 +1506,15 @@ def read_incidents_sheet(rm):
         for label in LABELS:
             text = c.get(f"{label}_decision", "")
             if text == snap.get(f"{label}_decision", ""):
+                # a migrated Gate IN decision left as it shows, with a reason on the row,
+                # is the person's decision: logged, so it is no longer migrated
+                keep = (c.get("reason") or "").strip()
+                if keep and text and label in ("incident_ma", "incident_harm") \
+                        and now[f"{label}_decision"] == text \
+                        and migrated_gate_disagreements([(label, text, now[f"{label}_proposed"],
+                                                          (inc, label) in own_rows)]):
+                    entries.append({"label": label, "proposed": now[f"{label}_proposed"],
+                                    "decision": text, "final": text, "reason": keep})
                 continue
             if not text:
                 bad.append(f"{label}: a decision is not taken back by blanking it; write "
@@ -1271,6 +1539,17 @@ def read_incidents_sheet(rm):
             entries.append({"label": label, "proposed": now[f"{label}_proposed"],
                             "decision": dec, "final": final})
             new[f"{label}_decision"] = final
+        # Gate H is asked only where Gate MA is yes: a Gate MA no or unclear takes a Gate H
+        # decision away, and logs it, so a later yes asks it afresh
+        if new["incident_ma_decision"] != "yes":
+            if any(e["label"] == "incident_harm" for e in entries):
+                bad.append("incident_harm: Gate H is asked only where Gate MA is yes")
+            elif new["incident_harm_decision"]:
+                entries.append({"label": "incident_harm",
+                                "proposed": now["incident_harm_proposed"], "decision": "",
+                                "final": "",
+                                "reason": cleared_reason(new["incident_ma_decision"])})
+                new["incident_harm_decision"] = ""
         for col, field in FACTS.items():
             # a sheet written while the column was for reading only (before 2026-11-29)
             # has no snapshot of it: it was not edited there
@@ -1325,16 +1604,26 @@ def read_incidents_sheet(rm):
                             "decision": "", "final": ""})
             new["instances_presumed"] = ""
         new_meta = frontmatter_from(rm, meta, new)
-        # a scope that changed is written into the basis; an ok to the scope it had is not
-        scope_now = next((e["final"] for e in entries if e["label"] == "incident_scope"
-                          and e["final"] != now["incident_scope_decision"]), None)
-        if notes.get("reason") or scope_now:
-            new_meta["multi_agent_basis"] = scope_basis(
-                rm, meta.get("multi_agent_basis"), 2, scope_now, notes.get("reason", ""))
+        # gates that changed are written into the basis; an ok to the gate it had is not
+        moved = [e for e in entries if e["label"] in ("incident_ma", "incident_harm")
+                 and e["final"] != now[f"{e['label']}_decision"]]
+        new["incident_outcome"] = incident_outcome(rm, new) or ""
+        scope_now = gates_said(new["incident_ma_decision"], new["incident_harm_decision"],
+                               new["incident_outcome"] or "review") if moved else None
         new_body = body
+        # a reason given with other labels only (instances, say) is theirs: it stays in the
+        # log and is no reason for the scope
+        labels = {e["label"] for e in entries}
+        about_scope = not labels or labels & {"incident_ma", "incident_ma_basis", "incident_harm"}
+        if scope_now or (notes.get("reason") and about_scope):
+            new_meta["multi_agent_basis"], retired = scope_basis(
+                rm, meta.get("multi_agent_basis"), 2, scope_now, notes.get("reason", ""))
+            new_body = rm.to_history(new_body, "multi_agent_basis", retired)
         if notes.get("verification_note"):
-            new_body = rm.add_to_section(body, "Verification notes",
-                                         f"Curator, {rm.TODAY}: {notes['verification_note']}")
+            # ## Verification notes says only what holds now: the new note replaces the one
+            # before it, which moves to ## Notes history
+            new_body = rm.replace_notes(new_body,
+                                        f"Curator, {rm.TODAY}: {notes['verification_note']}")
             if new_body is None:
                 rm.info(f"  warn  {where}: no ## Verification notes section; not written")
                 refuse(inc, c)
@@ -1369,3 +1658,175 @@ def read_incidents_sheet(rm):
     for path, new_meta, new_body in dossiers:
         rm.write_dossier_body(path, new_meta, new_body)
     return len(logged), refused
+
+
+# ------------------------------------------------------------------ selftest
+
+def selftest():
+    """The Gate H clearing rule on the real functions, with a stand-in `rm`:
+    `python decide.py --selftest`. A Gate MA decision other than yes takes the Gate H
+    decision away (a replayed log pops it), and a later yes asks Gate H afresh."""
+    import tempfile
+    from types import SimpleNamespace
+    import derive as rules
+
+    results = []
+
+    def check(name, got, want):
+        results.append((name, got == want, got, want))
+
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        pair = ("aiid", "1")
+        rm = SimpleNamespace(
+            REVIEW=tmp, LEDGER=tmp / "ledger.csv", TODAY="2026-12-09", MANUAL="manual",
+            HAND_ADDED_REASON="added by hand", rules=rules,
+            read_csv=lambda p: list(csv.DictReader(open(p, newline="", encoding="utf-8"))),
+            mig_index=lambda: ({pair: "MIG-0001"}, {"MIG-0001": pair,
+                                                    "MIG-0002": ("aiid", "2"),
+                                                    "MIG-0004": ("aiid", "4")}),
+            record_key=lambda s, r: f"{s}:{r}", latest_records=lambda: [],
+            info=lambda *_: None, ROOT=tmp, TAXONOMY=tmp, MIG_PATTERN=r"MIG-\d{4}",
+            all_dossiers=lambda: [], retired_instances=lambda: {},
+            edit_choices=lambda: {}, parse_iso=lambda t: (t, "day"))
+        (tmp / "instances.csv").write_text("instance_id\nI01\n")
+        (tmp / "risks.csv").write_text("risk_id\nFM1\n")
+        ensure_logs(rm)
+
+        def log(label, final, decision=None, reason=""):
+            append_log(rm, "record", [{"mig_key": "MIG-0001", "label": label, "proposed": "",
+                                       "decision": final if decision is None else decision,
+                                       "final": final, "reason": reason}])
+
+        def now():
+            labels = record_decisions(rm).get("aiid:1", {})
+            return tuple((labels.get(k) or {}).get("final", "") for k in ("ma", "harm"))
+
+        log("ma", "yes"); log("harm", "done")
+        check("replay: ma yes, harm done", now(), ("yes", "done"))
+        log("ma", "no")
+        check("replay: a later ma no takes the old harm away, with no harm row", now(),
+              ("no", ""))
+        log("ma", "yes")
+        check("replay: a later ma yes does not bring the old harm back", now(), ("yes", ""))
+        log("harm", "could")
+        check("replay: a fresh harm decision counts", now(), ("yes", "could"))
+        log("ma", "unclear"); log("harm", "", "", cleared_reason("unclear"))
+        check("replay: ma unclear and its logged empty harm row", now(), ("unclear", ""))
+        problems = []
+        check_logs(rm, problems)
+        check("check_logs accepts the empty harm row of a cleared decision", problems, [])
+        log("harm", "", "", "no reason of that kind")
+        problems = []
+        check_logs(rm, problems)
+        check("check_logs refuses an empty harm row that is not a clearing", len(problems), 1)
+
+        # the incident equivalent on a ledger row: sheet 1's incident path logs the clearing
+        cols = {c: "" for c in ledger.COLUMNS}
+        cols.update({ledger.KEY: "aiid:1", "incident_key": "MIG-0001", "canonical": "true",
+                     "incident_ma_decision": "yes", "incident_harm_decision": "done",
+                     "incident_ma_proposed": "yes", "incident_harm_proposed": "done"})
+        with open(rm.LEDGER, "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=ledger.COLUMNS, lineterminator="\n")
+            w.writeheader()
+            w.writerow(cols)
+        rm.dossier_path = lambda inc: tmp / f"{inc}.md"
+        rm.read_dossier = lambda path: ({}, "")
+        rm.write_dossier_body = lambda *a: None
+        lr = ledger.read(rm.LEDGER)["aiid:1"]
+        snap = {"ma_decision": "yes", "harm_decision": "done"}
+        decide_incident_gates(rm, lr, "no", "done", snap, {}, "2026-12-09", "t")
+        after = ledger.read(rm.LEDGER)["aiid:1"]
+        check("incident: ma no clears the ledger's Gate H", after["incident_harm_decision"], "")
+        rows = [(r["label"], r["final"]) for r in read_log(rm, "incident")]
+        check("incident: ma no logs an empty incident_harm row",
+              rows, [("incident_ma", "no"), ("incident_harm", "")])
+        newest_rows = newest(read_log(rm, "incident"))
+        check("incident replay: the newest incident_harm row is empty",
+              newest_rows[("MIG-0001", "incident_harm")]["final"], "")
+        # a later yes with the old harm cell shown again is refused: Gate H is asked afresh
+        lr = ledger.read(rm.LEDGER)["aiid:1"]
+        try:
+            read_gates("yes", "no", "", "", {"ma_proposed": "yes", "harm_proposed": "done"},
+                       {"ma_proposed": "yes", "harm_proposed": "done"})
+            refused = False
+        except ValueError:
+            refused = True
+        check("a later yes with a blank Gate H is refused", refused, True)
+
+        # keeping a migrated decision: the cell as it shows, plus a reason
+        append_log(rm, "record", [{"mig_key": "MIG-0002", "label": "scope", "proposed": "",
+                                   "decision": "in", "final": "in", "reason": "old"}])
+        inc_cols = {**cols, ledger.KEY: "aiid:3", "incident_key": "MIG-0003",
+                    "incident_harm_decision": "done", "incident_harm_proposed": "could"}
+        rec_cols = {**{c: "" for c in ledger.COLUMNS}, ledger.KEY: "aiid:2",
+                    "ma_proposed": "yes", "harm_proposed": "could"}
+        with open(rm.LEDGER, "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=ledger.COLUMNS, lineterminator="\n")
+            w.writeheader()
+            w.writerows([rec_cols, inc_cols, {**rec_cols, ledger.KEY: "aiid:4",
+                                              "ma_proposed": "yes"}])
+        append_log(rm, "record", [{"mig_key": "MIG-0004", "label": "scope", "proposed": "",
+                                   "decision": "out", "final": "out", "reason": "old"}])
+        led = ledger.read(rm.LEDGER)
+        state = {"aiid:2": "decided"}
+        check("record: the migrated harm is flagged",
+              len(migrated_gate_disagreements([("harm", "done", "could", False)])), 1)
+        n_before = len(read_log(rm, "record"))
+        n = keep_migrated_record_gates(rm, ("aiid", "2"), state, led, "agreed: both needed",
+                                       "MIG-0002", "2026-12-09", "t")
+        check("record: with a reason the migrated harm is logged as a decision", n, 1)
+        check("record: that row carries the reason and the proposal",
+              [(r["label"], r["final"], r["proposed"], r["reason"])
+               for r in read_log(rm, "record")[n_before:]],
+              [("harm", "done", "could", "agreed: both needed")])
+        check("record: it is no longer migrated",
+              keep_migrated_record_gates(rm, ("aiid", "2"), state, led, "again",
+                                         "MIG-0002", "2026-12-09", "t"), 0)
+        check("record: a migrated ma no from scope out, proposal yes, is NOT flagged or kept",
+              keep_migrated_record_gates(rm, ("aiid", "4"), {"aiid:4": "decided"}, led,
+                                         "why", "MIG-0004", "2026-12-09", "t"), 0)
+        check("record: the replayed ma is still from scope, differing from the proposal",
+              [(x["final"], bool(x.get("_from_scope"))) for x in
+               [record_decisions(rm)["aiid:4"]["ma"]]], [("no", True)])
+        lr = ledger.read(rm.LEDGER)["aiid:3"]
+        snap = {"ma_decision": "", "harm_decision": "done"}
+        lr["incident_ma_decision"] = "yes"
+        lr["incident_ma_proposed"] = "yes"
+        ledger.write(rm.LEDGER, "incidents", {"aiid:3": {c: lr[c] for c in
+                                                         ledger.INCIDENT_COLUMNS}},
+                     keep_absent=True)
+        lr = ledger.read(rm.LEDGER)["aiid:3"]
+        snap = {"ma_decision": "yes", "harm_decision": "done"}
+        decide_incident_gates(rm, lr, "yes", "done", snap, {}, "2026-12-09", "t")
+        check("incident: no reason logs nothing",
+              [r for r in read_log(rm, "incident") if r["mig_key"] == "MIG-0003"], [])
+        decide_incident_gates(rm, lr, "yes", "done", snap, {"reason": "agreed"},
+                              "2026-12-09", "t")
+        check("incident: a reason logs the migrated harm as a decision",
+              [(r["label"], r["final"], r["proposed"]) for r in read_log(rm, "incident")
+               if r["mig_key"] == "MIG-0003" and r["label"] != "reason"],
+              [("incident_harm", "done", "could")])
+
+    # needs_you: a migrated decision that differs from its proposal
+    check("migrated disagreement named",
+          migrated_gate_disagreements([("harm", "done", "could", False)]),
+          ["harm: decided done (migrated), proposed could; to keep it, write why in "
+           "input_reason"])
+    check("a decision with its own log row is not flagged",
+          migrated_gate_disagreements([("harm", "done", "could", True)]), [])
+    check("a blank proposal is no disagreement",
+          migrated_gate_disagreements([("harm", "done", "", False)]), [])
+
+    for name, ok, got, want in results:
+        print(f"  {'ok  ' if ok else 'FAIL'}  {name}" + ("" if ok else f"  got {got!r}, want {want!r}"))
+    failed = [r for r in results if not r[1]]
+    print(f"{len(results) - len(failed)} of {len(results)} passed")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    import sys
+    if sys.argv[1:] == ["--selftest"]:
+        sys.exit(selftest())
+    sys.exit(__doc__)

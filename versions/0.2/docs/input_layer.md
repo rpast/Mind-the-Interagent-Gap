@@ -84,7 +84,7 @@ An `update` run walks: sources, discover, fetch, manual, normalise, prefilter, r
 readiness, judge, **derive**, review, check, index. `derive` comes right after judge: it
 applies the labelling rules (`versions/0.2/pipeline/derive.py`) to the newest `extract_gate`
 proposal of every record and writes the ledger's derive columns. The review step also runs
-`instances-due` and shows how many records in scope still have no instance proposal.
+`instances-due` and shows how many records with Gate MA yes still have no instance proposal.
 
 ### Who does each step
 
@@ -123,9 +123,9 @@ requests only from its own page, and runs no shell commands. Run state is kept i
 - Each record goes straight into the queue (`basis: "manual"`, whatever the prefilter says)
   and gets a context row in `versions/0.2/context/manual.jsonl` with read depth `curator`.
 
-They land on the **ready, in-scope** list on the curator's word: the curator is the human
-whose verdict puts an incident in scope. The classifier skips Gate 1 for them and proposes
-only the failure mode, evidence type and instances, marked provisional. A dossier still
+They land on the **ready** list with Gate MA yes on the curator's word: the curator is the
+human whose verdict puts an incident in scope. The classifier skips Gate MA for them and
+proposes only Gate H, the failure mode, evidence type and instances, marked provisional. A dossier still
 needs `run.py promote` and a hand write-up, and it may not be `verified` on the write-up
 alone. See `context_layer.md` § Manual records.
 
@@ -275,7 +275,11 @@ Required frontmatter: `mig_key`, `source_key`, `title`, `canonical_source`, `sou
 `instances`, `instances_presumed`, `checked_against`, `check_note`.
 
 Sections, in this order: `## Context`, `## What happened`, `## Mechanism`,
-`## Agents and interaction`, `## Response`, `## Verification notes`, `## Sources`.
+`## Agents and interaction`, `## Response`, `## Verification notes`, `## Sources`. Then, where
+something has been replaced, `## Notes history`: notes and scope bases no longer in force,
+word for word. `## Verification notes` and `multi_agent_basis` say only what holds now; a new
+note on sheet 2 replaces the one before it. `check` warns where a label was changed after the
+notes were written. Since 2026-12-13.
 
 **No evidence scores.** The evidence-scoring rubric is parked, so a dossier carries no
 score fields.

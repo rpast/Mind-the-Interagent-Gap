@@ -10,7 +10,7 @@ Four strata:
                     than sampled, and judged from the primary sources.
   aiid_csetv1       AIID's 5 `yes` and 1 `maybe` on the CSETv1 attribute
                     `Multiple AI Interaction`. Independent human annotators,
-                    but a different concept from our Gate 1.
+                    but a different concept from our Gate MA.
   queue_boundary    candidates that tripped the prefilter's keyword arm.
   queue_base_rate   candidates with no signal at all, as a control.
 

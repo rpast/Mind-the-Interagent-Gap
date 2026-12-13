@@ -8,6 +8,91 @@ tree's folder follows its first two parts (`versions/0.2/`).
 Each entry says what a reader of the report would notice: the incidents counted, the labels,
 the method, the page. The commit history holds the detail.
 
+## 0.2.5 — 2026-12-09
+
+**Method**
+- What enters the index is decided by two questions, together called Gate IN. Gate MA:
+  did the failure need several interacting agents? Gate H: did it do harm where it
+  happened? A multi-agent failure that did harm is an **incident**. One that could have
+  done harm and did not, because it was stopped, found before it had an effect or shown
+  only in a demonstration, is a **hazard**. Until this version the index asked for harm
+  done, so a stopped failure was left out.
+- The failure mode question keeps its rules and is now called Classification.
+- The sources behind the indexed incidents, and 61 records in all, were read again for
+  harm. Records whose multi-agent question is still open are mostly not read for harm yet
+  and wait for review. The model that extracts the facts was measured again on the
+  gold set before it was used.
+- The rules now give one proposal per question. A reason to ask a person, such as a
+  model's confidence below high, sends a record for review without changing what the
+  rules propose for it.
+
+**Counts**
+- Hazards are counted apart, in no incident count, figure or chart; the opening sentence
+  names their number and the table's switch shows them.
+- 35 incidents and 1 hazard, from 37 incidents before. A person re-decided the seven
+  indexed incidents where the new questions disagreed with the earlier decision, against
+  the primary sources. Five stay incidents. The injected CI agent that summoned a
+  privileged agent on Google's adk-python repository is now a hazard: its demonstration
+  showed the attack possible and it was fixed before use. The coding agents that published
+  internal screenshots are out: each leak was one agent's, with no agent acting on
+  another.
+- The incidents figure gives multi-agent *shown*, where the source shows the agents
+  acting on each other, apart from *presumed*, an attack run by several agents whose
+  source does not say what their number added: 23 shown and 12 presumed, each decided by a
+  person. Most were agreed with the rules' proposal after a check of the pipeline's
+  readings, not of each primary source; three were changed. A network of bot accounts
+  counts as shown where the source says the network did what one account could not, such
+  as accounts amplifying each other.
+- The setup paragraph now says that a person decided out the 318 records the rules put
+  out, many of them in bulk after a spot check, not one by one.
+
+**Labels**
+- MIG-0040 no longer carries I04 Social Dilemmas: its source shows one agent only thinking of
+  using up a shared quota. No incident in the index now shows I04.
+
+**Page**
+- Each section stands in its own window: a frame with the section's name on a tab above it.
+  A click on the tab or the headline still folds the section.
+- The incident table has a switch for incidents, hazards or both, and two new columns,
+  Outcome and Multi-agent. The CSV download carries outcome, ma_basis and harm.
+- Every label is shown. One a person has not yet decided shows the pipeline's proposal,
+  tagged "proposed"; the CSV says which with a status column after each label.
+- A new result figure counts the incidents a person gave a risk factor, with each
+  factor's count; it takes the place of the hazards figure. The four figures sit in one
+  row, two by two on a narrow screen. Risk factors are also in the dossier, the CSV
+  and a table column with its own filter.
+- §1 is now Failure modes and risk factors: below the failure modes, incidents per risk
+  factor, split by evidence type. An incident with several risk factors counts in each.
+- §2 is now Which mechanisms show up, by risk: the instance matrix has a second group of
+  columns, the risk factors, ruled apart from the failure modes. The caption notes that
+  failure modes and risk factors map one to many in Hammond et al., and that no cell is
+  such a link.
+- One set of filters for the whole page, opened from Filters in the top bar: evidence type,
+  a picked label and every table column. They filter every chart and the table; each chart,
+  and the table, has a switch to set them aside for itself. The filters under the table's
+  headings, its switches and the floating filter window are gone: the menu holds them.
+- Incidents by source: AIID also shows its incidents against the records screened from it.
+  The other sources show no such share, since they were picked for reporting on agents.
+- §3 opens at 2024, the first fully screened year, and steps by quarter; buttons switch to
+  months and unfold the sampled years before 2024, drawn dashed. Incidents whose source
+  gives the year only stand in a step of their own. The caption says that the latest
+  period is partial and that the counts are not rates.
+- The findings on FM2 conflict and FM3 collusion say how few incidents they rest on and what
+  the sample cannot show. The captions of Fig. 1b and Fig. 2 give the share of attacks.
+- The risk-factor bars have their own colour key, and the parts of a bar stand slightly apart.
+- The instance matrix stands at full height, where its lower rows were hidden in a scrolling
+  box; on a narrow screen the instance names stay in sight as it scrolls sideways. The table
+  gives titles more room, and the §5 flowchart keeps a readable size on a phone.
+- The top bar folds to one line, with the button at its right end. The incident table stands at
+  full height too, its header and scroll indicator in sight under the bar.
+- §7 also names AI Village and LessWrong.
+- An incident's dossier shows the reason a person gave for its multi-agent answer, its
+  basis and its harm answer, with the date.
+- §5 Method and its flowchart describe the two questions. The flowchart lists the sources
+  fetched by hand, and shows the duplicate check, the proposed risk factors and the step where
+  a person decides the labels. It says that most records showing one agent stop on the
+  record's own text.
+
 ## 0.2.43 — 2026-12-08
 
 **Page**

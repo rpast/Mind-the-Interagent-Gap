@@ -4,7 +4,7 @@ Every code a label uses, in one place: failure modes, risk factors, instances, e
 
 ## Failure modes
 
-From the Gate 2 tree only ([definitions.md](definitions.md#gate-2--which-failure-mode)). `none` on sheet 2: the incident is in scope but no failure mode fits. Hammond et al. 2025, section 2.
+From the Classification tree only ([definitions.md](definitions.md#classification-the-failure-mode)). `none` on sheet 2: the incident is in scope but no failure mode fits. Hammond et al. 2025, section 2.
 
 | id | name | section | definition |
 |---|---|---|---|

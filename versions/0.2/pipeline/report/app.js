@@ -1,4 +1,13 @@
-const {inc, risks, inst, src} = D;
+const {risks, inst, src} = D;
+// The index holds incidents and hazards (Gate IN, 0.2.5): a hazard is a multi-agent failure
+// that could have done harm and did not. Every count, figure and chart is over incidents;
+// hazards are counted apart and shown in the table by its outcome switch.
+const ALL = D.inc;
+const inc = ALL.filter(x => x.o !== "hazard"), haz = ALL.filter(x => x.o === "hazard");
+const OUTCOME = {incident: ["incident", "A multi-agent failure that did harm where it happened."],
+  hazard: ["hazard", "A multi-agent failure that could have done harm and did not: stopped, found before it had an effect, or shown in a demonstration. Counted apart from incidents."]};
+const MB = {shown: ["shown", "The source shows the agents acting on each other."],
+  presumed: ["presumed", "An attack run by several agents whose source does not say what their number added: multi-agent by presumption, not shown."]};
 // An incident's instances: x.q quoted from the source, x.ip presumed by rule for an attack run
 // by a fleet of agents whose mechanism the source does not state. The presumption is
 // "I28 or I29, not known which" (definitions.md, The presumed instances), so it counts once,
@@ -7,8 +16,17 @@ const {inc, risks, inst, src} = D;
 const PRES = {id: "I28|I29", n: "Swarm or Heterogeneous Attacks", r: "RF7", p: "presumed",
   d: "Presumed by rule, not quoted: an attack run by a fleet of agents whose source does not say whether the number of agents or their mix did the work. It is I28 or I29, not known which, and is counted once, here, never under either."};
 let withPresumed = true;
-for (const x of inc) { x.q = x.i; x.ip = x.ip || []; }
-const setInstances = () => inc.forEach(x => { x.i = withPresumed && x.ip.length ? [...x.q, PRES.id] : x.q; });
+for (const x of ALL) { x.q = x.i; x.ip = x.ip || []; x.p = x.p || []; }
+// x.p lists the labels nobody has decided yet: their value is the pipeline's proposal. Every
+// place that shows such a label marks it, so a proposal is never taken for a decision.
+const isProp = (x, c) => x.p.includes(c);
+const PROP_TIP = "Proposed by the pipeline; no person has decided it yet.";
+const pt = (x, c) => isProp(x, c) ? `<span class="prop" title="${PROP_TIP}">proposed</span>` : "";
+// "— proposed, not yet decided" after a count of labels, or how many of them are; empty when all are decided
+const pn = (list, c, what) => { const n = list.filter(x => isProp(x, c)).length;
+  const how = n === list.length ? "proposed, not yet decided" : `${n} of ${list.length} proposed, not yet decided`;
+  return !n ? "" : what ? ` · ${what}: ${how}` : ` — ${how}`; };
+const setInstances = () => ALL.forEach(x => { x.i = withPresumed && x.ip.length ? [...x.q, PRES.id] : x.q; });
 setInstances();
 const BASIS = {quoted: ["from source", "Every instance is quoted from the source."],
   presumed: ["presumed", "Presumed by rule, not quoted: an attack run by a fleet of agents whose mechanism the source does not state is I28 or I29, not known which."],
@@ -24,6 +42,8 @@ const CHECK = {primary_full: "Checked against the primary source, read in full."
   primary_partial: "Checked against the primary source, read only in part: a paywall, a gated report or a section that would not load.",
   secondary_only: "Checked only against reports of the primary source; the primary itself was not read.",
   not_checked: "Not yet checked against any source by a person."};
+// the Gate IN labels a person's reason can stand behind, as the dossier names them
+const WHYLBL = {ma: "multi-agent", mb: "multi-agent basis", h: "harm"};
 const CHECKLBL = {primary_full: "primary · full", primary_partial: "primary · part", secondary_only: "secondhand", not_checked: "not checked"};
 const ATTACK = ["cyberattack", "social_engineering"];
 const KIND = {cyberattack: ["cyberattack", "Agents used to break into, steal from or disrupt computer systems, or an attack on the agents themselves, such as prompt injection."],
@@ -54,13 +74,14 @@ const instLabel = id => id === PRES.id ? "I28 or I29" : id;
 const instRows = () => inst.flatMap(i => i.id === "I29" && withPresumed ? [i, PRES] : [i]);
 const riskOf = Object.fromEntries(risks.map(r => [r.id, r]));
 const FMs = risks.filter(r => r.k === "Failure mode"), RFs = risks.filter(r => r.k === "Risk factor");
-const nInst = id => inc.filter(x => x.i.includes(id)).length;
 const abbr = (id, name) => `<abbr title="${esc(name)}">${id}</abbr>`;
 const tierMark = t => `<i class="tier t-${t}" title="${t}"></i>`;
 const tierName = t => TIERS.find(z => z[0] === t)[1];
 const srcName = s => src[s]?.n || s;
 
 /* ---- one filter for the whole page. A key is ";"-joined parts, each "kind:value", ANDed. */
+// the quarter of a date that states its month: 2026-09 is 2026-Q3
+const qOf = d => `${d.slice(0, 4)}-Q${Math.ceil(+d.slice(5, 7) / 3)}`;
 const PRED = {
   fm: v => x => v === "none" ? !x.fm : x.fm === v,
   tier: v => x => x.e === v,
@@ -69,170 +90,306 @@ const PRED = {
   canon: v => x => x.c === v,
   also: v => x => x.c !== v && x.s.includes(v),
   year: v => x => x.d.startsWith(v),
+  q: v => x => x.d.length >= 7 && qOf(x.d) === v,
+  month: v => x => x.d.startsWith(v),
+  yearonly: v => x => x.d === v,
   v: v => x => x.v === v,
   x: v => x => x.x === v,
   atk: v => x => v === "any" ? ATTACK.includes(x.a) : x.a === v,
   pk: v => x => (x.pk || "none") === v,
   hasfm: () => x => !!x.fm,
   hasinst: () => x => x.i.length > 0,
+  mb: v => x => x.mb === v,
+  rf: v => x => v === "any" ? x.rf.length > 0 : v === "none" ? !x.rf.length : x.rf.includes(v),
 };
 const DESC = {
-  fm: v => v === "none" ? ["No failure mode", "The facts read so far do not settle the Gate 2 tree."] : [`${v} ${riskOf[v].n}`, riskOf[v].d],
+  fm: v => v === "none" ? ["No failure mode", "The facts read so far do not settle the Classification tree."] : [`${v} ${riskOf[v].n}`, riskOf[v].d],
   tier: v => [tierName(v), TIERDEF[v]],
   inst: v => [`${v} ${instOf[v].n}`, `${instOf[v].d} The paper discusses it under ${instOf[v].r} ${riskOf[instOf[v].r].n}.`],
   src: v => [srcName(v), "Every incident this source reports."],
   canon: v => [srcName(v), "Incidents whose canonical source this is."],
   also: v => [srcName(v), "Incidents this source also reports, with another canonical source."],
   year: v => [`Event year ${v}`, "Incidents dated to this year. Studies are dated by publication."],
+  q: v => [`Event quarter ${v}`, "Incidents dated to this quarter. Studies are dated by publication."],
+  month: v => [`Event month ${v}`, "Incidents dated to this month. Studies are dated by publication."],
+  yearonly: v => [`Event year ${v}, month not known`, "Incidents whose source gives the year only."],
   v: v => [CHECKLBL[v], CHECK[v]],
   x: v => [`External record ${v}`, v === "departs" ? "Incidents whose external record (AIID, the Agent Incident Registry) says something the primary source does not." : v === "matches" ? "Incidents whose external record agrees with the primary source." : "Incidents whose external record was not compared with the primary source."],
   atk: v => [v === "any" ? "Attacks" : v.replace("_", " "), v === "any" ? "Incidents where agents are used to attack a target: cyberattacks and social engineering. The harm is intended. Most carry no failure mode." : `Incidents of the attack kind ${v.replace("_", " ")}.`],
   pk: v => [skName(v), SK[v]?.d || ""],
-  hasfm: () => ["Has a failure mode", "Incidents with a failure mode derived by the Gate 2 tree."],
+  hasfm: () => ["Has a failure mode", "Incidents with a failure mode derived by the Classification tree."],
   hasinst: () => ["Has an instance", "Incidents with at least one instance assigned."],
+  mb: v => [`Multi-agent ${MB[v][0]}`, MB[v][1]],
+  rf: v => v === "none" ? ["No risk factor", "Incidents a person gave no risk factor of Hammond et al. 2025."] : v === "any" ? ["Has a risk factor", "Incidents a person gave at least one risk factor of Hammond et al. 2025, decided on its own, not derived from the failure mode or the instances."] : [`${v} ${riskOf[v].n}`, riskOf[v].d],
 };
 const parts = key => key.split(";").map(p => { const k = p.indexOf(":"); return [p.slice(0, k), p.slice(k + 1)]; });
-let sel = null;   // the active key, or null
+let sel = null;   // the key picked by a click on a label, number, bar, quarter, month or year, or null
 let tierChip = "all";
-const matches = x => (!sel || parts(sel).every(([k, v]) => PRED[k](v)(x))) && (tierChip === "all" || x.e === tierChip);
+const colq = {};  // the column filters, set in the Filters menu
+// the table's outcome switch: incidents (the default), hazards, or both. It filters the table
+// only: every chart counts incidents.
+let ocChip = "incident";
+const setOcState = o => { ocChip = o; document.querySelectorAll("#fmenu button[data-o]").forEach(x => x.setAttribute("aria-pressed", x.dataset.o === o)); };
+const pool = () => ocChip === "all" ? ALL : ocChip === "hazard" ? haz : inc;
+// The global filters: the picked key, the evidence type and the column filters, set from the
+// Filters menu in the top bar. They apply to every chart and to the table; each of those has a
+// switch (USE) that sets them aside for it alone.
+const colTest = x => COLS.every(c => !colq[c.id] || c.test(x, c.filter === "text" ? colq[c.id].toLowerCase() : colq[c.id]));
+const matches = x => (!sel || parts(sel).every(([k, v]) => PRED[k](v)(x))) && (tierChip === "all" || x.e === tierChip) && colTest(x);
+const nActive = () => (sel ? parts(sel).length : 0) + (tierChip === "all" ? 0 : 1) + COLS.filter(c => colq[c.id]).length;
+const USE = {figs: true, src: true, fm: true, rf: true, mx: true, time: true, tbl: true};
+const view = o => USE[o] ? inc.filter(matches) : inc;
 const hit = (key, inner, cls = "") => `<span class="hit ${cls}" data-f="${key}" tabindex="0" role="button">${inner}</span>`;
 
 // Fig. 0 sources
 const srcIds = [...new Set(inc.flatMap(x => x.s))];
-const srcRows = srcIds.map(s => ({s, canon: inc.filter(x => x.c === s).length, also: inc.filter(x => x.c !== s && x.s.includes(s)).length}))
-  .sort((a, b) => b.canon + b.also - a.canon - a.also);
-const smax = Math.max(...srcRows.map(r => r.canon + r.also));
 document.getElementById("ver").textContent = `v${D.version}`;
 document.getElementById("footver").textContent = D.version;
 document.getElementById("dates").textContent = [`Version ${D.version}`,
   D.refreshed && `Sources last refreshed ${D.refreshed}`, `index as of ${D.asof}`].filter(Boolean).join(" · ");
 document.getElementById("ninst").textContent = D.inst.length;
 document.getElementById("srckey").innerHTML = `<span><i class="sw t-real_world"></i>Canonical source</span><span><i class="sw t-lab"></i>Also reported here</span>`;
+function drawSrc() {
+const L = view("src");
+const srcRows = srcIds.map(s => ({s, canon: L.filter(x => x.c === s).length, also: L.filter(x => x.c !== s && x.s.includes(s)).length}))
+  .sort((a, b) => b.canon + b.also - a.canon - a.also);
+const smax = Math.max(1, ...srcRows.map(r => r.canon + r.also));
+// AIID's incidents against the records screened from it. AIID only: it holds every kind of AI
+// incident, where the other sources were picked for reporting on agents, so a share of theirs
+// would measure the picking
+const scr = s => { const m = s === "aiid" && D.funnel.by_src?.[s]; if (!m) return "";
+  const k = L.filter(x => x.s.includes(s)).length;
+  return `<span class="scr">${k} of ${m.toLocaleString("en")} records screened · ${(k / m * 100).toFixed(k / m < 0.1 ? 1 : 0)}%</span>`; };
 document.getElementById("srcs").innerHTML = srcRows.map(r => `
-  <div>${hit("src:" + r.s, esc(srcName(r.s)))} <a class="ext" href="${esc(src[r.s]?.u || "#")}" title="Open ${esc(srcName(r.s))}">↗</a></div>
-  <div class="track"><i class="t-real_world" data-f="canon:${r.s}" style="width:${r.canon / smax * 100}%"></i>${r.also ? `<i class="t-lab" data-f="also:${r.s}" style="width:${r.also / smax * 100}%"></i>` : ""}</div>
+  <div>${hit("src:" + r.s, esc(srcName(r.s)))} <a class="ext" href="${esc(src[r.s]?.u || "#")}" title="Open ${esc(srcName(r.s))}">↗</a>${scr(r.s)}</div>
+  <div class="track">${r.canon ? `<i class="t-real_world" data-f="canon:${r.s}" style="width:${r.canon / smax * 100}%"></i>` : ""}${r.also ? `<i class="t-lab" data-f="also:${r.s}" style="width:${r.also / smax * 100}%"></i>` : ""}</div>
   <div class="n">${hit("canon:" + r.s, r.canon)}${r.also ? ` <small>${hit("also:" + r.s, "+" + r.also)}</small>` : ""}</div>`).join("");
+}
 
 // headline results
 const F = D.funnel, num = n => n.toLocaleString("en");
-const withFm = inc.filter(x => x.fm).length;
-const nAtk = inc.filter(x => ATTACK.includes(x.a)).length, atkNoFm = inc.filter(x => ATTACK.includes(x.a) && !x.fm).length;
-const nReal = inc.filter(x => x.e === "real_world").length;
-const nFmOf = id => inc.filter(x => x.fm === id).length;
 const SEC = ["I28", "I29", PRES.id, "I30", "I31", "I32", "I33"];
 const fig = (key, v, of, l, sub, gap) => `<div class="${gap ? "gap" : ""}"><span class="v">${key ? hit(key, v) : v}${of ? `<small> / ${of}</small>` : ""}</span><span class="lab">${l}</span><span class="sub">${sub}</span></div>`;
 document.querySelectorAll(".nscreened").forEach(el => el.textContent = num(F.screened));
 document.querySelectorAll(".nrulesout").forEach(el => el.textContent = num(F.rules_out));
-document.getElementById("lede").innerHTML = `Of ${num(F.screened)} records, ${inc.length} fell into the index as posing multi-agent risks.`;
-const fmSub = FMs.map(f => [f.id, nFmOf(f.id)]).sort((a, b) => b[1] - a[1]).map(([id, n]) => `${hit("fm:" + id, id)} ${n}`).join(" · ");
+document.getElementById("lede").innerHTML = `Of ${num(F.screened)} records, ${inc.length} fell into the index as multi-agent incidents, and ${haz.length} as ${haz.length === 1 ? "a hazard" : "hazards"}.`;
+// the four result figures, over the incidents the global filters leave (all of them when off)
 function drawFigs() {
+const L = view("figs"), cut = USE.figs && nActive() > 0;
+const n = f => L.filter(f).length;
+const nReal = n(x => x.e === "real_world"), withFm = n(x => x.fm), nRf = n(x => x.rf.length);
+const nAtk = n(x => ATTACK.includes(x.a)), atkNoFm = n(x => ATTACK.includes(x.a) && !x.fm);
+const nMb = v => n(x => x.mb === v);
+const fmSub = FMs.map(f => [f.id, n(x => x.fm === f.id)]).sort((a, b) => b[1] - a[1]).map(([id, k]) => `${hit("fm:" + id, id)} ${k}`).join(" · ");
+// each risk factor's count, most first
+const rfSub = [...new Set(L.flatMap(x => x.rf))].map(id => [id, n(x => x.rf.includes(id))])
+  .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([id, k]) => `${hit("rf:" + id, id)} ${k}`).join(" · ");
 document.getElementById("figs").innerHTML =
-  fig("", inc.length, num(F.screened), "In scope", `${hit("tier:real_world", nReal)} real world · ${inc.length - nReal} lab or synthetic`) +
-  fig("atk:any", nAtk, inc.length, "Attacks", `${hit("atk:cyberattack", inc.filter(x => x.a === "cyberattack").length)} cyber · ${hit("atk:social_engineering", inc.filter(x => x.a === "social_engineering").length)} social engineering · ${hit("atk:any;fm:none", atkNoFm)} with no failure mode`) +
-  fig("hasfm:1", withFm, inc.length, "Have a failure mode", fmSub, true);
+  fig("", L.length, cut ? inc.length : num(F.screened), cut ? "Multi-agent incidents, filtered" : "Multi-agent incidents", `${hit("tier:real_world", nReal)} real world · ${L.length - nReal} lab or synthetic · multi-agent ${hit("mb:shown", nMb("shown"))} shown, ${hit("mb:presumed", nMb("presumed"))} presumed${pn(L, "mb")}${pn(L, "e", "evidence type")}`) +
+  fig("hasfm:1", withFm, L.length, "Have a failure mode", fmSub + pn(L.filter(x => x.fm), "fm", "failure mode"), true) +
+  fig("rf:any", nRf, L.length, "Have a risk factor", rfSub + pn(L.filter(x => x.rf.length), "rf", "risk factors")) +
+  fig("atk:any", nAtk, L.length, "Attacks", `${hit("atk:cyberattack", n(x => x.a === "cyberattack"))} cyber · ${hit("atk:social_engineering", n(x => x.a === "social_engineering"))} social engineering · ${hit("atk:any;fm:none", atkNoFm)} with no failure mode${pn(L.filter(x => ATTACK.includes(x.a)), "a", "attack kind")}`);
 }
-drawFigs();
 // findings: the numbers computed, the reading of them the analyst's
 const fm3 = inc.filter(x => x.fm === "FM3"), fm3w = fm3.filter(x => x.e === "real_world");
 const yrs = l => [...new Set(l.map(x => x.d.slice(0, 4)))].sort().join(", ");
+const fm3o = fm3w.filter(x => x.i.includes("I35"));   // I35 is this index's own instance, not the paper's
 const fm2 = inc.filter(x => x.fm === "FM2");
 const xs = inc.filter(x => x.x !== "not_checked"), dep = xs.filter(x => x.x === "departs").length;
 document.getElementById("findings").innerHTML = [
-  `${hit("fm:FM3;tier:real_world", `FM3 collusion in the real world`)}: ${fm3w.length} of ${fm3.length} FM3 incidents, all from ${yrs(fm3w)}.`,
-  `${hit("fm:FM2", "FM2 conflict")} has no case among LLM agents: its ${fm2.length} incidents are pre-LLM trading bots, from ${yrs(fm2)}.`,
+  `${hit("fm:FM3;tier:real_world", `FM3 collusion in the real world`)}: ${fm3w.length} of ${fm3.length} FM3 incidents in this sample, dated ${yrs(fm3w)}. AIID is screened in full only from 2024, so the dates do not show that collusion is new.${fm3o.length ? ` ${fm3o.length === fm3w.length ? `All ${fm3w.length}` : `${fm3o.length} of the ${fm3w.length}`} carry ${hit("inst:I35", `I35 ${esc(instOf.I35.n)}`)}, an instance this index added to the paper's; the failure mode does not depend on it.` : ""}`,
+  `${hit("fm:FM2", "FM2 conflict")} has no case among LLM agents in this sample. It rests on ${fm2.length} incidents among pre-LLM trading and pricing bots, from ${yrs(fm2)}: too few to say that LLM agents do not come into conflict.`,
   `${hit("x:departs", "The external record departs from the primary source")} in ${dep} of the ${xs.length} incidents where the two were compared: AIID and the Agent Incident Registry are leads, not evidence.`,
 ].map(t => `<li>${t}</li>`).join("");
 const nv = k => inc.filter(x => x.v === k).length;
 document.getElementById("quality").innerHTML = `<b>Checked against</b> the primary source in full: ${hit("v:primary_full", nv("primary_full"))} · in part: ${hit("v:primary_partial", nv("primary_partial"))} · only secondhand: ${hit("v:secondary_only", nv("secondary_only"))}` +
   (nv("not_checked") ? ` · not checked: ${hit("v:not_checked", nv("not_checked"))}` : "") +
-  `. The ${num(F.rules_out)} records the rules put out were spot-checked, not decided one by one.`;
+  `. The ${num(F.rules_out)} records the rules proposed out were decided out by a person, many in bulk after a spot check, not one by one.`;
 
+// the sample leans to attacks: said under the figures whose shape it drives
+const atkNote = L => { const n = L.filter(x => ATTACK.includes(x.a)).length;
+  return ` ${n} of the ${L.length} incidents counted here are attacks${n * 2 > L.length ? ", so the pattern leans to them" : ""}.`; };
 // §1 failure modes, by the derived failure mode only
-document.getElementById("key").innerHTML = TIERS.map(([t, l]) => hit("tier:" + t, `<i class="sw t-${t}"></i>${l}`, "keyitem")).join("");
-const fmRows = [...FMs.map(f => ({id: f.id, n: f.n, u: inc.filter(x => x.fm === f.id)})), {id: "none", n: "No failure mode", u: inc.filter(x => !x.fm)}];
-const max = Math.max(...fmRows.map(r => r.u.length));
-document.getElementById("riskrows").innerHTML = fmRows.map(r => {
+document.getElementById("key").innerHTML = document.getElementById("rfkey").innerHTML = TIERS.map(([t, l]) => hit("tier:" + t, `<i class="sw t-${t}"></i>${l}`, "keyitem")).join("");
+// one bar row per label, split by evidence type; key is the row's filter
+const barRows = (rows, mx) => rows.map(r => {
   const bars = TIERS.map(([t]) => { const n = r.u.filter(x => x.e === t).length;
-    return n ? `<i class="t-${t}" data-f="fm:${r.id};tier:${t}" style="width:${n / max * 100}%" title="${n} ${t}"></i>` : ""; }).join("");
-  return `<div class="nm"><span class="mono">${r.id === "none" ? "·" : r.id}</span>${hit("fm:" + r.id, esc(r.n), r.id === "none" ? "quiet" : "")}</div>
+    return n ? `<i class="t-${t}" data-f="${r.key};tier:${t}" style="width:${n / mx * 100}%" title="${n} ${t}"></i>` : ""; }).join("");
+  return `<div class="nm"><span class="mono">${r.id === "none" ? "·" : r.id}</span>${hit(r.key, esc(r.n), r.id === "none" ? "quiet" : "")}</div>
     <div class="track">${r.u.length ? bars : `<span class="none">no incident</span>`}</div>
-    <div class="n${r.u.length ? "" : " z"}">${hit("fm:" + r.id, r.u.length)}</div>`; }).join("");
-const drawFmcap = () => document.getElementById("fmcap").innerHTML = `<b>Fig. 1</b> A count of incidents, not a score. ${inc.length - withFm} incidents have no failure mode. ${inc.filter(x => !x.fm && x.i.some(i => SEC.includes(i))).length} of them carry a security instance, I28 to I33: attacks, where none of the three modes fits.${withPresumed ? " Instances presumed by rule are counted." : " Instances presumed by rule are not counted."}`;
-drawFmcap();
+    <div class="n${r.u.length ? "" : " z"}">${hit(r.key, r.u.length)}</div>`; }).join("");
+function drawFm() {
+const L = view("fm");
+const fmRows = [...FMs.map(f => ({id: f.id, key: "fm:" + f.id, n: f.n, u: L.filter(x => x.fm === f.id)})), {id: "none", key: "fm:none", n: "No failure mode", u: L.filter(x => !x.fm)}];
+document.getElementById("riskrows").innerHTML = barRows(fmRows, Math.max(1, ...fmRows.map(r => r.u.length)));
+const noFm = L.filter(x => !x.fm);
+document.getElementById("fmcap").innerHTML = `<b>Fig. 1</b> A count of incidents, not a score. ${noFm.length} of ${L.length} incidents have no failure mode. ${noFm.filter(x => x.i.some(i => SEC.includes(i))).length} of them carry a security instance, I28 to I33: attacks, where none of the three modes fits.${withPresumed ? " Instances presumed by rule are counted." : " Instances presumed by rule are not counted."}${pn(L, "fm") ? ` Failure modes${pn(L, "fm")}.` : ""}`;
+}
+// §1 risk factors: each decided risk factor of an incident, so one incident can count in several rows
+function drawRf() {
+const L = view("rf");
+const rfRows = [...RFs.map(f => ({id: f.id, key: "rf:" + f.id, n: f.n, u: L.filter(x => x.rf.includes(f.id))})), {id: "none", key: "rf:none", n: "No risk factor", u: L.filter(x => !x.rf.length)}];
+document.getElementById("rfrows").innerHTML = barRows(rfRows, Math.max(1, ...rfRows.map(r => r.u.length)));
+const nRf = L.filter(x => x.rf.length).length;
+document.getElementById("rfcap").innerHTML = `<b>Fig. 1b</b> A count of incidents, not a score. ${nRf} of ${L.length} incidents have a risk factor, ${L.filter(x => x.rf.length > 1).length} of them more than one, so the rows add up to more than ${nRf}. Red marks a risk factor with no incident.${atkNote(L)}${pn(L, "rf") ? ` Risk factors${pn(L, "rf")}.` : ""}`;
+}
 
-// §2 instance x failure-mode matrix
-const cols = [...FMs.map(f => ({id: f.id, n: f.n})), {id: "none", n: "No failure mode"}];
-const inCol = (x, c) => c.id === "none" ? !x.fm : x.fm === c.id;
+// the top bar's height, for what sticks under it and the jumps to a section (head.html: --barh)
+const barEl = document.querySelector(".bar");
+const setBarh = () => document.documentElement.style.setProperty("--barh", `${barEl.offsetHeight}px`);
+setBarh();
+const barRo = new ResizeObserver(() => { setBarh(); pinHead(); });
+barRo.observe(barEl);
+// the bar folds to one line; the reader's choice is kept in this browser, where it can be
+const minBtn = document.getElementById("barmin");
+const setMin = on => {
+  barEl.classList.toggle("min", on);
+  minBtn.textContent = on ? "▾" : "▴";
+  minBtn.title = on ? "Show the sections" : "Minimise the bar";
+  minBtn.setAttribute("aria-label", minBtn.title);
+  minBtn.setAttribute("aria-expanded", !on);
+};
+let barMin = false;
+try { barMin = localStorage.getItem("mig-bar-min") === "1"; } catch (e) {}
+setMin(barMin); setBarh();
+minBtn.addEventListener("click", () => { barMin = !barMin; setMin(barMin); setBarh(); pinHead();
+  try { localStorage.setItem("mig-bar-min", barMin ? "1" : "0"); } catch (e) {} });
+// §2 instance x risk matrix: failure-mode columns, then risk-factor columns, each group with its own None
+const cols = [...FMs.map(f => ({g: "fm", id: f.id, n: f.n})), {g: "fm", id: "none", n: "No failure mode"},
+  ...RFs.map(f => ({g: "rf", id: f.id, n: f.n})), {g: "rf", id: "none", n: "No risk factor"}];
+const inCol = (x, c) => c.g === "fm" ? (c.id === "none" ? !x.fm : x.fm === c.id) : (c.id === "none" ? !x.rf.length : x.rf.includes(c.id));
+// the first column of each group is ruled off
+const gcls = c => c === cols.find(d => d.g === c.g) ? " g0" : "";
 function drawMatrix() {
-const cmax = Math.max(...instRows().flatMap(i => cols.map(c => inc.filter(x => inCol(x, c) && x.i.includes(i.id)).length)));
-const dens = n => n === 0 ? "" : n >= Math.ceil(cmax * 2 / 3) ? "d3" : n >= Math.ceil(cmax / 3) ? "d2" : "d1";
-let mx = `<thead><tr><th colspan="2">Instance</th>${cols.map(c => `<th class="num">${hit("fm:" + c.id, c.id === "none" ? "None" : c.id)}</th>`).join("")}<th class="num">All</th></tr></thead>`;
+const L = view("mx");
+// shading is scaled within each group: risk-factor counts overlap, failure-mode counts do not
+const gmax = g => Math.max(1, ...instRows().flatMap(i => cols.filter(c => c.g === g).map(c => L.filter(x => inCol(x, c) && x.i.includes(i.id)).length)));
+const cmax = {fm: gmax("fm"), rf: gmax("rf")};
+const dens = (n, g) => n === 0 ? "" : n >= Math.ceil(cmax[g] * 2 / 3) ? "d3" : n >= Math.ceil(cmax[g] / 3) ? "d2" : "d1";
+let mx = `<thead><tr class="grp"><th colspan="2"></th><th class="g0" colspan="${cols.filter(c => c.g === "fm").length}">Failure mode</th><th class="g0" colspan="${cols.filter(c => c.g === "rf").length}">Risk factor</th><th class="g0"></th></tr>` +
+  `<tr><th colspan="2">Instance</th>${cols.map(c => `<th class="num${gcls(c)}" title="${esc(c.n)}">${hit(`${c.g}:${c.id}`, c.id === "none" ? "None" : c.id)}</th>`).join("")}<th class="num g0">All</th></tr></thead>`;
 // one flat list in id order: grouping rows by the paper's FM/RF placement would cross RF blocks with FM columns
 const placed = i => i.p === "ours" ? `Proposed: not in the paper. Added by this index, placed under ${i.r} ${riskOf[i.r].n}` : `Discussed under ${i.r} ${riskOf[i.r].n} in the paper`;
 mx += `<tbody>`;
 for (const i of instRows()) {
-  const tot = nInst(i.id);
+  const tot = L.filter(x => x.i.includes(i.id)).length;
   mx += `<tr class="${tot ? "" : "z"}${i === PRES ? " pres" : ""}"><td class="id">${instLabel(i.id)}</td><td class="nm" title="${esc(i === PRES ? PRES.d : placed(i))}">${tot ? hit("inst:" + i.id, esc(i.n)) : esc(i.n)}${i.p === "ours" ? `<span class="ours">proposed</span>` : i === PRES ? `<span class="ours">presumed</span>` : ""}</td>` +
-    cols.map(c => { const n = inc.filter(x => inCol(x, c) && x.i.includes(i.id)).length;
-      return `<td class="num${n ? "" : " zero"}">${n ? hit(`inst:${i.id};fm:${c.id}`, n, dens(n)) : "<span>·</span>"}</td>`; }).join("") +
-    `<td class="num tot">${tot ? hit("inst:" + i.id, tot) : "<span>0</span>"}</td></tr>`;
+    cols.map(c => { const n = L.filter(x => inCol(x, c) && x.i.includes(i.id)).length;
+      return `<td class="num${n ? "" : " zero"}${gcls(c)}">${n ? hit(`inst:${i.id};${c.g}:${c.id}`, n, dens(n, c.g)) : "<span>·</span>"}</td>`; }).join("") +
+    `<td class="num tot g0">${tot ? hit("inst:" + i.id, tot) : "<span>0</span>"}</td></tr>`;
 }
 mx += `</tbody>`;
 document.getElementById("mx2").innerHTML = mx;
+pinHead();
+document.getElementById("mxnote").textContent = atkNote(L) + (pn(L, "i") ? ` Instances${pn(L, "i")}.` : "");
 }
-drawMatrix();
+// a table that scrolls sideways does so in a box, and its header can stick only to that box: this
+// moves it down as the page scrolls, so it stays under the top bar, or under the bar and the
+// incident table's scroll indicator
+const mxEl = document.getElementById("mx2"), incEl = document.querySelector("table.inc"), sbarEl = document.getElementById("sbar");
+const pinHead = () => {
+  const bar = barEl.getBoundingClientRect().bottom;
+  for (const [t, gap] of [[mxEl, 0], [incEl, sbarEl.hidden ? 0 : 15]]) {
+    const h = t.tHead; if (!h) continue;
+    const r = t.getBoundingClientRect(), room = r.height - h.offsetHeight - 60;
+    t.style.setProperty("--headtop", `${Math.max(0, Math.min(room, bar + gap - r.top))}px`);
+  }
+  const id = mxEl.querySelector("td.id");
+  if (id) mxEl.style.setProperty("--idw", `${id.offsetWidth}px`);
+};
+window.addEventListener("scroll", pinHead, {passive: true});
+window.addEventListener("resize", pinHead);
 // the one switch: presumed instances in or out of every count
 const presBtn = document.getElementById("presumed");
 const presLabel = () => { presBtn.setAttribute("aria-pressed", withPresumed); presBtn.textContent = `Presumed instances: ${withPresumed ? "counted" : "not counted"}`; };
 presLabel();
 presBtn.addEventListener("click", () => {
-  withPresumed = !withPresumed; presLabel(); setInstances(); drawFigs(); drawFmcap(); drawMatrix(); render();
+  withPresumed = !withPresumed; presLabel(); setInstances(); render();
 });
 
-// §3 cumulative by year from the earliest incident, AIID full sourcing marked. Each year is a click band.
-const years = inc.map(x => +x.d.slice(0, 4)), y0 = Math.min(...years), y1 = Math.max(...years), FULL = 2024;
+// §3 cumulative by event date. One step of the axis is a slot, and each slot is a click band:
+// a quarter, or a month when the reader asks for months. A year with incidents dated to the
+// year alone ends in a slot of their own, since no quarter can be given them.
+// The axis opens at FULL, the first fully screened year. The sampled years before it fold
+// behind a button that names their count; opened, each is one slot, whatever the step.
+const FULL = 2024, MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const y0 = Math.min(...inc.map(x => +x.d.slice(0, 4)));
+// the axis runs to the index's date, or to its latest incident, and stays put under the filters
+const endM = [D.asof.slice(0, 7), ...inc.map(x => x.d.slice(0, 7)).filter(d => d.length === 7)].sort().pop();
 // drawn at the width the page gives it, so it never scrolls; redrawn when that width changes
-const chartEl = document.getElementById("chart");
-let W = 840;
-const H = 220, L = 34, R = 14, T = 24, B = 26;
+const chartEl = document.getElementById("chart"), earlyBtn = document.getElementById("timeearly"), stepBtn = document.getElementById("timestep");
+let W = 840, early = false, byMonth = false;
+const H = 244, L = 34, R = 14, T = 36, B = 38;
+const slotsOf = () => {
+  const out = [];
+  if (early) for (let y = y0; y < FULL; y++) out.push({y, lab: "", key: `year:${y}`, name: `${y}`});
+  for (let y = FULL; y <= +endM.slice(0, 4); y++) {
+    for (let m = 1; m <= 12; m += byMonth ? 1 : 3) {
+      const ym = `${y}-${String(m).padStart(2, "0")}`;
+      if (ym > endM) break;
+      out.push(byMonth ? {y, lab: MON[m - 1][0], key: `month:${ym}`, name: `${MON[m - 1]} ${y}`}
+        : {y, lab: `Q${(m + 2) / 3}`, key: `q:${qOf(ym)}`, name: `Q${(m + 2) / 3} ${y}`});
+    }
+    if (inc.some(x => x.d === `${y}`)) out.push({y, lab: "?", key: `yearonly:${y}`, name: `${y}, month not known`});
+  }
+  return out;
+};
+const nOf = (n, what) => `${n} ${what}${n === 1 ? "" : "s"}`;
+const TIMECAP = (before, slots) => {
+  const un = slots.filter(s => s.lab === "?");
+  return `<b>Fig. 3</b> Click a ${byMonth ? "month" : "quarter"} or a year to filter.` +
+    (y0 < FULL ? ` ${nOf(before, "incident")} predate${before === 1 ? "s" : ""} ${FULL}, when full AIID sourcing begins; each was flagged or found by hand, so the years before ${FULL} are sampled, not screened. ${early ? `They are drawn dashed, one step a year, where a step after them is a ${byMonth ? "month" : "quarter"}.` : "The line starts at their count."}` : "") +
+    (un.length ? ` A step marked ? holds the incidents whose source gives the year only (${un.map(s => s.y).join(", ")}); it stands after the year's last ${byMonth ? "month" : "quarter"}, not at a date.` : "") +
+    ` The index runs to ${D.asof}, so the last ${byMonth ? "month" : "quarter"} is partial, and AIID adds incidents some time after they happen, so the latest ones are undercounted. The counts are frequencies among reported events, not rates: the number of multi-agent deployments is unknown, and the sources do not hold every report. Hazards are not on it.`;
+};
 function drawTime() {
 W = Math.round(Math.min(840, Math.max(280, chartEl.clientWidth || 840)));
-const X = y => L + (y - y0) / (y1 + 1 - y0) * (W - L - R), Y = n => T + (1 - n / inc.length) * (H - T - B);
-// a year label every `step` years, so labels never touch
-const step = Math.max(1, Math.ceil(36 / (X(y0 + 1) - X(y0))));
-let cum = 0; const pts = [[X(y0), Y(0)]];
-for (let y = y0; y <= y1; y++) { const k = years.filter(v => v === y).length; pts.push([X(y), Y(cum)]); cum += k; pts.push([X(y), Y(cum)]); }
-pts.push([X(y1 + 1), Y(cum)]);
-const d = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join("");
-const ticksY = [0, 10, 20, 30, 40, 50].filter(n => n <= inc.length);
-const bands = []; for (let y = y0; y <= y1; y++) { const k = years.filter(v => v === y).length;
-  bands.push(`<g class="band${k ? "" : " empty"}"${k ? ` data-f="year:${y}" tabindex="0" role="button" aria-label="${y}: ${k} incidents"` : ""}><rect x="${X(y)}" y="${T}" width="${X(y + 1) - X(y)}" height="${H - T - B}"/>${k ? `<title>${y}: ${k} incidents</title>` : ""}<text x="${X(y + 0.5)}" y="${H - 6}" text-anchor="middle">${(y1 - y) % step === 0 ? y : ""}</text></g>`); }
-chartEl.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Cumulative incidents by year, ${y0} to ${y1}">
+const V = view("time"), N = Math.max(1, V.length), slots = slotsOf(), S = slots.length;
+const before = V.filter(x => +x.d.slice(0, 4) < FULL).length;
+earlyBtn.hidden = y0 >= FULL;
+earlyBtn.setAttribute("aria-expanded", early);
+earlyBtn.textContent = early ? `Hide ${y0}–${FULL - 1}` : `◂ ${before} before ${FULL}: show ${y0}–${FULL - 1}`;
+stepBtn.textContent = byMonth ? "Show quarters" : "Show months";
+const w = (W - L - R) / S, X = i => +(L + i * w).toFixed(1), Y = n => +(T + (1 - n / N) * (H - T - B)).toFixed(1);
+slots.forEach(s => { const [k, v] = parts(s.key)[0]; s.n = V.filter(PRED[k](v)).length; });
+const cum0 = early ? 0 : before, iFull = slots.findIndex(s => s.y >= FULL), xF = X(iFull);
+let cum = cum0; const pts = [[X(0), Y(cum)]];
+slots.forEach((s, i) => { cum += s.n; pts.push([X(i), Y(cum)], [X(i + 1), Y(cum)]); });
+const d = "M" + pts.map(p => p.join(" ")).join("L"), area = `M${X(0)} ${Y(0)}L${d.slice(1)}L${X(S)} ${Y(0)}Z`;
+const tick = N > 25 ? 10 : N > 10 ? 5 : N > 4 ? 2 : 1, ticksY = [];
+for (let n = 0; n <= N; n += tick) ticksY.push(n);
+// slot labels only where they fit; year labels below, the early ones thinned so they never touch
+const bands = slots.map((s, i) => `<g class="band${s.n ? "" : " empty"}"${s.n ? ` data-f="${s.key}" tabindex="0" role="button" aria-label="${s.name}: ${nOf(s.n, "incident")}"` : ""}><rect x="${X(i)}" y="${T}" width="${w.toFixed(1)}" height="${H - T - B}"/><title>${s.name}: ${nOf(s.n, "incident")}</title>${s.lab === "?" || s.lab && w >= s.lab.length * 7 + 2 ? `<text x="${X(i + 0.5)}" y="${H - B + 15}" text-anchor="middle">${s.lab}</text>` : ""}</g>`).join("");
+const thin = Math.ceil(36 / w);
+const years = [...new Set(slots.map(s => s.y))].map(y => {
+  const a = slots.findIndex(s => s.y === y), n = slots.filter(s => s.y === y).length;
+  if (y < FULL && (FULL - 2 - y) % thin) return "";
+  return `<g class="band" data-f="year:${y}" tabindex="0" role="button" aria-label="Year ${y}"><text x="${X(a + n / 2)}" y="${H - 6}" text-anchor="middle">${y}</text></g>` +
+    (y > FULL ? `<line class="ax" x1="${X(a)}" x2="${X(a)}" y1="${T}" y2="${H - B + 18}"/>` : ""); }).join("");
+const iPart = slots.findIndex(s => s.key === (byMonth ? `month:${D.asof.slice(0, 7)}` : `q:${qOf(D.asof)}`));
+chartEl.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="group" aria-label="Cumulative incidents by ${byMonth ? "month" : "quarter"}, ${slots[0].name} to ${slots[S - 1].name}">
   ${ticksY.map(n => `<line class="ax" x1="${L}" x2="${W - R}" y1="${Y(n)}" y2="${Y(n)}"/><text x="${L - 8}" y="${Y(n) + 4}" text-anchor="end">${n}</text>`).join("")}
-  <path class="ar" d="${d}L${X(y1 + 1)} ${Y(0)}Z"/><path class="ln" d="${d}"/>
-  ${bands.join("")}
-  <line class="mark" x1="${X(FULL)}" x2="${X(FULL)}" y1="${T - 14}" y2="${H - B}"/>
-  <text class="marktx" x="${X(FULL) - 6}" y="${T - 4}" text-anchor="end">Full AIID sourcing from 2024</text>
-  <circle cx="${X(y1 + 1)}" cy="${Y(cum)}" r="3.5" fill="var(--ink)"/>
-  <text x="${X(y1 + 1) - 8}" y="${Y(cum) + 16}" text-anchor="end" style="fill:var(--ink)">${cum}</text></svg>`;
+  <defs><clipPath id="tc-s"><rect x="0" y="0" width="${xF}" height="${H}"/></clipPath>
+    <clipPath id="tc-f"><rect x="${xF}" y="0" width="${W - xF}" height="${H}"/></clipPath></defs>
+  ${iPart >= 0 ? `<rect class="part" x="${X(iPart)}" y="${T}" width="${w.toFixed(1)}" height="${H - T - B}"/><text x="${X(iPart + 1)}" y="${T - 22}" text-anchor="end">partial</text>` : ""}
+  ${years}
+  ${early ? `<path class="ar sampled" clip-path="url(#tc-s)" d="${area}"/><path class="ln sampled" clip-path="url(#tc-s)" d="${d}"/>` : ""}
+  <path class="ar" clip-path="url(#tc-f)" d="${area}"/><path class="ln" clip-path="url(#tc-f)" d="${d}"/>
+  ${cum0 ? `<text x="${X(0) + 4}" y="${Y(0) - Y(cum0) >= 16 ? Y(cum0) + 14 : Y(cum0) - 6}">${cum0} earlier</text>` : ""}
+  ${bands}
+  ${early ? `<line class="mark" x1="${xF}" x2="${xF}" y1="${T - 14}" y2="${H - B}"/>
+  <text class="marktx" x="${xF - 6}" y="${T - 4}" text-anchor="end">${xF > 200 ? `Full AIID sourcing from ${FULL}` : `AIID from ${FULL}`}</text>` : ""}
+  <circle cx="${X(S)}" cy="${Y(cum)}" r="3.5" fill="var(--ink)"/>
+  <text x="${X(S)}" y="${Y(cum) - 8}" text-anchor="end" style="fill:var(--ink)">${cum}</text></svg>`;
 chartEl.querySelectorAll("[data-f]").forEach(el => el.classList.toggle("sel", el.dataset.f === sel));
+document.getElementById("timecap").innerHTML = TIMECAP(before, slots);
 }
-drawTime();
+earlyBtn.addEventListener("click", () => { early = !early; drawTime(); });
+stepBtn.addEventListener("click", () => { byMonth = !byMonth; drawTime(); });
 let lastW = chartEl.clientWidth;
 window.addEventListener("resize", () => { if (chartEl.clientWidth !== lastW) { lastW = chartEl.clientWidth; drawTime(); } });
-const before = years.filter(y => y < FULL).length;
-document.getElementById("timecap").innerHTML = `<b>Fig. 3</b> Click a year to filter. The axis starts at ${y0}, the year of the earliest incident in the index. ${before} incidents predate ${FULL}, when full AIID sourcing begins; each was flagged or found by hand, so the years before the line are sampled, not screened.`;
 
 // §4 all incidents
-const fl = document.getElementById("filters");
-fl.innerHTML = [["all", "All"], ...TIERS].map(([t, l]) => `<button class="chip" type="button" id="f-${t}" data-t="${t}" aria-pressed="${t === "all"}">${l} · ${t === "all" ? inc.length : inc.filter(x => x.e === t).length}</button>`).join("");
-// beside the evidence types, one chip for every incident with a failure mode: it sets the FM column's filter
-fl.insertAdjacentHTML("beforeend", `<span class="chipsep" aria-hidden="true"></span><button class="chip" type="button" id="f-hasfm" aria-pressed="false">Has a failure mode · ${inc.filter(x => x.fm).length}</button>`);
-const fmChip = () => document.getElementById("f-hasfm").setAttribute("aria-pressed", colq.fm === "any");
-fl.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
-  if (b.id === "f-hasfm") { colq.fm = colq.fm === "any" ? "" : "any"; document.getElementById("q-fm").value = colq.fm; fmChip(); rows(); return; }
-  tierChip = b.dataset.t;
-  fl.querySelectorAll("button[data-t]").forEach(x => x.setAttribute("aria-pressed", x === b)); render(); });
 const dash = `<span style="color:var(--ink-2)">·</span>`;
 // sortable, filterable columns
 const VRANK = Object.fromEntries(Object.keys(CHECK).map((k, i) => [k, i]));
@@ -240,23 +397,29 @@ const COLS = [
   {id: "k", label: "Key", sort: x => x.k, filter: "text", test: (x, q) => x.k.toLowerCase().includes(q)},
   {id: "t", label: "Incident", sort: x => x.t.toLowerCase(), filter: "text", test: (x, q) => x.t.toLowerCase().includes(q)},
   {id: "d", label: "Date", sort: x => x.d, filter: "text", test: (x, q) => x.d.startsWith(q)},
+  {id: "o", label: "Outcome", sort: x => x.o, filter: "select",
+    opts: Object.keys(OUTCOME).map(k => [k, OUTCOME[k][0]]), test: (x, q) => x.o === q},
+  {id: "mb", label: "Multi-agent", sort: x => x.mb || "~", filter: "select",
+    opts: Object.keys(MB).map(k => [k, MB[k][0]]), test: (x, q) => x.mb === q},
   {id: "fm", label: "FM", sort: x => x.fm || "~", filter: "select",
     opts: [["any", "any failure mode"], ...FMs.map(f => [f.id, `${f.id} ${f.n}`]), ["none", "none"]], test: (x, q) => q === "any" ? !!x.fm : q === "none" ? !x.fm : x.fm === q},
+  {id: "rf", label: "RF", sort: x => x.rf.length ? x.rf.join(" ") : "~", filter: "select",
+    opts: [["any", "any risk factor"], ...RFs.map(f => [f.id, `${f.id} ${f.n}`]), ["none", "none"]], test: (x, q) => PRED.rf(q)(x)},
   {id: "i", label: "Instances", sort: x => x.i.length ? x.i.join(" ") : "~", filter: "select",
-    opts: inst.filter(i => inc.some(x => x.q.includes(i.id))).map(i => [i.id, `${i.id} ${i.n}`]).concat([[PRES.id, `I28 or I29, presumed`], ["none", "none"]]), test: (x, q) => q === "none" ? !x.i.length : x.i.includes(q)},
+    opts: inst.filter(i => ALL.some(x => x.q.includes(i.id))).map(i => [i.id, `${i.id} ${i.n}`]).concat([[PRES.id, `I28 or I29, presumed`], ["none", "none"]]), test: (x, q) => q === "none" ? !x.i.length : x.i.includes(q)},
   {id: "ib", label: "Instance basis", sort: x => Object.keys(BASIS).indexOf(basisOf(x)), filter: "select",
-    opts: Object.keys(BASIS).filter(k => inc.some(x => basisOf(x) === k)).map(k => [k, BASIS[k][0]]), test: (x, q) => basisOf(x) === q},
+    opts: Object.keys(BASIS).filter(k => ALL.some(x => basisOf(x) === k)).map(k => [k, BASIS[k][0]]), test: (x, q) => basisOf(x) === q},
   {id: "a", label: "Kind", sort: x => Object.keys(KIND).indexOf(x.a), filter: "select",
-    opts: Object.keys(KIND).filter(k => inc.some(x => x.a === k)).map(k => [k, KIND[k][0]]), test: (x, q) => x.a === q},
+    opts: Object.keys(KIND).filter(k => ALL.some(x => x.a === k)).map(k => [k, KIND[k][0]]), test: (x, q) => x.a === q},
   ...GATE.map(([f, label]) => ({id: f, label, wrap: true, sort: x => x[f] || "~", filter: "select",
-    opts: [...new Set(inc.map(x => x[f]).filter(Boolean))].sort((a, b) => a.localeCompare(b, "en", {numeric: true})).map(v => [v, gv(v)]),
+    opts: [...new Set(ALL.map(x => x[f]).filter(Boolean))].sort((a, b) => a.localeCompare(b, "en", {numeric: true})).map(v => [v, gv(v)]),
     test: (x, q) => x[f] === q})),
   {id: "c", label: "Source", sort: x => SHORT[x.c] || x.c, filter: "select",
     opts: srcIds.map(s => [s, SHORT[s] || s]), test: (x, q) => x.c === q},
   {id: "v", label: "Check", sort: x => VRANK[x.v], filter: "select",
     opts: Object.keys(CHECK).map(k => [k, CHECKLBL[k]]), test: (x, q) => x.v === q},
   {id: "pk", label: "Source kind", sort: x => (D.kinds || []).findIndex(k => k.id === (x.pk || "none")), filter: "select",
-    opts: (D.kinds || []).filter(k => inc.some(x => (x.pk || "none") === k.id)).map(k => [k.id, k.n]), test: (x, q) => (x.pk || "none") === q},
+    opts: (D.kinds || []).filter(k => ALL.some(x => (x.pk || "none") === k.id)).map(k => [k.id, k.n]), test: (x, q) => (x.pk || "none") === q},
   {id: "x", label: "Record", sort: x => Object.keys(RECORD).indexOf(x.x), filter: "select",
     opts: Object.keys(RECORD).map(k => [k, RECORD[k][0]]), test: (x, q) => x.x === q},
 ];
@@ -270,26 +433,25 @@ const recordCell = x => {
   const tag = `<span class="rc ${x.x}">${RECORD[x.x]?.[0] || x.x}</span>`;
   return x.xd ? `<details class="cn" title="${esc(x.xd)}"><summary>${tag}</summary><p>${esc(x.xd)}</p></details>` : `<span title="${esc(RECORD[x.x]?.[1] || "")}">${tag}</span>`;
 };
-const colq = {};
 let sortBy = "d", sortDir = -1;
 document.getElementById("thead").innerHTML =
-  `<tr>${COLS.map(c => `<th${c.wrap ? ' class="w"' : ""}><button type="button" class="sort" data-s="${c.id}" id="s-${c.id}">${c.label}<span class="arr" aria-hidden="true"></span></button></th>`).join("")}</tr>` +
-  `<tr class="fr">${COLS.map(c => `<th>${c.filter === "text"
-    ? `<input type="search" id="q-${c.id}" data-q="${c.id}" placeholder="${c.id === "d" ? "2025" : "filter"}" aria-label="Filter ${c.label}">`
-    : `<select id="q-${c.id}" data-q="${c.id}" aria-label="Filter ${c.label}"><option value="">all</option>${c.opts.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join("")}</select>`}</th>`).join("")}</tr>`;
+  `<tr>${COLS.map(c => `<th${c.wrap ? ' class="w"' : ""}><button type="button" class="sort" data-s="${c.id}" id="s-${c.id}">${c.label}<span class="arr" aria-hidden="true"></span></button></th>`).join("")}</tr>`;
 const thead = document.getElementById("thead");
 thead.addEventListener("click", e => { const b = e.target.closest("button.sort"); if (!b) return;
   if (sortBy === b.dataset.s) sortDir = -sortDir; else { sortBy = b.dataset.s; sortDir = 1; } rows(); });
-thead.addEventListener("input", e => { const el = e.target.closest("[data-q]"); if (!el) return; colq[el.dataset.q] = el.value.trim(); rows(); fmChip(); });
 const colsActive = () => COLS.filter(c => colq[c.id]);
 // the rows the table shows, for the CSV download
 let shown = [];
 // the CSV: one row per incident shown, one fact per column, codes as in §6
+// a label is followed by its status: decided by a person, or the pipeline's proposal
+const lab = (name, code, f) => [[name, f], [`${name}_status`, x => isProp(x, code) ? "proposed" : f(x) ? "decided" : ""]];
 const CSV_COLS = [
-  ["mig_key", x => x.k], ["title", x => x.t], ["date", x => x.d], ["evidence_type", x => x.e],
-  ["failure_mode", x => x.fm || "none"], ["instances", x => x.i.filter(i => i !== PRES.id).join("; ") || "none"],
+  ["mig_key", x => x.k], ["title", x => x.t], ["date", x => x.d], ["outcome", x => x.o],
+  ...lab("ma_basis", "mb", x => x.mb), ...lab("harm", "h", x => x.h), ...lab("evidence_type", "e", x => x.e),
+  ...lab("failure_mode", "fm", x => x.fm || "none"), ...lab("instances", "i", x => x.i.filter(i => i !== PRES.id).join("; ") || "none"),
   ["instances_presumed", x => x.ip.join("; ")], ["instance_basis", x => basisOf(x)],
-  ["attack_kind", x => x.a], ["agents", x => x.ac], ["interaction", x => x.ik],
+  ...lab("risk_factors", "rf", x => x.rf.join("; ") || "none"),
+  ...lab("attack_kind", "a", x => x.a), ...lab("agents", "ac", x => x.ac), ...lab("interaction", "ik", x => x.ik),
   ["environment", x => x.env], ["cooperated", x => x.co], ["cooperation_expected", x => x.ce],
   ["objectives", x => x.obj], ["model_confidence_in_source", x => x.conf],
   ["source", x => srcName(x.c)], ["url", x => x.u], ["checked_against", x => x.v],
@@ -323,7 +485,7 @@ async function saveCsv(btn) {
 }
 function rows() {
   const sc = COLS.find(c => c.id === sortBy);
-  const list = inc.filter(matches).filter(x => colsActive().every(c => c.test(x, c.filter === "text" ? colq[c.id].toLowerCase() : colq[c.id])))
+  const list = pool().filter(x => !USE.tbl || matches(x))
     .sort((a, b) => { const p = sc.sort(a), q = sc.sort(b); return (p < q ? -1 : p > q ? 1 : 0) * sortDir || b.d.localeCompare(a.d); });
   shown = list;
   thead.querySelectorAll("button.sort").forEach(b => { const on = b.dataset.s === sortBy;
@@ -331,24 +493,28 @@ function rows() {
     b.closest("th").setAttribute("aria-sort", on ? (sortDir > 0 ? "ascending" : "descending") : "none"); });
   document.getElementById("rows").innerHTML = list.map(x => `<tr>
       <td class="m">${D.dossiers?.[x.k] ? `<button type="button" class="dos" data-k="${x.k}" title="Open the dossier">${x.k}</button>` : x.k}</td>
-      <td>${tierMark(x.e)}${esc(x.t)}</td>
+      <td class="t">${tierMark(x.e)}${esc(x.t)}${pt(x, "e")}</td>
       <td class="m">${x.d}</td>
-      <td class="m">${x.fm ? abbr(x.fm, riskOf[x.fm].n) : dash}</td>
-      <td class="m">${x.i.length ? x.i.map(i => abbr(instLabel(i), instOf[i]?.n || i)).join("") : dash}</td>
+      <td class="m"><span title="${esc(OUTCOME[x.o]?.[1] || "")}">${esc(OUTCOME[x.o]?.[0] || x.o || "")}</span></td>
+      <td class="m"><span title="${esc(MB[x.mb]?.[1] || "")}">${esc(MB[x.mb]?.[0] || dash)}</span>${pt(x, "mb")}</td>
+      <td class="m">${x.fm ? abbr(x.fm, riskOf[x.fm].n) : dash}${pt(x, "fm")}</td>
+      <td class="m ins">${x.rf.length ? x.rf.map(f => abbr(f, riskOf[f].n)).join(" ") : dash}${pt(x, "rf")}</td>
+      <td class="m ins">${x.i.length ? x.i.map(i => abbr(instLabel(i), instOf[i]?.n || i)).join(" ") : dash}${pt(x, "i")}</td>
       <td class="m"><span title="${esc(BASIS[basisOf(x)][1])}">${BASIS[basisOf(x)][0]}</span></td>
-      <td class="m"><span title="${esc(KIND[x.a]?.[1] || "")}">${esc(KIND[x.a]?.[0] || x.a || "")}</span></td>
-      ${GATE.map(([f]) => `<td class="m g">${x[f] ? esc(gv(x[f])) : dash}</td>`).join("")}
+      <td class="m"><span title="${esc(KIND[x.a]?.[1] || "")}">${esc(KIND[x.a]?.[0] || x.a || "")}</span>${pt(x, "a")}</td>
+      ${GATE.map(([f]) => `<td class="m g">${x[f] ? esc(gv(x[f])) : dash}${pt(x, f)}</td>`).join("")}
       <td class="m"><a href="${esc(x.u)}" title="${esc(srcName(x.c))}">${esc(SHORT[x.c] || x.c)} ↗</a></td>
       <td>${checkCell(x)}</td>
       <td class="m"><span title="${esc(SK[x.pk || "none"]?.d || "")}">${esc(skName(x.pk || "none"))}</span></td>
       <td class="m">${recordCell(x)}</td></tr>`).join("") ||
-    `<tr><td colspan="${COLS.length}" class="empty">No incident matches these filters.</td></tr>`;
+    `<tr><td colspan="${COLS.length}" class="empty">No ${ocChip === "hazard" ? "hazard" : "incident"} matches these filters.</td></tr>`;
   const bits = [];
-  if (sel) bits.push(esc(parts(sel).map(([k, v]) => DESC[k](v)[0]).join(" × ")));
-  if (colsActive().length) bits.push(colsActive().map(c => `${c.label}: ${esc(colq[c.id])}`).join(", "));
+  if (USE.tbl && sel) bits.push(esc(parts(sel).map(([k, v]) => DESC[k](v)[0]).join(" × ")));
+  if (USE.tbl && tierChip !== "all") bits.push(tierName(tierChip));
+  if (USE.tbl && colsActive().length) bits.push(colsActive().map(c => `${c.label}: ${esc(colq[c.id])}`).join(", "));
   requestAnimationFrame(syncBar);
-  document.getElementById("tblstate").innerHTML = `Showing ${list.length} of ${inc.length}${bits.length ? " · " + bits.join(" · ") : ""}` +
-    (sel || colsActive().length ? ` <button type="button" class="chip" id="clear-tbl">Clear filters</button>` : "") +
+  document.getElementById("tblstate").innerHTML = `Showing ${list.length} of ${pool().length} ${ocChip === "hazard" ? "hazards" : ocChip === "all" ? "incidents and hazards" : "incidents"}${bits.length ? " · " + bits.join(" · ") : ""}` +
+    (USE.tbl && nActive() ? ` <button type="button" class="chip" id="clear-all">Clear filters</button>` : "") +
     (list.length ? ` <button type="button" class="chip" id="csv-tbl" title="The ${list.length} incident(s) shown, as a CSV file">Download CSV</button>` : "");
 }
 
@@ -357,6 +523,7 @@ const tw = document.getElementById("tblwrap"), sb = document.getElementById("sba
 function syncBar() {
   const over = tw.scrollWidth - tw.clientWidth;
   sb.hidden = over <= 1;
+  pinHead();
   if (sb.hidden) return;
   const share = tw.clientWidth / tw.scrollWidth;
   thumb.style.width = `${share * 100}%`;
@@ -370,44 +537,61 @@ const scrollTo = e => { const r = sb.getBoundingClientRect(), share = tw.clientW
 sb.addEventListener("pointerdown", e => { sb.setPointerCapture(e.pointerId); scrollTo(e); });
 sb.addEventListener("pointermove", e => { if (sb.hasPointerCapture(e.pointerId)) scrollTo(e); });
 
-// the floating panel; minimised, it docks as a chip in the top bar
-const panel = document.getElementById("panel"), barf = document.getElementById("barfilter");
-let minimised = false;
+// every chart and the table, redrawn from the global filters
 function render() {
+  drawFigs(); drawSrc(); drawFm(); drawRf(); drawMatrix(); drawTime(); rows();
   document.querySelectorAll("[data-f]").forEach(el => el.classList.toggle("sel", el.dataset.f === sel));
-  rows();
-  if (!sel) { panel.hidden = true; barf.hidden = true; document.body.classList.remove("docked"); return; }
-  const list = inc.filter(x => parts(sel).every(([k, v]) => PRED[k](v)(x)));
-  const ps = parts(sel).map(([k, v]) => DESC[k](v));
-  const title = ps.map(p => p[0]).join(" × ");
-  panel.innerHTML = `<div class="p-head"><span class="lab">Filter</span><span class="p-btns">
-      <button type="button" class="x" id="p-min" aria-label="Minimise to the top bar" title="Minimise">–</button>
-      <button type="button" class="x" id="p-close" aria-label="Clear filter" title="Clear">×</button></span></div>
-    <div class="p-body">
-      ${ps.map(([t, dsc]) => `<div class="p-part"><b>${esc(t)}</b><p>${esc(dsc)}</p></div>`).join(`<div class="p-and">and</div>`)}
-      <div class="p-count"><span class="v">${list.length}</span> incident${list.length === 1 ? "" : "s"}</div>
-      <ul class="p-list">${list.slice(0, 8).map(x => `<li><span class="mono">${x.k}</span> ${esc(x.t)}</li>`).join("")}${list.length > 8 ? `<li class="more">and ${list.length - 8} more</li>` : ""}</ul>
-    </div>
-    <div class="p-act"><a class="chip" href="#incidents">Show in table</a><button type="button" class="chip" id="p-clear">Clear</button></div>`;
-  barf.innerHTML = `<button type="button" class="bf-open" id="bf-open" title="Open the filter window">Filter · <b>${esc(title)}</b> · ${list.length}</button><button type="button" class="bf-x" id="bf-x" aria-label="Clear filter" title="Clear">×</button>`;
-  panel.hidden = minimised;
-  barf.hidden = !minimised;
-  document.body.classList.toggle("docked", minimised);
-  if (minimised) { barf.classList.remove("flash"); void barf.offsetWidth; barf.classList.add("flash"); }
+  menuSync();
 }
-function pick(key) { sel = sel === key ? null : key; render(); }
+// the Filters menu in the top bar: the evidence type, the picked key, the column filters, the
+// table's outcome switch and the presumed instances. Built once; menuSync shows the state.
+const fbtn = document.getElementById("fbtn"), fmenu = document.getElementById("fmenu");
+document.getElementById("f-tier").innerHTML = [["all", "All"], ...TIERS].map(([t, l]) => `<button class="chip" type="button" data-t="${t}">${l}<span class="tn"></span></button>`).join("");
+const OCCHIPS = [["incident", "Incidents", inc.length], ["hazard", "Hazards", haz.length], ["all", "Both", ALL.length]];
+document.getElementById("f-oc").innerHTML = OCCHIPS.map(([o, l, n]) => n || o === "incident"
+  ? `<button class="chip" type="button" data-o="${o}" aria-pressed="${o === ocChip}">${l} · ${n}</button>`
+  : o === "hazard" ? `<button class="chip" type="button" data-o="${o}" aria-pressed="false" disabled>${l} · none yet</button>` : "").join("");
+document.getElementById("f-cols").innerHTML = COLS.map(c => `<label>${esc(c.label)}${c.filter === "text"
+  ? `<input type="search" id="q-${c.id}" data-q="${c.id}" placeholder="${c.id === "d" ? "2025" : "type to filter"}">`
+  : `<select id="q-${c.id}" data-q="${c.id}"><option value="">all</option>${c.opts.map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join("")}</select>`}</label>`).join("");
+const OBJ = {figs: "the result figures", src: "Fig. 0", fm: "Fig. 1", rf: "Fig. 1b", mx: "Fig. 2", time: "Fig. 3", tbl: "the table"};
+function menuSync() {
+  const k = nActive();
+  fbtn.innerHTML = `Filters${k ? ` <span class="fn">${k}</span>` : ""}`;
+  fbtn.classList.toggle("on", k > 0);
+  fmenu.querySelectorAll("button[data-t]").forEach(b => { b.setAttribute("aria-pressed", b.dataset.t === tierChip);
+    b.querySelector(".tn").textContent = ` · ${b.dataset.t === "all" ? inc.length : inc.filter(x => x.e === b.dataset.t).length}`; });
+  fmenu.querySelectorAll("button[data-o]").forEach(b => b.setAttribute("aria-pressed", b.dataset.o === ocChip));
+  fmenu.querySelectorAll("[data-q]").forEach(el => { if (el.value !== (colq[el.dataset.q] || "")) el.value = colq[el.dataset.q] || ""; });
+  document.getElementById("f-sel").innerHTML = sel
+    ? parts(sel).map(([kk, v]) => DESC[kk](v)).map(([tt, d]) => `<p><b>${esc(tt)}</b> <span>${esc(d)}</span></p>`).join("") + `<button type="button" class="chip" id="f-sel-x">Clear the picked label</button>`
+    : `<p class="quiet">None. Click a label, number, bar, quarter or year anywhere in the report to pick one.</p>`;
+  document.getElementById("f-n").textContent = `${inc.filter(matches).length} of ${inc.length} incidents match.`;
+  // each chart's and the table's own switch
+  document.querySelectorAll(".gt").forEach(el => { const g = el.dataset.g, on = USE[g];
+    el.innerHTML = `<button type="button" class="gtog${k ? "" : " idle"}" data-g="${g}" aria-pressed="${on}" title="${on ? `Set the global filters aside for ${OBJ[g]} only` : `Apply the global filters to ${OBJ[g]} again`}">Global filters ${on ? "on" : "off"}${on && k ? ` · ${k}` : ""}</button>`; });
+}
+const setMenu = open => { fmenu.hidden = !open; fbtn.setAttribute("aria-expanded", open); };
+const clearAll = () => { sel = null; tierChip = "all"; for (const c in colq) delete colq[c]; render(); };
+fmenu.addEventListener("input", e => { const el = e.target.closest("[data-q]"); if (!el) return; colq[el.dataset.q] = el.value.trim(); render(); });
+// every figure and chart that carries a filter counts incidents, so picking one leaves the hazard pool
+function pick(key) { sel = sel === key ? null : key; if (sel) setOcState("incident"); render(); }
 // the dossier, opened from its key in the table
 const dlg = document.getElementById("dossier");
 function openDossier(k) {
-  const x = inc.find(y => y.k === k);
+  const x = ALL.find(y => y.k === k);
   if (!x || !D.dossiers?.[k]) return;
-  const facts = [x.d, tierName(x.e), x.fm ? `${x.fm} ${riskOf[x.fm].n}` : "no failure mode",
-    KIND[x.a]?.[0], `checked: ${CHECKLBL[x.v]}`].filter(Boolean);
+  const facts = [x.d, OUTCOME[x.o]?.[0], x.mb && `multi-agent ${MB[x.mb][0]}` + pt(x, "mb"), tierName(x.e) + pt(x, "e"),
+    (x.fm ? `${x.fm} ${riskOf[x.fm].n}` : "no failure mode") + pt(x, "fm"),
+    (x.rf.length ? `risk factors ${x.rf.join(" ")}` : "no risk factor") + pt(x, "rf"),
+    KIND[x.a]?.[0] && KIND[x.a][0] + pt(x, "a"), `checked: ${CHECKLBL[x.v]}`].filter(Boolean);
   dlg.innerHTML = `<div class="d-head"><span class="lab">Dossier · ${esc(k)}</span>
       <button type="button" class="x" id="d-close" aria-label="Close the dossier" title="Close">×</button></div>
-    <div class="d-body"><h2>${esc(x.t)}</h2><p class="d-facts mono">${facts.map(esc).join(" · ")}</p>
-      ${x.i.length ? `<p class="d-facts mono">Instances: ${x.i.map(i => abbr(instLabel(i), instOf[i]?.n || i)).join(" ")} · ${BASIS[basisOf(x)][0]}</p>` : ""}
+    <div class="d-body"><h2>${esc(x.t)}</h2><p class="d-facts mono">${facts.join(" · ")}</p>
+      ${x.i.length ? `<p class="d-facts mono">Instances: ${x.i.map(i => abbr(instLabel(i), instOf[i]?.n || i)).join(" ")} · ${BASIS[basisOf(x)][0]}${pt(x, "i")}</p>` : ""}
       <div class="d-md">${D.dossiers[k]}</div>
+      ${x.why?.length ? `<div class="d-cite"><span class="lab">Why a person decided it so</span>
+        <ul>${x.why.map(w => `<li><span class="mono">${w.l.map(([c, v]) => esc(`${WHYLBL[c]} ${v}`)).join(" · ")}</span>: ${esc(w.r)} <span class="mono">(${esc(w.d)})</span></li>`).join("")}</ul></div>` : ""}
       ${x.air?.length ? `<div class="d-cite"><span class="lab">Agent Incident Registry record${x.air.length === 1 ? "" : "s"}, cited as the registry asks</span>
         <ul>${x.air.map(c => `<li>Enkrypt AI. "${esc(c.t)}". AIR, ${esc(c.id)}. <a href="${esc(c.u)}">${esc(c.u)}</a> (accessed ${esc(c.a)}).</li>`).join("")}</ul></div>` : ""}</div>`;
   dlg.showModal();
@@ -417,16 +601,25 @@ dlg.addEventListener("click", e => { if (e.target === dlg || e.target.closest("#
 document.addEventListener("click", e => {
   const dos = e.target.closest("button.dos");
   if (dos) { openDossier(dos.dataset.k); return; }
+  if (e.target.closest("#fbtn")) { setMenu(fmenu.hidden); return; }
+  if (!fmenu.hidden && !e.target.closest("#fmenu")) setMenu(false);
+  const g = e.target.closest(".gtog");
+  if (g) { USE[g.dataset.g] = !USE[g.dataset.g]; render(); return; }
+  const tb = e.target.closest("#fmenu button[data-t]");
+  if (tb) { tierChip = tb.dataset.t; render(); return; }
+  const ob = e.target.closest("#fmenu button[data-o]");
+  if (ob) { setOcState(ob.dataset.o); render(); return; }
+  if (e.target.closest("#f-sel-x")) { sel = null; render(); return; }
+  if (e.target.closest("#f-close")) { setMenu(false); fbtn.focus(); return; }
   const csvb = e.target.closest("#csv-tbl");
   if (csvb) { saveCsv(csvb); return; }
-  if (e.target.closest("#clear-tbl")) { for (const k in colq) delete colq[k]; thead.querySelectorAll("[data-q]").forEach(el => el.value = ""); fmChip(); }
-  if (e.target.closest("#p-close, #p-clear, #clear-tbl, #bf-x")) { sel = null; render(); return; }
-  if (e.target.closest("#p-min")) { minimised = true; render(); document.getElementById("bf-open")?.focus(); return; }
-  if (e.target.closest("#bf-open")) { minimised = false; render(); document.getElementById("p-min")?.focus(); return; }
+  // Clear goes back to no filter and the default pool, the incidents
+  if (e.target.closest("#clear-all, #f-clear")) { setOcState("incident"); clearAll(); return; }
   const el = e.target.closest("[data-f]"); if (el) pick(el.dataset.f);
 });
 document.addEventListener("keydown", e => {
   if (e.key === "Escape" && dlg.open) return;     // the dialog closes itself
+  if (e.key === "Escape" && !fmenu.hidden) { setMenu(false); fbtn.focus(); return; }
   if (e.key === "Escape" && sel) { sel = null; render(); return; }
   const el = e.target.closest && e.target.closest("[data-f]");
   if (el && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pick(el.dataset.f); }
@@ -435,14 +628,18 @@ render();
 
 // §5 data dictionary, one foldable group per kind of code
 const dd = (t, d) => `<dt>${t}</dt><dd>${d}</dd>`;
-const group = (title, items) => `<details class="sub"><summary><span class="lab">${title}</span><span class="cnt">${items.length}</span></summary><dl class="defs">${items.join("")}</dl></details>`;
+const group = (title, items, n = items.length) => `<details class="sub"><summary><span class="lab">${title}</span><span class="cnt">${n}</span></summary><dl class="defs">${items.join("")}</dl></details>`;
 document.getElementById("defs").innerHTML =
   group("Columns", [
+    dd("Outcome", "Incident: a multi-agent failure that did harm where it happened. Hazard: one that could have done harm and did not, counted apart from incidents and in no incident count or chart. Both are decided by a person, from two questions: Gate MA, did the failure need several interacting agents, and Gate H, did it do harm."),
+    dd("Multi-agent", "What the multi-agent answer rests on: shown, the source shows the agents acting on each other; presumed, an attack run by several agents whose source does not say what their number added."),
     dd("Key", "MIG-nnnn, the index's own incident key. Given once, never changed or reused. Click it to open the incident's dossier: what happened, the mechanism, the agents and the sources."),
     dd("FM", "The incident's failure mode, derived by rule. Blank when the facts read do not settle it."),
-    dd("Instances", "The mechanisms assigned to the incident, each quoted from the source. Each instance sits under the risk where the paper discusses it; that placement gives the incident no label. Includes the instances presumed by rule unless they are switched off at the top of the page."),
+    dd("RF", "The incident's risk factors, decided by a person on their own, not derived from the failure mode or the instances. An incident can have several or none."),
+    dd("Instances", "The mechanisms assigned to the incident, each quoted from the source. Each instance sits under the risk where the paper discusses it; that placement gives the incident no label. Includes the instances presumed by rule unless they are switched off in the Filters menu."),
     dd("Instance basis", "Where the incident's instances come from: from source, each quoted from the source; presumed, by rule, for an attack run by a fleet of agents whose mechanism the source does not state, I28 or I29, not known which; both; or none."),
-    dd("Kind", "Whether an adversary used the agents, or attacked them, and to what end: cyberattack, social engineering, or no attack. Set apart from scope and from the failure mode, which it does not change."),
+    dd("Kind", "Whether an adversary used the agents, or attacked them, and to what end: cyberattack, social engineering, or no attack. Set apart from Gate MA, Gate H and the failure mode, which it does not change."),
+    dd("Proposed", "A label tagged proposed has not been decided by a person yet: it is the pipeline's proposal, from fixed rules and the facts the model read, and can change. An untagged label is a person's decision."),
     ...GATE.map(([, label, d]) => dd(label, d)),
     dd("Source", "Link to the incident in its canonical source."),
     dd("Source kind", "The kind of source the incident rests on: the best one a person checked it against. A description, not a score."),
@@ -453,9 +650,9 @@ document.getElementById("defs").innerHTML =
   group("Source kind", (D.kinds || []).map(k => dd(esc(k.n), esc(k.d)))) +
   group("Evidence type", TIERS.map(([t]) => dd(`${tierMark(t)}${t}`, TIERDEF[t]))) +
   group("Failure modes · Hammond et al. 2025", FMs.map(r => dd(r.id, `${esc(r.n)}. <span style="color:var(--ink-2)">${esc(r.d)}</span>`))) +
-  group("Risk factors · Hammond et al. 2025 · not yet classified", RFs.map(r => dd(r.id, `${esc(r.n)}. <span style="color:var(--ink-2)">${esc(r.d)}</span>`))) +
+  group("Risk factors · Hammond et al. 2025", RFs.map(r => dd(r.id, `${esc(r.n)}. <span style="color:var(--ink-2)">${esc(r.d)}</span>`))) +
   group("Instances", [...inst.map(i => dd(i.id, `${esc(i.n)} <span class="mono" style="font-size:11px">· ${i.r}${i.p === "ours" ? " · proposed" : ""}</span>`)),
-    dd("I28 or I29", `Presumed, not an instance of its own. ${esc(PRES.d)}`)]);
+    dd("I28 or I29", `Presumed, not an instance of its own. ${esc(PRES.d)}`)], inst.length);
 
 // Folded report sections: a link to a section, or into one, opens it first.
 const openFor = hash => {

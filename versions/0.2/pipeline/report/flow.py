@@ -9,20 +9,23 @@ spine = [
   ("norm", "script", "Normalise into records", "one record per source item, hashed")]),
  ("SCREEN", [
   ("pre", "script", "Queue the candidates", "AIID from 2024 · hand-kept older cases"),
-  ("read", "model", "Read the sources", "seven facts, each quoted or 'silent'"),
-  ("rdy", "script", "Enough read?", "per decision: ready, provisional, not")]),
+  ("read", "model", "Read the sources", "eight facts, each quoted or 'silent'"),
+  ("rdy", "script", "Enough read?", "one agent or none stops; gaps are read again")]),
  ("CLASSIFY", [
-  ("c1", "model", "Extract the gate facts", "agents, interaction, cooperation, goals"),
-  ("der", "rule", "Derive labels by rule", "Gate 1 scope · Gate 2 failure mode"),
-  ("dec", "person", "Decide scope", "in, out or unclear, with a reason"),
-  ("c2", "model", "Assign instances", "each match quoted from the source")]),
+  ("c1", "model", "Extract the gate facts", "agents, interaction, harm, cooperation, goals"),
+  ("der", "rule", "Derive labels by rule", "multi-agent? harm? failure mode, evidence type"),
+  ("dec", "person", "Decide: multi-agent? harm?", "Gate MA and Gate H: incident, hazard or out"),
+  ("dup", "person", "Decide: new or already known?", "a script proposes likely duplicates"),
+  ("c2", "model", "Propose instances and risk factors", "each with a quote from the source")]),
  ("RECORD", [
-  ("prom", "person", "Promote and write the dossier", "a person checks it against the primary"),
+  ("lab", "person", "Decide the labels", "failure mode, instances, risk factors, evidence"),
+  ("dos", "person", "Write the dossier", "by hand or drafted by a model on request"),
   ("idx", "script", "Check, index, report", "the build fails on any broken rule")]),
 ]
 edge_lab = {("fetch","norm"):"raw copy, never edited", ("norm","pre"):"records", ("pre","read"):"queued, some flagged",
-  ("read","rdy"):"facts read", ("rdy","c1"):"ready", ("c1","der"):"facts with quotes", ("der","dec"):"in, out or review",
-  ("dec","c2"):"decided in", ("c2","prom"):"promote: yes", ("prom","idx"):"dossier"}
+  ("read","rdy"):"facts read", ("rdy","c1"):"ready", ("c1","der"):"facts with quotes", ("der","dec"):"proposals and reasons",
+  ("dec","dup"):"incident or hazard", ("dup","c2"):"new", ("c2","lab"):"proposals and reasons",
+  ("lab","dos"):"labels and facts", ("dos","idx"):"dossier, with what it was checked against"}
 pos = {}; y = 64; out = []; phases = []
 for ph, items in spine:
     y += PH; top = y - PH + 4
@@ -47,19 +50,28 @@ for a, b in zip(ids, ids[1:]):
 # nodes
 for n in ids:
     y0, kind, t, s = pos[n]; out.append(box(SX, y0, SW, H_N, kind, t, s))
-# side: manual write-ups join at normalise
+# side: the sources a person fetches by hand, listed, join at normalise. Keep the list in step
+# with the discovery sources in registry/sources.csv that hold records
+MANUAL_T = ["Manual sources fetch /", "curator write-ups"]
+MANUAL_S = ["Agent Incident Registry (Enkrypt AI)", "AI Village operators' posts", "LessWrong posts",
+            "the curator's own write-ups"]
 yn = pos["norm"][0]; ym = pos["fetch"][0]
-out.append(box(DX, ym, DW, H_N, "person", "Curator write-ups", "other sources, fetched by hand"))
-out.append(f'<path class="fc-e" d="M{DX+DW//2} {ym+H_N} V{yn+H_N//2} H{SX+SW+2}" marker-end="url(#fc-a)"/>')
-out.append(f'<text class="fc-el" x="{DX+DW//2+8}" y="{ym+H_N+18}">added by hand</text>')
+out.append(f'<g class="fc-person"><rect x="{DX}" y="{ym}" width="{DW}" height="{yn+H_N-ym}" rx="3"/>')
+for i, t in enumerate(MANUAL_T):
+    out.append(f'<text class="fc-t" x="{DX+12}" y="{ym+22+i*16}">{e(t)}</text>')
+for i, t in enumerate(MANUAL_S):
+    out.append(f'<text class="fc-s" x="{DX+12}" y="{ym+62+i*18}">{e("· " + t)}</text>')
+out.append('</g>')
+out.append(f'<path class="fc-e" d="M{DX} {yn+H_N//2} H{SX+SW+2}" marker-end="url(#fc-a)"/>')
 # side exits
 def exit_(nid, label, sub, dy=0):
     y0 = pos[nid][0] + dy
     out.append(f'<path class="fc-x" d="M{SX+SW} {y0+H_N//2} H{DX-2}" marker-end="url(#fc-ax)"/>')
     out.append(box(DX, y0, DW, H_N, "out", label, sub))
 exit_("pre", "Not queued", "pre-2024, or rated single-agent")
-exit_("rdy", "Out: one agent or none", "confirmed by a fuller reading")
-exit_("dec", "Out or unclear", "logged with the reason")
+exit_("rdy", "Out: one agent or none", "if flagged, after a fuller reading")
+exit_("dec", "Out, or still unclear", "logged with the reason")
+exit_("dup", "Joins a known incident", "as a further source, counted once")
 # loop back: rdy -> read
 yr = pos["rdy"][0]; yread = pos["read"][0]
 lx = SX - 22
@@ -76,7 +88,8 @@ defs = ('<defs><marker id="fc-a" viewBox="0 0 10 10" refX="9" refY="5" markerWid
         '<marker id="fc-ax" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">'
         '<path d="M0 0 L10 5 L0 10 z" class="fc-ahx"/></marker></defs>')
 svg = (f'<svg class="fc" viewBox="0 0 {W} {H}" role="img" aria-label="How a record becomes an indexed incident: '
-       'fetch and normalise, queue and read the sources, extract facts, derive labels by rule, a human analyst decides scope, '
-       'instances are assigned, a human analyst promotes the dossier, then check and index.">' + defs + "".join(out) + '</svg>')
+       'a script fetches AIID and a person fetches the manual sources, records are queued, a model reads the sources and extracts facts, '
+       'rules derive labels, a human analyst decides whether it is multi-agent, whether it did harm and whether it is new, a model proposes '
+       'instances and risk factors, a human analyst decides the labels, the dossier is written, then check and index.">' + defs + "".join(out) + '</svg>')
 open('flow.svg', 'w').write(svg)
 print(W, H)

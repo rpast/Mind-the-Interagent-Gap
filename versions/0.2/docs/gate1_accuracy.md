@@ -1,9 +1,34 @@
-# Gate 1 accuracy
+# Gate MA accuracy
+
+Called Gate 1 accuracy before 0.2.5; the file, the script (`score_gate1.py`) and the
+sections below 2026-12-08 keep that name. Gate MA is the multi-agent half of Gate IN
+(`definitions.md` § Gate IN); Gate H is not scored here: the gold set holds no harm truth.
 
 Numbers: `python versions/0.2/gold/score_gate1.py` → `versions/0.2/out/gate1_accuracy.json`.
 Regenerate before citing. Methodology and how to read them: `versions/0.2/docs/gold_set.md`.
 
 *Note, 2026-11-17: the prefilter's arms were replaced by `basis` and `flags`. "Keyword arm" and "any arm" in the sections below are the figures as measured on 2026-11-16; read them as the `keyword` flag and queue membership.*
+
+## 2026-12-08: extract_gate.v7 on Opus, rules 2026-12-08
+
+`extract_gate.v7` runs the counterfactual over the failure and its effect, done or
+possible, not over the realised harm, and adds `harm_status` for Gate H. Run on
+`claude-opus-5-5`, blind, on the inputs of the v6 run below. Files in
+`versions/0.2/out/calibration/`: `extract_gate_v7_gold_20261208.jsonl`, `.score.txt`,
+`gate1_accuracy_v7_20261208.json`.
+
+| run | n | TP | FP | FN | TN | precision | recall | settled without review |
+|---|---|---|---|---|---|---|---|---|
+| v6 Opus | 55 | 19 | 2 | 3 | 31 | 90.5% | 86.4% | 21 |
+| **v7 Opus** | 55 | 20 | **1** | 2 | 32 | **95.2%** | **90.9%** | 7 |
+
+Wrong: G-011 FN, G-012 FN, G-014 FP. **The 7 rows settled without review are all correct**
+(7 TN). Fewer rows settle than under v6 (7 against 21). One run cannot tell why, or tell
+it from run-to-run variation.
+
+Rules 2026-12-09 (one proposal per gate, `plan_0.2.5.md` B6a) leave these figures as they
+are: the scorer counts a row in where `multi_agent` is true, and the change does not move
+which rows those are, nor which rows go to review.
 
 ## 2026-12-04: extract_gate.v6 on Opus, rules 2026-12-04
 

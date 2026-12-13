@@ -25,6 +25,13 @@ def without(body: str, *headings: str) -> str:
     return "\n".join(out)
 
 
+def without_paragraphs(body: str, *openings: str) -> str:
+    """The body without the paragraphs that open with one of the given texts, such as
+    `**Classifier answers**`, which names the pipeline's internal fields."""
+    paras = re.split(r"\n\s*\n", body)
+    return "\n\n".join(p for p in paras if not p.lstrip().startswith(openings))
+
+
 def inline(text: str) -> str:
     out = escape(text, quote=False)
     out = CODE.sub(lambda m: f"<code>{m.group(1)}</code>", out)

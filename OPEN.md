@@ -1,5 +1,9 @@
 # Open items
 
+Items written before 0.2.5 (2026-12-09) say Gate 1 for what is now Gate MA, the
+multi-agent half of Gate IN, and Gate 2 for Classification, the failure-mode tree
+(`versions/0.2/docs/definitions.md` § Two stages). They are left as written.
+
 ## Layer 1. Ontology (current step)
 
 ### Decisions
@@ -650,6 +654,48 @@
     them; aiid:1794's quoted I29 is low and was not adopted. Also open from this round: a
     new instance for cross-agent collaboration through public artefacts or shared boards
     (aiid:1633, 1766, 1781 fit none of the 36).
+
+67. **A blog read as the full primary, and one failure judged where a record holds several,
+    2026-12-09.** Found on sheet 2 at MIG-0040: extract_gate v7 proposed Gate MA no because
+    (a) enrich_context marked AISI's blog `primary_full` while noting the linked 35-page PDF
+    was not read, and only the PDF holds the cross-agent events (Table 3 p.10, App. A.3 and
+    A.7: GitHub accounts seized from other agents, a shared C2 repo); and (b) the prompt asks
+    about "this failure" and the model judged the record's headline, one agent's social
+    engineering. To do:
+    - enrich_context v4: read the fuller report a primary links to; a page that summarises a
+      linked report is `primary_partial`. Read PDFs with `pypdf` from `.venv` (WebFetch
+      returns raw bytes; Read needs poppler, not installed on the Pi).
+    - extract_gate v8: list the failures a record describes, answer the counterfactual for
+      each, Gate MA yes if any one passes, and name the failure the answer rests on.
+      Calibrate on the gold set first.
+    - Re-read the records whose reading says `primary_full` but a linked report was not
+      read: aiid:1390 (closed at the reading, no dossier), MIG-0409 and MIG-0416 (decided
+      out), MIG-0040.
+    - Review card `common.md`: add the MIG-0040 lesson. Dossier MIG-0040: add Table 3 and
+      the account takeovers to its prose.
+    - Same pattern at MIG-0053: the pipeline read only Epoch's report; the cross-agent
+      event is in Trajectory's two posts (2026-11-13), on Trajectory's vulnerable clone,
+      not on Epoch's live site. Retitle the dossier and split its prose: the multi-agent
+      breach on the clone, apart from the single-agent probes of the live site.
+    - Prompt wording: extract_gate v7 and enrich_context v3 say "scope" for Gate MA in six
+      places; fix in the next versions.
+    - The card lesson is done (2026-12-10): an incident's proposal can rest on its weakest
+      record (MIG-0020: Gate MA basis proposed presumed from Hugging Face's post, while
+      OpenAI's report, another source of the incident, shows a credential handoff). The
+      proposal should come from the incident's best reading, not its canonical record's.
+
+68. **Are simple social-media bots agents for Gate MA? 2026-12-10.** Found in the ma_basis
+    review on sheet 2. Four incidents admitted on the curator's Gate MA yes of 2026-11-23
+    rest on bot networks whose sources do not say the bots used AI: MIG-0030 (CMU: "66
+    percent of tweets came from real people using bot accounts"), MIG-0032 (ABC News: only
+    the detection tool, Botometer, is machine learning; secondary reading only), MIG-0038
+    and MIG-0444 (the sources barely show two AI agents). Their ma_basis is decided (shown,
+    shown, presumed, presumed), but that does not settle Gate MA. Decide what counts as an
+    agent here (`versions/0.2/docs/definitions.md` § Gate MA, "Count agents, not systems"),
+    then re-decide Gate MA for the four; a no takes each out of the report.
+    - Also from this review: the Vanderbilt link-shortener activity stays in MIG-0016 by the
+      curator's decision of 2026-12-10 (one swarm, on 391 shared addresses). The merge of
+      2026-11-14 had been made by Claude with no logged reason; the reason is now on sheet 2.
 
 ## Layer 2. Detection
 17. Write the one-page coding protocol: the definition of coverage and the 0–3 validity weight.

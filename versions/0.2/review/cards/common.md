@@ -38,6 +38,14 @@ point when the classifier no longer needs it.
 - **Check our own past reasoning against the source.** An earlier note can overreach
   (MIG-0053: "several agents fully exploited" was read as "each alone"; the source does not
   say how they got there).
+- **An incident's proposal can rest on its weakest record.** Gate MA and its basis are
+  proposed per record, so an incident with a thin record and a full one can get the thin
+  record's answer. Check the basis against the incident's best source (MIG-0020: proposed
+  presumed from Hugging Face's post; OpenAI's report shows a credential handoff; MIG-0040).
+- **Influence networks: shown or presumed.** `shown` when the source says the network did
+  something one account could not, such as accounts amplifying each other or a grassroots
+  look that worked; `presumed` when it says only that there were many accounts, or that
+  scale was the operator's aim (curator, 2026-12-10; MIG-0003 presumed, MIG-0035 shown).
 
 ## Notes on sheet 2
 

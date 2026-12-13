@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Score Gate 1 against the reviewed gold set.
+"""Score Gate MA (Gate 1 before 0.2.5; the file keeps the name) against the reviewed gold set.
 
 Truth is the human review verdict in versions/0.2/gold/multiagent_gold.csv. Rows judged
 `unclear` are excluded: with no ground truth there is nothing to score against.
@@ -78,7 +78,7 @@ def main():
     truth = {r["gold_id"]: r["review_verdict"] == "in" for r in scorable}
 
     print("=" * 72)
-    print("GATE 1 ACCURACY")
+    print("GATE MA ACCURACY")
     print("=" * 72)
     print(f"\nGold rows: {len(gold)}   scorable: {len(scorable)}   "
           f"excluded as unclear: {len(unclear)} "
