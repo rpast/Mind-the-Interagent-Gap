@@ -29,7 +29,7 @@ NEAR_DAYS = 14            # how close "close" is
 # Measured 2026-11-25 on the curator's merges (5 incidents, 12 records): every record
 # found at these settings; a 7-day window loses two. Of 64 records that are not merged,
 # 10 were proposed as duplicates: one a true duplicate never merged (aiid:1556 of
-# MIG-0015), two the Moltbook pair MIG-0012 / MIG-0013, seven different incidents that
+# MARI-0015), two the Moltbook pair MARI-0012 / MARI-0013, seven different incidents that
 # share names. A person confirms every proposal, so a false alarm costs a look; a miss
 # costs a second dossier for one incident. Recall is chosen over precision.
 STOP = set("""a an and are as at be been but by for from has have he her his in into is

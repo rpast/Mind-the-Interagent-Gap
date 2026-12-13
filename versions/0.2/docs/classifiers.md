@@ -346,7 +346,7 @@ meaningful only after a source pass reads the cited reports for those facts.
 It writes to `versions/0.2/proposals/` only. It never edits a dossier, and it never decides scope:
 the rules' `in_scope` is a proposal. A person decides scope on the records sheet
 (`versions/0.2/review/1_records.csv`); a record decided `in` with `duplicate_of` `new` (or
-`python versions/0.2/pipeline/run.py promote <mig_key>`) gets a dossier with every narrative section
+`python versions/0.2/pipeline/run.py promote <mari_key>`) gets a dossier with every narrative section
 marked pending, its labels proposed from the ledger, and a human writes the prose against
 the primary source and decides the labels on `versions/0.2/review/2_incidents.csv`.
 

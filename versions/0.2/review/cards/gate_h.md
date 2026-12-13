@@ -23,7 +23,7 @@ that taught it, and a point no review bears out is dropped.
   produce its effect.
 - **`none` needs the source to say so.** Nothing happened and nothing could: the agents
   interacted and the source shows no route to harm. A source that does not mention effects
-  is `unclear`, never `none`. MIG-0007 (AI Village agents copying each other's choices,
+  is `unclear`, never `none`. MARI-0007 (AI Village agents copying each other's choices,
   "the copying did no harm") is the first case to test this line once its Gate MA is
   settled.
 - **Theoretical evidence is `could` by rule.** Nothing ran. Do not override it to `done`

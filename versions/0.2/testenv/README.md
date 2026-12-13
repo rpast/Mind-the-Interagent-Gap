@@ -48,7 +48,7 @@ Then the real steps run. Three things differ from a real run:
   cannot be judged, no dossier that no record decision made.
 - **The review stand-in works the real sheets.** The run writes `0.2/review/1_records.csv`
   in the workspace. On Continue the stand-in opens it and types the answers of
-  `standins/review/decisions.json` into its `input_*` columns, finding each record's row by the MIG key
+  `standins/review/decisions.json` into its `input_*` columns, finding each record's row by the MARI key
   the run gave that record: 9901 Gate MA `yes`, Gate H `done` and `new`, 9906 Gate MA
   `no`, 9904 a wrong value, and
   with `--manual` the hand-added record `new` (it is in on the curator's word). The real
@@ -57,9 +57,9 @@ Then the real steps run. Three things differ from a real run:
   back. Two more rounds decide 9904 again, Gate MA `unclear` then `no`: a decided record shows on
   the sheet with its decision, and changing it logs a new row. The stand-in then writes the
   prose of each new dossier from the sample (the sections only; the frontmatter is the
-  ledger's), finding the dossier by its record. MIG-0001's sample prose has no Response
+  ledger's), finding the dossier by its record. MARI-0001's sample prose has no Response
   section, a deliberate fault: `check` fails, and Try again puts the corrected prose of
-  `standins/check/incidents/` in place. Then it decides MIG-0001 on `2_incidents.csv` in two rounds: round 1 types an
+  `standins/check/incidents/` in place. Then it decides MARI-0001 on `2_incidents.csv` in two rounds: round 1 types an
   evidence type that does not exist, which refuses the whole row; round 2 takes the
   proposed Gate MA, ma_basis, Gate H and failure mode with `ok`, sets its instances and evidence type,
   raises its checked_against and adds a note, which go into the ledger and

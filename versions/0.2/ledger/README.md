@@ -53,7 +53,7 @@ produced for it. It is the source of truth for every column it holds. The design
 | | `outcome` | the Gate IN outcome of a person's decisions on sheet 1: `incident`, `hazard`, `out_kept`, `out`, `review`; blank where nobody decided |
 | | `stage` | where the record ended: `1 Prefilter` … `7 Incident: in the index` (`run.STAGES`) |
 | | `reason` | why, in a sentence; the evidence is in the files the other columns name |
-| incidents (`review`, `index`) | `mig_key` | the record's own key, MIG-nnnn, as the sheets show it; blank until it reaches sheet 1 |
+| incidents (`review`, `index`) | `mari_key` | the record's own key, MARI-nnnn, as the sheets show it; blank until it reaches sheet 1 |
 | | `incident_key` | the incident (dossier) the record belongs to; one incident, many records |
 | | `canonical` | `true` on the one record that carries the incident's columns |
 | *incident level, canonical row only* | `incident_title`, `occurrence_date`, `occurrence_date_precision`, `systems`, `primary_url`, `primary_source_kind`, `external_record_check`, `external_record_departure` | the incident's facts |

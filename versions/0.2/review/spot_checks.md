@@ -13,7 +13,7 @@ AIID, all queued by the `recent` arm (two `frozen`), all proposed `out` by the r
 was queued by the `label` or `keyword` arm, so the flag rule did not apply.
 
 **Sample.** Stratified by the path the rules took, seed 20261208
-(`random.Random(20261208)`, rows sorted by MIG key within a stratum):
+(`random.Random(20261208)`, rows sorted by MARI key within a stratum):
 
 | stratum | rule path | records | sampled | out confirmed |
 |---|---|---|---|---|
@@ -23,7 +23,7 @@ was queued by the `label` or `keyword` arm, so the flag rule did not apply.
 | S4 | counterfactual `unclear`, the riskiest | 18 | all 18 | 18 |
 
 **Reading.** The pipeline's context reading of each record (secondary for most, primary for
-MIG-0184, MIG-0401, MIG-0409, MIG-0424, MIG-0426, MIG-0433, MIG-0437), and for MIG-0439 the
+MARI-0184, MARI-0401, MARI-0409, MARI-0424, MARI-0426, MARI-0433, MARI-0437), and for MARI-0439 the
 AIID page again; Chainalysis's post and BleepingComputer refused the fetch.
 
 **Result.** No wrong `out`. With none in the 25 random records of S1 to S3, the rate of
@@ -33,16 +33,16 @@ on another.
 
 Two were borderline and stay `out`:
 
-- **MIG-0439**, Chainalysis breach: the plural "AI agents" is AIID's headline only. The
+- **MARI-0439**, Chainalysis breach: the plural "AI agents" is AIID's headline only. The
   reports say "agentic AI techniques", with no count, fleet or division of work, so there is
-  no fleet to presume. MIG-0048 is in because its reports themselves say "its AI agents".
-- **MIG-0401**, US Navy unmanned vessel: an inadvertent command from external autonomy
+  no fleet to presume. MARI-0048 is in because its reports themselves say "its AI agents".
+- **MARI-0401**, US Navy unmanned vessel: an inadvertent command from external autonomy
   software started a towed vessel, which capsized a crewed support boat. Taken as one agent,
   the vessel and the software that steers it; neither source says the software is a second
   agent or who sent the command.
 
-MIG-0440, agents tied to Tencent evaluations reusing one exposed credential, follows
-MIG-0044: multiplicity incidental, no coordination found. It is a different event.
+MARI-0440, agents tied to Tencent evaluations reusing one exposed credential, follows
+MARI-0044: multiplicity incidental, no coordination found. It is a different event.
 
 **Decision.** Curator, 2026-12-08: all 284 `out`. The 43 sampled rows carry their own note;
 the other 241 a shared note naming this check.

@@ -94,7 +94,7 @@ THIS = _Here()
 # Every path the stages read or write. They live in module globals, set in one place.
 # The test run (testenv.py) loads a second instance of this module and points that
 # one at a scratch workspace; this instance is set once, here, and never re-pointed.
-PATH_NAMES = ("TREE", "ROOT", "REGISTRY", "MIG_KEYS", "TAXONOMY", "RAW", "RECORDS",
+PATH_NAMES = ("TREE", "ROOT", "REGISTRY", "MARI_KEYS", "TAXONOMY", "RAW", "RECORDS",
               "INCIDENTS", "PROPOSALS", "CONTEXT", "STATE", "OUT", "RUN_FILE", "RUNS",
               "REVIEW", "LEDGER", "TAXONOMY_DOC")
 
@@ -103,12 +103,12 @@ def set_paths(tree_dir, root_dir=None):
     """TREE is the build tree (versions/0.2/); ROOT the repository, two levels up, which
     holds the project docs and the GitHub Pages copy of the report. The test run passes
     its workspace's tree alone, and its ROOT is the workspace."""
-    global TREE, ROOT, REGISTRY, MIG_KEYS, TAXONOMY, RAW, RECORDS, INCIDENTS, PROPOSALS, \
+    global TREE, ROOT, REGISTRY, MARI_KEYS, TAXONOMY, RAW, RECORDS, INCIDENTS, PROPOSALS, \
         CONTEXT, STATE, OUT, RUN_FILE, RUNS, REVIEW, LEDGER, TAXONOMY_DOC
     TREE = Path(tree_dir).resolve()
     ROOT = Path(root_dir).resolve() if root_dir else TREE.parent
     REGISTRY = TREE / "registry" / "sources.csv"
-    MIG_KEYS = TREE / "registry" / "mig_keys.csv"   # our key, MIG-nnnn, per record
+    MARI_KEYS = TREE / "registry" / "mari_keys.csv"   # our key, MARI-nnnn, per record
     TAXONOMY = TREE / "taxonomy"
     RAW = TREE / "raw"
     RECORDS = TREE / "records"
@@ -159,7 +159,7 @@ SECTIONS = ["Context", "What happened", "Mechanism", "Agents and interaction",
 HISTORY = "Notes history"
 
 REQUIRED_KEYS = [
-    "mig_key", "source_key", "title", "canonical_source", "sources", "occurrence_date",
+    "mari_key", "source_key", "title", "canonical_source", "sources", "occurrence_date",
     "occurrence_date_precision", "first_seen", "last_verified", "systems",
     "actor_count", "interaction_kind", "evidence_type", "multi_agent",
     "multi_agent_basis", "multi_agent_label_source", "ma_basis", "harm", "outcome",
@@ -381,19 +381,19 @@ def parse_iso(value):
     return False, None
 
 
-# ----------------------------------------------------------------- MIG keys
+# ----------------------------------------------------------------- MARI keys
 #
 # Two keys name an incident. `source_key` is the key its source uses (AIID's incident
 # number, AI Village's AIV-02), blank when the source has none (a hand-added record).
-# `mig_key`, MIG-nnnn, is ours: given once to every record that reaches the decide-scope
-# sheet, never changed and never given again. versions/0.2/registry/mig_keys.csv holds one row per
+# `mari_key`, MARI-nnnn, is ours: given once to every record that reaches the decide-scope
+# sheet, never changed and never given again. versions/0.2/registry/mari_keys.csv holds one row per
 # key: the record it was given to. A dossier carries the key of its canonical record. A
 # record a dossier also cites is shown under the dossier's key; a key it had before is
 # retired, kept in the registry so old log rows still resolve, and never reused.
 # Internally the pipeline still joins its own files on record_key, the source pair.
 
-MIG_COLS = ["mig_key", "source_id", "source_record_id", "assigned_on", "basis"]
-MIG_PATTERN = r"MIG-\d{4}"
+MARI_COLS = ["mari_key", "source_id", "source_record_id", "assigned_on", "basis"]
+MARI_PATTERN = r"MARI-\d{4}"
 
 
 def source_key(source_id, source_record_id):
@@ -402,30 +402,30 @@ def source_key(source_id, source_record_id):
     return "" if source_id == MANUAL else str(source_record_id)
 
 
-def read_mig_registry():
-    return read_csv(MIG_KEYS) if MIG_KEYS.exists() else []
+def read_mari_registry():
+    return read_csv(MARI_KEYS) if MARI_KEYS.exists() else []
 
 
 def canonical_pair(meta):
-    """The source pair a dossier's mig_key belongs to: its first source of the canonical
+    """The source pair a dossier's mari_key belongs to: its first source of the canonical
     source."""
     refs = [(s.get("source_id"), str(s.get("record_id"))) for s in meta.get("sources") or []]
     return next((r for r in refs if r[0] == meta.get("canonical_source")),
                 refs[0] if refs else None)
 
 
-def mig_index():
-    """{pair: mig_key} for every record that has a key, and {mig_key: pair} for every key
+def mari_index():
+    """{pair: mari_key} for every record that has a key, and {mari_key: pair} for every key
     ever given (a dossier's key -> its canonical pair). A record a dossier cites shows
     under the dossier's key."""
     by_pair, by_key = {}, {}
-    for r in read_mig_registry():
+    for r in read_mari_registry():
         pair = (r["source_id"], str(r["source_record_id"]))
-        by_pair.setdefault(pair, r["mig_key"])
-        by_key[r["mig_key"]] = pair
+        by_pair.setdefault(pair, r["mari_key"])
+        by_key[r["mari_key"]] = pair
     for path in all_dossiers():
         meta, _ = read_dossier(path)
-        key = meta.get("mig_key") or path.stem
+        key = meta.get("mari_key") or path.stem
         for s in meta.get("sources") or []:
             by_pair[(s.get("source_id"), str(s.get("record_id")))] = key
         pair = canonical_pair(meta)
@@ -434,84 +434,84 @@ def mig_index():
     return by_pair, by_key
 
 
-def mig_key_of(pair, index=None):
-    by_pair, _ = index or mig_index()
+def mari_key_of(pair, index=None):
+    by_pair, _ = index or mari_index()
     return by_pair.get(tuple(pair), "")
 
 
-def next_mig_number(index=None):
-    by_pair, by_key = index or mig_index()
-    used = [int(k[4:]) for k in list(by_key) + list(by_pair.values())
-            if re.fullmatch(MIG_PATTERN, k or "")]
+def next_mari_number(index=None):
+    by_pair, by_key = index or mari_index()
+    used = [int(k.rsplit("-", 1)[1]) for k in list(by_key) + list(by_pair.values())
+            if re.fullmatch(MARI_PATTERN, k or "")]
     return max(used, default=0) + 1
 
 
-def assign_mig_keys(pairs, basis="decide scope"):
-    """Give a MIG key to each pair that has none, in record order, and append them to the
+def assign_mari_keys(pairs, basis="decide scope"):
+    """Give a MARI key to each pair that has none, in record order, and append them to the
     registry. Returns {pair: new key}."""
-    index = mig_index()
+    index = mari_index()
     by_pair, _ = index
     todo = sorted({tuple(p) for p in pairs if tuple(p) not in by_pair},
                   key=lambda p: natural(record_key(*p)))
     if not todo:
         return {}
-    n = next_mig_number(index)
+    n = next_mari_number(index)
     new = {}
-    MIG_KEYS.parent.mkdir(parents=True, exist_ok=True)
-    fresh = not MIG_KEYS.exists()
-    with open(MIG_KEYS, "a", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=MIG_COLS, lineterminator="\n")
+    MARI_KEYS.parent.mkdir(parents=True, exist_ok=True)
+    fresh = not MARI_KEYS.exists()
+    with open(MARI_KEYS, "a", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=MARI_COLS, lineterminator="\n")
         if fresh:
             w.writeheader()
         for pair in todo:
-            key = f"MIG-{n:04d}"
+            key = f"MARI-{n:04d}"
             n += 1
             new[pair] = key
-            w.writerow({"mig_key": key, "source_id": pair[0], "source_record_id": pair[1],
+            w.writerow({"mari_key": key, "source_id": pair[0], "source_record_id": pair[1],
                         "assigned_on": TODAY, "basis": basis})
     return new
 
 
 def keyed_pair(fields, by_key):
-    """The record a row names by mig_key, source_id and source_key: by the source's own
+    """The record a row names by mari_key, source_id and source_key: by the source's own
     key when there is one (a record a dossier also cites shows under the dossier's key,
-    so the key alone would name the dossier's canonical record), else by the MIG key
+    so the key alone would name the dossier's canonical record), else by the MARI key
     (a hand-added record has no source key). None when neither resolves."""
     sid, skey = fields.get("source_id", ""), fields.get("source_key", "")
     if sid and skey:
         return (sid, str(skey))
-    return by_key.get(fields.get("mig_key", ""))
+    return by_key.get(fields.get("mari_key", ""))
 
 
 def key_fields(pair, index=None):
-    """The three columns a person sees for a record: mig_key, source_id, source_key."""
-    return {"mig_key": mig_key_of(pair, index), "source_id": pair[0],
+    """The three columns a person sees for a record: mari_key, source_id, source_key."""
+    return {"mari_key": mari_key_of(pair, index), "source_id": pair[0],
             "source_key": source_key(*pair)}
 
 
-def check_mig_registry(problems):
-    """Every key once, of the MIG pattern, given to one record that exists; every record
+def check_mari_registry(problems):
+    """Every key once, of the MARI pattern, given to one record that exists; every record
     one key at most; every dossier's key in the registry, given to one of the records the
     dossier cites (its canonical record when it was made; a source linked later may
     become canonical without changing the key)."""
-    rel = MIG_KEYS.relative_to(ROOT) if MIG_KEYS.is_relative_to(ROOT) else MIG_KEYS
-    if not MIG_KEYS.exists():
+    rel = MARI_KEYS.relative_to(ROOT) if MARI_KEYS.is_relative_to(ROOT) else MARI_KEYS
+    if not MARI_KEYS.exists():
         if all_dossiers():
-            problems.append(f"{rel}: missing; every dossier's mig_key must be in it")
+            problems.append(f"{rel}: missing; every dossier's mari_key must be in it")
         return
-    with open(MIG_KEYS, newline="", encoding="utf-8") as f:
+    with open(MARI_KEYS, newline="", encoding="utf-8") as f:
         header = next(csv.reader(f), [])
-    if header != MIG_COLS:
-        problems.append(f"{rel}: the header is {header}, it must be {MIG_COLS}")
+    if header != MARI_COLS:
+        problems.append(f"{rel}: the header is {header}, it must be {MARI_COLS}")
         return
     records = latest_records()
     keys, pairs = {}, {}
-    for n, r in enumerate(read_csv(MIG_KEYS), 2):
+    for n, r in enumerate(read_csv(MARI_KEYS), 2):
         pair = (r["source_id"], str(r["source_record_id"]))
-        if not re.fullmatch(MIG_PATTERN, r["mig_key"]):
-            problems.append(f"{rel}:{n}: {r['mig_key']!r} is not MIG-nnnn")
-        if r["mig_key"] in keys:
-            problems.append(f"{rel}:{n}: {r['mig_key']} is given twice")
+        if not re.fullmatch(MARI_PATTERN, r["mari_key"]):
+            problems.append(f"{rel}:{n}: {r['mari_key']!r} is not MARI-nnnn")
+        if r["mari_key"] in keys:
+            problems.append(f"{rel}:{n}: {r['mari_key']} is given twice")
         if pair in pairs:
             problems.append(f"{rel}:{n}: {record_key(*pair)} already has "
                             f"{pairs[pair]}; a record has one key")
@@ -519,17 +519,17 @@ def check_mig_registry(problems):
             problems.append(f"{rel}:{n}: {record_key(*pair)} is no record")
         if not parse_iso(r["assigned_on"])[0]:
             problems.append(f"{rel}:{n}: assigned_on {r['assigned_on']!r} is not a date")
-        keys[r["mig_key"]] = pair
-        pairs.setdefault(pair, r["mig_key"])
+        keys[r["mari_key"]] = pair
+        pairs.setdefault(pair, r["mari_key"])
     for path in all_dossiers():
         meta, _ = read_dossier(path)
-        key = meta.get("mig_key")
+        key = meta.get("mari_key")
         cited = {(s.get("source_id"), str(s.get("record_id")))
                  for s in meta.get("sources") or []}
         if key not in keys:
-            problems.append(f"{path.relative_to(ROOT)}: mig_key {key!r} is not in {rel}")
+            problems.append(f"{path.relative_to(ROOT)}: mari_key {key!r} is not in {rel}")
         elif keys[key] not in cited:
-            problems.append(f"{path.relative_to(ROOT)}: mig_key {key} was given to "
+            problems.append(f"{path.relative_to(ROOT)}: mari_key {key} was given to "
                             f"{record_key(*keys[key])}, which the dossier does not cite")
 
 
@@ -1136,11 +1136,11 @@ RISK_FACTOR_PROMPT = "assess_risk_factors"
 
 def risk_factor_row(incident_key):
     """The newest assess_risk_factors row for an incident, or None. Rows are keyed by
-    mig_key; a later row in the files replaces an earlier one."""
+    mari_key; a later row in the files replaces an earlier one."""
     row = None
     for path in sorted(PROPOSALS.glob(f"{RISK_FACTOR_PROMPT}.*.jsonl")) if PROPOSALS.exists() else []:
         for r in read_jsonl(path):
-            if r.get("mig_key") == incident_key:
+            if r.get("mari_key") == incident_key:
                 row = r
     return row
 
@@ -1976,7 +1976,7 @@ def instances_due():
         key = next((r for r in refs if r[0] == meta.get("canonical_source")), refs[0])
         out.append({"record_key": record_key(*key), "source_id": key[0],
                     "source_record_id": key[1], "why": "dossier",
-                    "dossier": meta.get("mig_key", path.stem)})
+                    "dossier": meta.get("mari_key", path.stem)})
     for key, v in sorted(read_verdicts().items()):
         if person.get(record_key(*key)) != "in":
             continue
@@ -2028,14 +2028,14 @@ def promote_one(ref, records, context, made, force=False):
     already exists. Raises PromoteRefused for a record it will not scaffold: the CLI
     turns that into die(); the review step reports it and goes on. `made` holds the
     ids made earlier in the same call, so two hand-added records do not share an id."""
-    if re.fullmatch(MIG_PATTERN, ref):
-        pair = mig_index()[1].get(ref)
+    if re.fullmatch(MARI_PATTERN, ref):
+        pair = mari_index()[1].get(ref)
         if pair is None:
             raise PromoteRefused(f"no record has the key {ref}")
         ref = record_key(*pair)
     if ":" not in ref:
         raise PromoteRefused(
-            f"promote takes a MIG key or <source_id>:<record_id>, got {ref!r}")
+            f"promote takes a MARI key or <source_id>:<record_id>, got {ref!r}")
     sid, rid = split_key(ref)
     rec = records.get((sid, rid))
     if rec is None:
@@ -2046,16 +2046,16 @@ def promote_one(ref, records, context, made, force=False):
         raise PromoteRefused(
             f"{ref} is not ready to classify ({scope['why']}). Enrich it first - "
             f"see versions/0.2/docs/context_layer.md - or pass --force to scaffold anyway.")
-    # The record's own MIG key, given when it reached the decide-scope sheet; a record
+    # The record's own MARI key, given when it reached the decide-scope sheet; a record
     # promoted by hand without a verdict (a hand-added one) gets its key now.
-    doc_id = mig_key_of((sid, rid)) or assign_mig_keys([(sid, rid)], "promote")[(sid, rid)]
+    doc_id = mari_key_of((sid, rid)) or assign_mari_keys([(sid, rid)], "promote")[(sid, rid)]
     path = dossier_path(doc_id)
     if path.exists():
         info(f"  skip  {doc_id}: already exists")
         return None
     ok, precision = parse_iso(rec.get("date") or "")
     meta = {
-        "mig_key": doc_id,
+        "mari_key": doc_id,
         "source_key": source_key(sid, rid),
         "title": rec.get("title") or "",
         "canonical_source": sid,
@@ -2122,8 +2122,8 @@ def read_log(kind):
                record was given an incident (new or an existing one), `no` when a
                person said it gets no dossier
 
-    Each row carries record_key, from its MIG key."""
-    _, by_key = mig_index()
+    Each row carries record_key, from its MARI key."""
+    _, by_key = mari_index()
     out = []
     if kind == "scope":
         for key, labels in decide.record_decisions(THIS).items():
@@ -2141,7 +2141,7 @@ def read_log(kind):
             decision = "no" if r["label"] == "dossier" else "yes"
         else:
             continue
-        pair = by_key.get(r["mig_key"])
+        pair = by_key.get(r["mari_key"])
         out.append({**r, "decision": decision, "note": r.get("reason", ""),
                     "record_key": record_key(*pair) if pair else ""})
     return out
@@ -2262,7 +2262,7 @@ def scope_sheet_rows(state, records):
     context = load_context()
     dossiers = dossiers_by_source()
     asked, open_ = set(state["scope_ask"]), set(state["scope"])
-    index = mig_index()
+    index = mari_index()
     rows = []
     for key in state["scope_shown"]:
         pair = split_key(key)
@@ -2332,7 +2332,7 @@ QUOTED_FIELDS = ["n_ai_agents", "agent_names", "interaction_present", "interacti
                  "setting", "stakes", "environment_controlled_by",
                  "single_agent_counterfactual", "multiplicity_role", "cooperation_occurred",
                  "cooperation_expected", "objective_relation", "harm_status"]
-SCOPE_COLUMNS = (["mig_key", "source_id", "source_key", "ask", "title", "date", "url", "rules_say", "settled_by_rules",
+SCOPE_COLUMNS = (["mari_key", "source_id", "source_key", "ask", "title", "date", "url", "rules_say", "settled_by_rules",
                   "why_a_person", "confidence", "counterfactual", "by_presumption",
                   "key_quote", "decision", "reason",
                   "is_multiagent_attack_presumed", "presumption_fires", "gate_ma", "status", "evidence_type",
@@ -2388,11 +2388,11 @@ def stage_review():
     is left."""
     decide.ensure_logs(THIS)
     records = latest_records()
-    new_keys = assign_mig_keys(set(read_verdicts()) | {p for p in records if p[0] == MANUAL})
+    new_keys = assign_mari_keys(set(read_verdicts()) | {p for p in records if p[0] == MANUAL})
     if new_keys:
-        info(f"  ok    gave {len(new_keys)} record(s) a MIG key "
+        info(f"  ok    gave {len(new_keys)} record(s) a MARI key "
              f"({min(new_keys.values())} to {max(new_keys.values())}) in "
-             f"{MIG_KEYS.relative_to(ROOT)}")
+             f"{MARI_KEYS.relative_to(ROOT)}")
     decided, fresh, unreadable = {"records": 0, "incidents": 0}, {}, set()
     typed = {}       # what was typed on refused sheet-2 rows, shown again
     sheets = {"records": decide.RECORDS, "incidents": decide.INCIDENTS}
@@ -2449,7 +2449,7 @@ def check_review_logs(records, problems, warnings):
     scope = scope_newest(records)
     for key, row in sorted(newest_by_key(read_log("promote")).items()):
         if row["label"] == "duplicate_of" and scope.get(key, {}).get("decision") != "in":
-            problems.append(f"versions/0.2/review/{decide.LOGS['record']}: {row['mig_key']} has "
+            problems.append(f"versions/0.2/review/{decide.LOGS['record']}: {row['mari_key']} has "
                             f"duplicate_of {row['final']} but no newest scope decision `in`")
     real = newest_by_key(read_log("scope"))
     for path in all_dossiers():
@@ -2631,7 +2631,7 @@ def stale_note(inc, body, log):
         re.findall(r"^Curator, .*?: ", section_text(body, "Verification notes"), re.M)))
     last, changed = {}, {}
     for r in log:
-        if r["mig_key"] == inc and r["label"] in NOTE_LABELS:
+        if r["mari_key"] == inc and r["label"] in NOTE_LABELS:
             if r["label"] in last and last[r["label"]] != r["final"]:
                 changed[r["label"]] = r["decided_on"]
             last[r["label"]] = r["final"]
@@ -2808,7 +2808,7 @@ def stage_index():
     OUT.mkdir(parents=True, exist_ok=True)
     path = OUT / "incident_index.csv"
     with open(path, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()) if rows else ["mig_key"])
+        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()) if rows else ["mari_key"])
         w.writeheader()
         w.writerows(rows)
     state = pipeline_state(rows)
@@ -2827,7 +2827,7 @@ def index_rows():
         meta, _ = read_dossier(path)
         sources = meta.get("sources") or []
         rows.append({
-            "mig_key": meta.get("mig_key", ""),
+            "mari_key": meta.get("mari_key", ""),
             "source_key": meta.get("source_key") or "",
             "title": meta.get("title", ""),
             "occurrence_date": meta.get("occurrence_date", ""),
@@ -2862,7 +2862,7 @@ def index_rows():
             "last_verified": meta.get("last_verified") or "",
             "path": str(path.relative_to(ROOT)),
         })
-    rows.sort(key=lambda r: (r["occurrence_date"], r["mig_key"]))
+    rows.sort(key=lambda r: (r["occurrence_date"], r["mari_key"]))
     return rows
 
 
@@ -3118,13 +3118,13 @@ def map_flow(reg, records, queue, context, index_rows, new_keys=None):
     dossier_of, dmeta = {}, {}
     for path in all_dossiers():
         meta, _ = read_dossier(path)
-        dmeta[meta.get("mig_key", path.stem)] = meta
+        dmeta[meta.get("mari_key", path.stem)] = meta
         for s in meta.get("sources") or []:
             dossier_of[(s.get("source_id"), str(s.get("record_id")))] = \
-                meta.get("mig_key", path.stem)
+                meta.get("mari_key", path.stem)
     in_dossiers = to_dossier | derived_att
     # From the Dossiers box on, the map counts incidents, not records: the records
-    # one dossier lists are one incident. Keyed (canonical source, mig_key), so
+    # one dossier lists are one incident. Keyed (canonical source, mari_key), so
     # by_source counts each incident once, under its canonical source.
     d_keys = {(dmeta.get(m, {}).get("canonical_source") or "unknown", m)
               for m in {dossier_of[k] for k in in_dossiers if k in dossier_of}}
@@ -3556,13 +3556,13 @@ def map_flow(reg, records, queue, context, index_rows, new_keys=None):
          "groups": [{"title": "Status", "rows": rows(
              ("Decided in by a person", len(dec_in), "newest scope decision in"),
              ("In an incident: a dossier lists the record", len(promoted),
-              "duplicate_of new, or an incident's MIG key"),
+              "duplicate_of new, or an incident's MARI key"),
              ("No dossier: a person said no", len(promo_no),
               "label dossier, no (0.1's promote no)"),
              ("Awaiting duplicate_of, on the records sheet", len(review_left),
               "review/1_records.csv"))}],
          "files": ["review/1_records.csv", "review/record_decisions_log.csv", "incidents/"],
-         "rule": "records a person decided in; duplicate_of new makes the dossier, a MIG key "
+         "rule": "records a person decided in; duplicate_of new makes the dossier, a MARI key "
                  "joins the record to that incident; run.py review reads the sheet"},
         {"id": "dossiers", "n": len(d_keys), "in": len(in_dossiers),
          "out": [E("check", d_keys, "one per incident, to the check")],
@@ -3575,7 +3575,7 @@ def map_flow(reg, records, queue, context, index_rows, new_keys=None):
                      "rows": rows(
                          ("Source records listed in a dossier", len(in_dossiers),
                           "dossier sources ∩ records"),
-                         ("Unique incidents: dossiers", len(d_keys), "incidents/<mig_key>.md"),
+                         ("Unique incidents: dossiers", len(d_keys), "incidents/<mari_key>.md"),
                          ("Records merged into an incident already counted", merged,
                           "records - incidents"))},
              {"title": "Dossiers, by the outcome of the person's Gate IN decisions",
@@ -3757,7 +3757,7 @@ def run_flow(nodes, records, new_keys):
             "source_id": k[0], "source_key": row(k).get("source_key", ""),
             "kind": new_keys[k],
             "title": (records.get(k) or {}).get("title", "") or row(k).get("title", ""),
-            "mig_key": row(k).get("mig_key", ""), "reason": row(k).get("reason", ""),
+            "mari_key": row(k).get("mari_key", ""), "reason": row(k).get("reason", ""),
             "state": "ended" if row(k).get("stage") in STAGES_ENDED else "waiting"}
             for k in here]
         nd["run_ended"] = sum(1 for r in nd["run_here"] if r["state"] == "ended")
@@ -4001,14 +4001,14 @@ def stage_check():
     warnings = []
     for path in all_dossiers():
         meta, body = read_dossier(path)
-        doc_id = meta.get("mig_key", "")
+        doc_id = meta.get("mari_key", "")
         if doc_id in seen_ids:
-            problems.append(f"{path.relative_to(ROOT)}: duplicate mig_key {doc_id!r}")
+            problems.append(f"{path.relative_to(ROOT)}: duplicate mari_key {doc_id!r}")
         seen_ids.add(doc_id)
         p, w = check_dossier(path, meta, body, env)
         problems.extend(p)
         warnings.extend(w)
-    check_mig_registry(problems)
+    check_mari_registry(problems)
 
     # --- keys, hashes and provenance on every file row ---------------------
     problems.extend(check_rows())
@@ -4241,12 +4241,12 @@ def check_gate_decisions(rows, problems):
     newest_inc = decide.newest(decide.read_log(THIS, "incident"))
     differ = []
     by_inc = {r["incident_key"]: r for r in inc.values()}
-    for (mig, label), x in sorted(newest_inc.items()):
-        r = by_inc.get(mig)
+    for (mari, label), x in sorted(newest_inc.items()):
+        r = by_inc.get(mari)
         if r is None or label not in decide.LABELS:
             continue
         if r[f"{label}_decision"] != x["final"]:
-            differ.append(f"{mig} {label}_decision {r[f'{label}_decision']!r}, the incident "
+            differ.append(f"{mari} {label}_decision {r[f'{label}_decision']!r}, the incident "
                           f"log replays to {x['final']!r}")
     report(differ, "differs from the incident log")
 
@@ -4362,7 +4362,7 @@ def check_ledger(records, problems, warnings):
     inc_log = decide.read_log(THIS, "incident")
     for path in all_dossiers():
         meta, body = read_dossier(path)
-        inc = meta.get("mig_key")
+        inc = meta.get("mari_key")
         late = stale_note(inc, body, inc_log)
         if late:
             warnings.append(f"{path.relative_to(ROOT)}: {late}")
@@ -4411,13 +4411,13 @@ def check_dossier(path, meta, body, env):
         if key not in meta:
             problems.append(f"{rel}: missing frontmatter key {key!r}")
 
-    doc_id = meta.get("mig_key", "")
+    doc_id = meta.get("mari_key", "")
     if doc_id != path.stem:
-        problems.append(f"{rel}: mig_key {doc_id!r} does not match the filename")
-    if not re.fullmatch(MIG_PATTERN, doc_id or ""):
-        problems.append(f"{rel}: mig_key {doc_id!r} is not MIG-nnnn")
+        problems.append(f"{rel}: mari_key {doc_id!r} does not match the filename")
+    if not re.fullmatch(MARI_PATTERN, doc_id or ""):
+        problems.append(f"{rel}: mari_key {doc_id!r} is not MARI-nnnn")
     if "id" in meta:
-        problems.append(f"{rel}: the key `id` is retired; the dossier's key is mig_key")
+        problems.append(f"{rel}: the key `id` is retired; the dossier's key is mari_key")
     pair = canonical_pair(meta)
     if pair and str(meta.get("source_key") if meta.get("source_key") is not None else "") \
             != source_key(*pair):
@@ -5608,7 +5608,7 @@ class UpdateRun:
              f"in scope have no risk-instance proposal")
         for sid, rid in manual:
             info(f"  todo  python versions/0.2/pipeline/run.py promote "
-                 f"{mig_key_of((sid, rid)) or record_key(sid, rid)}")
+                 f"{mari_key_of((sid, rid)) or record_key(sid, rid)}")
         for r in due[:50]:
             info(f"  todo  assign instances to {r['record_key']} (/classify-incidents, "
                  f"call 2)")
@@ -5619,11 +5619,11 @@ class UpdateRun:
                              f"input_ma_decision (ok, yes, no, unclear), for yes "
                              f"input_harm_decision (ok, done, could, none, unclear), and "
                              f"for an incident or a hazard input_duplicate_of_decision "
-                             f"(ok, new, or a MIG key) in "
+                             f"(ok, new, or a MARI key) in "
                              f"versions/0.2/review/{decide.RECORDS['file']}")
             if manual:
                 parts.append(f"{len(manual)} hand-added incident(s) have no dossier: "
-                             f"`python versions/0.2/pipeline/run.py promote <mig_key>` makes it")
+                             f"`python versions/0.2/pipeline/run.py promote <mari_key>` makes it")
             text = ("; ".join(parts) + ". ") if parts else ""
             if scope_left:
                 text += ("Save the sheets, then press Continue (on a command-line run, "
@@ -5807,7 +5807,7 @@ def main():
 
     p = sub.add_parser("promote")
     p.add_argument("ref", nargs="+",
-                   help="the record's MIG key, e.g. MIG-0058, as the review sheets show "
+                   help="the record's MARI key, e.g. MARI-0058, as the review sheets show "
                         "it; or its internal record_key, <source_id>:<record_id>")
     p.add_argument("--force", action="store_true",
                    help="scaffold even if the record is not ready to classify")

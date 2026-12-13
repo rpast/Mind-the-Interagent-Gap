@@ -4,7 +4,7 @@ Covers what the docs use: headings (with GitHub-style ids), paragraphs, bullet a
 numbered lists nested by any indent, continuation lines, fenced code (a `mermaid` fence is
 shown as code), indented code, tables with alignment, block quotes, rules, and inline code,
 links, bold, italic, strikethrough and autolinks. Raw HTML is never passed through: text
-like `<mig_key>` is shown as written.
+like `<mari_key>` is shown as written.
 
 `render(text, link)` returns HTML; `link(href)` turns a link target into (href, kind), so
 the caller decides what a relative link to another doc becomes. `headings(html)` is not

@@ -7,9 +7,9 @@ the taxonomy of multi-agent risk in Hammond et al. (2025), *[Multi-Agent Risks f
 Advanced AI](https://arxiv.org/abs/2502.14143)*: its failure modes, risk factors and
 instances.
 
-## Read the report
+## Read the report: the Multi-Agent Risk Index
 
-**[Latest report, version 0.2.5](https://rpast.github.io/Mind-the-Interagent-Gap/)** ·
+**[Latest report, version 0.2.5.1](https://rpast.github.io/Mind-the-Interagent-Gap/)** ·
 [changelog](CHANGELOG.md) · [also on claude.ai](https://claude.ai/artifact/G3KdUPig9twkMrjEjBtdD8)
 
 > **Work in progress.** The report is still being built. Its incidents, labels and counts
@@ -72,7 +72,7 @@ frozen and kept for reference.
 | `versions/0.2/ledger/ledger.csv` | the source of truth: one row per record, one column per step's output |
 | `versions/0.2/review/` | the two sheets a person decides on, their logs, the review cards |
 | `versions/0.2/taxonomy/` | the risks, instances and risk-factor properties the classifiers use |
-| `versions/0.2/registry/` | the sources the pipeline reads, and the MIG key of every record |
+| `versions/0.2/registry/` | the sources the pipeline reads, and the MARI key of every record |
 | `versions/0.2/pipeline/` | the code: `run.py` runs every step; `report/` builds the report |
 | `versions/0.2/prompts/` | the instructions the models follow, versioned |
 | `versions/0.2/docs/` | how the build works: definitions, classifiers, glossary |

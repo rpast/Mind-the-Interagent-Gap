@@ -1,12 +1,23 @@
 # Changelog
 
-Versions of the published report, *Multi-agent AI incidents taxonomy mapping*, newest
-first. The report is work in progress: incidents, labels and counts can change from one
+Versions of the published report, the *Multi-Agent Risk Index* (until 0.2.5.1 *Multi-agent AI
+incidents taxonomy mapping*), newest first. The report is work in progress: incidents, labels and counts can change from one
 version to the next. A version's number is in `versions/0.2/pipeline/report/VERSION`; the build
 tree's folder follows its first two parts (`versions/0.2/`).
 
 Each entry says what a reader of the report would notice: the incidents counted, the labels,
 the method, the page. The commit history holds the detail.
+
+## 0.2.5.1 — 2026-12-13
+
+**Page**
+- The report has a new name, the Multi-Agent Risk Index, and a subtitle that says what it
+  holds. Mind the Interagent Gap stays the name of the project.
+- An incident's key starts with MARI instead of MIG. The numbers are the same: MIG-0040 is now
+  MARI-0040. The CSV's first column is `mari_key`, and its file name carries the new name.
+- The introduction is rewritten: Context, what the taxonomy holds and what existing trackers
+  lack; Goal, the index as a dataset and this report on it; Setup, the sources, how a record
+  is screened and admitted, and the kinds of evidence.
 
 ## 0.2.5 — 2026-12-09
 

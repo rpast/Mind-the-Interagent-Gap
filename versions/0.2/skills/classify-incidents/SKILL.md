@@ -222,7 +222,7 @@ When the run finishes, report:
 Then say what to do next, which is normally: fill in `versions/0.2/review/1_records.csv`
 (`run.py derive` has just written it): `input_ma_decision` (yes, no or unclear),
 `input_harm_decision` where Gate MA is yes (done, could, none or unclear) and, for every
-record admitted (an incident or a hazard), `input_duplicate_of_decision` (new, or the MIG
+record admitted (an incident or a hazard), `input_duplicate_of_decision` (new, or the MARI
 key of the incident it already is); then run `python versions/0.2/pipeline/run.py review`.
 `ma_basis` is decided on sheet 2. Do not decide Gate IN yourself, and never fill in either
 sheet.

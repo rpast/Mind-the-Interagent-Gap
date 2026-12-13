@@ -65,10 +65,10 @@ OWNERS = {
     # history is review/record_decisions_log.csv. ma is Gate MA, harm Gate H (0.2.5)
     "decisions": [f"{label}_{part}" for label in ("ma", "harm", "duplicate_of", "dossier")
                   for part in ("decision", "decided_on")],
-    # mig_key: the record's own key (as the sheets show it); incident_key: the incident
+    # mari_key: the record's own key (as the sheets show it); incident_key: the incident
     # (dossier) the record belongs to; canonical: the record that carries the incident's
     # columns. The rest are incident level, on the canonical row only.
-    "incidents": ["mig_key", "incident_key", "canonical", "incident_title",
+    "incidents": ["mari_key", "incident_key", "canonical", "incident_title",
                   "occurrence_date", "occurrence_date_precision", "systems",
                   "primary_url", "primary_source_kind", "external_record_check",
                   "external_record_departure"]
@@ -88,7 +88,7 @@ RETIRED_COLUMNS = ("actor_count", "scope_proposed", "scope_why", "scope_decision
                    "scope_decided_on", "incident_scope_proposed", "incident_scope_why",
                    "incident_scope_decision", "rules_gate1")
 INCIDENT_COLUMNS = [c for c in OWNERS["incidents"]
-                    if c not in ("mig_key", "incident_key", "canonical")]
+                    if c not in ("mari_key", "incident_key", "canonical")]
 COLUMNS = [c for cols in OWNERS.values() for c in cols]
 OWNER_OF = {c: o for o, cols in OWNERS.items() for c in cols}
 KEY = "record_key"

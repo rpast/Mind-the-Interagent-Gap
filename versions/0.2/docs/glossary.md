@@ -68,7 +68,7 @@ where a person decides each derived record's Gate MA (`input_ma_decision`: `ok`,
 `no`, `unclear`) and, where it is yes, Gate H (`input_harm_decision`: `ok`, `done`, `could`,
 `none`, `unclear`). The rules only propose (`ma_proposed`, `harm_proposed`); a person's
 decisions go into the record decision log and give the `outcome` by rule. For a record
-admitted, an incident or a hazard, `input_duplicate_of_decision` is `new` or the MIG key of
+admitted, an incident or a hazard, `input_duplicate_of_decision` is `new` or the MARI key of
 the incident it already is. Out, out kept and review records end there.
 
 **Decide incidents.** The sheet `versions/0.2/review/2_incidents.csv`: each incident's labels
@@ -76,7 +76,7 @@ the incident it already is. Out, out kept and review records end there.
 what it was checked against. Decisions go into the ledger and the incident decision log.
 
 **Decision log.** `versions/0.2/review/record_decisions_log.csv` and `incident_decisions_log.csv`: a
-person's decisions, one row per label (`mig_key, label, proposed, decision, final, reason,
+person's decisions, one row per label (`mari_key, label, proposed, decision, final, reason,
 decided_on, sheet_generated_on`), append-only, the newest row per key and label winning.
 Written only when `run.py review` reads a filled sheet. `check` validates them. Until 0.2
 there were three logs (scope, promote, dossier edits); their rows were carried over.
@@ -85,7 +85,7 @@ there were three logs (scope, promote, dossier edits); their rows were carried o
 record and writes the ledger's derive columns.
 
 **duplicate_of.** The record label that says whether a record decided in is a new incident
-(`new`) or one the index already holds (its MIG key). Proposed by `pipeline/dedupe.py`,
+(`new`) or one the index already holds (its MARI key). Proposed by `pipeline/dedupe.py`,
 decided on the records sheet.
 
 **Discovery source.** Any source other than AIID, searched for incidents AIID lacks. The
@@ -184,7 +184,7 @@ derived from it.
 frozen list and every manual record, and flags the queued records an outside label or a
 keyword calls multi-agent.
 
-**Promote.** `run.py promote <mig_key or record_key>`: scaffolds a dossier from a record for a person to
+**Promote.** `run.py promote <mari_key or record_key>`: scaffolds a dossier from a record for a person to
 fill in. Refuses a `not_ready` record unless given `--force`. The review step does the same
 for each record decided `in` with `duplicate_of` `new`. (Until 0.2 a separate promote sheet
 asked yes or no.)
@@ -217,11 +217,12 @@ text; the source pass fetches the AIID page and the primary source.
 
 **record_key.** A record's one-string identity, `"<source_id>:<source_record_id>"`, such as
 `aiid:1668`. Every machine-written row carries it; it is the pipeline's internal join key
-and is never shown to a person. See mig_key and source_key.
+and is never shown to a person. See mari_key and source_key.
 
-**mig_key.** Our key, `MIG-nnnn`: given once, in `versions/0.2/registry/mig_keys.csv`, to every
+**mari_key.** Our key, `MARI-nnnn`: given once, in `versions/0.2/registry/mari_keys.csv`, to every
 record that reaches the decide-scope sheet, and kept by its dossier, which is named after
-it. Unique, never changed, never reused. A record a dossier also cites shows under the
+it. Unique, never changed, never reused. Until 2026-12-13 the prefix was MIG, with the same
+numbers (`pipeline/migrate_mari_keys_20261213.py`). A record a dossier also cites shows under the
 dossier's key.
 
 **source_key.** The key the source itself uses for a record (AIID's `1668`, AI Village's
