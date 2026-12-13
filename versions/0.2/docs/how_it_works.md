@@ -314,13 +314,13 @@ instances, and `derive` gives Gate MA `curator`. A dossier resting only on the w
 ```mermaid
 flowchart TD
   REG["Sources registry<br/>registry/sources.csv"] --> FETCH["Fetch<br/>raw/aiid/"]
-  MAN["Curator write-ups<br/>update --manual DIR"] --> NORM
+  MAN["Manual sources fetch / curator write-ups<br/>Agent Incident Registry, AI Village, LessWrong;<br/>own write-ups: update --manual DIR"] --> NORM
   FETCH --> NORM["Normalise<br/>records/SOURCE.jsonl"]
   NORM --> PRE["Prefilter: recent, frozen, manual<br/>flags: label, keyword<br/>ledger: queued"]
   PRE --> READ["Read: record pass, source pass<br/>context/SOURCE.jsonl"]
   READ --> RDY{"Readiness<br/>state/readiness.jsonl"}
   RDY -->|"not_ready"| READ
-  RDY -->|"one agent or none, confirmed"| GONE["Finished: out of scope"]
+  RDY -->|"one agent or none; a flagged record only after a fuller reading"| GONE["Finished: out of scope"]
   RDY -->|"ready or provisional"| C1["Call 1: extract facts<br/>proposals/extract_gate.DATE.jsonl"]
   C1 --> DER["Derive by rule<br/>ledger: derive columns"]
   DER --> REV["Decide scope, by a person"]

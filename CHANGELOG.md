@@ -86,7 +86,10 @@ the method, the page. The commit history holds the detail.
 - §7 also names AI Village and LessWrong.
 - An incident's dossier shows the reason a person gave for its multi-agent answer, its
   basis and its harm answer, with the date.
-- §5 Method and its flowchart describe the two questions.
+- §5 Method and its flowchart describe the two questions. The flowchart lists the sources
+  fetched by hand, and shows the duplicate check, the proposed risk factors and the step where
+  a person decides the labels. It says that most records showing one agent stop on the
+  record's own text.
 
 ## 0.2.43 — 2026-12-08
 
