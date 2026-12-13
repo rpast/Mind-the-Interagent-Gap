@@ -47,6 +47,14 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .bar a:hover, .bar a:focus-visible { color: var(--accent); text-decoration: underline; }
 /* the Filters button and its menu, under the top bar's left edge */
 .bar .wrap { position: relative; }
+/* the bar folds to one line, its title and Filters, by the button at its right end */
+.bmin { position: absolute; bottom: 13px; right: max(16px, env(safe-area-inset-right, 0px)); width: 32px; height: 28px; padding: 0; font: 13px/1 var(--mono); background: var(--paper); color: var(--ink); border: 1px solid var(--ink); border-radius: 3px; cursor: pointer; }
+.bmin:hover, .bmin:focus-visible { border-color: var(--accent); color: var(--accent); }
+.bar.min .wrap { flex-wrap: nowrap; align-items: center; gap: 12px; padding-block: 6px; padding-right: calc(max(16px, env(safe-area-inset-right, 0px)) + 44px); }
+.bar.min nav, .bar.min b .ver { display: none; }
+.bar.min b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar.min .fbtn { margin-block: 0; flex: none; }
+.bar.min .bmin { bottom: 6px; }
 .fbtn { margin-block: 8px 4px; align-self: center; font: 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; background: var(--paper); color: var(--ink); border: 1px solid var(--ink); border-radius: 3px; padding: 4px 10px; cursor: pointer; min-height: 28px; }
 .fbtn:hover, .fbtn:focus-visible { border-color: var(--accent); color: var(--accent); }
 .fbtn.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
@@ -117,7 +125,7 @@ h1 { font: 500 clamp(32px, 6vw, 52px)/1.08 var(--sans); letter-spacing: -.02em; 
 @media (max-width: 860px) { .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .figs > div:nth-child(odd) { padding-left: 0; border-left: 0; } .figs > div:nth-child(n+3) { border-top: 1px solid var(--rule); } }
 @media (max-width: 480px) { .figs { grid-template-columns: 1fr; } .figs > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); } }
 
-section { padding-top: 64px; scroll-margin-top: 56px; }
+section { padding-top: 64px; scroll-margin-top: calc(var(--barh, 92px) - 36px); }
 /* each report section folds: the § label and headline are the toggle */
 .fold > summary { list-style: none; cursor: pointer; }
 .fold > summary::-webkit-details-marker { display: none; }
@@ -347,17 +355,18 @@ body.docked .bar .wrap { padding-right: max(16px, calc(808px - 50vw)); }
 .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .chip:focus-visible { outline: 2px dotted var(--accent); outline-offset: 2px; }
 .tbl-wrap { border-top: 1px solid var(--ink); scrollbar-width: none; }
-/* the incident table scrolls in a box no taller than the screen under the top bar, so its header
-   row stays in sight: a header can stick only inside the box that scrolls it sideways */
-.tbl-wrap { overflow: auto; max-height: calc(100dvh - var(--barh, 40px) - 24px); overscroll-behavior-y: auto; }
-table.inc thead { position: sticky; top: 0; z-index: 2; }
+/* the incident table stands at full height and scrolls sideways. Its scroll indicator sticks under
+   the top bar, and its header under that: the script sets how far it has to come down (--headtop),
+   since a header can stick only inside the box that scrolls it sideways */
+.tbl-wrap { overflow-x: auto; }
+table.inc thead { position: sticky; top: var(--headtop, 0px); z-index: 2; }
 /* the matrix stands at full height, so no row hides in a box. Its header sticks under the top
    bar; on a narrow screen the matrix scrolls sideways, the script sets how far the header has
-   to come down (--mxtop), and the instance's id and name stay at the left edge */
+   to come down (--headtop), and the instance's id and name stay at the left edge */
 .mx2 thead { position: sticky; top: var(--barh, 40px); z-index: 2; }
 @media (max-width: 899px) {
   .mxw { overflow-x: auto; }
-  .mx2 thead { top: var(--mxtop, 0px); }
+  .mx2 thead { top: var(--headtop, 0px); }
   .mx2 td.id, .mx2 td.nm, .mx2 thead th:first-child { position: sticky; left: 0; z-index: 1; background: var(--paper); }
   .mx2 td.nm { left: var(--idw, 30px); box-shadow: inset -1px 0 0 var(--rule); }
 }
@@ -373,7 +382,7 @@ table.inc thead { position: sticky; top: 0; z-index: 2; }
 .mx2 thead tr.grp th { box-shadow: inset 0 -1px 0 var(--rule); }
 .tbl-wrap::-webkit-scrollbar { display: none; }
 /* the table's one scroll indicator: a hairline track, the visible share as a teal bar; drag or click it */
-.sbar { position: relative; height: 3px; background: var(--rule); margin: 0 0 8px; cursor: pointer; touch-action: none; }
+.sbar { position: sticky; top: calc(var(--barh, 40px) + 6px); z-index: 3; box-shadow: 0 3px 0 var(--paper), 0 6px 0 var(--paper), 0 -3px 0 var(--paper), 0 -6px 0 var(--paper); height: 3px; background: var(--rule); margin: 0 0 6px; cursor: pointer; touch-action: none; }
 .sbar[hidden] { display: none; }
 /* the key opens the dossier */
 .inc button.dos { all: unset; cursor: pointer; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }

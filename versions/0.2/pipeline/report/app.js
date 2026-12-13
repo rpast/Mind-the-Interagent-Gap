@@ -234,12 +234,26 @@ const nRf = L.filter(x => x.rf.length).length;
 document.getElementById("rfcap").innerHTML = `<b>Fig. 1b</b> A count of incidents, not a score. ${nRf} of ${L.length} incidents have a risk factor, ${L.filter(x => x.rf.length > 1).length} of them more than one, so the rows add up to more than ${nRf}. Red marks a risk factor with no incident.${atkNote(L)}${pn(L, "rf") ? ` Risk factors${pn(L, "rf")}.` : ""}`;
 }
 
-// the top bar's height, for the boxes the tables scroll in (head.html: --barh)
+// the top bar's height, for what sticks under it and the jumps to a section (head.html: --barh)
 const barEl = document.querySelector(".bar");
 const setBarh = () => document.documentElement.style.setProperty("--barh", `${barEl.offsetHeight}px`);
 setBarh();
-const barRo = new ResizeObserver(setBarh);
+const barRo = new ResizeObserver(() => { setBarh(); pinHead(); });
 barRo.observe(barEl);
+// the bar folds to one line; the reader's choice is kept in this browser, where it can be
+const minBtn = document.getElementById("barmin");
+const setMin = on => {
+  barEl.classList.toggle("min", on);
+  minBtn.textContent = on ? "▾" : "▴";
+  minBtn.title = on ? "Show the sections" : "Minimise the bar";
+  minBtn.setAttribute("aria-label", minBtn.title);
+  minBtn.setAttribute("aria-expanded", !on);
+};
+let barMin = false;
+try { barMin = localStorage.getItem("mig-bar-min") === "1"; } catch (e) {}
+setMin(barMin); setBarh();
+minBtn.addEventListener("click", () => { barMin = !barMin; setMin(barMin); setBarh(); pinHead();
+  try { localStorage.setItem("mig-bar-min", barMin ? "1" : "0"); } catch (e) {} });
 // §2 instance x risk matrix: failure-mode columns, then risk-factor columns, each group with its own None
 const cols = [...FMs.map(f => ({g: "fm", id: f.id, n: f.n})), {g: "fm", id: "none", n: "No failure mode"},
   ...RFs.map(f => ({g: "rf", id: f.id, n: f.n})), {g: "rf", id: "none", n: "No risk factor"}];
@@ -269,14 +283,19 @@ document.getElementById("mx2").innerHTML = mx;
 pinHead();
 document.getElementById("mxnote").textContent = atkNote(L) + (pn(L, "i") ? ` Instances${pn(L, "i")}.` : "");
 }
-// on a narrow screen the matrix scrolls sideways in a box, and its header can stick only to that
-// box: this moves it down as the page scrolls, so it stays under the top bar
-const mxEl = document.getElementById("mx2");
+// a table that scrolls sideways does so in a box, and its header can stick only to that box: this
+// moves it down as the page scrolls, so it stays under the top bar, or under the bar and the
+// incident table's scroll indicator
+const mxEl = document.getElementById("mx2"), incEl = document.querySelector("table.inc"), sbarEl = document.getElementById("sbar");
 const pinHead = () => {
-  const h = mxEl.tHead; if (!h) return;
-  const r = mxEl.getBoundingClientRect(), room = r.height - h.offsetHeight - 60;
-  mxEl.style.setProperty("--mxtop", `${Math.max(0, Math.min(room, barEl.getBoundingClientRect().bottom - r.top))}px`);
-  mxEl.style.setProperty("--idw", `${mxEl.querySelector("td.id").offsetWidth}px`);
+  const bar = barEl.getBoundingClientRect().bottom;
+  for (const [t, gap] of [[mxEl, 0], [incEl, sbarEl.hidden ? 0 : 15]]) {
+    const h = t.tHead; if (!h) continue;
+    const r = t.getBoundingClientRect(), room = r.height - h.offsetHeight - 60;
+    t.style.setProperty("--headtop", `${Math.max(0, Math.min(room, bar + gap - r.top))}px`);
+  }
+  const id = mxEl.querySelector("td.id");
+  if (id) mxEl.style.setProperty("--idw", `${id.offsetWidth}px`);
 };
 window.addEventListener("scroll", pinHead, {passive: true});
 window.addEventListener("resize", pinHead);
@@ -504,6 +523,7 @@ const tw = document.getElementById("tblwrap"), sb = document.getElementById("sba
 function syncBar() {
   const over = tw.scrollWidth - tw.clientWidth;
   sb.hidden = over <= 1;
+  pinHead();
   if (sb.hidden) return;
   const share = tw.clientWidth / tw.scrollWidth;
   thumb.style.width = `${share * 100}%`;

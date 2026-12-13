@@ -77,6 +77,8 @@ the method, the page. The commit history holds the detail.
 - The instance matrix stands at full height, where its lower rows were hidden in a scrolling
   box; on a narrow screen the instance names stay in sight as it scrolls sideways. The table
   gives titles more room, and the §5 flowchart keeps a readable size on a phone.
+- The top bar folds to one line, with the button at its right end. The incident table stands at
+  full height too, its header and scroll indicator in sight under the bar.
 - §7 also names AI Village and LessWrong.
 - An incident's dossier shows the reason a person gave for its multi-agent answer, its
   basis and its harm answer, with the date.
