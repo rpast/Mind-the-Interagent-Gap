@@ -98,7 +98,7 @@ def remove_workspace(path):
 def load_instance(real_rm, ws):
     """A second, private instance of run.py, pointed at <ws>/0.2. Not put in
     sys.modules: nothing else can import it, and it is dropped with its run."""
-    spec = importlib.util.spec_from_file_location(f"mig_testrun_{next(_names)}",
+    spec = importlib.util.spec_from_file_location(f"mari_testrun_{next(_names)}",
                                                   real_rm.__file__)
     rm = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(rm)
@@ -179,7 +179,7 @@ def fill_book(rm, cfg, answers):
     """Type into a generated review sheet the way a person would: open the CSV file the
     run wrote, set the cells the answers name, save it. `answers` is a list of
     {"record_key", "set": {column: text}}, each column named as in the file
-    (input_ma_decision); the sheets show a record or an incident by its MIG key.
+    (input_ma_decision); the sheets show a record or an incident by its MARI key.
     Returns the keys filled in."""
     path = rm.REVIEW / cfg["file"]
     if not path.exists():
@@ -187,18 +187,18 @@ def fill_book(rm, cfg, answers):
     with open(path, encoding="utf-8-sig", newline="") as f:
         table = list(csv.reader(f))
     head = {name: i for i, name in enumerate(table[0])}
-    by_pair, _ = rm.mig_index()
-    by_mig = {by_pair.get(rm.split_key(a["record_key"])): a for a in answers}
+    by_pair, _ = rm.mari_index()
+    by_mari = {by_pair.get(rm.split_key(a["record_key"])): a for a in answers}
     done = []
     for row in table[1:]:
-        a = by_mig.get(row[head["mig_key"]])
+        a = by_mari.get(row[head["mari_key"]])
         if a is None:
             continue
         for col, value in a["set"].items():
             if col not in head:
                 raise KeyError(f"{cfg['file']} has no column {col!r}")
             row[head[col]] = value
-        done.append(f"{a['record_key']} ({row[head['mig_key']]})")
+        done.append(f"{a['record_key']} ({row[head['mari_key']]})")
     with open(path, "w", encoding="utf-8-sig", newline="") as f:
         csv.writer(f).writerows(table)
     return done
@@ -208,10 +208,10 @@ def put_prose(rm, folder):
     """Fill the made dossiers' sections from the sample: the prose only. Labels and
     facts come from the ledger, so the frontmatter is left as the run wrote it."""
     put = left = 0
-    # found by its record, never by its file name: the MIG key a record gets depends on
+    # found by its record, never by its file name: the MARI key a record gets depends on
     # which records the run reached
     made = {rm.canonical_pair(rm.read_dossier(p)[0]): p
-            for p in sorted(rm.INCIDENTS.glob("MIG-*.md"))}
+            for p in sorted(rm.INCIDENTS.glob("MARI-*.md"))}
     for src in sorted(folder.glob("*.md")):
         meta, body = rm.read_dossier(src)
         pair = rm.canonical_pair(meta)

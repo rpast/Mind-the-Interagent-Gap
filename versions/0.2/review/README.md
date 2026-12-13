@@ -30,10 +30,10 @@ values each input column takes are listed in the sheet's `_help.txt`.
 - The snapshot beside the sheet must stay: without it review cannot tell what you changed,
   and refuses the sheet. Delete both and run review to get them again.
 
-Both logs have the same columns: `mig_key, label, proposed, decision, final, reason,
+Both logs have the same columns: `mari_key, label, proposed, decision, final, reason,
 decided_on, sheet_generated_on`. `proposed` is what the pipeline proposed, `decision` what
 the person wrote, `final` the value it settled on. They are append-only;
-the newest row per `mig_key` and label wins. The current values are also in the ledger
+the newest row per `mari_key` and label wins. The current values are also in the ledger
 (`../ledger/ledger.csv`): the record decisions in its `ma_*`, `harm_*`,
 `duplicate_of_*` and `dossier_*` columns, the incident's in its incident columns. A ledger `*_decision` column
 holds the log's `final`, the value settled on.
@@ -86,7 +86,7 @@ sheet 2).
 - `outcome`, for reading: what the two decisions give, by rule: `incident` (yes, done),
   `hazard` (yes, could), `out_kept` (yes, none), `out` (no), `review` (unclear). Never
   typed. Incidents and hazards are admitted: they get a dossier and are reported apart.
-- `duplicate_of_decision`, needed for every record admitted: `new`, or the MIG key of the
+- `duplicate_of_decision`, needed for every record admitted: `new`, or the MARI key of the
   incident the record already is. The proposal comes from `pipeline/dedupe.py` (same url,
   or close text and dates).
 
@@ -102,7 +102,7 @@ row to you and never changes the proposal (rules 2026-12-09).
   with its date and reason.
 
 What the next run does: admitted + `new` makes the dossier (its labels proposed from the
-record; its Gate MA and Gate H decided, by you); admitted + a MIG key adds the record to
+record; its Gate MA and Gate H decided, by you); admitted + a MARI key adds the record to
 that incident's sources; any other outcome is logged and the record leaves the sheet. A
 row with a value that is not allowed, or admitted with no `duplicate_of`, is reported and
 comes back.
@@ -114,7 +114,7 @@ quotes, the rules' steps, the reading of the source).
 
 One row per incident that is admitted (an incident or a hazard), or not yet decided: what
 the index holds. An incident whose decisions leave it out (Gate MA no or unclear, Gate H
-none or unclear) leaves the sheet on the next run. Its dossier and MIG key stay, and its
+none or unclear) leaves the sheet on the next run. Its dossier and MARI key stay, and its
 canonical record shows on sheet 1 with `ask` `incident` and its decisions; changing them
 to an incident or a hazard puts it back on sheet 2 (the decision goes into the incident
 log).

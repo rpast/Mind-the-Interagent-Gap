@@ -446,7 +446,7 @@ let shown = [];
 // a label is followed by its status: decided by a person, or the pipeline's proposal
 const lab = (name, code, f) => [[name, f], [`${name}_status`, x => isProp(x, code) ? "proposed" : f(x) ? "decided" : ""]];
 const CSV_COLS = [
-  ["mig_key", x => x.k], ["title", x => x.t], ["date", x => x.d], ["outcome", x => x.o],
+  ["mari_key", x => x.k], ["title", x => x.t], ["date", x => x.d], ["outcome", x => x.o],
   ...lab("ma_basis", "mb", x => x.mb), ...lab("harm", "h", x => x.h), ...lab("evidence_type", "e", x => x.e),
   ...lab("failure_mode", "fm", x => x.fm || "none"), ...lab("instances", "i", x => x.i.filter(i => i !== PRES.id).join("; ") || "none"),
   ["instances_presumed", x => x.ip.join("; ")], ["instance_basis", x => basisOf(x)],
@@ -469,7 +469,7 @@ const toCsv = list => "\ufeff" + [CSV_COLS.map(([h]) => h), ...list.map(x => CSV
 let downloads;
 if (window.claude?.use) window.claude.use("downloads").then(d => (downloads = d)).catch(() => {});
 async function saveCsv(btn) {
-  const filename = `mind-the-interagent-gap-${D.version}-incidents.csv`, data = toCsv(shown);
+  const filename = `multi-agent-risk-index-${D.version}-incidents.csv`, data = toCsv(shown);
   const say = t => { btn.textContent = t; setTimeout(() => (btn.textContent = "Download CSV"), 2500); };
   if (window.claude?.use) {
     if (!downloads) { say("Download unavailable here"); return; }
@@ -633,7 +633,7 @@ document.getElementById("defs").innerHTML =
   group("Columns", [
     dd("Outcome", "Incident: a multi-agent failure that did harm where it happened. Hazard: one that could have done harm and did not, counted apart from incidents and in no incident count or chart. Both are decided by a person, from two questions: Gate MA, did the failure need several interacting agents, and Gate H, did it do harm."),
     dd("Multi-agent", "What the multi-agent answer rests on: shown, the source shows the agents acting on each other; presumed, an attack run by several agents whose source does not say what their number added."),
-    dd("Key", "MIG-nnnn, the index's own incident key. Given once, never changed or reused. Click it to open the incident's dossier: what happened, the mechanism, the agents and the sources."),
+    dd("Key", "MARI-nnnn, the index's own incident key. Given once, never reused. Until version 0.2.5.1 it was written MIG-nnnn, with the same number. Click it to open the incident's dossier: what happened, the mechanism, the agents and the sources."),
     dd("FM", "The incident's failure mode, derived by rule. Blank when the facts read do not settle it."),
     dd("RF", "The incident's risk factors, decided by a person on their own, not derived from the failure mode or the instances. An incident can have several or none."),
     dd("Instances", "The mechanisms assigned to the incident, each quoted from the source. Each instance sits under the risk where the paper discusses it; that placement gives the incident no label. Includes the instances presumed by rule unless they are switched off in the Filters menu."),

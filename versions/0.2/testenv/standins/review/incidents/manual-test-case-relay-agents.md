@@ -1,5 +1,5 @@
 ---
-mig_key: MIG-0003
+mari_key: MARI-0003
 source_key: ''
 title: 'TEST CASE: Two made-up support agents at Example Telecom pass one ticket back and
   forth for a week'

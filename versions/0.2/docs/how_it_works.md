@@ -214,7 +214,7 @@ characters), and the facts the gates need are usually missing from them.
   proposal yet. That is the dossiers a person put in scope that have no instances, and
   the records you decided Gate MA `yes` on sheet 1 (promoted or not); a manual record
   counts as Gate MA yes. An `in_scope` verdict you have not decided yes is not listed.
-  On 2026-11-16 it listed one record, `lesswrong:LW-03` (dossier MIG-0017).
+  On 2026-11-16 it listed one record, `lesswrong:LW-03` (dossier MARI-0017).
 - **Who:** model, following `versions/0.2/prompts/assign_instances.v2.md`.
 - **Writes:** `versions/0.2/proposals/assign_instances.<date>.jsonl`.
 - **1668** (2026-11-16): `I35 Defeating Oversight and Evaluation`, confidence `medium`,
@@ -237,7 +237,7 @@ characters), and the facts the gates need are usually missing from them.
   `no`, `unclear`) and, where it is yes, `harm_decision` (Gate H: `ok`, `done`, `could`,
   `none`, `unclear`); the two give the `outcome` by rule (incident, hazard, out_kept, out,
   review). For a record admitted, an incident or a hazard, the person fills
-  `duplicate_of_decision`: `new`, or the MIG key of the incident the record already is,
+  `duplicate_of_decision`: `new`, or the MARI key of the incident the record already is,
   proposed by `pipeline/dedupe.py`. (Until 0.2.5 one column, `scope_decision`, held
   `in`, `out` or `unclear`.) The answers go into
   `versions/0.2/review/record_decisions_log.csv` and the ledger. A hand-added incident counts as
@@ -248,24 +248,24 @@ characters), and the facts the gates need are usually missing from them.
   writing why in `input_reason`, or changes it. The update's Review step writes the sheets and waits
   for the person; on the map the **Decide records** box counts the rows left.
 - **1668:** the person finds it duplicates an incident already in the index: dossier
-  **MIG-0016**, "OpenAI agent swarm on DSEWiki and the Vanderbilt link shortener", which a
+  **MARI-0016**, "OpenAI agent swarm on DSEWiki and the Vanderbilt link shortener", which a
   person already judged `multi_agent: true`, `multi_agent_label_source: ours`,
   `failure_mode: FM3`, `instances: I35; I26; I28`, then `verification: partially_verified`. So
-  1668 is **not promoted**: it should be added to MIG-0016's `sources` (`OPEN.md` items 25
+  1668 is **not promoted**: it should be added to MARI-0016's `sources` (`OPEN.md` items 25
   and 63). On 2026-11-16 that link has not been made yet. **Made 2026-11-23:** 1668 and
   1800 are now sources of that dossier and AIID is canonical. The dossier is
-  **MIG-0016** again, with `source_key: '1668'` (it was briefly named AIID-1668).
+  **MARI-0016** again, with `source_key: '1668'` (it was briefly named AIID-1668).
 
 ### 11. New or duplicate, then the dossier
 
 - **What:** a record admitted with `duplicate_of` `new` gets its dossier on the next
-  run (the map's **New or duplicate** box): `versions/0.2/incidents/<mig_key>.md`, named by the
-  record's MIG key, every narrative section marked `_pending_`, its Gate MA and Gate H
+  run (the map's **New or duplicate** box): `versions/0.2/incidents/<mari_key>.md`, named by the
+  record's MARI key, every narrative section marked `_pending_`, its Gate MA and Gate H
   the person's decisions, its other labels and facts proposed from the record (the rules' evidence type
   and failure mode, the adoptable instance proposals, the model's agent count and names).
-  A record admitted with an incident's MIG key joins that incident as a further
+  A record admitted with an incident's MARI key joins that incident as a further
   source, so one incident is never counted twice. A record that is `not_ready` is refused
-  and comes back. `python versions/0.2/pipeline/run.py promote <mig_key>` still makes one dossier by
+  and comes back. `python versions/0.2/pipeline/run.py promote <mari_key>` still makes one dossier by
   hand, and refuses a `not_ready` record unless given `--force`.
 - **Then sheet 2**, `versions/0.2/review/2_incidents.csv`: per incident, Gate MA with its basis,
   Gate H, failure mode, instances and evidence type as proposal and decision, the facts, and what it was checked
@@ -279,7 +279,7 @@ characters), and the facts the gates need are usually missing from them.
   2026-11-23, for 26 dossiers. Claude never writes the labels.
 - **Duplicates, before 0.2.** On 2026-11-23 six records were linked by hand into five
   dossiers, which were renamed from `MIG-` to `AIID-` ids. Later that day every dossier was
-  keyed by its MIG key instead, and those five got their MIG keys back; the source's own
+  keyed by its MARI key instead, and those five got their MARI keys back; the source's own
   key is in `source_key`. Since 0.2 linking is the `duplicate_of` decision.
 - **Who:** person, helped by the script. The sheets are CSV files; the columns a person
   fills in are named `input_*`.
@@ -354,7 +354,7 @@ Solid line: script. Dashed: model. Thick: fixed rule. Dotted: person.
 | derive | fixed rule, `derive.py` | newest `extract_gate` proposals | ledger: derive columns | `run.py derive` |
 | instances-due | script | dossiers, verdicts, instance proposals | `state/instances_due.jsonl` | `run.py instances-due` |
 | call 2 | model, `assign_instances.v2` | record, context, `taxonomy/instances.csv` | `proposals/assign_instances.<date>.jsonl` | `/classify-incidents` |
-| decide scope, promote | person, helped by script | verdicts, proposals, sources | `review/*.csv` logs, then `incidents/<ID>.md` | `run.py review`; `run.py promote <mig_key>` by hand |
+| decide scope, promote | person, helped by script | verdicts, proposals, sources | `review/*.csv` logs, then `incidents/<ID>.md` | `run.py review`; `run.py promote <mari_key>` by hand |
 | check | script | everything | exit code only | `run.py check` |
 | index, viz | script | `incidents/` | `out/incident_index.csv`, `out/*.html`, `state/pipeline.json` | `run.py index`, `run.py viz` |
 | outcome | script | every ledger column | ledger: `stage`, `reason`, `in_index` | `run.py index` |
@@ -577,10 +577,10 @@ the ledger's derive columns and refreshes the review sheets in `review/`.
 3. **Review.** Open `versions/0.2/review/1_records.csv` and fill `input_ma_decision` (ok, yes,
    no, unclear) for each record, checking it against the source, `input_harm_decision`
    (ok, done, could, none, unclear) where Gate MA is yes, and for each record admitted, an
-   incident or a hazard, its `input_duplicate_of_decision` (ok, new, or an incident's MIG
+   incident or a hazard, its `input_duplicate_of_decision` (ok, new, or an incident's MARI
    key). Run `python
    versions/0.2/pipeline/run.py review` (or press Continue on the page): the decisions are logged,
-   `new` makes the dossier, a MIG key joins the record to that incident. Write the new
+   `new` makes the dossier, a MARI key joins the record to that incident. Write the new
    dossier's prose, then decide its labels on `versions/0.2/review/2_incidents.csv` and run
    `review` again. `versions/0.2/review/README.md` has the details.
 4. **Check.** `python versions/0.2/pipeline/run.py check` must end `ok check: N dossiers, no

@@ -3,7 +3,7 @@
 Sheet 1, 1_records.csv: one row per record awaiting a person. Labels `ma` (Gate MA: yes,
 no, unclear), `harm` (Gate H: done, could, none, unclear; asked where Gate MA is yes) and,
 for a record whose two decisions put it in the index (an incident or a hazard),
-`duplicate_of` (new, or an existing MIG key).
+`duplicate_of` (new, or an existing MARI key).
 Sheet 2, 2_incidents.csv: one row per incident. Labels `incident_ma`, `incident_ma_basis`,
 `incident_harm`, `failure_mode`, `instances`, `evidence_type`, ...; then the incident's
 facts and what it was checked against. The outcome (incident, hazard, out kept, out,
@@ -25,8 +25,8 @@ read as the proposed value (no list offers it). A log row stores the concrete va
 `ok` given to a proposal that changed after the sheet was written is refused.
 
 Two logs, append-only, one row per label decision:
-  review/record_decisions_log.csv    mig_key is the record's key
-  review/incident_decisions_log.csv  mig_key is the incident's key
+  review/record_decisions_log.csv    mari_key is the record's key
+  review/incident_decisions_log.csv  mari_key is the incident's key
 
 The incident columns of the ledger are the source of the incident's labels and facts;
 the dossier's frontmatter is written from them (render) after every review run.
@@ -45,7 +45,7 @@ from pathlib import Path
 
 import ledger
 
-LOG_COLS = ["mig_key", "label", "proposed", "decision", "final", "reason",
+LOG_COLS = ["mari_key", "label", "proposed", "decision", "final", "reason",
             "decided_on", "sheet_generated_on"]
 LOGS = {"record": "record_decisions_log.csv", "incident": "incident_decisions_log.csv"}
 RECORDS = {"file": "1_records.csv", "title": "Decide records"}
@@ -142,7 +142,7 @@ def admitted(rm, ma, harm):
 
 def check_logs(rm, problems):
     """Both logs: header, labels, keys, values, dates."""
-    _, by_key = rm.mig_index()
+    _, by_key = rm.mari_index()
     incidents = {p.stem for p in rm.all_dossiers()}
     vocab = ({r["instance_id"] for r in rm.read_csv(rm.TAXONOMY / "instances.csv")}
              | set(rm.retired_instances()),
@@ -162,8 +162,8 @@ def check_logs(rm, problems):
         for n, r in enumerate(rm.read_csv(p), 2):
             where = f"{rel}:{n}"
             if kind == "record":
-                if r["mig_key"] not in by_key:
-                    problems.append(f"{where}: {r['mig_key']!r} is no record's MIG key")
+                if r["mari_key"] not in by_key:
+                    problems.append(f"{where}: {r['mari_key']!r} is no record's MARI key")
                 if r["label"] not in RECORD_LABELS:
                     problems.append(f"{where}: label {r['label']!r} is not one of "
                                     f"{', '.join(RECORD_LABELS)}")
@@ -172,12 +172,12 @@ def check_logs(rm, problems):
                                  and r["reason"].startswith(CLEARED)):
                     problems.append(f"{where}: {r['label']} {r['final']!r} is not allowed")
                 elif r["label"] == "duplicate_of" and r["final"] != "new" \
-                        and not re.fullmatch(rm.MIG_PATTERN, r["final"]):
+                        and not re.fullmatch(rm.MARI_PATTERN, r["final"]):
                     problems.append(f"{where}: duplicate_of {r['final']!r} is neither new nor "
-                                    f"a MIG key")
+                                    f"a MARI key")
             else:
-                if r["mig_key"] not in incidents:
-                    problems.append(f"{where}: {r['mig_key']!r} is no incident")
+                if r["mari_key"] not in incidents:
+                    problems.append(f"{where}: {r['mari_key']!r} is no incident")
                 if r["label"] in RETIRED_LABELS:
                     continue
                 if r["label"] not in LABELS + list(FACTS) + NOTES + SHOWN:
@@ -207,8 +207,8 @@ def append_log(rm, kind, rows):
 
 
 def newest(rows):
-    """{(mig_key, label): the newest row}: a later row wins."""
-    return {(r["mig_key"], r["label"]): r for r in rows}
+    """{(mari_key, label): the newest row}: a later row wins."""
+    return {(r["mari_key"], r["label"]): r for r in rows}
 
 
 def gate_rows(r):
@@ -233,10 +233,10 @@ def record_decisions(rm):
     a later row wins. A `scope` row reads as the gates (gate_rows); a `harm` row it gives
     with no value (out, unclear) takes an earlier Gate H away. A hand-added record is
     Gate MA yes and Gate H done on the curator's word unless the log says otherwise."""
-    _, by_key = rm.mig_index()
+    _, by_key = rm.mari_index()
     out = {}
     for r in read_log(rm, "record"):
-        pair = by_key.get(r["mig_key"])
+        pair = by_key.get(r["mari_key"])
         if not pair:
             continue
         labels = out.setdefault(rm.record_key(*pair), {})
@@ -253,7 +253,7 @@ def record_decisions(rm):
         if sid == rm.MANUAL:
             labels = out.setdefault(rm.record_key(sid, rid), {})
             if "ma" not in labels:
-                base = {"mig_key": "", "proposed": "", "reason": rm.HAND_ADDED_REASON,
+                base = {"mari_key": "", "proposed": "", "reason": rm.HAND_ADDED_REASON,
                         "decided_on": "", "sheet_generated_on": ""}
                 labels["ma"] = {**base, "label": "ma", "decision": "yes", "final": "yes"}
                 labels["harm"] = {**base, "label": "harm", "decision": "done", "final": "done"}
@@ -359,7 +359,7 @@ def place_incidents(rm, fresh=None):
     values of incidents made in this run. Returns the number of incidents."""
     fresh = fresh or {}
     rows = ledger.read(rm.LEDGER)
-    index = rm.mig_index()
+    index = rm.mari_index()
     inst = rm.proposal_rows("assign_instances")
     held = {r["incident_key"]: {c: r[c] for c in ledger.INCIDENT_COLUMNS}
             for r in rows.values() if r["canonical"] == "true" and r["incident_key"]}
@@ -367,13 +367,13 @@ def place_incidents(rm, fresh=None):
     logged = newest(read_log(rm, "incident"))
     updates, reopened = {}, []
     for key in rows:
-        mig = rm.mig_key_of(rm.split_key(key), index)
-        if mig:
-            updates[key] = {"mig_key": mig}
+        mari = rm.mari_key_of(rm.split_key(key), index)
+        if mari:
+            updates[key] = {"mari_key": mari}
     n = 0
     for path in rm.all_dossiers():
         meta, body = rm.read_dossier(path)
-        inc = meta.get("mig_key")
+        inc = meta.get("mari_key")
         canon = rm.canonical_pair(meta)
         if not canon:
             continue
@@ -381,7 +381,7 @@ def place_incidents(rm, fresh=None):
             pair = (s.get("source_id"), str(s.get("record_id")))
             key = rm.record_key(*pair)
             updates.setdefault(key, {}).update(
-                {"mig_key": rm.mig_key_of(pair, index) or inc, "incident_key": inc,
+                {"mari_key": rm.mari_key_of(pair, index) or inc, "incident_key": inc,
                  "canonical": pair == canon})
         ck = rm.record_key(*canon)
         if inc in fresh:
@@ -437,7 +437,7 @@ def drop_retired(rm, inc, values, retired):
                       instances_decision="")
         rm.info(f"  note  {inc}: instances decided again on sheet 2: "
                 f"{', '.join(gone)} is retired from the taxonomy")
-        return [{"mig_key": inc, "label": "instances", "proposed": kept, "decision": "",
+        return [{"mari_key": inc, "label": "instances", "proposed": kept, "decision": "",
                  "final": "", "reason": f"opened again: {', '.join(gone)} retired from "
                  f"taxonomy/instances.csv", "decided_on": rm.TODAY}]
     kept, gone = without(values.get("instances_proposed", ""))
@@ -539,7 +539,7 @@ def render(rm):
     n = 0
     for path in rm.all_dossiers():
         meta, body = rm.read_dossier(path)
-        row = rows.get(meta.get("mig_key"))
+        row = rows.get(meta.get("mari_key"))
         if row and drift(rm, meta, row):
             rm.write_dossier_body(path, frontmatter_from(rm, meta, row), body)
             n += 1
@@ -572,7 +572,7 @@ def book(rm, title, columns, rows, editable, choices, help_lines, snap_cols, pat
     """Write a review sheet: a CSV file, UTF-8 with a byte-order mark so a spreadsheet
     program reads it as UTF-8, comma-separated. Every column a person fills in is named
     `input_<column>`. Beside it: the snapshot (hidden, a dot file) and the help, with the
-    values each column takes. `typed` ({mig_key: {column: text}}): what a person typed on
+    values each column takes. `typed` ({mari_key: {column: text}}): what a person typed on
     a row that was refused, shown again in the input cells; the snapshot keeps the
     ledger's values, so the next read sees it as typed and tries it again."""
     typed = typed or {}
@@ -583,13 +583,13 @@ def book(rm, title, columns, rows, editable, choices, help_lines, snap_cols, pat
         w = csv.writer(f)
         w.writerow([sheet_file(c, editable) for c in columns])
         for row in rows:
-            shown = {**row, **{c: v for c, v in typed.get(row.get("mig_key"), {}).items()
+            shown = {**row, **{c: v for c, v in typed.get(row.get("mari_key"), {}).items()
                                if c in editable}}
             w.writerow([rm.clean(shown.get(c, "")) for c in columns])
         if not rows:
             w.writerow([rm.NOTHING_LEFT] + [""] * (len(columns) - 1))
     snap = {"sheet": title, "generated_on": rm.TODAY, "columns": snap_cols,
-            "rows": {row["mig_key"]: {c: rm.clean(row.get(c, "")) for c in snap_cols}
+            "rows": {row["mari_key"]: {c: rm.clean(row.get(c, "")) for c in snap_cols}
                      for row in rows}}
     tmp["snapshot"].write_text(json.dumps(snap, ensure_ascii=False, indent=1) + "\n",
                                encoding="utf-8")
@@ -642,8 +642,8 @@ def read_book(rm, cfg, needed):
     rows = []
     for n, r in enumerate(table[1:], 2):
         cells = {name: rm.cell_text(r[i] if i < len(r) else None) for name, i in head.items()}
-        if cells.get("mig_key") and cells["mig_key"] != rm.NOTHING_LEFT:
-            rows.append({"row": n, "id": cells["mig_key"], "cells": cells})
+        if cells.get("mari_key") and cells["mari_key"] != rm.NOTHING_LEFT:
+            rows.append({"row": n, "id": cells["mari_key"], "cells": cells})
     snapshot = {k: {c: rm.cell_text(v) for c, v in r.items()}
                 for k, r in (snap.get("rows") or {}).items()}
     return snap.get("generated_on", ""), rows, snapshot
@@ -651,7 +651,7 @@ def read_book(rm, cfg, needed):
 
 # ------------------------------------------------------------- sheet 1: records
 
-RECORDS_LEAD = ["mig_key", "source_id", "source_key", "ask", "needs_you", "title", "date",
+RECORDS_LEAD = ["mari_key", "source_id", "source_key", "ask", "needs_you", "title", "date",
                 "url",
                 "ma_proposed", "ma_why", "ma_decision",
                 "harm_proposed", "harm_why", "harm_decision", "outcome",
@@ -685,7 +685,7 @@ RECORDS_HELP = [
     "hazard (yes, could), out_kept (yes, none), out (no), review (unclear). You never "
     "type it.",
     "input_duplicate_of_decision, needed for every record whose decisions make it an "
-    "incident or a hazard: new (a dossier is made) or the MIG key of the incident it "
+    "incident or a hazard: new (a dossier is made) or the MARI key of the incident it "
     "already is (the record joins that dossier); write the proposed one to agree with it.",
     "input_reason is optional; a line is worth writing. It goes into the log, also on a "
     "decided row whose decision you leave as it is (label reason); on an incident's row "
@@ -830,11 +830,11 @@ def write_records_sheet(rm, records, typed=None):
 
 
 def unread_edits(rm, cfg, editable):
-    """What a person typed on a sheet that no review has read yet: {mig_key: {column:
+    """What a person typed on a sheet that no review has read yet: {mari_key: {column:
     text}}, the editable cells that differ from the sheet's snapshot (a column the
     snapshot lacks counts when it is filled, unless it is a fact the sheet showed for
     reading only when it was written). {} when there is no sheet."""
-    got = read_book(rm, cfg, ["mig_key"])
+    got = read_book(rm, cfg, ["mari_key"])
     if got is None:
         return {}
     _, rows, snapshot = got
@@ -879,39 +879,39 @@ def resolve(cell, proposed_now, proposed_then, allowed=None):
 def read_records_sheet(rm, records):
     """Read sheet 1: log the decisions, make the dossiers of `in` + `new`, join the
     records decided duplicates to their incident. Returns (decided, fresh incidents)."""
-    got = read_book(rm, RECORDS, ["mig_key"] + RECORDS_EDIT)
+    got = read_book(rm, RECORDS, ["mari_key"] + RECORDS_EDIT)
     if got is None:
         return 0, {}
     generated, rows, snapshot = got
     state = records_state(rm, records)
     ledger_rows = ledger.read(rm.LEDGER)
-    _, by_key = rm.mig_index()
+    _, by_key = rm.mari_index()
     incidents = {p.stem for p in rm.all_dossiers()}
     logged, fresh, seen = [], {}, set()
     context = rm.load_context()
     made = []
     for r in rows:
-        c, mig = r["cells"], r["id"]
+        c, mari = r["cells"], r["id"]
         # A decision shown because it was made before is not made again by being there.
         ma_cell, harm_cell = c.get("ma_decision", ""), c.get("harm_decision", "")
-        ma_then = (snapshot.get(mig) or {}).get("ma_decision", "")
-        harm_then = (snapshot.get(mig) or {}).get("harm_decision", "")
+        ma_then = (snapshot.get(mari) or {}).get("ma_decision", "")
+        harm_then = (snapshot.get(mari) or {}).get("harm_decision", "")
         # an incident's row (ask incident) is also read for a reason alone
         if ma_cell == ma_then and harm_cell == harm_then \
                 and not c.get("duplicate_of_decision") and not (
-                c.get("reason") and (snapshot.get(mig) or {}).get("ask") == "incident"):
+                c.get("reason") and (snapshot.get(mari) or {}).get("ask") == "incident"):
             # a reason written on a decided record, its decision kept, is still logged
             if c.get("reason") and ma_then:
-                where = f"{RECORDS['file']} row {r['row']} {mig}"
-                kept = keep_migrated_record_gates(rm, by_key.get(mig), state, ledger_rows,
-                                                  c["reason"], mig, generated, where)
+                where = f"{RECORDS['file']} row {r['row']} {mari}"
+                kept = keep_migrated_record_gates(rm, by_key.get(mari), state, ledger_rows,
+                                                  c["reason"], mari, generated, where)
                 logged += [None] * (kept or log_record_reason(
-                    rm, mig, c["reason"], by_key, state, generated, where))
+                    rm, mari, c["reason"], by_key, state, generated, where))
             continue
-        where = f"{RECORDS['file']} row {r['row']} {mig}"
-        pair = by_key.get(mig)
+        where = f"{RECORDS['file']} row {r['row']} {mari}"
+        pair = by_key.get(mari)
         key = rm.record_key(*pair) if pair else ""
-        snap = snapshot.get(mig)
+        snap = snapshot.get(mari)
         if not pair or key not in state or snap is None or key in seen:
             rm.info(f"  warn  {where}: not a record this sheet asks about now (decided, "
                     f"in a dossier, or on the sheet twice); not read")
@@ -934,16 +934,16 @@ def read_records_sheet(rm, records):
             if in_index:
                 if not c.get("duplicate_of_decision"):
                     raise ValueError(f"decided {result}, but duplicate_of_decision is blank: "
-                                     f"write new, an existing MIG key, or ok")
+                                     f"write new, an existing MARI key, or ok")
                 dup, dup_dec = resolve(c["duplicate_of_decision"], lr["duplicate_of_proposed"],
                                        snap.get("duplicate_of_proposed", ""))
-                dup = dup.upper() if dup.upper().startswith("MIG-") else dup.lower()
+                dup = dup.upper() if dup.upper().startswith("MARI-") else dup.lower()
                 if dup != "new" and dup not in incidents:
                     raise ValueError(f"duplicate_of {dup!r} is neither new nor an incident")
         except ValueError as e:
             rm.info(f"  warn  {where}: {e}. Not logged; the record comes back.")
             continue
-        base = {"mig_key": mig, "reason": c.get("reason", ""), "decided_on": rm.TODAY,
+        base = {"mari_key": mari, "reason": c.get("reason", ""), "decided_on": rm.TODAY,
                 "sheet_generated_on": generated}
         new_rows = []
         if ma_dec is not None:
@@ -999,7 +999,7 @@ def read_records_sheet(rm, records):
                 join_incident(rm, dup, pair, records.get(pair, {}))
             append_log(rm, "record", new_rows)
         logged += new_rows
-        rm.info(f"  ok    {mig}: " + ", ".join(f"{x['label']} {x['final']}" for x in new_rows))
+        rm.info(f"  ok    {mari}: " + ", ".join(f"{x['label']} {x['final']}" for x in new_rows))
     return len(logged), fresh
 
 
@@ -1023,7 +1023,7 @@ def read_gates(ma_cell, ma_then, harm_cell, harm_then, lr, snap):
     return ma, ma_dec, harm, harm_dec
 
 
-def keep_migrated_record_gates(rm, pair, state, ledger_rows, reason, mig, generated, where):
+def keep_migrated_record_gates(rm, pair, state, ledger_rows, reason, mari, generated, where):
     """Sheet 1, a decided record whose Gate MA or Gate H came from the 0.2.5 migration and
     differs from the proposal (needs_you names it), left as it shows with a reason: each
     such decision is logged as the person's own, with the reason, so it is no longer
@@ -1037,34 +1037,34 @@ def keep_migrated_record_gates(rm, pair, state, ledger_rows, reason, mig, genera
         x = dec.get(label) or {}
         if x.get("_from_scope") and migrated_gate_disagreements(
                 [(label, x["final"], lr[f"{label}_proposed"], False)]):
-            rows.append({"mig_key": mig, "label": label, "proposed": lr[f"{label}_proposed"],
+            rows.append({"mari_key": mari, "label": label, "proposed": lr[f"{label}_proposed"],
                          "decision": x["final"], "final": x["final"], "reason": reason.strip(),
                          "decided_on": rm.TODAY, "sheet_generated_on": generated})
     append_log(rm, "record", rows)
     for x in rows:
-        rm.info(f"  ok    {mig}: {x['label']} {x['final']} kept, logged as a decision")
+        rm.info(f"  ok    {mari}: {x['label']} {x['final']} kept, logged as a decision")
     return len(rows)
 
 
-def log_record_reason(rm, mig, reason, by_key, state, generated, where):
+def log_record_reason(rm, mari, reason, by_key, state, generated, where):
     """Sheet 1, a decided record whose decision was left as it was but given a reason: the
     reason is logged under label `reason`, unless it is the newest one already logged for
     the record. Returns the number of log rows written."""
     reason = reason.strip()
-    pair = by_key.get(mig)
+    pair = by_key.get(mari)
     if not pair or state.get(rm.record_key(*pair)) != "decided":
         rm.info(f"  warn  {where}: not a decided record this sheet shows now; its reason is "
                 f"not read")
         return 0
     said = [r["reason"].strip() for r in read_log(rm, "record")
-            if r["mig_key"] == mig and r["label"] in ("scope", "ma", "harm", "reason")]
+            if r["mari_key"] == mari and r["label"] in ("scope", "ma", "harm", "reason")]
     if said and said[-1] == reason:
         rm.info(f"  note  {where}: the reason is the one already written; not added again")
         return 0
-    append_log(rm, "record", [{"mig_key": mig, "label": "reason", "proposed": "",
+    append_log(rm, "record", [{"mari_key": mari, "label": "reason", "proposed": "",
                                "decision": reason, "final": reason, "reason": reason,
                                "decided_on": rm.TODAY, "sheet_generated_on": generated}])
-    rm.info(f"  ok    {mig}: reason logged, decision kept")
+    rm.info(f"  ok    {mari}: reason logged, decision kept")
     return 1
 
 
@@ -1116,7 +1116,7 @@ def decide_incident_gates(rm, lr, ma_cell, harm_cell, snap, c, generated, where)
         reason = ""
     if not changed and not reason:
         return 0
-    base = {"mig_key": inc, "reason": reason, "decided_on": rm.TODAY,
+    base = {"mari_key": inc, "reason": reason, "decided_on": rm.TODAY,
             "sheet_generated_on": generated}
     rows = []
     result = outcome(rm, ma, harm)
@@ -1186,7 +1186,7 @@ def sentence(text):
 def join_incident(rm, inc, pair, rec):
     """Add a record to an incident's dossier as a further source. An AIID record joining
     an incident no AIID record attests becomes its canonical record (check's rule): the
-    incident keeps its MIG key, and place_incidents moves its values to the new row."""
+    incident keeps its MARI key, and place_incidents moves its values to the new row."""
     path = rm.dossier_path(inc)
     meta, body = rm.read_dossier(path)
     meta["sources"] = list(meta.get("sources") or []) + [
@@ -1292,7 +1292,7 @@ NAMED_DECISION = ()
 
 
 def sheet2_columns():
-    cols = ["mig_key", "title", "needs_you", "url"]
+    cols = ["mari_key", "title", "needs_you", "url"]
     for label in LABELS:
         cols.append(f"{label}_proposed")
         if label in NAMED:
@@ -1366,11 +1366,11 @@ def incident_rows(rm):
     srcs = {}
     for p in rm.all_dossiers():
         m, _ = rm.read_dossier(p)
-        srcs[m.get("mig_key")] = (m.get("sources") or [{}])[0].get("url", "")
+        srcs[m.get("mari_key")] = (m.get("sources") or [{}])[0].get("url", "")
     names = taxonomy_names(rm)
     logged = newest(read_log(rm, "incident"))
     for inc, r in sorted(canonical_rows(rm).items()):
-        row = {"mig_key": inc, "title": r["incident_title"], "url": srcs.get(inc, "")}
+        row = {"mari_key": inc, "title": r["incident_title"], "url": srcs.get(inc, "")}
         if incident_left(r):
             continue        # out or unclear: not in the index; its record is on sheet 1
         row["needs_you"] = needs_you(rm, inc, r, logged)
@@ -1462,9 +1462,9 @@ def label_value(rm, label, text, insts, fms):
 def read_incidents_sheet(rm):
     """Read sheet 2: write the decided labels and changed facts into the ledger, log
     them, add the notes to the dossiers. Returns (log rows, refused): `refused` holds
-    what was typed on each refused row, {mig_key: {column: text}}, for the fresh sheet
+    what was typed on each refused row, {mari_key: {column: text}}, for the fresh sheet
     to show again."""
-    got = read_book(rm, INCIDENTS, ["mig_key"] + [f"{l}_decision" for l in LABELS
+    got = read_book(rm, INCIDENTS, ["mari_key"] + [f"{l}_decision" for l in LABELS
                                                   if l not in LATER_LABELS]
                     + list(FACTS) + NOTES)
     if got is None:
@@ -1642,7 +1642,7 @@ def read_incidents_sheet(rm):
         for k, v in notes.items():
             entries.append({"label": k, "proposed": "", "decision": v, "final": v})
         for e in entries:
-            logged.append({"mig_key": inc, "reason": notes.get("reason", ""),
+            logged.append({"mari_key": inc, "reason": notes.get("reason", ""),
                            "decided_on": rm.TODAY, "sheet_generated_on": generated, **e})
         rm.info(f"  ok    {inc}: " + ", ".join(f"{e['label']} {e['final']}" for e in entries))
     if updates:
@@ -1682,11 +1682,11 @@ def selftest():
             REVIEW=tmp, LEDGER=tmp / "ledger.csv", TODAY="2026-12-09", MANUAL="manual",
             HAND_ADDED_REASON="added by hand", rules=rules,
             read_csv=lambda p: list(csv.DictReader(open(p, newline="", encoding="utf-8"))),
-            mig_index=lambda: ({pair: "MIG-0001"}, {"MIG-0001": pair,
-                                                    "MIG-0002": ("aiid", "2"),
-                                                    "MIG-0004": ("aiid", "4")}),
+            mari_index=lambda: ({pair: "MARI-0001"}, {"MARI-0001": pair,
+                                                    "MARI-0002": ("aiid", "2"),
+                                                    "MARI-0004": ("aiid", "4")}),
             record_key=lambda s, r: f"{s}:{r}", latest_records=lambda: [],
-            info=lambda *_: None, ROOT=tmp, TAXONOMY=tmp, MIG_PATTERN=r"MIG-\d{4}",
+            info=lambda *_: None, ROOT=tmp, TAXONOMY=tmp, MARI_PATTERN=r"MARI-\d{4}",
             all_dossiers=lambda: [], retired_instances=lambda: {},
             edit_choices=lambda: {}, parse_iso=lambda t: (t, "day"))
         (tmp / "instances.csv").write_text("instance_id\nI01\n")
@@ -1694,7 +1694,7 @@ def selftest():
         ensure_logs(rm)
 
         def log(label, final, decision=None, reason=""):
-            append_log(rm, "record", [{"mig_key": "MIG-0001", "label": label, "proposed": "",
+            append_log(rm, "record", [{"mari_key": "MARI-0001", "label": label, "proposed": "",
                                        "decision": final if decision is None else decision,
                                        "final": final, "reason": reason}])
 
@@ -1723,7 +1723,7 @@ def selftest():
 
         # the incident equivalent on a ledger row: sheet 1's incident path logs the clearing
         cols = {c: "" for c in ledger.COLUMNS}
-        cols.update({ledger.KEY: "aiid:1", "incident_key": "MIG-0001", "canonical": "true",
+        cols.update({ledger.KEY: "aiid:1", "incident_key": "MARI-0001", "canonical": "true",
                      "incident_ma_decision": "yes", "incident_harm_decision": "done",
                      "incident_ma_proposed": "yes", "incident_harm_proposed": "done"})
         with open(rm.LEDGER, "w", newline="", encoding="utf-8") as f:
@@ -1743,7 +1743,7 @@ def selftest():
               rows, [("incident_ma", "no"), ("incident_harm", "")])
         newest_rows = newest(read_log(rm, "incident"))
         check("incident replay: the newest incident_harm row is empty",
-              newest_rows[("MIG-0001", "incident_harm")]["final"], "")
+              newest_rows[("MARI-0001", "incident_harm")]["final"], "")
         # a later yes with the old harm cell shown again is refused: Gate H is asked afresh
         lr = ledger.read(rm.LEDGER)["aiid:1"]
         try:
@@ -1755,9 +1755,9 @@ def selftest():
         check("a later yes with a blank Gate H is refused", refused, True)
 
         # keeping a migrated decision: the cell as it shows, plus a reason
-        append_log(rm, "record", [{"mig_key": "MIG-0002", "label": "scope", "proposed": "",
+        append_log(rm, "record", [{"mari_key": "MARI-0002", "label": "scope", "proposed": "",
                                    "decision": "in", "final": "in", "reason": "old"}])
-        inc_cols = {**cols, ledger.KEY: "aiid:3", "incident_key": "MIG-0003",
+        inc_cols = {**cols, ledger.KEY: "aiid:3", "incident_key": "MARI-0003",
                     "incident_harm_decision": "done", "incident_harm_proposed": "could"}
         rec_cols = {**{c: "" for c in ledger.COLUMNS}, ledger.KEY: "aiid:2",
                     "ma_proposed": "yes", "harm_proposed": "could"}
@@ -1766,7 +1766,7 @@ def selftest():
             w.writeheader()
             w.writerows([rec_cols, inc_cols, {**rec_cols, ledger.KEY: "aiid:4",
                                               "ma_proposed": "yes"}])
-        append_log(rm, "record", [{"mig_key": "MIG-0004", "label": "scope", "proposed": "",
+        append_log(rm, "record", [{"mari_key": "MARI-0004", "label": "scope", "proposed": "",
                                    "decision": "out", "final": "out", "reason": "old"}])
         led = ledger.read(rm.LEDGER)
         state = {"aiid:2": "decided"}
@@ -1774,7 +1774,7 @@ def selftest():
               len(migrated_gate_disagreements([("harm", "done", "could", False)])), 1)
         n_before = len(read_log(rm, "record"))
         n = keep_migrated_record_gates(rm, ("aiid", "2"), state, led, "agreed: both needed",
-                                       "MIG-0002", "2026-12-09", "t")
+                                       "MARI-0002", "2026-12-09", "t")
         check("record: with a reason the migrated harm is logged as a decision", n, 1)
         check("record: that row carries the reason and the proposal",
               [(r["label"], r["final"], r["proposed"], r["reason"])
@@ -1782,10 +1782,10 @@ def selftest():
               [("harm", "done", "could", "agreed: both needed")])
         check("record: it is no longer migrated",
               keep_migrated_record_gates(rm, ("aiid", "2"), state, led, "again",
-                                         "MIG-0002", "2026-12-09", "t"), 0)
+                                         "MARI-0002", "2026-12-09", "t"), 0)
         check("record: a migrated ma no from scope out, proposal yes, is NOT flagged or kept",
               keep_migrated_record_gates(rm, ("aiid", "4"), {"aiid:4": "decided"}, led,
-                                         "why", "MIG-0004", "2026-12-09", "t"), 0)
+                                         "why", "MARI-0004", "2026-12-09", "t"), 0)
         check("record: the replayed ma is still from scope, differing from the proposal",
               [(x["final"], bool(x.get("_from_scope"))) for x in
                [record_decisions(rm)["aiid:4"]["ma"]]], [("no", True)])
@@ -1800,12 +1800,12 @@ def selftest():
         snap = {"ma_decision": "yes", "harm_decision": "done"}
         decide_incident_gates(rm, lr, "yes", "done", snap, {}, "2026-12-09", "t")
         check("incident: no reason logs nothing",
-              [r for r in read_log(rm, "incident") if r["mig_key"] == "MIG-0003"], [])
+              [r for r in read_log(rm, "incident") if r["mari_key"] == "MARI-0003"], [])
         decide_incident_gates(rm, lr, "yes", "done", snap, {"reason": "agreed"},
                               "2026-12-09", "t")
         check("incident: a reason logs the migrated harm as a decision",
               [(r["label"], r["final"], r["proposed"]) for r in read_log(rm, "incident")
-               if r["mig_key"] == "MIG-0003" and r["label"] != "reason"],
+               if r["mari_key"] == "MARI-0003" and r["label"] != "reason"],
               [("incident_harm", "done", "could")])
 
     # needs_you: a migrated decision that differs from its proposal

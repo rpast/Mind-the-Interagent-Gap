@@ -122,9 +122,9 @@ dossiers, writes their labels from the ledger, and writes both sheets again. See
 Every row in `records/`, `context/`, `proposals/` and the `state/` row files carries
 `record_key`, `"<source_id>:<source_record_id>"`, e.g. `aiid:1604`: the pipeline's
 internal join key. See `docs/input_layer.md` § The record key. A person never sees it:
-sheets, logs, dossiers and reports name a record by `mig_key` (MIG-nnnn, ours, from
-`registry/mig_keys.csv`) and `source_key` (the source's own key). `promote` takes either
-a MIG key or a record_key.
+sheets, logs, dossiers and reports name a record by `mari_key` (MARI-nnnn, ours, from
+`registry/mari_keys.csv`) and `source_key` (the source's own key). `promote` takes either
+a MARI key or a record_key.
 
 ## Documentation
 

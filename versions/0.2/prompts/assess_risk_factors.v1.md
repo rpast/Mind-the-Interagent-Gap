@@ -32,7 +32,7 @@ A property can contribute without being the only cause.
 
 ```json
 {
-  "mig_key": "<as given>",
+  "mari_key": "<as given>",
   "findings": [
     {"property_id": "RF4a", "verdict": "contributed | possible",
      "quote": "<verbatim span that shows the property>",

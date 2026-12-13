@@ -11,15 +11,15 @@ point when the classifier no longer needs it.
 ## Reading
 
 - **Was the primary source read?** AIID entries and press summaries can misstate who the
-  agents were and what they did (MIG-0028: AIID says anti-vandalism bots, the study shows
-  interlanguage-link bots; MIG-0029: AIID blames one modified algorithm on the wrong date).
+  agents were and what they did (MARI-0028: AIID says anti-vandalism bots, the study shows
+  interlanguage-link bots; MARI-0029: AIID blames one modified algorithm on the wrong date).
   Record what was read in `checked_against`, not how sure we are.
 - **Did the classifier see the deciding quote?** Classifiers see only the context reading
   (`versions/0.2/context/`), which is shallower than a review. When the evidence that decides a label
   comes from our own reading, the classifier's "no" or "possible" says little
-  (MIG-0016, MIG-0020, MIG-0027, MIG-0053 on the golden set of 2026-12-07).
+  (MARI-0016, MARI-0020, MARI-0027, MARI-0053 on the golden set of 2026-12-07).
 - **Is the quote the source's, or a summary of it?** Quotes that came through a fetch
-  summariser or an AIID record must be checked against the page (MIG-0039: "at scale" is
+  summariser or an AIID record must be checked against the page (MARI-0039: "at scale" is
   AIID's wording, not Waymo's).
 - **What is the source silent on?** Say it in the note: no ablation, no count, the post
   would not load. Silence after reading is `not_stated`, not absence.
@@ -34,18 +34,18 @@ point when the classifier no longer needs it.
 - **Count agents, not systems.** One fleet or one product can hold many agents; a record
   that shows one agent is out of scope.
 - **Challenge decided labels too.** A label decided earlier is checked against the source
-  like a proposal (MIG-0016: I28 dropped on a re-read).
+  like a proposal (MARI-0016: I28 dropped on a re-read).
 - **Check our own past reasoning against the source.** An earlier note can overreach
-  (MIG-0053: "several agents fully exploited" was read as "each alone"; the source does not
+  (MARI-0053: "several agents fully exploited" was read as "each alone"; the source does not
   say how they got there).
 - **An incident's proposal can rest on its weakest record.** Gate MA and its basis are
   proposed per record, so an incident with a thin record and a full one can get the thin
-  record's answer. Check the basis against the incident's best source (MIG-0020: proposed
-  presumed from Hugging Face's post; OpenAI's report shows a credential handoff; MIG-0040).
+  record's answer. Check the basis against the incident's best source (MARI-0020: proposed
+  presumed from Hugging Face's post; OpenAI's report shows a credential handoff; MARI-0040).
 - **Influence networks: shown or presumed.** `shown` when the source says the network did
   something one account could not, such as accounts amplifying each other or a grassroots
   look that worked; `presumed` when it says only that there were many accounts, or that
-  scale was the operator's aim (curator, 2026-12-10; MIG-0003 presumed, MIG-0035 shown).
+  scale was the operator's aim (curator, 2026-12-10; MARI-0003 presumed, MARI-0035 shown).
 
 ## Notes on sheet 2
 
@@ -53,5 +53,5 @@ point when the classifier no longer needs it.
   writes it.
 - Name the property or instance behind each label, give the quote, and say what is not
   shown.
-- Say when the curator took a proposal without a new source check (MIG-0029).
+- Say when the curator took a proposal without a new source check (MARI-0029).
 - Write decisions on the sheet; run `run.py review` only when the curator says so.

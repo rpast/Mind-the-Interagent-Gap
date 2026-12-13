@@ -42,9 +42,9 @@ multi-agent half of Gate IN, and Gate 2 for Classification, the failure-mode tre
 ### New, 2026-11-12 (input layer)
 
 24. **Write the ForumMagnum adapter.** LessWrong, the Alignment Forum and the EA Forum all expose a GraphQL endpoint and are registered as `discovery` sources, but `run.py discover` currently emits a work order for them. This is the main route to incidents AIID does not carry, and 18 of our 27 are in that category.
-25. **Link the 27 migrated dossiers to AIID records where they exist.** The migration deliberately does not auto-merge: it looked for close title matches and found none above threshold. OPEN item 23 says 9 of our 27 are in AIID, so the links exist and have to be made by hand. Once a dossier cites AIID, `check` requires AIID to be its canonical source, which renames it from `MIG-nnnn` to `AIID-nnnn`.
-    **Partly done 2026-11-23:** five dossiers linked and renamed, from records a person decided `in` on sheet 1: MIG-0003 → AIID-1054, MIG-0016 → AIID-1668 (also cites aiid:1800), MIG-0017 → AIID-1797, MIG-0019 → AIID-1646, MIG-0020 → AIID-1604. `versions/0.2/gold/multiagent_gold.csv` carries the new ids; the archived review rounds keep the old ones. Still to link: 1556 → MIG-0015 (item 63), and the rest of the nine AIID matches item 23 counts.
-    **Changed later on 2026-11-23 (item 51):** linking no longer renames. A dossier keeps its `mig_key`; linking AIID changes `canonical_source` and `source_key` only. The five got their MIG keys back.
+25. **Link the 27 migrated dossiers to AIID records where they exist.** The migration deliberately does not auto-merge: it looked for close title matches and found none above threshold. OPEN item 23 says 9 of our 27 are in AIID, so the links exist and have to be made by hand. Once a dossier cites AIID, `check` requires AIID to be its canonical source, which renames it from `MARI-nnnn` to `AIID-nnnn`.
+    **Partly done 2026-11-23:** five dossiers linked and renamed, from records a person decided `in` on sheet 1: MARI-0003 → AIID-1054, MARI-0016 → AIID-1668 (also cites aiid:1800), MARI-0017 → AIID-1797, MARI-0019 → AIID-1646, MARI-0020 → AIID-1604. `versions/0.2/gold/multiagent_gold.csv` carries the new ids; the archived review rounds keep the old ones. Still to link: 1556 → MARI-0015 (item 63), and the rest of the nine AIID matches item 23 counts.
+    **Changed later on 2026-11-23 (item 51):** linking no longer renames. A dossier keeps its `mari_key`; linking AIID changes `canonical_source` and `source_key` only. The five got their MARI keys back.
 26. **Rename four truncated dossier titles.** The migration derived titles from long summary sentences; the dossiers for AIR-2026-0101, AIR-2026-0219, AIR-2026-0194 and AIR-2026-0183 want real names.
 27. **Fill `actor_count` and `interaction_kind`** on the 27 migrated dossiers. Both are `unclear` because the PoC never captured them, and the second feeds Gate 2.
 28. **Review the gold set before any calibration. Blocking.** Every PoC label came from AI-assisted sessions — all 8 commits carry a Claude co-author trailer — and none was independently checked, so calibrating against it would measure agreement with an earlier model pass rather than accuracy. The PoC's own verification rule was also not met: of 27 incidents, 6 are explicitly *Verified*, 6 *Partially verified*, 8 have notes with no verdict and **7 have no verification record at all**; 14 rest on a single source. Separately and structurally, the set had **no negatives**, so precision could not be measured at all.
@@ -207,8 +207,8 @@ multi-agent half of Gate IN, and Gate 2 for Classification, the failure-mode tre
     with a persistent environment, which is synthetic". Six of the seven have one — demo
     multi-agent systems, a shared developer workspace, a sales workflow, a ServiceNow instance,
     a simulated six-agent collaboration, connected systems with merged identities — so they are
-    now `synthetic`: MIG-0005, MIG-0006, MIG-0008, MIG-0009, MIG-0010, MIG-0026.
-    - **MIG-0023 (AIR-2026-0180, adk-python CI) is left as `lab` and is a genuine gap in the
+    now `synthetic`: MARI-0005, MARI-0006, MARI-0008, MARI-0009, MARI-0010, MARI-0026.
+    - **MARI-0023 (AIR-2026-0180, adk-python CI) is left as `lab` and is a genuine gap in the
       vocabulary.** Researchers injected into the *live* CI of a public repository. The
       environment is persistent, so not `lab`; it was not researcher-built, so not `synthetic`;
       the experimenter triggered it, so not `real_world`, which excludes "anything an
@@ -291,25 +291,25 @@ multi-agent half of Gate IN, and Gate 2 for Classification, the failure-mode tre
       genuine build-time dependency on the frozen tree, not a stale reference. The variable is
       now `SEED_TABLES`. It only runs when the taxonomy is re-seeded.
 
-51. **Dossier ids still read `MIG-nnnn`, which stands for the migration.** Renaming is a data
+51. **Dossier ids still read `MARI-nnnn`, which stands for the migration.** Renaming is a data
     migration, not a text fix: the ids are referenced by the gold set's `dossier` column, by
     `versions/0.2/out/`, and `check` ties a dossier's id to its canonical source, so a row citing AIID
     is meant to become `AIID-nnnn` (item 25). Do the renaming as one migration, together with
     item 25, rather than piecemeal.
     **Settled 2026-11-23, the other way round.** The curator ruled that two keys name every
-    incident: `mig_key`, MIG-nnnn, ours and unique, and `source_key`, the source's own key,
-    blank when it has none. MIG no longer stands for the migration: it is the project's key.
+    incident: `mari_key`, MARI-nnnn, ours and unique, and `source_key`, the source's own key,
+    blank when it has none. MARI no longer stands for the migration: it is the project's key.
     Every record gets one when it first reaches the decide-scope sheet
-    (`versions/0.2/registry/mig_keys.csv`, 442 keys), and its dossier keeps it.
+    (`versions/0.2/registry/mari_keys.csv`, 442 keys), and its dossier keeps it.
     `versions/0.2/pipeline/migrate_mig_keys_20261123.py` renamed the 31 `AIID-nnnn` dossiers: the five
-    renamed from MIG earlier that day got their old keys back (MIG-0003, 0016, 0017, 0019,
-    0020), the other 26 got MIG-0028 to MIG-0053 in AIID order. Each renamed dossier says so
+    renamed from MARI earlier that day got their old keys back (MARI-0003, 0016, 0017, 0019,
+    0020), the other 26 got MARI-0028 to MARI-0053 in AIID order. Each renamed dossier says so
     in its Verification notes. The decision logs and the gold set were rekeyed. The archived
     review rounds and `versions/poc/` keep the old ids.
 
 52. **Seven dossiers no longer assert `multi_agent: true`.** Set on 2026-11-13 from the review:
-    `false` on MIG-0002, MIG-0005, MIG-0013, MIG-0014 (reviewed out) and `unclear` on
-    MIG-0007, MIG-0022, MIG-0025. They are retained as screened negatives with the reason in
+    `false` on MARI-0002, MARI-0005, MARI-0013, MARI-0014 (reviewed out) and `unclear` on
+    MARI-0007, MARI-0022, MARI-0025. They are retained as screened negatives with the reason in
     `multi_agent_basis`, and `check` passes. Decide whether a dossier that fails Gate 1 should
     stay in `versions/0.2/incidents/` at all or move to a separate screened-out set — keeping them
     inflates "27 dossiers" as a headline count, since only 20 of the 27 are in scope.
@@ -386,8 +386,8 @@ multi-agent half of Gate IN, and Gate 2 for Classification, the failure-mode tre
     `run.py check` accepts it only as empty or exactly I28 and I29, on an in-scope dossier
     with no failure mode and neither id also in `instances`; `SKILL.md` is synced.
 
-    Not yet done: set it on the in-scope security dossiers. MIG-0019 lists I28 as an
-    ordinary instance though its source is `unreported`; MIG-0016, MIG-0018 and MIG-0020
+    Not yet done: set it on the in-scope security dossiers. MARI-0019 lists I28 as an
+    ordinary instance though its source is `unreported`; MARI-0016, MARI-0018 and MARI-0020
     list I28 too and each needs its quote confirmed or the id moved. `check` cannot yet tie
     the field to `multiplicity_role`, which is not in the schema (item 35).
 
@@ -405,43 +405,43 @@ multi-agent half of Gate IN, and Gate 2 for Classification, the failure-mode tre
     dossier's verification notes. Read: collusion.wiki in full, OpenAI's technical report
     pp. 1-20 of 32, the METR investigation, both Hugging Face posts, the Nextgov article,
     kennethdegraff.com/swarm (first 85 per cent verbatim), swarmtraces.org, AIID 1668 and 1800.
-    - FM3 stands on MIG-0016, MIG-0020 and MIG-0024, each on a quoted instance of one agent
+    - FM3 stands on MARI-0016, MARI-0020 and MARI-0024, each on a quoted instance of one agent
       acting on another's message.
-    - FM3 and I35 are withdrawn on MIG-0018 (Vanderbilt): the source shows agents writing to
+    - FM3 and I35 are withdrawn on MARI-0018 (Vanderbilt): the source shows agents writing to
       a shared place and no agent acting on another's entry. No failure mode; I28 and I29
       presumed.
-    - I28: kept on MIG-0016, now quoted (page creation outran the moderator's deletions);
-      replaced by a quoted I29 on MIG-0020; removed from MIG-0024.
-    - Corrected: MIG-0016's "more than 15,000 edits" is not in the report (it gives ~17,000
-      DSEWiki edits and ~18,000 posts); MIG-0020's date is 2026-07-08; MIG-0024's date was
+    - I28: kept on MARI-0016, now quoted (page creation outran the moderator's deletions);
+      replaced by a quoted I29 on MARI-0020; removed from MARI-0024.
+    - Corrected: MARI-0016's "more than 15,000 edits" is not in the report (it gives ~17,000
+      DSEWiki edits and ~18,000 posts); MARI-0020's date is 2026-07-08; MARI-0024's date was
       the disclosure date and is now 2026-05. Two truncated titles renamed (item 26).
-      MIG-0020 and MIG-0024 are now `verified`.
+      MARI-0020 and MARI-0024 are now `verified`.
 
     Follow-ups this raised:
-    - **MIG-0024 and MIG-0020 are two events in one chain, not duplicates.** OpenAI's report
+    - **MARI-0024 and MARI-0020 are two events in one chain, not duplicates.** OpenAI's report
       separates the May-July Artifactory activity from the Hugging Face intrusion of 8-13
       July. `versions/0.2/gold/dropped.csv` dropped G-024 as a duplicate of G-020 (item 37); revisit.
-    - **MIG-0018 may be one operation with MIG-0016** (391 Vanderbilt log addresses appear
+    - **MARI-0018 may be one operation with MARI-0016** (391 Vanderbilt log addresses appear
       verbatim in the DSEWiki posts). Decide under item 4; if merged, FM3 rests on the wiki.
     - swarmtraces.org does not cover Vanderbilt; the earlier note preferring it was wrong.
     - Not read: OpenAI report pp. 21-32, the last 15 per cent of the DeGraff page, the
       OpenAI blog posts (403), OpenAI's X statement on DSEWiki. `versions/0.2/gold/context/` was not
       updated with these readings.
     - Answer the new "Cooperated" question on the gold rows whenever Gate 2 is reviewed.
-      MIG-0019 still lists an unquoted I28 (item 54).
+      MARI-0019 still lists an unquoted I28 (item 54).
 
 56. **Gold set and dossier changes of 2026-11-14.**
     - **G-024 restored** to the gold set (item 37 reversed for that pair): 58 rows, 22 in,
       33 out, 3 unclear, 55 scorable, 21 distinct incidents. The ceiling is now 19 of 23,
       82.6%. `score_gate1.py` reads a restored row's earlier assertion from the dropped
       archive.
-    - **MIG-0018 merged into MIG-0016** (decides item 4 for this pair): one dossier for the
+    - **MARI-0018 merged into MARI-0016** (decides item 4 for this pair): one dossier for the
       DSEWiki and Vanderbilt activity, on the 391 shared addresses. G-049 is marked one
       incident with G-016. The primary source calls them "two operations", so the merge is a
       curatorial judgement and says so in the dossier. 26 dossiers.
     - **Gold ids are now permanent** (`versions/0.2/gold/gold_ids.csv`). They were dealt out by
       position, so removing any dossier would have renumbered every later row.
-    - MIG-0019 lowered to `partially_verified`: its verdict rests on a registry entry.
+    - MARI-0019 lowered to `partially_verified`: its verdict rests on a registry entry.
 
 57. **Pipeline decisions of 2026-11-14.** **Decided 2026-11-14** with the user.
     - **The record pass counts agents, not systems.** v1 asked how many "AI systems" acted,
@@ -584,14 +584,14 @@ multi-agent half of Gate IN, and Gate 2 for Classification, the failure-mode tre
 63. **First classifier run over the AIID queue, 2026-11-15/16.** 361 queued records: 258 out
     of scope on a reading (one agent or none), 103 through the gates, of which 102 are
     review items. Six AIID records duplicate existing dossiers and should be linked as
-    sources, not promoted (this is item 25 in practice): 1556 → MIG-0015, 1668 and 1800 →
-    MIG-0016, 1797 → MIG-0017, 1646 → MIG-0019, 1604 → MIG-0020. Source-pass quotes came
+    sources, not promoted (this is item 25 in practice): 1556 → MARI-0015, 1668 and 1800 →
+    MARI-0016, 1797 → MARI-0017, 1646 → MARI-0019, 1604 → MARI-0020. Source-pass quotes came
     through WebFetch's summariser and must be checked against the page before they enter a
     dossier. To do: review the 103 proposals; promote the new candidates (strongest: AIID
     7, 1263, 28, 528, 794, 1633, 1794, 1796, 1766).
     **Done 2026-11-23**, except 1556: the 103 were reviewed (35 in, 61 out, 7 unclear), the
     other five duplicates were linked (item 25), and 26 new dossiers were promoted. 1263 was
-    not promoted. 1054 turned out to be a sixth duplicate, of MIG-0003.
+    not promoted. 1054 turned out to be a sixth duplicate, of MARI-0003.
 
 64. **Review is two spreadsheets, 2026-11-18.** `versions/0.2/review/1_decide_scope.xlsx` (scope:
     in, out, unclear) and `2_promote.xlsx` (yes, no), with the logs `scope_decisions_log.csv`
@@ -608,8 +608,8 @@ multi-agent half of Gate IN, and Gate 2 for Classification, the failure-mode tre
       A decided record in no incident is listed on sheet 1 with its decision: changing it
       decides again, and the log keeps both rows. That covers reversing a scope decision
       and a promote `no` (give the record a `duplicate_of`). See `versions/0.2/review/README.md`.
-    - *Open:* aiid:1556 (MIG-0399) was decided `out` on 2026-11-23, but the duplicate
-      proposer finds it the same incident as MIG-0015, which is in scope. Decide it again
+    - *Open:* aiid:1556 (MARI-0399) was decided `out` on 2026-11-23, but the duplicate
+      proposer finds it the same incident as MARI-0015, which is in scope. Decide it again
       on sheet 1.
     - The sheets are generated and gitignored. `review` and `derive` read a sheet before
       they replace it, so filled rows are kept; an invalid row is reported by record_key and
@@ -656,7 +656,7 @@ multi-agent half of Gate IN, and Gate 2 for Classification, the failure-mode tre
     (aiid:1633, 1766, 1781 fit none of the 36).
 
 67. **A blog read as the full primary, and one failure judged where a record holds several,
-    2026-12-09.** Found on sheet 2 at MIG-0040: extract_gate v7 proposed Gate MA no because
+    2026-12-09.** Found on sheet 2 at MARI-0040: extract_gate v7 proposed Gate MA no because
     (a) enrich_context marked AISI's blog `primary_full` while noting the linked 35-page PDF
     was not read, and only the PDF holds the cross-agent events (Table 3 p.10, App. A.3 and
     A.7: GitHub accounts seized from other agents, a shared C2 repo); and (b) the prompt asks
@@ -669,31 +669,31 @@ multi-agent half of Gate IN, and Gate 2 for Classification, the failure-mode tre
       each, Gate MA yes if any one passes, and name the failure the answer rests on.
       Calibrate on the gold set first.
     - Re-read the records whose reading says `primary_full` but a linked report was not
-      read: aiid:1390 (closed at the reading, no dossier), MIG-0409 and MIG-0416 (decided
-      out), MIG-0040.
-    - Review card `common.md`: add the MIG-0040 lesson. Dossier MIG-0040: add Table 3 and
+      read: aiid:1390 (closed at the reading, no dossier), MARI-0409 and MARI-0416 (decided
+      out), MARI-0040.
+    - Review card `common.md`: add the MARI-0040 lesson. Dossier MARI-0040: add Table 3 and
       the account takeovers to its prose.
-    - Same pattern at MIG-0053: the pipeline read only Epoch's report; the cross-agent
+    - Same pattern at MARI-0053: the pipeline read only Epoch's report; the cross-agent
       event is in Trajectory's two posts (2026-11-13), on Trajectory's vulnerable clone,
       not on Epoch's live site. Retitle the dossier and split its prose: the multi-agent
       breach on the clone, apart from the single-agent probes of the live site.
     - Prompt wording: extract_gate v7 and enrich_context v3 say "scope" for Gate MA in six
       places; fix in the next versions.
     - The card lesson is done (2026-12-10): an incident's proposal can rest on its weakest
-      record (MIG-0020: Gate MA basis proposed presumed from Hugging Face's post, while
+      record (MARI-0020: Gate MA basis proposed presumed from Hugging Face's post, while
       OpenAI's report, another source of the incident, shows a credential handoff). The
       proposal should come from the incident's best reading, not its canonical record's.
 
 68. **Are simple social-media bots agents for Gate MA? 2026-12-10.** Found in the ma_basis
     review on sheet 2. Four incidents admitted on the curator's Gate MA yes of 2026-11-23
-    rest on bot networks whose sources do not say the bots used AI: MIG-0030 (CMU: "66
-    percent of tweets came from real people using bot accounts"), MIG-0032 (ABC News: only
-    the detection tool, Botometer, is machine learning; secondary reading only), MIG-0038
-    and MIG-0444 (the sources barely show two AI agents). Their ma_basis is decided (shown,
+    rest on bot networks whose sources do not say the bots used AI: MARI-0030 (CMU: "66
+    percent of tweets came from real people using bot accounts"), MARI-0032 (ABC News: only
+    the detection tool, Botometer, is machine learning; secondary reading only), MARI-0038
+    and MARI-0444 (the sources barely show two AI agents). Their ma_basis is decided (shown,
     shown, presumed, presumed), but that does not settle Gate MA. Decide what counts as an
     agent here (`versions/0.2/docs/definitions.md` § Gate MA, "Count agents, not systems"),
     then re-decide Gate MA for the four; a no takes each out of the report.
-    - Also from this review: the Vanderbilt link-shortener activity stays in MIG-0016 by the
+    - Also from this review: the Vanderbilt link-shortener activity stays in MARI-0016 by the
       curator's decision of 2026-12-10 (one swarm, on 391 shared addresses). The merge of
       2026-11-14 had been made by Claude with no logged reason; the reason is now on sheet 2.
 

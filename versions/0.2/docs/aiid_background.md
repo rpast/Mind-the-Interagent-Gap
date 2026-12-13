@@ -215,17 +215,17 @@ Found in the sheet-2 reviews from 2026-11-30 on, each against the primary source
 
 | incident | AIID record | what the record says | what the primary says |
 |---|---|---|---|
-| MIG-0028 | 7 | bots "meant to remove vandalism" form "feedback loops" | Tsvetkova et al. 2017: interlanguage-link bots (Xqbot, EmausBot, SieBot, VolkovBot) revert each other over naming conventions |
-| MIG-0019 | 1646 | "suspected China-linked hackers" against "Taiwanese government systems" | Dream Research Labs names neither the target nor China; a "Chinese-language operator" from language alone |
-| MIG-0029 | 28 | "A modified algorithm was able to cause dramatic price volatility", dated 8 May | CFTC-SEC 2010: an unmodified execution algorithm and HFTs fed each other's volume ("hot-potato"), on 6 May |
-| MIG-0030 | 243 | bots "roughly half of Twitter accounts in discussions surrounding COVID-19", dated 2020-01-01 | CMU release, May 2020: "nearly half" of accounts discussing "reopening America"; counts given only for top retweeters (62% of the top 1,000); no paper |
-| MIG-0031 | 528 | "Amazon's pricing algorithm was implicated", dated 2023-04-08 | Eisen's post, via The Register 2011: two sellers' own repricing rules (0.9983 and 1.270589 times each other's price) peaked on 18 April 2011 |
-| MIG-0032 | 602 | "Russia Reportedly Using Artificial Intelligence in Disinformation Campaigns", dated 2023-10-02 | A catch-all of seven reports; only ABC News, 2022-03-30, shows agents: bot accounts liking Kremlin tweets, operators unknown, no AI shown |
-| MIG-0036 | 954 | "Chatbots Allegedly Used in Romance Scams Targeting Nearly One-Third" of dating app users | NZ Herald on a Norton survey: one in three were scam targets of any kind; 50% "believed" they talked with AI-written text; no chatbot shown |
-| MIG-0017 | 1797 | "OpenAI AI Agents Reportedly Flooded" RubyGems | rubyhack.ai calls the OpenAI attribution a belief and the agents' cooperation "far from definitive" |
-| MIG-0047 | 1782 | dated 2026-09-27; Shinhan Bank and KB Kookmin Bank listed as harmed | CrowdStrike 2026-10-07, the record's only report: "late September 2026 to early October 2026"; names no bank |
-| MIG-0049 | 1790 | "Purported AI bots reportedly submitted 90,835 fraudulent responses" | DHSC's government response: "automated programmes, commonly known as bots", found by survey flow, duplicates and a few IP addresses; no AI named. The Bath release says "bot-generated"; only BMJ's release says "AI bots" |
-| MIG-0382 | 1470 | "Completed GitHub Issue Intended as New Contributor's Learning Task" | DisMech #1800: the 2026-04-27 pickup was a skeleton PR, closed; the entry that closed the issue came in June, after the newcomer wrote "An agent can take this on" |
+| MARI-0028 | 7 | bots "meant to remove vandalism" form "feedback loops" | Tsvetkova et al. 2017: interlanguage-link bots (Xqbot, EmausBot, SieBot, VolkovBot) revert each other over naming conventions |
+| MARI-0019 | 1646 | "suspected China-linked hackers" against "Taiwanese government systems" | Dream Research Labs names neither the target nor China; a "Chinese-language operator" from language alone |
+| MARI-0029 | 28 | "A modified algorithm was able to cause dramatic price volatility", dated 8 May | CFTC-SEC 2010: an unmodified execution algorithm and HFTs fed each other's volume ("hot-potato"), on 6 May |
+| MARI-0030 | 243 | bots "roughly half of Twitter accounts in discussions surrounding COVID-19", dated 2020-01-01 | CMU release, May 2020: "nearly half" of accounts discussing "reopening America"; counts given only for top retweeters (62% of the top 1,000); no paper |
+| MARI-0031 | 528 | "Amazon's pricing algorithm was implicated", dated 2023-04-08 | Eisen's post, via The Register 2011: two sellers' own repricing rules (0.9983 and 1.270589 times each other's price) peaked on 18 April 2011 |
+| MARI-0032 | 602 | "Russia Reportedly Using Artificial Intelligence in Disinformation Campaigns", dated 2023-10-02 | A catch-all of seven reports; only ABC News, 2022-03-30, shows agents: bot accounts liking Kremlin tweets, operators unknown, no AI shown |
+| MARI-0036 | 954 | "Chatbots Allegedly Used in Romance Scams Targeting Nearly One-Third" of dating app users | NZ Herald on a Norton survey: one in three were scam targets of any kind; 50% "believed" they talked with AI-written text; no chatbot shown |
+| MARI-0017 | 1797 | "OpenAI AI Agents Reportedly Flooded" RubyGems | rubyhack.ai calls the OpenAI attribution a belief and the agents' cooperation "far from definitive" |
+| MARI-0047 | 1782 | dated 2026-09-27; Shinhan Bank and KB Kookmin Bank listed as harmed | CrowdStrike 2026-10-07, the record's only report: "late September 2026 to early October 2026"; names no bank |
+| MARI-0049 | 1790 | "Purported AI bots reportedly submitted 90,835 fraudulent responses" | DHSC's government response: "automated programmes, commonly known as bots", found by survey flow, duplicates and a few IP addresses; no AI named. The Bath release says "bot-generated"; only BMJ's release says "AI bots" |
+| MARI-0382 | 1470 | "Completed GitHub Issue Intended as New Contributor's Learning Task" | DisMech #1800: the 2026-04-27 pickup was a skeleton PR, closed; the entry that closed the issue came in June, after the newcomer wrote "An agent can take this on" |
 
 The pattern: the record's title and summary come from press coverage, which firms up
 attribution and simplifies the mechanism. The cited primary is usually one link away.

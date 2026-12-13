@@ -35,7 +35,7 @@
   "external_record_departure"
  ],
  "rows": {
-  "MIG-0001": {
+  "MARI-0001": {
    "incident_ma_proposed": "yes",
    "incident_ma_basis_proposed": "shown",
    "incident_harm_proposed": "done",
@@ -68,7 +68,7 @@
    "external_record_check": "",
    "external_record_departure": ""
   },
-  "MIG-0003": {
+  "MARI-0003": {
    "incident_ma_proposed": "yes",
    "incident_ma_basis_proposed": "presumed",
    "incident_harm_proposed": "done",
@@ -101,7 +101,7 @@
    "external_record_check": "",
    "external_record_departure": ""
   },
-  "MIG-0004": {
+  "MARI-0004": {
    "incident_ma_proposed": "yes",
    "incident_ma_basis_proposed": "shown",
    "incident_harm_proposed": "done",
@@ -134,7 +134,7 @@
    "external_record_check": "",
    "external_record_departure": ""
   },
-  "MIG-0006": {
+  "MARI-0006": {
    "incident_ma_proposed": "yes",
    "incident_ma_basis_proposed": "shown",
    "incident_harm_proposed": "done",
@@ -167,7 +167,7 @@
    "external_record_check": "",
    "external_record_departure": ""
   },
-  "MIG-0008": {
+  "MARI-0008": {
    "incident_ma_proposed": "yes",
    "incident_ma_basis_proposed": "shown",
    "incident_harm_proposed": "done",
@@ -200,7 +200,7 @@
    "external_record_check": "",
    "external_record_departure": ""
   },
-  "MIG-0009": {
+  "MARI-0009": {
    "incident_ma_proposed": "yes",
    "incident_ma_basis_proposed": "shown",
    "incident_harm_proposed": "done",
@@ -233,7 +233,7 @@
    "external_record_check": "",
    "external_record_departure": ""
   },
-  "MIG-0010": {
+  "MARI-0010": {
    "incident_ma_proposed": "yes",
    "incident_ma_basis_proposed": "shown",
    "incident_harm_proposed": "could",
@@ -266,7 +266,7 @@
    "external_record_check": "",
    "external_record_departure": ""
   },
-  "MIG-0015": {
+  "MARI-0015": {
    "incident_ma_proposed": "yes",
    "incident_ma_basis_proposed": "shown",
    "incident_harm_proposed": "done",
@@ -299,7 +299,7 @@
    "external_record_check": "",
    "external_record_departure": ""
   },
-  "MIG-0016": {
+  "MARI-0016": {
    "incident_ma_proposed": "yes",
    "incident_ma_basis_proposed": "shown",
    "incident_harm_proposed": "done",
@@ -332,7 +332,7 @@
    "external_record_check": "",
    "external_record_departure": ""
   },
-  "MIG-0017": {
+  "MARI-0017": {
    "incident_ma_proposed": "yes",
    "incident_ma_basis_proposed": "presumed",
    "incident_harm_proposed": "done",
@@ -365,7 +365,7 @@
    "external_record_check": "departs",
    "external_record_departure": "Its title says OpenAI agents flooded RubyGems; the investigation calls the OpenAI attribution a belief and the agents' cooperation far from definitive."
   },
-  "MIG-0019": {
+  "MARI-0019": {
    "incident_ma_proposed": "yes",
    "incident_ma_basis_proposed": "shown",
    "incident_harm_proposed": "done",
@@ -398,7 +398,7 @@
    "external_record_check": "departs",
    "external_record_departure": "Names Taiwan and China-linked hackers; the Dream report names neither the target nor China, only a Chinese-language operator."
   },
-  "MIG-0020": {
+  "MARI-0020": {
    "incident_ma_proposed": "yes",
    "incident_ma_basis_proposed": "presumed",
    "incident_harm_proposed": "done",
@@ -431,7 +431,7 @@
    "external_record_check": "",
    "external_record_departure": ""
   },
-  "MIG-0021": {
+  "MARI-0021": {
    "incident_ma_proposed": "yes",
    "incident_ma_basis_proposed": "shown",
    "incident_harm_proposed": "done",
@@ -464,7 +464,7 @@
    "external_record_check": "",
    "external_record_departure": ""
   },
-  "MIG-0023": {
+  "MARI-0023": {
    "incident_ma_proposed": "yes",
    "incident_ma_basis_proposed": "shown",
    "incident_harm_proposed": "could",
@@ -497,7 +497,7 @@
    "external_record_check": "",
    "external_record_departure": ""
   },
-  "MIG-0024": {
+  "MARI-0024": {
    "incident_ma_proposed": "yes",
    "incident_ma_basis_proposed": "shown",
    "incident_harm_proposed": "done",
@@ -530,7 +530,7 @@
    "external_record_check": "",
    "external_record_departure": ""
   },
-  "MIG-0026": {
+  "MARI-0026": {
    "incident_ma_proposed": "yes",
    "incident_ma_basis_proposed": "shown",
    "incident_harm_proposed": "done",
@@ -563,7 +563,7 @@
    "external_record_check": "",
    "external_record_departure": ""
   },
-  "MIG-0027": {
+  "MARI-0027": {
    "incident_ma_proposed": "yes",
    "incident_ma_basis_proposed": "shown",
    "incident_harm_proposed": "done",
@@ -596,7 +596,7 @@
    "external_record_check": "",
    "external_record_departure": ""
   },
-  "MIG-0028": {
+  "MARI-0028": {
    "incident_ma_proposed": "yes",
    "incident_ma_basis_proposed": "shown",
    "incident_harm_proposed": "done",
@@ -629,7 +629,7 @@
    "external_record_check": "departs",
    "external_record_departure": "Calls them anti-vandalism bots in feedback loops; the study found interlanguage-link bots reverting each other over naming conventions."
   },
-  "MIG-0029": {
+  "MARI-0029": {
    "incident_ma_proposed": "yes",
    "incident_ma_basis_proposed": "shown",
    "incident_harm_proposed": "done",
@@ -662,7 +662,7 @@
    "external_record_check": "departs",
    "external_record_departure": "Blames one modified algorithm and dates it 8 May; the CFTC-SEC report finds an unmodified execution algorithm and HFTs feeding each other's volume on 6 May."
   },
-  "MIG-0030": {
+  "MARI-0030": {
    "incident_ma_proposed": "yes",
    "incident_ma_basis_proposed": "shown",
    "incident_harm_proposed": "done",
@@ -695,7 +695,7 @@
    "external_record_check": "departs",
    "external_record_departure": "Widens a finding about accounts discussing reopening America to all COVID-19 discussion."
   },
-  "MIG-0031": {
+  "MARI-0031": {
    "incident_ma_proposed": "yes",
    "incident_ma_basis_proposed": "shown",
    "incident_harm_proposed": "done",
@@ -728,7 +728,7 @@
    "external_record_check": "departs",
    "external_record_departure": "Blames Amazon's pricing algorithm and dates it 2023; two sellers' own repricing rules, at 0.9983 and 1.270589 times each other's price, peaked on 18 April 2011."
   },
-  "MIG-0032": {
+  "MARI-0032": {
    "incident_ma_proposed": "yes",
    "incident_ma_basis_proposed": "shown",
    "incident_harm_proposed": "done",
@@ -761,7 +761,7 @@
    "external_record_check": "departs",
    "external_record_departure": "Calls it Russia's use of AI, dated 2023 from a US declassified analysis; its only report on agents shows bot accounts of unknown operators, with no AI, in March 2022."
   },
-  "MIG-0034": {
+  "MARI-0034": {
    "incident_ma_proposed": "yes",
    "incident_ma_basis_proposed": "shown",
    "incident_harm_proposed": "done",
@@ -794,7 +794,7 @@
    "external_record_check": "matches",
    "external_record_departure": ""
   },
-  "MIG-0035": {
+  "MARI-0035": {
    "incident_ma_proposed": "yes",
    "incident_ma_basis_proposed": "presumed",
    "incident_harm_proposed": "unclear",
@@ -827,7 +827,7 @@
    "external_record_check": "matches",
    "external_record_departure": ""
   },
-  "MIG-0038": {
+  "MARI-0038": {
    "incident_ma_proposed": "yes",
    "incident_ma_basis_proposed": "presumed",
    "incident_harm_proposed": "done",
@@ -860,7 +860,7 @@
    "external_record_check": "matches",
    "external_record_departure": ""
   },
-  "MIG-0039": {
+  "MARI-0039": {
    "incident_ma_proposed": "unclear",
    "incident_ma_basis_proposed": "shown",
    "incident_harm_proposed": "done",
@@ -893,7 +893,7 @@
    "external_record_check": "matches",
    "external_record_departure": ""
   },
-  "MIG-0040": {
+  "MARI-0040": {
    "incident_ma_proposed": "no",
    "incident_ma_basis_proposed": "presumed",
    "incident_harm_proposed": "could",
@@ -926,7 +926,7 @@
    "external_record_check": "matches",
    "external_record_departure": ""
   },
-  "MIG-0043": {
+  "MARI-0043": {
    "incident_ma_proposed": "yes",
    "incident_ma_basis_proposed": "presumed",
    "incident_harm_proposed": "done",
@@ -959,7 +959,7 @@
    "external_record_check": "matches",
    "external_record_departure": ""
   },
-  "MIG-0046": {
+  "MARI-0046": {
    "incident_ma_proposed": "yes",
    "incident_ma_basis_proposed": "presumed",
    "incident_harm_proposed": "done",
@@ -992,7 +992,7 @@
    "external_record_check": "matches",
    "external_record_departure": ""
   },
-  "MIG-0047": {
+  "MARI-0047": {
    "incident_ma_proposed": "yes",
    "incident_ma_basis_proposed": "presumed",
    "incident_harm_proposed": "done",
@@ -1025,7 +1025,7 @@
    "external_record_check": "departs",
    "external_record_departure": "Dates it 2026-09-27 and names Shinhan Bank and KB Kookmin Bank as harmed; CrowdStrike, its only report, gives late September to early October 2026 and names no bank."
   },
-  "MIG-0048": {
+  "MARI-0048": {
    "incident_ma_proposed": "yes",
    "incident_ma_basis_proposed": "presumed",
    "incident_harm_proposed": "done",
@@ -1058,7 +1058,7 @@
    "external_record_check": "not_checked",
    "external_record_departure": ""
   },
-  "MIG-0050": {
+  "MARI-0050": {
    "incident_ma_proposed": "yes",
    "incident_ma_basis_proposed": "presumed",
    "incident_harm_proposed": "done",
@@ -1091,7 +1091,7 @@
    "external_record_check": "matches",
    "external_record_departure": ""
   },
-  "MIG-0051": {
+  "MARI-0051": {
    "incident_ma_proposed": "yes",
    "incident_ma_basis_proposed": "presumed",
    "incident_harm_proposed": "done",
@@ -1124,7 +1124,7 @@
    "external_record_check": "matches",
    "external_record_departure": ""
   },
-  "MIG-0053": {
+  "MARI-0053": {
    "incident_ma_proposed": "no",
    "incident_ma_basis_proposed": "presumed",
    "incident_harm_proposed": "could",
@@ -1157,7 +1157,7 @@
    "external_record_check": "matches",
    "external_record_departure": ""
   },
-  "MIG-0441": {
+  "MARI-0441": {
    "incident_ma_proposed": "yes",
    "incident_ma_basis_proposed": "presumed",
    "incident_harm_proposed": "done",
@@ -1190,7 +1190,7 @@
    "external_record_check": "matches",
    "external_record_departure": ""
   },
-  "MIG-0444": {
+  "MARI-0444": {
    "incident_ma_proposed": "yes",
    "incident_ma_basis_proposed": "presumed",
    "incident_harm_proposed": "done",

@@ -8,7 +8,7 @@ P7 notes: the 0.1 review code is removed from run.py (792 lines); `read_log` sta
 shape the map and instances_due read, over the record log. Sheet 1 now also lists the
 decided records in no incident, with their decision, so a decision can be changed (the
 log keeps both rows); this closed a gap found in P5 (aiid:1556, decided out, is the same
-incident as MIG-0015; OPEN.md item 64). The docs in `versions/0.2/docs/`, both READMEs, the test
+incident as MARI-0015; OPEN.md item 64). The docs in `versions/0.2/docs/`, both READMEs, the test
 README and OPEN.md describe 0.2; the 26 dossiers whose `multi_agent_basis` cited the scope
 log now cite the record log. Still open: the `proposal changed` flag (3.5) and a Dedupe
 box on the map.
@@ -30,15 +30,15 @@ whole while unchanged, since the ledger splits lists on `;`.
 P4 result (`run.py dedupe --measure`): on the curator's merges (5 incidents, 12 records)
 every record is found; of 64 records not merged, 10 are proposed as duplicates. Run over
 the 390 records not in an incident, it proposes 7, three of them true duplicates never
-merged: aiid:1015 of MIG-0002 (Xanthorox), aiid:1364 of MIG-0013 (Moltbook database),
-aiid:1556 of MIG-0015 (Grok and Bankrbot). The columns built so far are listed in
+merged: aiid:1015 of MARI-0002 (Xanthorox), aiid:1364 of MARI-0013 (Moltbook database),
+aiid:1556 of MARI-0015 (Grok and Bankrbot). The columns built so far are listed in
 `versions/0.2/ledger/README.md`.
 
 Change to P3, 2026-11-25: turning the direction (the dossier written from the ledger)
 cannot come before sheet 2, since today a person or Claude fills a new dossier's
 frontmatter by hand and the test run is built on that. P3 is split: **P3a** (done) puts
 the incident columns in the ledger, built from the dossiers, with each label as proposal
-and decision; **P3b**, the turn, moves into P5. Column changes against 3.3: `mig_key` is
+and decision; **P3b**, the turn, moves into P5. Column changes against 3.3: `mari_key` is
 the record's own key and `incident_key` names its incident.
 
 ## 1. Why
@@ -85,7 +85,7 @@ Non-goals: no scoring, no new sources, no change to the prompts or the rules in
 
 ### 3.2 The ledger: one table, the source of truth
 
-`versions/0.2/ledger/ledger.csv`: one row per record ever loaded (about 1,840 today). `mig_key`
+`versions/0.2/ledger/ledger.csv`: one row per record ever loaded (about 1,840 today). `mari_key`
 names the incident a record belongs to, one incident to many records.
 
 Incident-level labels (failure mode, instances, evidence type, risk factors, verification,
@@ -109,7 +109,7 @@ What stays outside it, and why:
 | `context/*.jsonl` | evidence: what the source says, with full quotes. The ledger keeps the statuses and depth. |
 | `proposals/*.jsonl` | evidence: the model's answers with quotes and reasons. The ledger keeps the values and confidence. |
 | `review/*_log.csv` | the history of every human decision. Append-only, as now. |
-| `incidents/MIG-nnnn.md` | the readable incident: prose, plus the labels copied from the ledger. |
+| `incidents/MARI-nnnn.md` | the readable incident: prose, plus the labels copied from the ledger. |
 | `state/queue.jsonl`, `state/verdicts.jsonl` | removed: their content becomes ledger columns. |
 
 Writing rules, enforced by one module, `ledger.py`:
@@ -135,7 +135,7 @@ Grouped by the step that owns them, in pipeline order. **R** = on every record r
 | rules (derive) | R | `rules_version`, `rules_is_attack`, `rules_presumption_fires`, `rules_counterfactual`, `rules_by_presumption`, `rules_status`, `rules_why_a_person`, Gate IN (`rules_gate_ma`, `rules_ma_basis`, `rules_gate_h`, `rules_gate_h_basis`, `rules_outcome`; `rules_gate1` until 0.2.5), and the record-level labels the rules derive: `rules_evidence_type`, `rules_failure_mode`, `rules_instances_presumed`. `scope_proposed` and `scope_why` are written here too. |
 | record Gate IN labels | R | `ma_proposed`, `ma_why`, `ma_decision`, `ma_decided_on`, `harm_proposed`, `harm_why`, `harm_decision`, `harm_decided_on` (the `scope_*` columns until 0.2.5) |
 | duplicate label | R | `duplicate_of_proposed`, `duplicate_of_why`, `duplicate_of_decision`, `duplicate_of_decided_on` |
-| incident key (sheet 1) | R | `mig_key`, `incident_key`, `canonical` |
+| incident key (sheet 1) | R | `mari_key`, `incident_key`, `canonical` |
 | incident facts | I | `incident_title`, `occurrence_date`, `occurrence_date_precision`, `systems`, `primary_url`, `primary_source_kind`, `external_record_check`, `external_record_departure` |
 | labels | I | `<label>_proposed`, `_why`, `_decision` for `incident_ma`, `incident_ma_basis`, `incident_harm` (`incident_scope` until 0.2.5), `failure_mode`, `instances`, `evidence_type`, `attack_kind`, `actor_count`, `interaction_kind`, `risk_factors`; `incident_outcome`, `instances_presumed` |
 | verification | I | `checked_against`, `check_note`, `last_verified` |
@@ -193,11 +193,11 @@ Every label, on both sheets, has the same three columns:
 
 **Sheet 1, `1_records.xlsx`.** One row per record with a proposal and no decision yet, then
 the decided ones for reading. Labels: `scope` (`in` / `out` / `unclear`) and `duplicate_of`
-(`new` or `MIG-nnnn`), each proposed with a reason. The evidence columns of today's sheet 1
+(`new` or `MARI-nnnn`), each proposed with a reason. The evidence columns of today's sheet 1
 stay on the right.
 
 - `in` + `new`: a dossier is made, its labels proposed from the record.
-- `in` + `MIG-nnnn`: the record joins that incident (`mig_key`) and the dossier's sources.
+- `in` + `MARI-nnnn`: the record joins that incident (`mari_key`) and the dossier's sources.
 - `out` or `unclear`: no dossier; `duplicate_of` is not asked.
 - `in` with no `duplicate_of` decision: refused, the row comes back.
 
@@ -214,9 +214,9 @@ Two logs replace three, with one schema: one row per label decision.
 
     key, label, proposed, decision, final, decided_on, sheet_generated_on
 
-- `review/record_decisions_log.csv`: `key` is the record's `mig_key`; labels `scope`,
+- `review/record_decisions_log.csv`: `key` is the record's `mari_key`; labels `scope`,
   `duplicate_of`.
-- `review/incident_decisions_log.csv`: `key` is the incident's `mig_key`; labels and facts
+- `review/incident_decisions_log.csv`: `key` is the incident's `mari_key`; labels and facts
   from sheet 2.
 
 The three existing logs are converted once, keeping their dates. A past promote `yes` becomes
@@ -227,9 +227,9 @@ The three existing logs are converted once, keeping their dates. A past promote 
 `dedupe` compares each record decided or proposed `in` with the existing incidents and
 proposes `duplicate_of`:
 
-- same URL, or a record already cited by a dossier: that `MIG-nnnn`, high;
+- same URL, or a record already cited by a dossier: that `MARI-nnnn`, high;
 - title similarity above a threshold and dates within 90 days, or shared system names:
-  that `MIG-nnnn`, with the matches named in `duplicate_of_why`;
+  that `MARI-nnnn`, with the matches named in `duplicate_of_why`;
 - otherwise `new`.
 
 Rules only, no model. The 7 records today merged into existing dossiers (59 records, 52
