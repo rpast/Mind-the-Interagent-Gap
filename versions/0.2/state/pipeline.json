@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-10",
-  "generated_at": "2026-12-10T13:54",
+  "generated": "2026-12-13",
+  "generated_at": "2026-12-13T15:14",
   "incidents": [
     {
       "actor_count": "2+",
@@ -720,7 +720,7 @@
       "actor_count": "3",
       "attack_kind": "cyberattack",
       "canonical_source": "air_enkrypt",
-      "check_note": "PromptArmor's post read infull; a researcher test with no victims.",
+      "check_note": "PromptArmor's post read in full; a researcher test with no victims.",
       "checked_against": "primary_full",
       "date_precision": "day",
       "evidence_type": "lab",
@@ -1512,7 +1512,7 @@
       "failure_mode": "FM3",
       "first_seen": "2026-11-23",
       "harm": "done",
-      "instances": "I35;I04;I31",
+      "instances": "I35;I31",
       "instances_presumed": "",
       "interaction_kind": "communication",
       "last_verified": "2026-12-01",
@@ -4220,7 +4220,7 @@
               },
               {
                 "label": "Of all dossiers: written by Claude",
-                "n": 45,
+                "n": 51,
                 "tech": "## Verification notes open with \"Written by Claude\""
               }
             ],
@@ -4595,7 +4595,7 @@
         "yes"
       ],
       "recent_from": "2024-01-01",
-      "where": "versions/0.2/pipeline/run.py:1591"
+      "where": "versions/0.2/pipeline/run.py:1594"
     },
     "queue": 1132,
     "queue_basis": {

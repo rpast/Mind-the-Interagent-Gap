@@ -1145,9 +1145,10 @@ def decide_incident_gates(rm, lr, ma_cell, harm_cell, snap, c, generated, where)
     append_log(rm, "incident", rows)
     path = rm.dossier_path(inc)
     meta, body = rm.read_dossier(path)
-    meta["multi_agent_basis"] = scope_basis(rm, meta.get("multi_agent_basis"), 1,
-                                            gates_said(ma, harm, result) if changed else None,
-                                            reason)
+    meta["multi_agent_basis"], retired = scope_basis(
+        rm, meta.get("multi_agent_basis"), 1,
+        gates_said(ma, harm, result) if changed else None, reason)
+    body = rm.to_history(body, "multi_agent_basis", retired)
     rm.write_dossier_body(path, meta, body)
     rm.info(f"  ok    {inc}: " + ", ".join(
         [f"{gates_said(ma, harm, result)}, decided on sheet 1"
@@ -1162,14 +1163,18 @@ def gates_said(ma, harm, result):
 
 
 def scope_basis(rm, basis, sheet, scope, reason):
-    """A dossier's multi_agent_basis with what a person said on a sheet added: the new
-    scope decision, if there is one, and the reason, if one was given."""
+    """(basis, retired): a dossier's multi_agent_basis as it stands now, and the text it
+    takes out of force. A new scope decision starts the basis afresh, with the reason if one
+    was given, and retires the old one, which goes to ## Notes history; a reason alone is
+    added to the decision in force."""
     if scope:
         said = f"{scope} decided by a person on sheet {sheet} on {rm.TODAY}"
         said += f": {reason.strip()}" if reason and reason.strip() else "; no reason given"
     else:
         said = f"Scope reason given by a person on sheet {sheet} on {rm.TODAY}: {reason.strip()}"
-    return f"{sentence(basis or '')} {sentence(said)}".strip()
+    if scope:
+        return sentence(said), (basis or "").strip()
+    return f"{sentence(basis or '')} {sentence(said)}".strip(), ""
 
 
 def sentence(text):
@@ -1268,8 +1273,9 @@ INCIDENT_HELP = [
     "not_checked. It says what was read, not how sure we are. input_check_note: one "
     "sentence on one line, about 160 characters, saying what was read and what is still "
     "unconfirmed; the report shows it beside the check.",
-    "input_reason goes into the incident's scope basis; input_verification_note is added "
-    "to ## Verification notes with the date. Raising checked_against sets last_verified "
+    "input_reason goes into the incident's scope basis, or only into the log when the row "
+    "changes other labels. input_verification_note is the whole note in force: it replaces "
+    "## Verification notes, and the note before it moves to ## Notes history. Raising checked_against sets last_verified "
     "to today unless you set it.",
     "A row that would break a dossier rule (run.py check) is not written. An edit to a value "
     "or a decision that changed after the sheet was written is refused. A refused row "
@@ -1604,13 +1610,20 @@ def read_incidents_sheet(rm):
         new["incident_outcome"] = incident_outcome(rm, new) or ""
         scope_now = gates_said(new["incident_ma_decision"], new["incident_harm_decision"],
                                new["incident_outcome"] or "review") if moved else None
-        if notes.get("reason") or scope_now:
-            new_meta["multi_agent_basis"] = scope_basis(
-                rm, meta.get("multi_agent_basis"), 2, scope_now, notes.get("reason", ""))
         new_body = body
+        # a reason given with other labels only (instances, say) is theirs: it stays in the
+        # log and is no reason for the scope
+        labels = {e["label"] for e in entries}
+        about_scope = not labels or labels & {"incident_ma", "incident_ma_basis", "incident_harm"}
+        if scope_now or (notes.get("reason") and about_scope):
+            new_meta["multi_agent_basis"], retired = scope_basis(
+                rm, meta.get("multi_agent_basis"), 2, scope_now, notes.get("reason", ""))
+            new_body = rm.to_history(new_body, "multi_agent_basis", retired)
         if notes.get("verification_note"):
-            new_body = rm.add_to_section(body, "Verification notes",
-                                         f"Curator, {rm.TODAY}: {notes['verification_note']}")
+            # ## Verification notes says only what holds now: the new note replaces the one
+            # before it, which moves to ## Notes history
+            new_body = rm.replace_notes(new_body,
+                                        f"Curator, {rm.TODAY}: {notes['verification_note']}")
             if new_body is None:
                 rm.info(f"  warn  {where}: no ## Verification notes section; not written")
                 refuse(inc, c)

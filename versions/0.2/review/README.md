@@ -190,8 +190,12 @@ fill them, and go into the dossier, the index and the report:
   a departure under any other value. This is how the report shows what we found against
   AIID (`../docs/aiid_background.md`, Record text found misleading).
 
-`reason` is added to the incident's `multi_agent_basis`; `verification_note` to `## Verification
-notes`, dated, once (the same note again is not added twice).
+`reason` goes into the incident's `multi_agent_basis` when the row decides Gate MA, its basis
+or Gate H, or nothing else; given with other labels, it stays in the log. A new Gate MA or Gate
+H starts the basis afresh. `verification_note` is the whole note in force, dated: it replaces
+`## Verification notes`, so write everything that still holds, not only what changed. What was
+replaced, note or basis, moves word for word to `## Notes history`. The same note again is not
+written twice.
 
 A row is not written when a value is not allowed, when a fact changed after the sheet was
 written, or when the result would break a dossier rule (`run.py check`).

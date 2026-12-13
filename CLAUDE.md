@@ -65,6 +65,8 @@ Project-level files stay at the root: `resources/` (source documents),
   evidence type, title, date, actors, systems, checked_against, check_note) are a copy written from the
   ledger by `run.py review`: never edit them in the dossier, change them on sheet 2.
   `check` fails on a dossier whose labels differ from the ledger.
+  `## Verification notes` and `multi_agent_basis` say only what holds now; what they said
+  before is kept word for word in `## Notes history`, which nothing in force may rest on.
 - `versions/0.2/proposals/` holds classifier output. It is never authoritative; a human promotes.
 - `versions/0.2/out/` is generated. Never edit it by hand. Where every record stopped, and why, is
   the ledger's `stage` and `reason` (set by `run.py index`); there is no separate index

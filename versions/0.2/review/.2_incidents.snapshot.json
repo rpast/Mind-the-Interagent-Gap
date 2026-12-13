@@ -1,6 +1,6 @@
 {
  "sheet": "Decide incidents",
- "generated_on": "2026-12-10",
+ "generated_on": "2026-12-13",
  "columns": [
   "incident_ma_proposed",
   "incident_ma_basis_proposed",
@@ -222,7 +222,7 @@
    "interaction_kind_decision": "communication",
    "risk_factors_decision": "RF7",
    "checked_against": "primary_full",
-   "check_note": "PromptArmor's post read infull; a researcher test with no victims.",
+   "check_note": "PromptArmor's post read in full; a researcher test with no victims.",
    "last_verified": "2026-11-30",
    "incident_title": "Prompt injection relayed through an OpenAI Agent Builder sales workflow exfiltrates CRM data",
    "occurrence_date": "2025-10-14",
@@ -908,7 +908,7 @@
    "incident_ma_basis_decision": "shown",
    "incident_harm_decision": "done",
    "failure_mode_decision": "FM3",
-   "instances_decision": "I35; I04; I31",
+   "instances_decision": "I35; I31",
    "evidence_type_decision": "real_world",
    "attack_kind_decision": "cyberattack",
    "actor_count_decision": "4+",

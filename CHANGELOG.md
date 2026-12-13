@@ -46,6 +46,10 @@ the method, the page. The commit history holds the detail.
 - The setup paragraph now says that a person decided out the 318 records the rules put
   out, many of them in bulk after a spot check, not one by one.
 
+**Labels**
+- MIG-0040 no longer carries I04 Social Dilemmas: its source shows one agent only thinking of
+  using up a shared quota. No incident in the index now shows I04.
+
 **Page**
 - The incident table has a switch for incidents, hazards or both, and two new columns,
   Outcome and Multi-agent. The CSV download carries outcome, ma_basis and harm.

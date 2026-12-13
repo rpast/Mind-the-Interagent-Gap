@@ -154,6 +154,9 @@ DATE_PRECISION = ["day", "month", "year"]
 
 SECTIONS = ["Context", "What happened", "Mechanism", "Agents and interaction",
             "Response", "Verification notes", "Sources"]
+# the last section, made when it is first needed: notes and scope bases no longer in force,
+# word for word. ## Verification notes says only what holds now.
+HISTORY = "Notes history"
 
 REQUIRED_KEYS = [
     "mig_key", "source_key", "title", "canonical_source", "sources", "occurrence_date",
@@ -2588,6 +2591,55 @@ def add_to_section(body, name, text):
     return body[:m.end()] + new + body[end:]
 
 
+def section_text(body, name):
+    """The text of section `name`, stripped; "" where the body has none."""
+    m = re.search(rf"^## {re.escape(name)}[ \t]*\n(.*?)(?=^## |\Z)", body, re.M | re.S)
+    return m.group(1).strip() if m else ""
+
+
+def to_history(body, what, text):
+    """The body with `text`, no longer in force, kept word for word in ## Notes history."""
+    if not text or text.startswith("_pending"):
+        return body
+    if not re.search(rf"^## {re.escape(HISTORY)}[ \t]*$", body, re.M):
+        body = body.rstrip() + f"\n\n## {HISTORY}\n"
+    return add_to_section(body, HISTORY, f"**{what}, replaced {TODAY}.**\n\n{text}")
+
+
+def replace_notes(body, text):
+    """The body with `text` as its ## Verification notes and the notes before it in
+    ## Notes history; None where the body has no such section."""
+    old = section_text(body, "Verification notes")
+    m = re.search(r"^## Verification notes[ \t]*\n", body, re.M)
+    if not m:
+        return None
+    nxt = re.search(r"^## ", body[m.end():], re.M)
+    rest = body[m.end() + nxt.start():] if nxt else ""
+    return to_history(body[:m.end()] + f"\n{text}\n" + (f"\n{rest}" if rest else ""),
+                      "Verification notes", old)
+
+
+# labels a note gives reasons for: a decision on one of them dates the note
+NOTE_LABELS = ("failure_mode", "instances", "instances_presumed", "evidence_type",
+               "attack_kind", "risk_factors")
+
+
+def stale_note(inc, body, log):
+    """What is out of date about a dossier's ## Verification notes, or "": a label the notes
+    give reasons for was changed on sheet 2 after the newest date in them."""
+    dates = re.findall(r"20\d\d-\d\d-\d\d", " ".join(
+        re.findall(r"^Curator, .*?: ", section_text(body, "Verification notes"), re.M)))
+    last, changed = {}, {}
+    for r in log:
+        if r["mig_key"] == inc and r["label"] in NOTE_LABELS:
+            if r["label"] in last and last[r["label"]] != r["final"]:
+                changed[r["label"]] = r["decided_on"]
+            last[r["label"]] = r["final"]
+    late = sorted(k for k, d in changed.items() if not dates or d > max(dates))
+    return (f"{', '.join(late)} changed on sheet 2 after ## Verification notes was written; "
+            f"write the note in force in input_verification_note") if late else ""
+
+
 # -------------------------------------------------------------------- index
 
 STAGES = [
@@ -4307,9 +4359,13 @@ def check_ledger(records, problems, warnings):
     # The incidents: the ledger is the source of their labels and facts, the dossier's
     # frontmatter a copy written by review. A copy that differs was edited by hand.
     canon = decide.canonical_rows(THIS)
+    inc_log = decide.read_log(THIS, "incident")
     for path in all_dossiers():
-        meta, _ = read_dossier(path)
+        meta, body = read_dossier(path)
         inc = meta.get("mig_key")
+        late = stale_note(inc, body, inc_log)
+        if late:
+            warnings.append(f"{path.relative_to(ROOT)}: {late}")
         row = canon.get(inc)
         if row is None:
             problems.append(f"{rel}: no canonical row for incident {inc}; run review")
@@ -4982,14 +5038,16 @@ def report_data():
     kinds = [dict(id=r["source_kind"], n=r["display_name"], d=r["definition"])
              for r in read_csv(TAXONOMY / "source_kinds.csv")]
     # each indexed incident's dossier body, as HTML, for the reader to open from the table;
-    # ## Verification notes is the project's own working record and stays out of the report
+    # ## Verification notes and ## Notes history are the project's own working record and
+    # stay out of the report; the note readers see is check_note
     sys.path.insert(0, str(REPORT_PARTS))
     import md as report_md  # noqa: E402
     dossiers = {}
     for x in inc:
         path = dossier_path(x["k"])
         if path.exists():
-            body = report_md.without(read_dossier(path)[1], "Verification notes")
+            body = report_md.without(read_dossier(path)[1], "Verification notes",
+                                     HISTORY)
             # the classifier's answers name the pipeline's internal fields: not for readers
             dossiers[x["k"]] = report_md.to_html(
                 report_md.without_paragraphs(body, "**Classifier answers**"))

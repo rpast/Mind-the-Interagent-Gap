@@ -275,7 +275,11 @@ Required frontmatter: `mig_key`, `source_key`, `title`, `canonical_source`, `sou
 `instances`, `instances_presumed`, `checked_against`, `check_note`.
 
 Sections, in this order: `## Context`, `## What happened`, `## Mechanism`,
-`## Agents and interaction`, `## Response`, `## Verification notes`, `## Sources`.
+`## Agents and interaction`, `## Response`, `## Verification notes`, `## Sources`. Then, where
+something has been replaced, `## Notes history`: notes and scope bases no longer in force,
+word for word. `## Verification notes` and `multi_agent_basis` say only what holds now; a new
+note on sheet 2 replaces the one before it. `check` warns where a label was changed after the
+notes were written. Since 2026-12-13.
 
 **No evidence scores.** The evidence-scoring rubric is parked, so a dossier carries no
 score fields.
