@@ -23,7 +23,8 @@ NOTES = """
 ## How to read it
 
 - **Access.** `API`: the source offers one. `script`: no API; a program reads the site's
-  feeds, sitemap and pages. `manual`: a person reads it.
+  feeds, sitemap and pages. `export`: the source offers its data as a file. `manual`: a
+  person reads it.
 - **Checked.** Pages read, or records loaded. For a source not implemented these are the
   records picked by hand, not a review of the whole source.
 - **Candidates.** Those that passed the first screen, judged since or not.
@@ -31,7 +32,8 @@ NOTES = """
   incident count of a source is not final.
 - **Incidents.** Incidents and hazards in the index whose main source this is. Each is
   counted once, so the column adds up to the index.
-- **Implemented.** Whether a program collects from the source.
+- **Implemented.** `yes`: a program collects from the source. `off`: switched off, nothing
+  is collected from it; the comment says why.
 - **Report version.** The first report version the implemented source counts towards.
 - **Last query.** The last time the source was asked for anything new.
 """
@@ -77,7 +79,7 @@ def rows(tree):
             "Not judged yet": sum(1 for r in mine if r["stage"] == UNJUDGED),
             "Incidents": sum(1 for r in mine
                              if r["canonical"] == "true" and r["in_index"] == "true"),
-            "Implemented": "yes" if since else "no",
+            "Implemented": "off" if s["status"] == "off" else "yes" if since else "no",
             "Report version": since + (" (not released yet)"
                                        if since and _version(since) > released else ""),
             "Implemented on": s.get("implemented_on") or "",

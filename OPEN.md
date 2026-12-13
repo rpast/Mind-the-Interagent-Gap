@@ -698,6 +698,22 @@ multi-agent half of Gate IN, and Gate 2 for Classification, the failure-mode tre
       curator's decision of 2026-12-10 (one swarm, on 391 shared addresses). The merge of
       2026-11-14 had been made by Claude with no logged reason; the reason is now on sheet 2.
 
+69. **Test the Haiku screen on AIID. 2026-12-13.** A flag, not started: the curator kept AIID
+    out of the first Haiku pass, which reads the new discovery sources only. The screen
+    (`versions/0.2/prompts/screen_document.v2.md`) asks of a whole document whether it
+    reports a failure between agents; it picks what is read and decides no label.
+    - What is known: on the 432 AIID records a person had decided, v2 passed 27 of the 28
+      whose Gate MA is still yes (v1: 23) and 74 of the 384 decided no (v1: 20). The miss is
+      MARI-0029, the 2010 flash crash, whose AIID text is one sentence. v2 was written after
+      seeing v1's misses on these records, so 27 of 28 is optimistic. Answers:
+      `versions/0.2/out/calibration/screen_document_aiid_decided_20261213.jsonl`.
+    - Three of v1's misses (MARI-0032, MARI-0038, MARI-0444) are incidents whose Gate MA item
+      68 already doubts. v2 passes such networks as several agents; if item 68 decides
+      otherwise, change the prompt and measure again.
+    - To test: the 689 AIID records never read (before 2024 and not on the frozen list, or
+      ruled out by an outside rater), and, as a second opinion, the 735 closed as one agent
+      or none.
+
 ## Layer 2. Detection
 17. Write the one-page coding protocol: the definition of coverage and the 0–3 validity weight.
 18. Build `data/evals.csv` (technique, what it measures, method, access, validity note). Seed it from METR, Apollo Research, UK AISI, GovSim, Melting Pot, agent-security benchmarks and steganography evals.

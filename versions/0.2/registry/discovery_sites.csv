@@ -9,3 +9,4 @@ deepmind,feed,https://deepmind.google/blog/rss.xml,/blog/,,,Gives the publicatio
 anthropic,sitemap,https://www.anthropic.com/sitemap.xml,/(news|research|engineering)/[^/]+$,/research/team,,
 uk_aisi,sitemap,https://www.aisi.gov.uk/sitemap.xml,/(blog|research)/[^/]+$,,,
 cesia,sitemap,https://cesia.org/sitemap.xml,/en/publications/[^/]+/$,,,English pages; each has a French twin
+aivillage,sitemap,https://aivillageblog.substack.com/sitemap.xml,/p/[^/]+$,,,The operators' blog; 7 records picked by hand before came mostly from it

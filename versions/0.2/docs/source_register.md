@@ -9,6 +9,7 @@ and since when. Sources used only for reference, such as the taxonomy paper, are
 | Source | Access | Checked | Candidates | Not judged yet | Incidents | Implemented | Report version | Implemented on | Last query | Comment |
 |---|---|---:|---:|---:|---:|---|---|---|---|---|
 | [AI Incident Database](https://incidentdatabase.ai/) | API | 1857 | 1168 | 0 | 25 | yes | 0.1 | 2026-11-09 | 2026-12-03 | The baseline source |
+| [AI Village operator write-ups](https://aivillageblog.substack.com/archive) | script | 27 | 7 | 0 | 4 | yes | 0.3 (not released yet) | 2026-12-13 | 2026-12-13 | Added in 0.3: every post on the operators' blog is read. 7 records were picked by hand before, in the report since 0.1 |
 | [Antimemetics Multi-Agent Databank](https://databank.antimemetics.institute) | script | 62 | 42 | 42 | 0 | yes | 0.3 (not released yet) | 2026-12-13 | 2026-12-13 | A library of research papers, not an incident database |
 | [Anthropic safety reporting](https://www.anthropic.com/news) | script | 512 | 37 | 37 | 0 | yes | 0.3 (not released yet) | 2026-12-13 | 2026-12-13 | PDFs, such as system cards and reports, are not read |
 | [OpenAI incident reports](https://openai.com/) | script | 694 | 29 | 29 | 0 | yes | 0.3 (not released yet) | 2026-12-13 | 2026-12-13 | PDFs, such as system cards and reports, are not read |
@@ -16,24 +17,24 @@ and since when. Sources used only for reference, such as the taxonomy paper, are
 | [UK AI Safety Institute](https://www.aisi.gov.uk/) | script | 184 | 14 | 14 | 0 | yes | 0.3 (not released yet) | 2026-12-13 | 2026-12-13 | PDFs, such as system cards and reports, are not read |
 | [Google DeepMind](https://deepmind.google/) | script | 688 | 10 | 10 | 0 | yes | 0.3 (not released yet) | 2026-12-13 | 2026-12-13 | PDFs, such as system cards and reports, are not read |
 | [CeSIA, French Center for AI Safety](https://cesia.org/) | script | 63 | 1 | 1 | 0 | yes | 0.3 (not released yet) | 2026-12-13 | 2026-12-13 | English pages only |
-| [Agent Incident Registry (Enkrypt AI)](https://air.enkryptai.com/) | manual | 15 | 15 | 0 | 7 | no | – | – | 2026-10-25 | Records picked by hand, in the report since 0.1; also a second source for other incidents |
-| [AI Village operator write-ups](https://aivillageblog.substack.com/archive) | manual | 7 | 7 | 0 | 4 | no | – | – | 2026-10-26 | Records picked by hand, in the report since 0.1 |
-| [LessWrong](https://www.lesswrong.com/graphql) | API | 5 | 5 | 0 | 0 | no | – | – | 2026-10-25 | Records picked by hand; a second source for some incidents. No reader written |
+| [Agent Incident Registry (Enkrypt AI)](https://air.enkryptai.com/) | export | 15 | 15 | 0 | 7 | off | – | – | 2026-10-25 | Switched off for report 0.3: nothing is downloaded or extracted from it, since its terms ask for contact before reuse and no permission has been given. The records picked by hand stay, in the report since 0.1 |
+| [LessWrong](https://www.lesswrong.com/graphql) | API | 5 | 5 | 0 | 0 | no | – | – | 2026-10-25 | Not in report 0.3: it needs a reader of its own for posts, not written yet. Records picked by hand stay; a second source for some incidents |
 | [AI Agent Incident Register (companyscope)](https://companyscope.io/api/register) | API | 0 | 0 | 0 | 0 | no | – | – | – | No reader written. A trial look at its 28 entries found many already in AIID |
-| [AI Alignment Forum](https://www.alignmentforum.org/graphql) | API | 0 | 0 | 0 | 0 | no | – | – | – | No reader written; the one for LessWrong would serve |
+| [AI Alignment Forum](https://www.alignmentforum.org/graphql) | API | 0 | 0 | 0 | 0 | no | – | – | – | Not in report 0.3: it waits for the LessWrong reader, which would serve here too |
 | [AIAAIC Repository](https://www.aiaaic.org/) | manual | 0 | 0 | 0 | 0 | no | – | – | – | Not looked through yet |
-| [Effective Altruism Forum](https://forum.effectivealtruism.org/graphql) | API | 0 | 0 | 0 | 0 | no | – | – | – | No reader written; the one for LessWrong would serve |
+| [Effective Altruism Forum](https://forum.effectivealtruism.org/graphql) | API | 0 | 0 | 0 | 0 | no | – | – | – | Not in report 0.3: it waits for the LessWrong reader, which would serve here too |
 | [MIT AI Risk Navigator](https://airisk.mit.edu/navigator) | manual | 0 | 0 | 0 | 0 | no | – | – | 2026-11-09 | Only its multi-agent labels are used, copied by hand for 28 AIID incidents |
 | [Moltbook data repository](https://www.lesswrong.com/posts/WyrxmTwYbrwsT72sD/moltbook-data-repository) | manual | 0 | 0 | 0 | 0 | no | – | – | – | Not looked through yet |
 | [OECD AI Incidents Monitor](https://oecd.ai/en/incidents) | manual | 0 | 0 | 0 | 0 | no | – | – | – | Not looked through yet |
 | [Redwood Research](https://blog.redwoodresearch.org/) | manual | 0 | 0 | 0 | 0 | no | – | – | – | The blog's robots.txt shuts out Claude's crawlers |
 | Curator write-ups | manual | 0 | 0 | 0 | 0 | no | – | – | – | Incidents the curator writes up, added with `update --manual`. None so far |
-| **Total** | – | **4185** | **1347** | **152** | **36** | – | – | – | – | – |
+| **Total** | – | **4205** | **1347** | **152** | **36** | – | – | – | – | – |
 
 ## How to read it
 
 - **Access.** `API`: the source offers one. `script`: no API; a program reads the site's
-  feeds, sitemap and pages. `manual`: a person reads it.
+  feeds, sitemap and pages. `export`: the source offers its data as a file. `manual`: a
+  person reads it.
 - **Checked.** Pages read, or records loaded. For a source not implemented these are the
   records picked by hand, not a review of the whole source.
 - **Candidates.** Those that passed the first screen, judged since or not.
@@ -41,6 +42,7 @@ and since when. Sources used only for reference, such as the taxonomy paper, are
   incident count of a source is not final.
 - **Incidents.** Incidents and hazards in the index whose main source this is. Each is
   counted once, so the column adds up to the index.
-- **Implemented.** Whether a program collects from the source.
+- **Implemented.** `yes`: a program collects from the source. `off`: switched off, nothing
+  is collected from it; the comment says why.
 - **Report version.** The first report version the implemented source counts towards.
 - **Last query.** The last time the source was asked for anything new.

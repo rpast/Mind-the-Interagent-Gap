@@ -210,6 +210,8 @@ BASIS_FOUND = "found"
 BASES = [BASIS_RECENT, BASIS_FROZEN, BASIS_MANUAL, BASIS_FOUND]
 # The adapter of a source whose site discover.py reads
 SITE = "site"
+# The status of a source switched off: nothing is collected from it, by script or by hand
+OFF = "off"
 
 
 # The context layer: what a source says, read for the facts the gates need.
@@ -1526,7 +1528,8 @@ def stage_discover(source_ids):
 
     A source with adapter `site` is read by discover.py: its candidates go to
     raw/<source>/found.jsonl, and `normalise` makes their records. A source a person must
-    visit gets a work order. A source whose reader is not written is named and left.
+    visit gets a work order. A source whose reader is not written is named and left, and
+    one with status `off` is skipped.
     Returns {"orders": n, "sites": {source_id: counts}}.
     """
     import discover
@@ -1537,6 +1540,9 @@ def stage_discover(source_ids):
         if row is None:
             die(f"unknown source_id {sid!r}; it must be a row in {REGISTRY}")
         if row["role"] != "discovery" or row["adapter"] == MANUAL:
+            continue
+        if row["status"] == OFF:
+            info(f"  skip  {sid}: switched off in {REGISTRY.name}")
             continue
         if row["adapter"] == SITE:
             if sid not in sites:
@@ -2951,7 +2957,8 @@ def pipeline_state(index_rows):
                         "manual": sum(1 for r in reg.values() if r["adapter"] == MANUAL),
                         "work_order": sum(1 for r in reg.values()
                                           if r["role"] == "discovery"
-                                          and r["adapter"] == "work_order")}},
+                                          and r["adapter"] == "work_order"
+                                          and r["status"] != OFF)}},
             {"id": "prefilter", "label": "Prefilter", "count": len(queue),
              "detail": {**basis_counts(queue),
                         **{f"flagged {f}": n for f, n in flag_counts(queue).items()}}},
@@ -3900,7 +3907,8 @@ def pipeline_map(reg, records, queue, proposals, index_rows):
         "sources_reference": sum(1 for r in reg.values() if r["role"] == "reference"),
         "sources_automatic": sum(1 for r in reg.values() if r["adapter"] == "aiid"),
         "sources_sites": sum(1 for r in reg.values() if r["adapter"] == SITE),
-        "sources_by_hand": sum(1 for r in reg.values() if r["adapter"] == "work_order"),
+        "sources_by_hand": sum(1 for r in reg.values()
+                               if r["adapter"] == "work_order" and r["status"] != OFF),
         "sources_unbuilt": sum(1 for r in reg.values()
                                if r["adapter"] in ("forummagnum", "companyscope")),
         "records": len(records), "records_by_source": per_source,

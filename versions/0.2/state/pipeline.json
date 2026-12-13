@@ -1,6 +1,6 @@
 {
   "generated": "2026-12-13",
-  "generated_at": "2026-12-13T18:35",
+  "generated_at": "2026-12-13T21:46",
   "incidents": [
     {
       "actor_count": "2+",
@@ -4708,7 +4708,7 @@
         "yes"
       ],
       "recent_from": "2024-01-01",
-      "where": "versions/0.2/pipeline/run.py:1623"
+      "where": "versions/0.2/pipeline/run.py:1629"
     },
     "queue": 1282,
     "queue_basis": {
@@ -4737,10 +4737,10 @@
     "risks": 10,
     "sources": 26,
     "sources_automatic": 1,
-    "sources_by_hand": 7,
+    "sources_by_hand": 5,
     "sources_fetchable": 19,
     "sources_reference": 6,
-    "sources_sites": 7,
+    "sources_sites": 8,
     "sources_unbuilt": 4,
     "sources_with_records": 11,
     "verdict_prompts": {
@@ -20208,11 +20208,11 @@
       "reuse_status": "permission_needed",
       "role": "discovery",
       "source_id": "air_enkrypt",
-      "status": "partially_ingested"
+      "status": "off"
     },
     {
-      "access_method": "manual",
-      "adapter": "work_order",
+      "access_method": "site",
+      "adapter": "site",
       "external_ma_label": "no",
       "name": "AI Village operator write-ups",
       "reuse_status": "unknown",
@@ -20486,9 +20486,9 @@
     {
       "count": 19,
       "detail": {
-        "implemented": 11,
+        "implemented": 12,
         "manual": 1,
-        "work_order": 7
+        "work_order": 5
       },
       "id": "discover",
       "label": "Discover"

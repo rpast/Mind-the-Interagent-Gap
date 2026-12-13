@@ -670,7 +670,7 @@ All paths under `versions/0.2/` unless shown.
 - **Source-pass quotes came through a summarising fetcher** and must be checked against the
   page before they enter a dossier (item 63).
 - **Dossiers are not yet linked to their AIID records** (items 25, 63).
-- **Discovery covers seven sites, not the forums**; the forum adapter is the main gap
+- **Discovery covers eight sites, not the forums**; the forum adapter is the main gap
   (item 24).
 - **The map's node counts mix populations** (item 58).
 - **The record pass has not been measured on the gold set** before a full run
