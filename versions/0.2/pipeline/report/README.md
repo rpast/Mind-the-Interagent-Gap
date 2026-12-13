@@ -72,7 +72,7 @@ report too.
   their own below the failure modes; an incident with several counts in each.
 - The four result figures sit in one row; two by two below 860px, one column below 480px.
 - One set of filters for the whole page, the global filters: the evidence type, a label picked
-  by a click on any label, number, bar or year, and one filter per table column. They are set
+  by a click on any label, number, bar, quarter, month or year, and one filter per table column. They are set
   in the Filters menu under the top bar's button and apply to every chart and to the table.
   Each chart and the table has its own switch that sets them aside for it alone. The table's
   outcome switch (incidents, hazards or both) and the presumed-instances switch live in the

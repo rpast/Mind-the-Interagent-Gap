@@ -80,6 +80,8 @@ const tierName = t => TIERS.find(z => z[0] === t)[1];
 const srcName = s => src[s]?.n || s;
 
 /* ---- one filter for the whole page. A key is ";"-joined parts, each "kind:value", ANDed. */
+// the quarter of a date that states its month: 2026-09 is 2026-Q3
+const qOf = d => `${d.slice(0, 4)}-Q${Math.ceil(+d.slice(5, 7) / 3)}`;
 const PRED = {
   fm: v => x => v === "none" ? !x.fm : x.fm === v,
   tier: v => x => x.e === v,
@@ -88,6 +90,9 @@ const PRED = {
   canon: v => x => x.c === v,
   also: v => x => x.c !== v && x.s.includes(v),
   year: v => x => x.d.startsWith(v),
+  q: v => x => x.d.length >= 7 && qOf(x.d) === v,
+  month: v => x => x.d.startsWith(v),
+  yearonly: v => x => x.d === v,
   v: v => x => x.v === v,
   x: v => x => x.x === v,
   atk: v => x => v === "any" ? ATTACK.includes(x.a) : x.a === v,
@@ -105,6 +110,9 @@ const DESC = {
   canon: v => [srcName(v), "Incidents whose canonical source this is."],
   also: v => [srcName(v), "Incidents this source also reports, with another canonical source."],
   year: v => [`Event year ${v}`, "Incidents dated to this year. Studies are dated by publication."],
+  q: v => [`Event quarter ${v}`, "Incidents dated to this quarter. Studies are dated by publication."],
+  month: v => [`Event month ${v}`, "Incidents dated to this month. Studies are dated by publication."],
+  yearonly: v => [`Event year ${v}, month not known`, "Incidents whose source gives the year only."],
   v: v => [CHECKLBL[v], CHECK[v]],
   x: v => [`External record ${v}`, v === "departs" ? "Incidents whose external record (AIID, the Agent Incident Registry) says something the primary source does not." : v === "matches" ? "Incidents whose external record agrees with the primary source." : "Incidents whose external record was not compared with the primary source."],
   atk: v => [v === "any" ? "Attacks" : v.replace("_", " "), v === "any" ? "Incidents where agents are used to attack a target: cyberattacks and social engineering. The harm is intended. Most carry no failure mode." : `Incidents of the attack kind ${v.replace("_", " ")}.`],
@@ -115,7 +123,7 @@ const DESC = {
   rf: v => v === "none" ? ["No risk factor", "Incidents a person gave no risk factor of Hammond et al. 2025."] : v === "any" ? ["Has a risk factor", "Incidents a person gave at least one risk factor of Hammond et al. 2025, decided on its own, not derived from the failure mode or the instances."] : [`${v} ${riskOf[v].n}`, riskOf[v].d],
 };
 const parts = key => key.split(";").map(p => { const k = p.indexOf(":"); return [p.slice(0, k), p.slice(k + 1)]; });
-let sel = null;   // the key picked by a click on a label, number, bar or year, or null
+let sel = null;   // the key picked by a click on a label, number, bar, quarter, month or year, or null
 let tierChip = "all";
 const colq = {};  // the column filters, set in the Filters menu
 // the table's outcome switch: incidents (the default), hazards, or both. It filters the table
@@ -146,8 +154,14 @@ const L = view("src");
 const srcRows = srcIds.map(s => ({s, canon: L.filter(x => x.c === s).length, also: L.filter(x => x.c !== s && x.s.includes(s)).length}))
   .sort((a, b) => b.canon + b.also - a.canon - a.also);
 const smax = Math.max(1, ...srcRows.map(r => r.canon + r.also));
+// AIID's incidents against the records screened from it. AIID only: it holds every kind of AI
+// incident, where the other sources were picked for reporting on agents, so a share of theirs
+// would measure the picking
+const scr = s => { const m = s === "aiid" && D.funnel.by_src?.[s]; if (!m) return "";
+  const k = L.filter(x => x.s.includes(s)).length;
+  return `<span class="scr">${k} of ${m.toLocaleString("en")} records screened · ${(k / m * 100).toFixed(k / m < 0.1 ? 1 : 0)}%</span>`; };
 document.getElementById("srcs").innerHTML = srcRows.map(r => `
-  <div>${hit("src:" + r.s, esc(srcName(r.s)))} <a class="ext" href="${esc(src[r.s]?.u || "#")}" title="Open ${esc(srcName(r.s))}">↗</a></div>
+  <div>${hit("src:" + r.s, esc(srcName(r.s)))} <a class="ext" href="${esc(src[r.s]?.u || "#")}" title="Open ${esc(srcName(r.s))}">↗</a>${scr(r.s)}</div>
   <div class="track"><i class="t-real_world" data-f="canon:${r.s}" style="width:${r.canon / smax * 100}%"></i>${r.also ? `<i class="t-lab" data-f="also:${r.s}" style="width:${r.also / smax * 100}%"></i>` : ""}</div>
   <div class="n">${hit("canon:" + r.s, r.canon)}${r.also ? ` <small>${hit("also:" + r.s, "+" + r.also)}</small>` : ""}</div>`).join("");
 }
@@ -192,7 +206,7 @@ document.getElementById("quality").innerHTML = `<b>Checked against</b> the prima
   `. The ${num(F.rules_out)} records the rules proposed out were decided out by a person, many in bulk after a spot check, not one by one.`;
 
 // §1 failure modes, by the derived failure mode only
-document.getElementById("key").innerHTML = TIERS.map(([t, l]) => hit("tier:" + t, `<i class="sw t-${t}"></i>${l}`, "keyitem")).join("");
+document.getElementById("key").innerHTML = document.getElementById("rfkey").innerHTML = TIERS.map(([t, l]) => hit("tier:" + t, `<i class="sw t-${t}"></i>${l}`, "keyitem")).join("");
 // one bar row per label, split by evidence type; key is the row's filter
 const barRows = (rows, mx) => rows.map(r => {
   const bars = TIERS.map(([t]) => { const n = r.u.filter(x => x.e === t).length;
@@ -258,40 +272,84 @@ presBtn.addEventListener("click", () => {
   withPresumed = !withPresumed; presLabel(); setInstances(); render();
 });
 
-// §3 cumulative by year from the earliest incident, AIID full sourcing marked. Each year is a click band.
-// the axis spans every incident's year, so it stays put while the filters change what is drawn on it
-const yearsAll = inc.map(x => +x.d.slice(0, 4)), y0 = Math.min(...yearsAll), y1 = Math.max(...yearsAll), FULL = 2024;
+// §3 cumulative by event date. One step of the axis is a slot, and each slot is a click band:
+// a quarter, or a month when the reader asks for months. A year with incidents dated to the
+// year alone ends in a slot of their own, since no quarter can be given them.
+// The axis opens at FULL, the first fully screened year. The sampled years before it fold
+// behind a button that names their count; opened, each is one slot, whatever the step.
+const FULL = 2024, MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const y0 = Math.min(...inc.map(x => +x.d.slice(0, 4)));
+// the axis runs to the index's date, or to its latest incident, and stays put under the filters
+const endM = [D.asof.slice(0, 7), ...inc.map(x => x.d.slice(0, 7)).filter(d => d.length === 7)].sort().pop();
 // drawn at the width the page gives it, so it never scrolls; redrawn when that width changes
-const chartEl = document.getElementById("chart");
-let W = 840;
-const H = 220, L = 34, R = 14, T = 24, B = 26;
-const TIMECAP = before => `<b>Fig. 3</b> Click a year to filter. The axis starts at ${y0}, the year of the earliest incident in the index. ${before} incidents predate ${FULL}, when full AIID sourcing begins; each was flagged or found by hand, so the years before the line are sampled, not screened. Hazards are not on it.`;
+const chartEl = document.getElementById("chart"), earlyBtn = document.getElementById("timeearly"), stepBtn = document.getElementById("timestep");
+let W = 840, early = false, byMonth = false;
+const H = 244, L = 34, R = 14, T = 36, B = 38;
+const slotsOf = () => {
+  const out = [];
+  if (early) for (let y = y0; y < FULL; y++) out.push({y, lab: "", key: `year:${y}`, name: `${y}`});
+  for (let y = FULL; y <= +endM.slice(0, 4); y++) {
+    for (let m = 1; m <= 12; m += byMonth ? 1 : 3) {
+      const ym = `${y}-${String(m).padStart(2, "0")}`;
+      if (ym > endM) break;
+      out.push(byMonth ? {y, lab: MON[m - 1][0], key: `month:${ym}`, name: `${MON[m - 1]} ${y}`}
+        : {y, lab: `Q${(m + 2) / 3}`, key: `q:${qOf(ym)}`, name: `Q${(m + 2) / 3} ${y}`});
+    }
+    if (inc.some(x => x.d === `${y}`)) out.push({y, lab: "?", key: `yearonly:${y}`, name: `${y}, month not known`});
+  }
+  return out;
+};
+const nOf = (n, what) => `${n} ${what}${n === 1 ? "" : "s"}`;
+const TIMECAP = (before, slots) => {
+  const un = slots.filter(s => s.lab === "?");
+  return `<b>Fig. 3</b> Click a ${byMonth ? "month" : "quarter"} or a year to filter.` +
+    (y0 < FULL ? ` ${nOf(before, "incident")} predate${before === 1 ? "s" : ""} ${FULL}, when full AIID sourcing begins; each was flagged or found by hand, so the years before ${FULL} are sampled, not screened. ${early ? `They are drawn dashed, one step a year, where a step after them is a ${byMonth ? "month" : "quarter"}.` : "The line starts at their count."}` : "") +
+    (un.length ? ` A step marked ? holds the incidents whose source gives the year only (${un.map(s => s.y).join(", ")}); it stands after the year's last ${byMonth ? "month" : "quarter"}, not at a date.` : "") +
+    ` The index runs to ${D.asof}, so the last ${byMonth ? "month" : "quarter"} is partial, and AIID adds incidents some time after they happen, so the latest ones are undercounted. The counts are frequencies among reported events, not rates: the number of multi-agent deployments is unknown, and the sources do not hold every report. Hazards are not on it.`;
+};
 function drawTime() {
 W = Math.round(Math.min(840, Math.max(280, chartEl.clientWidth || 840)));
-const V = view("time"), years = V.map(x => +x.d.slice(0, 4)), N = Math.max(1, V.length);
-const X = y => L + (y - y0) / (y1 + 1 - y0) * (W - L - R), Y = n => T + (1 - n / N) * (H - T - B);
-// a year label every `step` years, so labels never touch
-const step = Math.max(1, Math.ceil(36 / (X(y0 + 1) - X(y0))));
-let cum = 0; const pts = [[X(y0), Y(0)]];
-for (let y = y0; y <= y1; y++) { const k = years.filter(v => v === y).length; pts.push([X(y), Y(cum)]); cum += k; pts.push([X(y), Y(cum)]); }
-pts.push([X(y1 + 1), Y(cum)]);
-const d = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join("");
+const V = view("time"), N = Math.max(1, V.length), slots = slotsOf(), S = slots.length;
+const before = V.filter(x => +x.d.slice(0, 4) < FULL).length;
+earlyBtn.hidden = y0 >= FULL;
+earlyBtn.setAttribute("aria-expanded", early);
+earlyBtn.textContent = early ? `Hide ${y0}–${FULL - 1}` : `◂ ${before} before ${FULL}: show ${y0}–${FULL - 1}`;
+stepBtn.textContent = byMonth ? "Show quarters" : "Show months";
+const w = (W - L - R) / S, X = i => +(L + i * w).toFixed(1), Y = n => +(T + (1 - n / N) * (H - T - B)).toFixed(1);
+slots.forEach(s => { const [k, v] = parts(s.key)[0]; s.n = V.filter(PRED[k](v)).length; });
+const cum0 = early ? 0 : before, iFull = slots.findIndex(s => s.y >= FULL), xF = X(iFull);
+let cum = cum0; const pts = [[X(0), Y(cum)]];
+slots.forEach((s, i) => { cum += s.n; pts.push([X(i), Y(cum)], [X(i + 1), Y(cum)]); });
+const d = "M" + pts.map(p => p.join(" ")).join("L"), area = `M${X(0)} ${Y(0)}L${d.slice(1)}L${X(S)} ${Y(0)}Z`;
 const tick = N > 25 ? 10 : N > 10 ? 5 : N > 4 ? 2 : 1, ticksY = [];
 for (let n = 0; n <= N; n += tick) ticksY.push(n);
-const bands = []; for (let y = y0; y <= y1; y++) { const k = years.filter(v => v === y).length;
-  bands.push(`<g class="band${k ? "" : " empty"}"${k ? ` data-f="year:${y}" tabindex="0" role="button" aria-label="${y}: ${k} incidents"` : ""}><rect x="${X(y)}" y="${T}" width="${X(y + 1) - X(y)}" height="${H - T - B}"/>${k ? `<title>${y}: ${k} incidents</title>` : ""}<text x="${X(y + 0.5)}" y="${H - 6}" text-anchor="middle">${(y1 - y) % step === 0 ? y : ""}</text></g>`); }
-chartEl.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Cumulative incidents by year, ${y0} to ${y1}">
+// slot labels only where they fit; year labels below, the early ones thinned so they never touch
+const bands = slots.map((s, i) => `<g class="band${s.n ? "" : " empty"}"${s.n ? ` data-f="${s.key}" tabindex="0" role="button" aria-label="${s.name}: ${nOf(s.n, "incident")}"` : ""}><rect x="${X(i)}" y="${T}" width="${w.toFixed(1)}" height="${H - T - B}"/><title>${s.name}: ${nOf(s.n, "incident")}</title>${s.lab === "?" || s.lab && w >= s.lab.length * 7 + 2 ? `<text x="${X(i + 0.5)}" y="${H - B + 15}" text-anchor="middle">${s.lab}</text>` : ""}</g>`).join("");
+const thin = Math.ceil(36 / w);
+const years = [...new Set(slots.map(s => s.y))].map(y => {
+  const a = slots.findIndex(s => s.y === y), n = slots.filter(s => s.y === y).length;
+  if (y < FULL && (FULL - 2 - y) % thin) return "";
+  return `<g class="band" data-f="year:${y}" tabindex="0" role="button" aria-label="Year ${y}"><text x="${X(a + n / 2)}" y="${H - 6}" text-anchor="middle">${y}</text></g>` +
+    (y > FULL ? `<line class="ax" x1="${X(a)}" x2="${X(a)}" y1="${T}" y2="${H - B + 18}"/>` : ""); }).join("");
+const iPart = slots.findIndex(s => s.key === (byMonth ? `month:${D.asof.slice(0, 7)}` : `q:${qOf(D.asof)}`));
+chartEl.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="group" aria-label="Cumulative incidents by ${byMonth ? "month" : "quarter"}, ${slots[0].name} to ${slots[S - 1].name}">
   ${ticksY.map(n => `<line class="ax" x1="${L}" x2="${W - R}" y1="${Y(n)}" y2="${Y(n)}"/><text x="${L - 8}" y="${Y(n) + 4}" text-anchor="end">${n}</text>`).join("")}
-  <path class="ar" d="${d}L${X(y1 + 1)} ${Y(0)}Z"/><path class="ln" d="${d}"/>
-  ${bands.join("")}
-  <line class="mark" x1="${X(FULL)}" x2="${X(FULL)}" y1="${T - 14}" y2="${H - B}"/>
-  <text class="marktx" x="${X(FULL) - 6}" y="${T - 4}" text-anchor="end">Full AIID sourcing from 2024</text>
-  <circle cx="${X(y1 + 1)}" cy="${Y(cum)}" r="3.5" fill="var(--ink)"/>
-  <text x="${X(y1 + 1) - 8}" y="${Y(cum) + 16}" text-anchor="end" style="fill:var(--ink)">${cum}</text></svg>`;
+  <defs><clipPath id="tc-s"><rect x="0" y="0" width="${xF}" height="${H}"/></clipPath>
+    <clipPath id="tc-f"><rect x="${xF}" y="0" width="${W - xF}" height="${H}"/></clipPath></defs>
+  ${early ? `<path class="ar sampled" clip-path="url(#tc-s)" d="${area}"/><path class="ln sampled" clip-path="url(#tc-s)" d="${d}"/>` : ""}
+  <path class="ar" clip-path="url(#tc-f)" d="${area}"/><path class="ln" clip-path="url(#tc-f)" d="${d}"/>
+  ${cum0 ? `<text x="${X(0) + 4}" y="${Y(0) - Y(cum0) >= 16 ? Y(cum0) + 14 : Y(cum0) - 6}">${cum0} before ${FULL}</text>` : ""}
+  ${iPart >= 0 ? `<rect class="part" x="${X(iPart)}" y="${T}" width="${w.toFixed(1)}" height="${H - T - B}"/><text x="${X(iPart + 1)}" y="${T - 22}" text-anchor="end">partial</text>` : ""}
+  ${years}${bands}
+  ${early ? `<line class="mark" x1="${xF}" x2="${xF}" y1="${T - 14}" y2="${H - B}"/>
+  <text class="marktx" x="${xF - 6}" y="${T - 4}" text-anchor="end">${xF > 200 ? `Full AIID sourcing from ${FULL}` : `AIID from ${FULL}`}</text>` : ""}
+  <circle cx="${X(S)}" cy="${Y(cum)}" r="3.5" fill="var(--ink)"/>
+  <text x="${X(S)}" y="${Y(cum) - 8}" text-anchor="end" style="fill:var(--ink)">${cum}</text></svg>`;
 chartEl.querySelectorAll("[data-f]").forEach(el => el.classList.toggle("sel", el.dataset.f === sel));
-const before = years.filter(y => y < FULL).length;
-document.getElementById("timecap").innerHTML = TIMECAP(before);
+document.getElementById("timecap").innerHTML = TIMECAP(before, slots);
 }
+earlyBtn.addEventListener("click", () => { early = !early; drawTime(); });
+stepBtn.addEventListener("click", () => { byMonth = !byMonth; drawTime(); });
 let lastW = chartEl.clientWidth;
 window.addEventListener("resize", () => { if (chartEl.clientWidth !== lastW) { lastW = chartEl.clientWidth; drawTime(); } });
 

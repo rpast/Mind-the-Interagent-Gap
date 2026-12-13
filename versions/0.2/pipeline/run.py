@@ -4960,14 +4960,19 @@ def report_data():
            for r in sorted(rows.values(),
                            key=lambda r: (str(r["occurrence_date"]), r["incident_key"]))
            if r["canonical"] == "true" and r["in_index"] == "true"]
-    # the denominator: records the prefilter let through to be read; and the records the
-    # rules proposed out, which a person then decided out (stage 4) or nobody has decided
-    # yet (stage 3). Records the reading found to show one agent or none (stage 2) stop
-    # before the rules and are not counted here.
+    # the denominator: every record the prefilter let through to be read, whatever stage it
+    # stopped at (stage 2 and later); and the records the rules proposed out, which a person
+    # then decided out (stage 4) or nobody has decided yet (stage 3).
     stages = [(r["stage"], r["rules_outcome"]) for r in rows.values()]
+    # the same denominator per source, so Fig. 0 can set each source's incidents against it
+    by_src = {}
+    for r in rows.values():
+        if not r["stage"].startswith("1 "):
+            by_src[r["source_id"]] = by_src.get(r["source_id"], 0) + 1
     funnel = dict(records=len(stages),
                   screened=sum(1 for s, _ in stages if not s.startswith("1 ")),
-                  rules_out=sum(1 for s, o in stages if o == "out" and s[:2] in ("3 ", "4 ")))
+                  rules_out=sum(1 for s, o in stages if o == "out" and s[:2] in ("3 ", "4 ")),
+                  by_src=by_src)
     risks = [dict(id=r["risk_id"], n=r["risk"], k=r["risk_type"], d=r["definition"])
              for r in read_csv(TAXONOMY / "risks.csv")]
     inst = [dict(id=r["instance_id"], n=r["instance"], r=r["risk_id"], p=r["provenance"],

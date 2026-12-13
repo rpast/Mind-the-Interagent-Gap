@@ -16,7 +16,7 @@
 
 <div class="wrap">
   <p class="wip" role="note"><b>Work in progress.</b> This report is still being built. The incidents, their labels and every count shown here can change from one version to the next, as sources are added, records are re-read and the method is refined. Each version's changes are in the <a href="https://github.com/rpast/Mind-the-Interagent-Gap/blob/main/CHANGELOG.md">changelog</a>.</p>
-  <p class="proposal">Click any label, number, bar or year to filter. Filters apply to every chart and to the table; set them in Filters in the top bar. Each chart and the table has a switch to set them aside for itself.</p>
+  <p class="proposal">Click any label, number, bar, quarter or year to filter. Filters apply to every chart and to the table; set them in Filters in the top bar. Each chart and the table has a switch to set them aside for itself.</p>
 
   <header class="hero">
     <span class="lab">Evidence index of multi-agent AI risks · <span id="dates"></span></span>
@@ -40,7 +40,7 @@
       <div class="key" id="srckey"></div>
       <div class="gt" data-g="src"></div>
       <div class="srcs" id="srcs"></div>
-      <p class="cap"><b>Fig. 0</b> The solid part counts incidents whose canonical source this is. The outlined part counts incidents this source also reports.</p>
+      <p class="cap"><b>Fig. 0</b> The solid part counts incidents whose canonical source this is. The outlined part counts incidents this source also reports. AIID also shows its incidents of either kind against the records screened from it. The other sources show no such share: they were picked because they report on agents, so it would measure the picking, not how often incidents are multi-agent.</p>
     </div>
   </details></section>
 
@@ -54,6 +54,7 @@
     <p class="cap" id="fmcap"></p>
     <h3 class="subhead">Risk factors</h3>
     <p class="note">Incidents per risk factor of Hammond et al. 2025, split by evidence type. A person decides an incident's risk factors on their own: they are not derived from the failure mode or the instances, and an incident can carry several or none.</p>
+    <div class="key" id="rfkey"></div>
     <div class="gt" data-g="rf"></div>
     <div class="risks" id="rfrows"></div>
     <p class="cap" id="rfcap"></p>
@@ -71,8 +72,10 @@
   <section id="time">
     <details class="fold" open><summary><span class="lab">§3 · Time</span>
     <h2>When they happened.</h2></summary>
-    <p class="note">Incidents in the index by event date, cumulative. Studies are placed at their publication date.</p>
+    <p class="note">Incidents in the index by event date, cumulative, by quarter or by month. Studies are placed at their publication date.</p>
     <div class="gt" data-g="time"></div>
+    <div class="timebtns"><button type="button" class="chip" id="timeearly" aria-controls="chart" aria-expanded="false"></button>
+    <button type="button" class="chip" id="timestep" aria-controls="chart"></button></div>
     <div class="chart" id="chart"></div>
     <p class="cap" id="timecap"></p>
   </details></section>

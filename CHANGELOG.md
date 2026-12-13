@@ -64,6 +64,13 @@ the method, the page. The commit history holds the detail.
   a picked label and every table column. They filter every chart and the table; each chart,
   and the table, has a switch to set them aside for itself. The filters under the table's
   headings, its switches and the floating filter window are gone: the menu holds them.
+- Incidents by source: AIID also shows its incidents against the records screened from it.
+  The other sources show no such share, since they were picked for reporting on agents.
+- §3 opens at 2024, the first fully screened year, and steps by quarter; buttons switch to
+  months and unfold the sampled years before 2024, drawn dashed. Incidents whose source
+  gives the year only stand in a step of their own. The caption says that the latest
+  period is partial and that the counts are not rates.
+- The risk-factor bars have their own colour key, and the parts of a bar stand slightly apart.
 - An incident's dossier shows the reason a person gave for its multi-agent answer, its
   basis and its harm answer, with the date.
 - §5 Method and its flowchart describe the two questions.
