@@ -1,0 +1,11 @@
+source_id,kind,url,include,exclude,skip_categories,note
+antimemetics,sitemap,https://databank.antimemetics.institute/sitemap.xml,/(papers|findings)/[^/]+$,,,A library of papers on multi-agent LLM systems: lab evidence and no incident reports
+openai_reports,feed,https://openai.com/news/rss.xml,^https://openai\.com/,/(business|academy|ads|policies|global-affairs|stories)/,Product;Global Affairs;Story;Startup;OpenAI Academy;Demos;API;AI Adoption;Guides;Webinar;Webinars;ChatGPT;OpenAI on OpenAI,The skipped categories are product news and customer stories. A post with no category is read
+openai_reports,feed,https://alignment.openai.com/rss.xml,^https://alignment\.openai\.com/,,,The alignment team's research blog
+metr,feed,https://metr.org/feed.xml,/(blog|notes)/,,,
+metr,sitemap,https://metr.org/sitemap.xml,^https://metr\.org/(blog|notes|evaluations)/[^/]+/$,,,What the feed no longer lists; translated pages are left out
+deepmind,sitemap,https://deepmind.google/sitemap.xml,/(blog|research/publications)/[^/]+/$,,,
+deepmind,feed,https://deepmind.google/blog/rss.xml,/blog/,,,Gives the publication dates the sitemap lacks
+anthropic,sitemap,https://www.anthropic.com/sitemap.xml,/(news|research|engineering)/[^/]+$,/research/team,,
+uk_aisi,sitemap,https://www.aisi.gov.uk/sitemap.xml,/(blog|research)/[^/]+$,,,
+cesia,sitemap,https://cesia.org/sitemap.xml,/en/publications/[^/]+/$,,,English pages; each has a French twin

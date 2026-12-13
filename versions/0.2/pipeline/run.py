@@ -4,8 +4,8 @@
 Stages, in the order an update runs them:
 
     sources    load the source registry
-    discover   search non-AIID sources for incidents AIID does not have
-               (placeholder: not built yet; `discover` alone writes the work orders)
+    discover   read the sites of the discovery sources for incidents AIID does not have
+               (discover.py), and write a work order for each source a script cannot read
     fetch      pull the baseline source into versions/0.2/raw/<source>/, verbatim
     manual     copy hand-written incident write-ups into versions/0.2/raw/manual/
     normalise  raw -> versions/0.2/records/<source>.jsonl, append-only, content-hashed
@@ -206,7 +206,10 @@ MA_SOURCE = "aiid"
 BASIS_RECENT = "recent"
 BASIS_FROZEN = "frozen"
 BASIS_MANUAL = "manual"
-BASES = [BASIS_RECENT, BASIS_FROZEN, BASIS_MANUAL]
+BASIS_FOUND = "found"
+BASES = [BASIS_RECENT, BASIS_FROZEN, BASIS_MANUAL, BASIS_FOUND]
+# The adapter of a source whose site discover.py reads
+SITE = "site"
 
 
 # The context layer: what a source says, read for the facts the gates need.
@@ -604,7 +607,7 @@ def stage_fetch(source_ids, force=False, token_file=None):
             fetch_aiid(target, token_file)
             done.append(sid)
         else:
-            skipped.append(f"{sid}: no fetcher; `run.py discover` writes its work order")
+            skipped.append(f"{sid}: `run.py discover` reads it or writes its work order")
     for line in skipped:
         info(f"  skip  {line}")
     for line in done:
@@ -1509,31 +1512,57 @@ def ensure_manual_context():
 
 # ----------------------------------------------------------------- discover
 
+def discovery_sites():
+    """{source_id: its rows of registry/discovery_sites.csv}: where a site lists its pages."""
+    path = TREE / "registry" / "discovery_sites.csv"
+    out = {}
+    for row in read_csv(path) if path.exists() else []:
+        out.setdefault(row["source_id"], []).append(row)
+    return out
+
+
 def stage_discover(source_ids):
     """Search the discovery sources for what AIID does not carry.
 
-    18 of the project's 27 incidents are absent from AIID entirely, so this is
-    not a nicety. NOT BUILT YET: no adapter queries anything. What exists is its
-    sub-step, the work orders: a to-do note for every source a person must visit.
-    An update run does not depend on it.
+    A source with adapter `site` is read by discover.py: its candidates go to
+    raw/<source>/found.jsonl, and `normalise` makes their records. A source a person must
+    visit gets a work order. A source whose reader is not written is named and left.
+    Returns {"orders": n, "sites": {source_id: counts}}.
     """
-    reg = registry()
-    reachable, manual = [], []
+    import discover
+    reg, sites = registry(), discovery_sites()
+    todo, unwritten, manual = {}, [], []
     for sid in source_ids:
         row = reg.get(sid)
-        if row is None or row["role"] != "discovery" or row["adapter"] == MANUAL:
+        if row is None:
+            die(f"unknown source_id {sid!r}; it must be a row in {REGISTRY}")
+        if row["role"] != "discovery" or row["adapter"] == MANUAL:
             continue
-        (manual if row["adapter"] == "work_order" else reachable).append(row)
-    for row in reachable:
+        if row["adapter"] == SITE:
+            if sid not in sites:
+                die(f"{sid}: adapter `{SITE}` and no row in registry/discovery_sites.csv")
+            todo[sid] = sites[sid]
+        elif row["adapter"] == "work_order":
+            manual.append(row)
+        else:
+            unwritten.append(row)
+    for row in unwritten:
         info(f"  todo  {row['source_id']}: the {row['adapter']} reader is not written yet; "
              f"a script could reach {row['url']}")
+    done = discover.discover_sites(todo, RAW, RECENT_FROM, TODAY, info) if todo else {}
+    for sid, c in sorted(done.items()):
+        if "error" not in c:
+            info(f"  ok    {sid}: {c['listed']} pages listed, {c['fetched']} read now, "
+                 f"{c['candidates']} candidates"
+                 + (f", {c['refused']} refused" if c["refused"] else "")
+                 + (f", {c['failed']} failed" if c["failed"] else ""))
     if manual:
         STATE.mkdir(parents=True, exist_ok=True)
         path = STATE / "work_orders.md"
         path.write_text("\n".join(work_order(r) for r in manual), encoding="utf-8")
         info(f"  note  {len(manual)} discovery source(s) need a human: "
              f"{path.relative_to(ROOT)}")
-    return len(manual)
+    return {"orders": len(manual), "sites": done}
 
 
 # ---------------------------------------------------------------- prefilter
@@ -1601,6 +1630,7 @@ def stage_prefilter():
                outside "yes" or "maybe" is queued and flagged.
       frozen   its record_key is on the frozen pre-2024 list (registry/frozen_pre2024.csv)
       manual   added by hand (update --manual)
+      found    a page of a discovery source that passed the screen of discover.py
 
     Flags, any number, computed live for every queued record:
 
@@ -1654,6 +1684,8 @@ def prefilter_rows(records):
             basis = BASIS_RECENT
         elif key in frozen:
             basis = BASIS_FROZEN
+        elif (rec.get("meta") or {}).get("found_by") == "discover":
+            basis = BASIS_FOUND
         else:
             continue
         label_hits = [l for l in rec.get("external_labels", [])
@@ -2817,6 +2849,10 @@ def stage_index():
         json.dumps(state, indent=2, sort_keys=True, ensure_ascii=False) + "\n",
         encoding="utf-8")
     info(f"  ok    index: {len(rows)} dossiers -> {path.relative_to(ROOT)}")
+    import source_register
+    register = source_register.write(TREE)
+    if register:
+        info(f"  ok    source register -> {register.relative_to(ROOT)}")
     return state
 
 
@@ -2947,7 +2983,8 @@ def pipeline_state(index_rows):
 # The map links to them, and marks any that do not exist yet.
 MAP_ARTIFACTS = {
     "sources": [("The list of sources", "registry/sources.csv")],
-    "discover": [("Where its finds would be saved", "raw/")],
+    "discover": [("Where each site lists its pages", "registry/discovery_sites.csv"),
+                 ("What it found, one folder per source", "raw/")],
     "fetch": [("Exact copies, as downloaded", "raw/aiid/")],
     "orders": [("The to-do notes", "state/work_orders.md")],
     "manual": [("Your write-ups, copied as given", "raw/manual/"),
@@ -3358,7 +3395,9 @@ def map_flow(reg, records, queue, context, index_rows, new_keys=None):
                    basis.get(BASIS_RECENT, 0), "basis recent"),
                   ("Frozen: a pre-2024 record on the hand-kept list",
                    basis.get(BASIS_FROZEN, 0), "basis frozen: registry/frozen_pre2024.csv"),
-                  ("Added by hand", basis.get(BASIS_MANUAL, 0), "basis manual"))},
+                  ("Added by hand", basis.get(BASIS_MANUAL, 0), "basis manual"),
+                  ("Found on a discovery source's site", basis.get(BASIS_FOUND, 0),
+                   "basis found: discover.py"))},
              {"title": "Flagged",
               "note": "A flag never queues a record by itself. A record can carry both flags, so the two counts can add up to more than the flagged.",
               "rows": rows(
@@ -3860,6 +3899,7 @@ def pipeline_map(reg, records, queue, proposals, index_rows):
                                  if r["role"] != "reference" and r["adapter"] != MANUAL),
         "sources_reference": sum(1 for r in reg.values() if r["role"] == "reference"),
         "sources_automatic": sum(1 for r in reg.values() if r["adapter"] == "aiid"),
+        "sources_sites": sum(1 for r in reg.values() if r["adapter"] == SITE),
         "sources_by_hand": sum(1 for r in reg.values() if r["adapter"] == "work_order"),
         "sources_unbuilt": sum(1 for r in reg.values()
                                if r["adapter"] in ("forummagnum", "companyscope")),
@@ -5451,10 +5491,15 @@ class UpdateRun:
         if not self.options["discover"]:
             info("  skip  discover: not asked for (--discover)")
             raise StepOutcome("skipped")
-        info("  todo  discover: not built yet; no source is searched. Skipped.")
-        n = stage_discover([s for s, r in registry().items() if r["role"] == "discovery"])
-        self.count(step, "To-do notes written", n)
-        raise StepOutcome("placeholder")
+        got = stage_discover([s for s, r in registry().items() if r["role"] == "discovery"])
+        sites = got["sites"].values()
+        self.count(step, "Sites read", sum(1 for c in sites if "error" not in c))
+        self.count(step, "Pages read now", sum(c.get("fetched", 0) for c in sites))
+        self.count(step, "Candidates", sum(c.get("candidates", 0) for c in sites))
+        self.count(step, "To-do notes written", got["orders"])
+        bad = sorted(s for s, c in got["sites"].items() if "error" in c)
+        if bad:      # the run goes on: what was found before is still in raw/
+            info(f"  note  not read this time: {', '.join(bad)}")
 
     def step_fetch(self, step, override):
         reg = registry()
@@ -5484,7 +5529,8 @@ class UpdateRun:
     def step_normalise(self, step, _o):
         reg = registry()
         ids = sorted(s for s, r in reg.items()
-                     if (r["role"] == "baseline" or s == MANUAL) and (RAW / s).exists())
+                     if (r["role"] == "baseline" or s == MANUAL or r["adapter"] == SITE)
+                     and (RAW / s).exists())
         before = {k: r.get("content_hash") for k, r in latest_records().items()}
         new = stage_normalise(ids)
         records = latest_records()
@@ -5505,7 +5551,8 @@ class UpdateRun:
         self.count(step, "Candidates", len(rows))
         for basis, label in ((BASIS_RECENT, "Recent AIID records"),
                              (BASIS_FROZEN, "On the frozen pre-2024 list"),
-                             (BASIS_MANUAL, "Added by hand")):
+                             (BASIS_MANUAL, "Added by hand"),
+                             (BASIS_FOUND, "Found on a discovery site")):
             if basis in by_basis:
                 self.count(step, label, by_basis[basis])
         for flag, label in (("label", "Flagged: tagged by someone else"),
@@ -5767,7 +5814,7 @@ def main():
 
     up = sub.add_parser("update", help="run every step, saying what needs a person")
     up.add_argument("--discover", action="store_true",
-                    help="search the discovery sources (not built yet: reported, skipped)")
+                    help="read the sites of the discovery sources for new candidates")
     up.add_argument("--manual", metavar="DIR", default="",
                     help="add the .txt/.md incident write-ups in DIR")
     up.add_argument("--refetch", action="store_true",

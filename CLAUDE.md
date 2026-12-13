@@ -46,6 +46,10 @@ Project-level files stay at the root: `resources/` (source documents),
 - `versions/0.2/registry/sources.csv` is the source registry: the machine-readable spine the pipeline
   reads. `RESOURCES.md` is the human lead list. `docs/sources.txt` is the per-row audit
   trail. A source may appear in all three, but each note belongs to exactly one.
+- `versions/0.2/docs/source_register.md` is the source register for readers, linked from the
+  root `README.md`. `run.py index` generates it from `sources.csv` and the ledger: never edit
+  it by hand. When a source is added or its reader is built, fill in `access`,
+  `implemented_in` (report version), `implemented_on` and `comment` in `sources.csv`.
 - `versions/0.2/taxonomy/` holds risks, the instance repository, FM–RF associations and the evidence
   types. The pipeline and the classifiers read it; it is hand-curated.
 - `versions/0.2/raw/<source>/` is verbatim fetch output. Never hand-edit it. `versions/0.2/raw/manual/` holds
@@ -89,7 +93,8 @@ On the Raspberry Pi host, run every command below with `.venv/bin/python` instea
 
 1. `python versions/0.2/pipeline/run.py update [--refetch] [--manual DIR] [--discover]`, or start the
    same run from the page `python versions/0.2/pipeline/run.py serve` puts on 127.0.0.1. Default: the
-   AIID baseline from the saved snapshot. `--discover` is a placeholder, not built yet.
+   AIID baseline from the saved snapshot. `--discover` also reads
+   the sites of the discovery sources (`registry/discovery_sites.csv`) for new candidates.
 2. Run `/classify-incidents` in Claude Code to read the sources and write proposals. It
    runs `python versions/0.2/pipeline/run.py derive`, which derives the labels by rule
    (`versions/0.2/pipeline/derive.py`) into the ledger, and assigns instances to the

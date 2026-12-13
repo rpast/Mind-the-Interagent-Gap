@@ -471,7 +471,8 @@ multi-agent half of Gate IN, and Gate 2 for Classification, the failure-mode tre
     `CLAUDE.md`. Also fixed there: the stale claim that evidence reaches a risk only through
     an instance (item 33).
 
-    Still to do: design the discover module. (Item 53a, measuring v2's record pass on the
+    The discover module was built 2026-12-13 for seven sites (`docs/input_layer.md`). Still to
+    do: measure its screen's recall; the forums (item 24); companyscope. (Item 53a, measuring v2's record pass on the
     gold rows, was done 2026-11-15.)
 
 ### New, 2026-11-15 (pipeline map readability)

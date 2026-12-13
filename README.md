@@ -1,7 +1,5 @@
 # Mind the Interagent Gap
 
-**Owner:** [@rpast](https://github.com/rpast)
-
 An evidence index of incidents in which several AI agents act on one another, mapped onto
 the taxonomy of multi-agent risk in Hammond et al. (2025), *[Multi-Agent Risks from
 Advanced AI](https://arxiv.org/abs/2502.14143)*: its failure modes, risk factors and
@@ -23,6 +21,9 @@ The project first records where these risks have actually shown up, then (later 
 maps the benchmarks that measure them onto the same taxonomy, and shows the gaps between the
 two.
 
+**Where the incidents come from:** the [source register](versions/0.2/docs/source_register.md)
+lists every source, how it is read, what it has given and when it was last asked.
+
 The report is that first step. It aims to be:
 
 1. **one source of truth** for multi-agent safety and security incidents, under Hammond et
@@ -42,9 +43,9 @@ The full goal, definitions and plan: [docs/project_outline.md](docs/project_outl
 
 | | |
 |---|---|
-| **Report** | 0.2.5, published 2026-12-09: 37 incidents, 0 hazards |
+| **Report** | 0.2.5.1, published 2026-12-13: 35 incidents, 1 hazard |
 | **Build** | [`versions/0.2/`](versions/0.2/README.md), the live pipeline. Everything new goes here. |
-| **Next** | stronger sources, then an analysis of the taxonomy: see the plan in the outline |
+| **Next** | report 0.3: new sources beside the AI Incident Database, then an analysis of the taxonomy: see the plan in the outline |
 
 ## Versions
 
@@ -73,6 +74,7 @@ frozen and kept for reference.
 | `versions/0.2/review/` | the two sheets a person decides on, their logs, the review cards |
 | `versions/0.2/taxonomy/` | the risks, instances and risk-factor properties the classifiers use |
 | `versions/0.2/registry/` | the sources the pipeline reads, and the MARI key of every record |
+| `versions/0.2/docs/source_register.md` | every source of incidents: access, counts, dates; generated |
 | `versions/0.2/pipeline/` | the code: `run.py` runs every step; `report/` builds the report |
 | `versions/0.2/prompts/` | the instructions the models follow, versioned |
 | `versions/0.2/docs/` | how the build works: definitions, classifiers, glossary |

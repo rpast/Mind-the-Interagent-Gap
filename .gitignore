@@ -61,3 +61,7 @@ versions/0.2/ledger/ledger.csv.tmp
 # The developer's private working folder: notes, plans, reviews. Never committed
 versions/mvp/.dev/
 versions/0.2/.dev/
+
+# discover: the texts of the pages it read are their authors'; only the list and short
+# extracts are tracked
+versions/0.2/raw/*/pages/

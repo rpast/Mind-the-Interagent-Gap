@@ -22,7 +22,7 @@ if the record does not show fewer than two AI agents and the model did not answe
 **Baseline source.** The source the pipeline fetches in full on every update. Only AIID.
 
 **Basis.** The queue row's field saying why a record is queued, one per row: `recent` (an AIID
-record dated 2024-01-01 or later), `frozen` (on the frozen list) or `manual` (added by hand).
+record dated 2024-01-01 or later), `frozen` (on the frozen list), `manual` (added by hand) or `found` (by discover).
 
 **Call 1.** The first model call, prompt `extract_gate.v7`: it extracts the gate facts from
 a record and its context row. It does not decide labels.
@@ -89,7 +89,7 @@ record and writes the ledger's derive columns.
 decided on the records sheet.
 
 **Discovery source.** Any source other than AIID, searched for incidents AIID lacks. The
-discover step is a placeholder, not built yet.
+discover step reads the sites of some of them; the rest have a work order or no reader yet.
 
 **Dossier.** The curated record of one incident, `versions/0.2/incidents/<ID>.md`, written by a
 person: frontmatter plus seven sections. Dossiers exist for in, out and unclear verdicts.

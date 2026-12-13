@@ -1,0 +1,513 @@
+source_record_id,date,date_basis,screen,agents_terms,event_terms,title,url,listed_mod,fetched_at
+news/100k-context-windows,2023-05-11,page,old,,,Introducing 100K context windows,https://www.anthropic.com/news/100k-context-windows,2026-10-15,2026-12-13
+news/2026-us-midterms,2026-10-14,page,no,,,Preparing for the 2026 US midterms,https://www.anthropic.com/news/2026-us-midterms,2026-11-13,2026-12-13
+news/2026-usage-policy-update,2026-10-08,page,no,,,2026 Usage Policy update,https://www.anthropic.com/news/2026-usage-policy-update,2026-10-14,2026-12-13
+news/2028-ai-leadership,2026-05-14,page,no,,,2028: Two scenarios for global AI leadership,https://www.anthropic.com/news/2028-ai-leadership,2026-10-14,2026-12-13
+news/3-5-models-and-computer-use,2024-10-22,page,no,,,"Computer use, Claude 3.5 Sonnet, and Claude 3.5 Haiku",https://www.anthropic.com/news/3-5-models-and-computer-use,2026-10-13,2026-12-13
+news/AI-enabled-cyber-threats-mitre-attack,2026-06-03,page,no,,,Mapping AI-enabled cyber threats,https://www.anthropic.com/news/AI-enabled-cyber-threats-mitre-attack,2026-09-28,2026-12-13
+news/Introducing-code-with-claude,2025-04-03,page,no,,,Code with Claude: Anthropic's first developer conference,https://www.anthropic.com/news/Introducing-code-with-claude,2026-10-14,2026-12-13
+news/a-new-initiative-for-developing-third-party-model-evaluations,2024-07-01,page,no,,,Funding third-party model evaluations,https://www.anthropic.com/news/a-new-initiative-for-developing-third-party-model-evaluations,2026-11-13,2026-12-13
+news/accenture-aws-anthropic,2024-03-20,page,no,,,"Accenture, AWS, and Anthropic collaboration",https://www.anthropic.com/news/accenture-aws-anthropic,2026-10-14,2026-12-13
+news/accenture-embedded-evaluation,2026-09-18,page,no,,,Partnering with Accenture on embedded evaluation,https://www.anthropic.com/news/accenture-embedded-evaluation,2026-11-13,2026-12-13
+news/acquires-vercept,2026-02-25,page,no,,,Anthropic acquires Vercept,https://www.anthropic.com/news/acquires-vercept,2026-09-28,2026-12-13
+news/activating-asl3-protections,2025-05-22,page,no,,,Activating AI Safety Level 3 protections,https://www.anthropic.com/news/activating-asl3-protections,2026-11-13,2026-12-13
+news/advancing-claude-for-education,2025-07-09,page,no,,,Advancing Claude for Education,https://www.anthropic.com/news/advancing-claude-for-education,2026-10-14,2026-12-13
+news/advancing-claude-for-financial-services,2025-10-27,page,no,,,Advancing Claude for Financial Services,https://www.anthropic.com/news/advancing-claude-for-financial-services,2026-12-02,2026-12-13
+news/ai-for-science-expands-foundations-research-institutions,2026-10-28,page,no,,,AI for Science expands to foundations and institutions,https://www.anthropic.com/news/ai-for-science-expands-foundations-research-institutions,2026-12-01,2026-12-13
+news/ai-for-science-program,2025-05-05,page,no,,,Introducing Anthropic's AI for Science Program,https://www.anthropic.com/news/ai-for-science-program,2026-10-19,2026-12-13
+news/alberta-government-claude-cybersecurity,2026-07-06,page,no,,,Alberta uses Claude to find and fix security vulnerabilities,https://www.anthropic.com/news/alberta-government-claude-cybersecurity,2026-09-28,2026-12-13
+news/an-ai-policy-tool-for-today-ambitiously-invest-in-nist,2023-04-20,page,old,,,An AI policy tool for today: Invest in NIST,https://www.anthropic.com/news/an-ai-policy-tool-for-today-ambitiously-invest-in-nist,2026-09-28,2026-12-13
+news/an-update-on-independent-evaluators,2026-10-15,page,no,,,Anthropic update on independent evaluators,https://www.anthropic.com/news/an-update-on-independent-evaluators,2026-11-13,2026-12-13
+news/announcements,2026-08,written,no,,,Announcements,https://www.anthropic.com/news/announcements,,2026-12-13
+news/announcing-our-updated-responsible-scaling-policy,2024-10-15,page,no,,,Our updated Responsible Scaling Policy,https://www.anthropic.com/news/announcing-our-updated-responsible-scaling-policy,2026-10-14,2026-12-13
+news/anthropic-accenture-partnership,2025-12-09,page,no,,,Accenture and Anthropic launch partnership,https://www.anthropic.com/news/anthropic-accenture-partnership,2026-10-14,2026-12-13
+news/anthropic-achieves-iso-42001-certification-for-responsible-ai,2025-01-13,page,no,,,Anthropic achieves ISO 42001 certification,https://www.anthropic.com/news/anthropic-achieves-iso-42001-certification-for-responsible-ai,2026-10-14,2026-12-13
+news/anthropic-acquires-bun-as-claude-code-reaches-usd1b-milestone,2025-12-03,page,no,,,Anthropic acquires Bun as Claude Code hits $1B,https://www.anthropic.com/news/anthropic-acquires-bun-as-claude-code-reaches-usd1b-milestone,2026-09-28,2026-12-13
+news/anthropic-acquires-stainless,2026-05-18,page,no,,,Anthropic acquires Stainless,https://www.anthropic.com/news/anthropic-acquires-stainless,2026-09-28,2026-12-13
+news/anthropic-amazon,2023-09-25,page,old,,,Expanding access to safer AI with Amazon,https://www.anthropic.com/news/anthropic-amazon,2026-10-14,2026-12-13
+news/anthropic-amazon-compute,2026-04-20,page,no,,,Anthropic and Amazon expand compute collaboration,https://www.anthropic.com/news/anthropic-amazon-compute,2026-09-28,2026-12-13
+news/anthropic-amazon-trainium,2024-11-22,page,no,,,Powering AI development with AWS,https://www.anthropic.com/news/anthropic-amazon-trainium,2026-10-06,2026-12-13
+news/anthropic-and-iceland-announce-one-of-the-world-s-first-national-ai-education-pilots,2025-11-04,page,no,,,Iceland launches a national AI education pilot,https://www.anthropic.com/news/anthropic-and-iceland-announce-one-of-the-world-s-first-national-ai-education-pilots,2026-10-14,2026-12-13
+news/anthropic-and-the-department-of-defense-to-advance-responsible-ai-in-defense-operations,2025-07-14,page,no,,,Anthropic awarded $200M DOD agreement,https://www.anthropic.com/news/anthropic-and-the-department-of-defense-to-advance-responsible-ai-in-defense-operations,2026-10-06,2026-12-13
+news/anthropic-appoints-irina-ghose-as-managing-director-of-india,2026-01-16,page,no,,,Irina Ghose named Managing Director of India,https://www.anthropic.com/news/anthropic-appoints-irina-ghose-as-managing-director-of-india,2026-09-28,2026-12-13
+news/anthropic-bcg,2023-09-14,page,old,,,Anthropic partners with BCG,https://www.anthropic.com/news/anthropic-bcg,2026-10-14,2026-12-13
+news/anthropic-codepath-partnership,2026-02-13,page,no,,,Anthropic partners with CodePath,https://www.anthropic.com/news/anthropic-codepath-partnership,2026-10-14,2026-12-13
+news/anthropic-cyber-mission,2026-10-08,page,no,,,Introducing the Anthropic Cyber Mission,https://www.anthropic.com/news/anthropic-cyber-mission,2026-12-02,2026-12-13
+news/anthropic-economic-index-connector,2026-07-22,page,no,,,The Anthropic Economic Index connector,https://www.anthropic.com/news/anthropic-economic-index-connector,2026-10-14,2026-12-13
+news/anthropic-expands-global-leadership-in-enterprise-ai-naming-chris-ciauri-as-managing-director-of,2025-09-26,page,no,,,Chris Ciauri named Managing Director of International,https://www.anthropic.com/news/anthropic-expands-global-leadership-in-enterprise-ai-naming-chris-ciauri-as-managing-director-of,2026-10-14,2026-12-13
+news/anthropic-higher-education-initiatives,2025-08-21,page,no,,,Higher education advisory board and AI Fluency courses,https://www.anthropic.com/news/anthropic-higher-education-initiatives,2026-10-14,2026-12-13
+news/anthropic-infosys,2026-02-17,page,no,,,Anthropic and Infosys build AI agents,https://www.anthropic.com/news/anthropic-infosys,2026-10-14,2026-12-13
+news/anthropic-institute-agenda,2026-05-07,page,candidate,agents together;other agents,,Focus areas for The Anthropic Institute,https://www.anthropic.com/news/anthropic-institute-agenda,2026-11-18,2026-12-13
+news/anthropic-invests-50-billion-in-american-ai-infrastructure,2025-11-12,page,no,,,Anthropic invests $50 billion in American AI infrastructure,https://www.anthropic.com/news/anthropic-invests-50-billion-in-american-ai-infrastructure,2026-09-28,2026-12-13
+news/anthropic-is-endorsing-sb-53,2025-09-08,page,no,,,Anthropic is endorsing SB 53,https://www.anthropic.com/news/anthropic-is-endorsing-sb-53,2026-11-13,2026-12-13
+news/anthropic-kpmg,2026-05-19,page,no,,,KPMG integrates Claude across its workforce,https://www.anthropic.com/news/anthropic-kpmg,2026-10-14,2026-12-13
+news/anthropic-nec,2026-04-24,page,no,,,Anthropic and NEC build AI engineering in Japan,https://www.anthropic.com/news/anthropic-nec,2026-10-14,2026-12-13
+news/anthropic-partners-with-allen-institute-and-howard-hughes-medical-institute,2026-02-02,page,candidate,multi-agent;other agents,,Anthropic partners with Allen Institute and HHMI,https://www.anthropic.com/news/anthropic-partners-with-allen-institute-and-howard-hughes-medical-institute,2026-10-14,2026-12-13
+news/anthropic-partners-with-google-cloud,2023-02-03,page,old,,,Anthropic partners with Google Cloud,https://www.anthropic.com/news/anthropic-partners-with-google-cloud,2026-09-28,2026-12-13
+news/anthropic-partners-with-menlo-ventures-to-launch-anthology-fund,2024-07-17,page,no,,,Anthropic and Menlo Ventures launch Anthology Fund,https://www.anthropic.com/news/anthropic-partners-with-menlo-ventures-to-launch-anthology-fund,2026-10-06,2026-12-13
+news/anthropic-partners-with-the-university-of-chicago-s-becker-friedman-institute-on-ai-economic,2025-07-23,page,no,,,Anthropic partners with UChicago's Becker Friedman Institute,https://www.anthropic.com/news/anthropic-partners-with-the-university-of-chicago-s-becker-friedman-institute-on-ai-economic,2026-10-06,2026-12-13
+news/anthropic-partners-with-u-s-national-labs-for-first-1-000-scientist-ai-jam,2025-02-28,page,no,,,"Anthropic joins the 1,000 Scientist AI Jam",https://www.anthropic.com/news/anthropic-partners-with-u-s-national-labs-for-first-1-000-scientist-ai-jam,2026-10-06,2026-12-13
+news/anthropic-prices-initial-public-offering,2026-11-18,page,no,,,Anthropic prices initial public offering,https://www.anthropic.com/news/anthropic-prices-initial-public-offering,2026-11-18,2026-12-13
+news/anthropic-raises-124-million-to-build-more-reliable-general-ai-systems,2021-05-28,page,old,,,Anthropic raises $124 million Series A,https://www.anthropic.com/news/anthropic-raises-124-million-to-build-more-reliable-general-ai-systems,2026-09-28,2026-12-13
+news/anthropic-raises-30-billion-series-g-funding-380-billion-post-money-valuation,2026-02-12,page,no,,,Anthropic raises $30B Series G at $380B valuation,https://www.anthropic.com/news/anthropic-raises-30-billion-series-g-funding-380-billion-post-money-valuation,2026-09-28,2026-12-13
+news/anthropic-raises-series-b-to-build-safe-reliable-ai,2022-04-29,page,old,,,Anthropic raises Series B to build robust AI,https://www.anthropic.com/news/anthropic-raises-series-b-to-build-safe-reliable-ai,2026-09-28,2026-12-13
+news/anthropic-raises-series-e-at-usd61-5b-post-money-valuation,2025-03-03,page,no,,,Anthropic raises Series E at $61.5B valuation,https://www.anthropic.com/news/anthropic-raises-series-e-at-usd61-5b-post-money-valuation,2026-10-06,2026-12-13
+news/anthropic-raises-series-f-at-usd183b-post-money-valuation,2025-09-02,page,no,,,Anthropic raises $13B Series F at $183B valuation,https://www.anthropic.com/news/anthropic-raises-series-f-at-usd183b-post-money-valuation,2026-09-28,2026-12-13
+news/anthropic-rwanda-mou,2026-02-17,page,no,,,Rwanda and Anthropic sign MOU for health and education,https://www.anthropic.com/news/anthropic-rwanda-mou,2026-09-28,2026-12-13
+news/anthropic-s-recommendations-ostp-u-s-ai-action-plan,2025-03-06,page,no,,,Recommendations to OSTP for the US AI Action Plan,https://www.anthropic.com/news/anthropic-s-recommendations-ostp-u-s-ai-action-plan,2026-10-06,2026-12-13
+news/anthropic-s-response-to-governor-newsom-s-ai-working-group-draft-report,2025-03-19,page,no,,,Response to Governor Newsom's AI working grou,https://www.anthropic.com/news/anthropic-s-response-to-governor-newsom-s-ai-working-group-draft-report,2026-10-06,2026-12-13
+news/anthropic-series-c,2023-05-23,page,old,,,Anthropic raises $450 million in Series C,https://www.anthropic.com/news/anthropic-series-c,2026-09-28,2026-12-13
+news/anthropic-signs-cms-health-tech-ecosystem-pledge-to-advance-healthcare-interoperability,2025-07-30,page,no,,,Anthropic signs CMS health tech pledge,https://www.anthropic.com/news/anthropic-signs-cms-health-tech-ecosystem-pledge-to-advance-healthcare-interoperability,2026-10-14,2026-12-13
+news/anthropic-signs-pledge-to-americas-youth-investing-in-ai-education,2025-09-04,page,no,,,Anthropic joins White House AI education pledge,https://www.anthropic.com/news/anthropic-signs-pledge-to-americas-youth-investing-in-ai-education,2026-10-14,2026-12-13
+news/anthropic-teach-for-all,2026-01-21,page,no,,,Anthropic and Teach For All train educators on AI,https://www.anthropic.com/news/anthropic-teach-for-all,2026-10-14,2026-12-13
+news/anthropics-responsible-scaling-policy,2023-09-19,page,old,,,Introducing Anthropic's Responsible Scaling Policy,https://www.anthropic.com/news/anthropics-responsible-scaling-policy,2026-10-14,2026-12-13
+news/apple-xcode-claude-agent-sdk,2026-02-03,page,no,,,Apple’s Xcode now supports the Claude Agent SDK,https://www.anthropic.com/news/apple-xcode-claude-agent-sdk,2026-10-14,2026-12-13
+news/australia-MOU,2026-03-31,page,no,,,Australia and Anthropic sign AI safety MOU,https://www.anthropic.com/news/australia-MOU,2026-09-28,2026-12-13
+news/barclays-scales-claude,2026-10-01,page,no,,,Barclays scales Claude to upgrade operations and improve client experience,https://www.anthropic.com/news/barclays-scales-claude,2026-11-16,2026-12-13
+news/ben-bernanke,2026-07-09,page,no,,,Ben Bernanke joins the Long-Term Benefit Trust,https://www.anthropic.com/news/ben-bernanke,2026-09-28,2026-12-13
+news/bengaluru-office-partnerships-across-india,2026-02-16,page,no,,,Anthropic opens Bengaluru office,https://www.anthropic.com/news/bengaluru-office-partnerships-across-india,2026-09-28,2026-12-13
+news/build-ai-in-america,2025-07-21,page,no,,,Build AI in America: Anthropic Energy Report,https://www.anthropic.com/news/build-ai-in-america,2026-11-13,2026-12-13
+news/building-safeguards-for-claude,2025-08-12,page,no,,,Building safeguards for Claude,https://www.anthropic.com/news/building-safeguards-for-claude,2026-10-19,2026-12-13
+news/canadian-ai-research,2026-07-14,page,no,,,Anthropic commits $10 million to Canadian AI research,https://www.anthropic.com/news/canadian-ai-research,2026-12-01,2026-12-13
+news/challenges-in-red-teaming-ai-systems,2024-06-12,page,no,,,Challenges in red teaming AI systems,https://www.anthropic.com/news/challenges-in-red-teaming-ai-systems,2026-11-13,2026-12-13
+news/charting-a-path-to-ai-accountability,2023-06-13,page,old,,,Charting a path to AI accountability,https://www.anthropic.com/news/charting-a-path-to-ai-accountability,2026-09-28,2026-12-13
+news/child-safety-principles,2024-04-23,page,no,,,Aligning on child safety principles,https://www.anthropic.com/news/child-safety-principles,2026-10-06,2026-12-13
+news/chris-liddell-appointed-anthropic-board,2026-02-13,page,no,,,Chris Liddell appointed to Anthropic's board,https://www.anthropic.com/news/chris-liddell-appointed-anthropic-board,2026-09-28,2026-12-13
+news/chris-olah-pope-leo-encyclical,2026-05-25,page,no,,,Chris Olah's remarks on Pope Leo XIV's encyclical,https://www.anthropic.com/news/chris-olah-pope-leo-encyclical,2026-09-28,2026-12-13
+news/christopher-stubbs-joins-long-term-benefit-trust,2026-10-21,page,no,,,Physicist Christopher Stubbs joins Anthropic's Long-Term Benefit Trust,https://www.anthropic.com/news/christopher-stubbs-joins-long-term-benefit-trust,2026-11-16,2026-12-13
+news/claude-2,2023-07-11,page,old,,,Claude 2,https://www.anthropic.com/news/claude-2,2026-10-14,2026-12-13
+news/claude-2-1,2023-11-21,page,old,,,Introducing Claude 2.1,https://www.anthropic.com/news/claude-2-1,2026-10-15,2026-12-13
+news/claude-3-5-sonnet,2024-06-21,page,no,,,Introducing Claude 3.5 Sonnet,https://www.anthropic.com/news/claude-3-5-sonnet,2026-11-13,2026-12-13
+news/claude-3-7-sonnet,2025-02-24,page,no,,,Claude 3.7 Sonnet and Claude Code,https://www.anthropic.com/news/claude-3-7-sonnet,2026-10-15,2026-12-13
+news/claude-3-family,2024-03-04,page,no,,,Introducing the next generation of Claude,https://www.anthropic.com/news/claude-3-family,2026-11-13,2026-12-13
+news/claude-3-haiku,2024-03-13,page,no,,,Claude 3 Haiku: our fastest model yet,https://www.anthropic.com/news/claude-3-haiku,2026-10-15,2026-12-13
+news/claude-4,2025-05-22,page,no,,,Introducing Claude 4,https://www.anthropic.com/news/claude-4,2026-11-12,2026-12-13
+news/claude-and-alexa-plus,2025-02-26,page,no,,,Claude and Alexa+,https://www.anthropic.com/news/claude-and-alexa-plus,2026-10-06,2026-12-13
+news/claude-brazil,2024-08-01,page,no,,,Claude is now available in Brazil,https://www.anthropic.com/news/claude-brazil,2026-11-13,2026-12-13
+news/claude-code-on-team-and-enterprise,2025-08-20,page,no,,,Claude Code and admin controls for business plans,https://www.anthropic.com/news/claude-code-on-team-and-enterprise,2026-10-06,2026-12-13
+news/claude-code-security,2026-02-20,page,no,,,Making frontier cybersecurity capabilities available to defenders,https://www.anthropic.com/news/claude-code-security,2026-10-14,2026-12-13
+news/claude-corps,2026-06-11,page,no,,,Introducing Claude Corps,https://www.anthropic.com/news/claude-corps,2026-12-02,2026-12-13
+news/claude-design-anthropic-labs,2026-04-17,page,no,,,Introducing Claude Design by Anthropic Labs,https://www.anthropic.com/news/claude-design-anthropic-labs,2026-12-02,2026-12-13
+news/claude-europe,2024-05-14,page,no,,,Claude is now available in the EU,https://www.anthropic.com/news/claude-europe,2026-11-13,2026-12-13
+news/claude-fable-5-mythos-5,2026-06-09,page,no,,,Claude Fable 5 and Claude Mythos 5,https://www.anthropic.com/news/claude-fable-5-mythos-5,2026-12-02,2026-12-13
+news/claude-for-creative-work,2026-04-28,page,no,,,Claude for Creative Work,https://www.anthropic.com/news/claude-for-creative-work,2026-09-29,2026-12-13
+news/claude-for-financial-services,2025-07-15,page,no,,,Claude for Financial Services,https://www.anthropic.com/news/claude-for-financial-services,2026-10-14,2026-12-13
+news/claude-for-life-sciences,2025-10-20,page,no,,,Claude for Life Sciences,https://www.anthropic.com/news/claude-for-life-sciences,2026-12-02,2026-12-13
+news/claude-for-nonprofits,2025-12-02,page,no,,,Introducing Claude for Nonprofits,https://www.anthropic.com/news/claude-for-nonprofits,2026-12-02,2026-12-13
+news/claude-for-small-business,2026-05-13,page,no,,,Introducing Claude for Small Business,https://www.anthropic.com/news/claude-for-small-business,2026-12-02,2026-12-13
+news/claude-for-teachers,2026-07-14,page,no,,,Introducing Claude for Teachers,https://www.anthropic.com/news/claude-for-teachers,2026-11-13,2026-12-13
+news/claude-frontier-academy,2026-10-02,page,no,,,"Claude Frontier Academy: $100M to train 10,000 engineers",https://www.anthropic.com/news/claude-frontier-academy,2026-11-16,2026-12-13
+news/claude-gov-models-for-u-s-national-security-customers,2025-06-06,page,no,,,Claude Gov models for US national security,https://www.anthropic.com/news/claude-gov-models-for-u-s-national-security-customers,2026-10-19,2026-12-13
+news/claude-haiku-4-5,2025-10-15,page,no,,,Introducing Claude Haiku 4.5,https://www.anthropic.com/news/claude-haiku-4-5,2026-12-02,2026-12-13
+news/claude-in-amazon-bedrock-fedramp-high,2025-06-11,page,no,,,Claude in Amazon Bedrock: FedRAMP High and DoD IL4/5,https://www.anthropic.com/news/claude-in-amazon-bedrock-fedramp-high,2026-10-15,2026-12-13
+news/claude-in-microsoft-foundry,2025-11-18,page,no,,,Claude in Microsoft Foundry and 365 Copilot,https://www.anthropic.com/news/claude-in-microsoft-foundry,2026-09-29,2026-12-13
+news/claude-in-xcode,2025-09-15,page,no,,,Claude is now generally available in Xcode,https://www.anthropic.com/news/claude-in-xcode,2026-10-14,2026-12-13
+news/claude-is-a-space-to-think,2026-02-04,page,no,,,Claude is a space to think,https://www.anthropic.com/news/claude-is-a-space-to-think,2026-10-14,2026-12-13
+news/claude-new-constitution,2026-01-22,page,no,,,Claude's new constitution,https://www.anthropic.com/news/claude-new-constitution,2026-11-13,2026-12-13
+news/claude-opus-4-1,2025-08-05,page,no,,,Claude Opus 4.1,https://www.anthropic.com/news/claude-opus-4-1,2026-10-15,2026-12-13
+news/claude-opus-4-5,2025-11-24,page,candidate,multi-agent;other agents;subagents,,Introducing Claude Opus 4.5,https://www.anthropic.com/news/claude-opus-4-5,2026-12-02,2026-12-13
+news/claude-opus-4-6,2026-02-05,page,candidate,multi-agent;other agents;subagents,,Claude Opus 4.6,https://www.anthropic.com/news/claude-opus-4-6,2026-12-02,2026-12-13
+news/claude-opus-4-7,2026-04-16,page,no,,,Introducing Claude Opus 4.7,https://www.anthropic.com/news/claude-opus-4-7,2026-12-02,2026-12-13
+news/claude-opus-4-8,2026-05-28,page,no,,,Introducing Claude Opus 4.8,https://www.anthropic.com/news/claude-opus-4-8,2026-12-02,2026-12-13
+news/claude-opus-5,2026-07-24,page,no,,,Introducing Claude Opus 5,https://www.anthropic.com/news/claude-opus-5,2026-12-02,2026-12-13
+news/claude-partner-network,2026-03-12,page,no,,,$100 million for the Claude Partner Network,https://www.anthropic.com/news/claude-partner-network,2026-09-28,2026-12-13
+news/claude-pro,2023-09-07,page,old,,,Introducing Claude Pro,https://www.anthropic.com/news/claude-pro,2026-09-29,2026-12-13
+news/claude-science-ai-workbench,2026-06-30,page,candidate,multi-agent;subagents,,"Claude Science, an AI workbench for scientists",https://www.anthropic.com/news/claude-science-ai-workbench,2026-12-04,2026-12-13
+news/claude-sonnet-4-5,2025-09-29,page,no,,,Introducing Claude Sonnet 4.5,https://www.anthropic.com/news/claude-sonnet-4-5,2026-12-02,2026-12-13
+news/claude-sonnet-4-6,2026-02-17,page,no,,,Introducing Sonnet 4.6,https://www.anthropic.com/news/claude-sonnet-4-6,2026-12-02,2026-12-13
+news/claude-sonnet-5,2026-06-30,page,no,,,Introducing Claude Sonnet 5,https://www.anthropic.com/news/claude-sonnet-5,2026-12-02,2026-12-13
+news/claude-text-watermark,2026-08-14,page,no,,,How Claude's text watermarking works,https://www.anthropic.com/news/claude-text-watermark,2026-11-13,2026-12-13
+news/claudes-constitution,2023-05-09,page,old,,,Claude's constitution,https://www.anthropic.com/news/claudes-constitution,2026-10-09,2026-12-13
+news/cognizant-anthropic,2026-07-27,page,no,,,Expanding our partnership with Cognizant,https://www.anthropic.com/news/cognizant-anthropic,2026-10-14,2026-12-13
+news/cognizant-partnership,2025-11-04,page,no,,,"Cognizant brings Claude to 350,000 employees",https://www.anthropic.com/news/cognizant-partnership,2026-10-14,2026-12-13
+news/compliance-framework-SB53,2025-12-19,page,no,,,Our compliance framework for California's SB 53,https://www.anthropic.com/news/compliance-framework-SB53,2026-10-19,2026-12-13
+news/confidential-draft-s1-sec,2026-06-01,page,no,,,Anthropic confidentially submits draft S-1,https://www.anthropic.com/news/confidential-draft-s1-sec,2026-09-28,2026-12-13
+news/core-views-on-ai-safety,2023-03-08,page,old,,,Anthropic's core views on AI safety,https://www.anthropic.com/news/core-views-on-ai-safety,2026-10-09,2026-12-13
+news/covering-electricity-price-increases,2026-02-11,page,no,,,Covering electricity price increases,https://www.anthropic.com/news/covering-electricity-price-increases,2026-09-28,2026-12-13
+news/cyber-verification-program,2026-10-06,page,no,,,Expanding the Cyber Verification Program,https://www.anthropic.com/news/cyber-verification-program,2026-12-01,2026-12-13
+news/deloitte-anthropic-partnership,2025-10-06,page,no,,,"Deloitte brings Claude to 470,000 people",https://www.anthropic.com/news/deloitte-anthropic-partnership,2026-10-14,2026-12-13
+news/deprecation-commitments,2025-11-04,page,no,,,Commitments on model deprecation and preservation,https://www.anthropic.com/news/deprecation-commitments,2026-11-13,2026-12-13
+news/deprecation-updates-opus-3,2026-02-25,page,no,,,Model deprecation update for Claude Opus 3,https://www.anthropic.com/news/deprecation-updates-opus-3,2026-10-14,2026-12-13
+news/detecting-and-countering-malicious-uses-of-claude-march-2025,2025-04-23,page,no,,,Detecting and countering malicious uses of Claude,https://www.anthropic.com/news/detecting-and-countering-malicious-uses-of-claude-march-2025,2026-11-13,2026-12-13
+news/detecting-and-preventing-distillation-attacks,2026-02-23,page,no,,,Detecting and preventing distillation attacks,https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks,2026-10-20,2026-12-13
+news/detecting-countering-misuse-aug-2025,2025-08-27,page,candidate,other agents,attack;breach,Detecting and countering misuse of AI: August 2025,https://www.anthropic.com/news/detecting-countering-misuse-aug-2025,2026-11-13,2026-12-13
+news/developing-computer-use,2024-10-22,page,no,,,Developing a computer use model,https://www.anthropic.com/news/developing-computer-use,2026-10-14,2026-12-13
+news/developing-nuclear-safeguards-for-ai-through-public-private-partnership,2025-08-21,page,no,,,Developing nuclear safeguards for AI through public-private partnership,https://www.anthropic.com/news/developing-nuclear-safeguards-for-ai-through-public-private-partnership,2026-10-14,2026-12-13
+news/disrupting-AI-espionage,2025-11-13,page,no,,,Disrupting an AI-orchestrated cyber espionage campaign,https://www.anthropic.com/news/disrupting-AI-espionage,2026-10-20,2026-12-13
+news/distillation-defenses,2026-10-12,page,no,,,Strengthening our defenses against distillation attacks,https://www.anthropic.com/news/distillation-defenses,2026-10-17,2026-12-13
+news/donate-public-first-action,2026-02-12,page,no,,,Anthropic is donating $20 million to Public First Action,https://www.anthropic.com/news/donate-public-first-action,2026-11-13,2026-12-13
+news/donating-agent-skills-to-the-agentic-ai-foundation,2026-10-22,page,no,,,Donating Agent Skills to the Agentic AI Foundation,https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation,2026-10-22,2026-12-13
+news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation,2025-12-09,page,no,,,Donating MCP to the Agentic AI Foundation,https://www.anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation,2026-09-28,2026-12-13
+news/donation-public-first-action,2026-07-21,page,no,,,Donating another $20 million to Public First Action,https://www.anthropic.com/news/donation-public-first-action,2026-09-28,2026-12-13
+news/dxc-anthropic-alliance,2026-06-11,page,no,,,DXC integrates Claude for regulated industries,https://www.anthropic.com/news/dxc-anthropic-alliance,2026-09-28,2026-12-13
+news/economic-futures-research-fund-agenda,2026-07-22,page,no,,,Economic Futures Research Fund agenda,https://www.anthropic.com/news/economic-futures-research-fund-agenda,2026-11-13,2026-12-13
+news/economic-futures-uk-europe,2025-11-05,page,no,,,Economic Futures Programme in the UK and Europe,https://www.anthropic.com/news/economic-futures-uk-europe,2026-09-28,2026-12-13
+news/election-safeguards-update,2026-04-24,page,no,,,An update on our election safeguards,https://www.anthropic.com/news/election-safeguards-update,2026-11-13,2026-12-13
+news/elections-ai-2024,2024-12-12,page,no,,,Elections and AI in 2024: Observations,https://www.anthropic.com/news/elections-ai-2024,2026-10-06,2026-12-13
+news/enabling-claude-code-to-work-more-autonomously,2025-09-29,page,candidate,subagents,,Enabling Claude Code to work more autonomously,https://www.anthropic.com/news/enabling-claude-code-to-work-more-autonomously,2026-10-15,2026-12-13
+news/enterprise-ai-services-company,2026-05-04,page,no,,,Building a new enterprise AI services company,https://www.anthropic.com/news/enterprise-ai-services-company,2026-10-14,2026-12-13
+news/enterprise-frontier-safeguards,2026-09-01,page,no,,,Developing Enterprise Frontier Safeguards with our customers,https://www.anthropic.com/news/enterprise-frontier-safeguards,2026-12-02,2026-12-13
+news/eu-code-practice,2025-07-21,page,no,,,Anthropic to sign the EU Code of Practice,https://www.anthropic.com/news/eu-code-practice,2026-10-06,2026-12-13
+news/expanded-legal-protections-api-improvements,2023-12-19,page,old,,,Expanded legal protections and API improvements,https://www.anthropic.com/news/expanded-legal-protections-api-improvements,2026-10-06,2026-12-13
+news/expanding-access-to-claude-for-government,2024-06-26,page,no,,,Expanding access to Claude for government,https://www.anthropic.com/news/expanding-access-to-claude-for-government,2026-10-06,2026-12-13
+news/expanding-global-operations-to-india,2025-10-07,page,no,,,Anthropic expands to India with Bengaluru office,https://www.anthropic.com/news/expanding-global-operations-to-india,2026-09-28,2026-12-13
+news/expanding-our-use-of-google-cloud-tpus-and-services,2025-10-23,page,no,,,Expanding our use of Google Cloud TPUs,https://www.anthropic.com/news/expanding-our-use-of-google-cloud-tpus-and-services,2026-09-28,2026-12-13
+news/expanding-partnership-gsa,2026-10-27,page,no,,,Expanding our partnership with GSA to bring Claude to all levels of government,https://www.anthropic.com/news/expanding-partnership-gsa,2026-10-29,2026-12-13
+news/expanding-project-glasswing,2026-06-02,page,no,,,Expanding Project Glasswing,https://www.anthropic.com/news/expanding-project-glasswing,2026-10-19,2026-12-13
+news/expanding-support-for-scientists,2026-08-27,page,no,,,Expanding our support for scientists,https://www.anthropic.com/news/expanding-support-for-scientists,2026-10-19,2026-12-13
+news/fable-mythos-access,2026-06-12,page,no,,,Statement on the directive to suspend Fable 5 access,https://www.anthropic.com/news/fable-mythos-access,2026-10-14,2026-12-13
+news/fable-safeguards-jailbreak-framework,2026-07-02,page,no,,,Fable 5's cyber safeguards and our jailbreak framework,https://www.anthropic.com/news/fable-safeguards-jailbreak-framework,2026-12-02,2026-12-13
+news/features,2026-09-21,written,no,,,Features,https://www.anthropic.com/news/features,,2026-12-13
+news/federal-government-departments-and-agencies-can-now-purchase-claude-through-the-gsa-schedule,2025-08-05,page,no,,,Federal agencies can purchase Claude via GSA,https://www.anthropic.com/news/federal-government-departments-and-agencies-can-now-purchase-claude-through-the-gsa-schedule,2026-10-15,2026-12-13
+news/finance-agents,2026-05-05,page,no,,,Agents for financial services,https://www.anthropic.com/news/finance-agents,2026-12-02,2026-12-13
+news/frontier-model-security,2023-07-25,page,old,,,Frontier model security,https://www.anthropic.com/news/frontier-model-security,2026-10-15,2026-12-13
+news/frontier-threats-red-teaming-for-ai-safety,2023-07-26,page,old,,,Frontier threats red teaming for AI safety,https://www.anthropic.com/news/frontier-threats-red-teaming-for-ai-safety,2026-10-15,2026-12-13
+news/gates-foundation-partnership,2026-05-14,page,no,,,Anthropic partners with the Gates Foundation,https://www.anthropic.com/news/gates-foundation-partnership,2026-09-28,2026-12-13
+news/genesis-mission-commitment,2026-10-08,page,no,,,Building on our commitment to American scientific discovery,https://www.anthropic.com/news/genesis-mission-commitment,2026-10-11,2026-12-13
+news/genesis-mission-partnership,2025-12-18,page,no,,,Working with the US Department of Energy,https://www.anthropic.com/news/genesis-mission-partnership,2026-10-14,2026-12-13
+news/github-copilot,2024-10-29,page,no,,,Claude 3.5 Sonnet on GitHub Copilot,https://www.anthropic.com/news/github-copilot,2026-10-06,2026-12-13
+news/glasswing-initial-update,2026-05-22,page,candidate,subagents,attack,Project Glasswing: An initial update,https://www.anthropic.com/news/glasswing-initial-update,2026-09-28,2026-12-13
+news/google-broadcom-partnership-compute,2026-04-06,page,no,,,Anthropic expands Google and Broadcom compute deal,https://www.anthropic.com/news/google-broadcom-partnership-compute,2026-09-28,2026-12-13
+news/google-vertex-general-availability,2024-03-19,page,no,,,Claude 3 models on Vertex AI,https://www.anthropic.com/news/google-vertex-general-availability,2026-10-14,2026-12-13
+news/gov-UK-partnership,2026-01-27,page,no,,,Anthropic partners with the UK Government on GOV.UK,https://www.anthropic.com/news/gov-UK-partnership,2026-10-14,2026-12-13
+news/hard-questions,2026-07-09,page,no,,,Inviting hard questions,https://www.anthropic.com/news/hard-questions,2026-10-14,2026-12-13
+news/head-of-EMEA-new-roles,2025-04-08,page,no,,,Guillaume Princen appointed Head of EMEA,https://www.anthropic.com/news/head-of-EMEA-new-roles,2026-10-06,2026-12-13
+news/head-of-japan-hiring-plans,2025-08-06,page,no,,,Hidetoshi Tojo appointed Head of Japan,https://www.anthropic.com/news/head-of-japan-hiring-plans,2026-10-06,2026-12-13
+news/healthcare-life-sciences,2026-01-11,page,no,,,Advancing Claude in healthcare and the life sciences,https://www.anthropic.com/news/healthcare-life-sciences,2026-12-02,2026-12-13
+news/higher-limits-spacex,2026-05-06,page,no,,,Higher usage limits and a SpaceX compute deal,https://www.anthropic.com/news/higher-limits-spacex,2026-10-14,2026-12-13
+news/improving-alignment-security-efforts,2026-08-31,page,no,,,Improving our alignment and security practices,https://www.anthropic.com/news/improving-alignment-security-efforts,2026-11-13,2026-12-13
+news/improving-fable-5-s-biology-safeguards,2026-08-07,page,no,,,Improving Fable 5's safeguards,https://www.anthropic.com/news/improving-fable-5-s-biology-safeguards,2026-11-13,2026-12-13
+news/introducing-anthropic-labs,2026-01-13,page,no,,,Introducing Labs,https://www.anthropic.com/news/introducing-anthropic-labs,2026-09-28,2026-12-13
+news/introducing-anthropic-transparency-hub,2025-02-27,page,no,,,Introducing Anthropic's Transparency Hub,https://www.anthropic.com/news/introducing-anthropic-transparency-hub,2026-10-14,2026-12-13
+news/introducing-claude,2023-03-14,page,old,,,Introducing Claude,https://www.anthropic.com/news/introducing-claude,2026-10-15,2026-12-13
+news/introducing-claude-for-education,2025-04-02,page,no,,,Introducing Claude for education,https://www.anthropic.com/news/introducing-claude-for-education,2026-10-14,2026-12-13
+news/introducing-claude-tag,2026-06-23,page,no,,,Introducing Claude Tag,https://www.anthropic.com/news/introducing-claude-tag,2026-09-29,2026-12-13
+news/introducing-claude-to-canada,2024-06-05,page,no,,,Introducing Claude to Canada,https://www.anthropic.com/news/introducing-claude-to-canada,2026-10-14,2026-12-13
+news/introducing-the-anthropic-economic-advisory-council,2025-04-28,page,no,,,Introducing the Anthropic Economic Advisory Council,https://www.anthropic.com/news/introducing-the-anthropic-economic-advisory-council,2026-10-06,2026-12-13
+news/introducing-the-anthropic-economic-futures-program,2025-06-27,page,no,,,Anthropic Economic Futures Program Launch,https://www.anthropic.com/news/introducing-the-anthropic-economic-futures-program,2026-10-14,2026-12-13
+news/introducing-the-anthropic-national-security-and-public-sector-advisory-council,2025-08-27,page,no,,,National Security and Public Sector Advisory Council,https://www.anthropic.com/news/introducing-the-anthropic-national-security-and-public-sector-advisory-council,2026-10-14,2026-12-13
+news/investigating-incidents-cybersecurity-evals,2026-07-30,page,no,,,Investigating three incidents in our cybersecurity evaluations,https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals,2026-11-13,2026-12-13
+news/investing-in-energy-to-secure-america-s-ai-future,2025-07-15,page,no,,,Investing in energy to secure America's AI future,https://www.anthropic.com/news/investing-in-energy-to-secure-america-s-ai-future,2026-10-06,2026-12-13
+news/ipo-close,2026-11-20,page,no,,,Anthropic announces closing of initial public offering,https://www.anthropic.com/news/ipo-close,2026-12-06,2026-12-13
+news/jay-kreps-appointed-to-board-of-directors,2024-05-29,page,no,,,Jay Kreps appointed to Anthropic's board,https://www.anthropic.com/news/jay-kreps-appointed-to-board-of-directors,2026-10-06,2026-12-13
+news/joint-statement-cryptography,2026-12-05,page,no,,,Joint statement from Anthropic and OpenAI on recent advances in cryptography,https://www.anthropic.com/news/joint-statement-cryptography,2026-12-05,2026-12-13
+news/joint-statement-post-quantum-cryptography,2026-12-02,page,no,,,Joint statement on transition to post-quantum cryptography,https://www.anthropic.com/news/joint-statement-post-quantum-cryptography,2026-12-03,2026-12-13
+news/kiyoung-choi-representative-director-anthropic-korea,2026-05-26,page,no,,,KiYoung Choi named Representative Director of Korea,https://www.anthropic.com/news/kiyoung-choi-representative-director-anthropic-korea,2026-09-28,2026-12-13
+news/krishna-rao-joins-anthropic,2024-05-21,page,no,,,Krishna Rao joins as Chief Financial Officer,https://www.anthropic.com/news/krishna-rao-joins-anthropic,2026-10-06,2026-12-13
+news/lawrence-livermore-national-laboratory-expands-claude-for-enterprise-to-empower-scientists-and,2025-07-09,page,no,,,Claude for Enterprise powers LLNL research,https://www.anthropic.com/news/lawrence-livermore-national-laboratory-expands-claude-for-enterprise-to-empower-scientists-and,2026-10-06,2026-12-13
+news/life-sciences-verification-program,2026-09-17,page,candidate,swarm,attack;unauthorised,Introducing the Life Sciences Verification Program,https://www.anthropic.com/news/life-sciences-verification-program,2026-10-14,2026-12-13
+news/lyft-announcement,2025-02-06,page,no,,,Lyft brings Claude to 40 million riders,https://www.anthropic.com/news/lyft-announcement,2026-10-06,2026-12-13
+news/mariano-florentino-long-term-benefit-trust,2026-01-21,page,no,,,Mariano-Florentino Cuéllar appointed to Long-Term Benefit Trust,https://www.anthropic.com/news/mariano-florentino-long-term-benefit-trust,2026-09-28,2026-12-13
+news/maryland-partnership,2025-11-13,page,no,,,Maryland partners with Anthropic to serve residents,https://www.anthropic.com/news/maryland-partnership,2026-09-28,2026-12-13
+news/microsoft-nvidia-anthropic-announce-strategic-partnerships,2025-11-18,page,no,,,"Microsoft, NVIDIA, and Anthropic partnerships",https://www.anthropic.com/news/microsoft-nvidia-anthropic-announce-strategic-partnerships,2026-09-28,2026-12-13
+news/mike-krieger-joins-anthropic,2024-05-15,page,no,,,Mike Krieger joins as Chief Product Officer,https://www.anthropic.com/news/mike-krieger-joins-anthropic,2026-10-06,2026-12-13
+news/milan-office-opening,2026-05-27,page,no,,,Anthropic opens Milan office,https://www.anthropic.com/news/milan-office-opening,2026-09-28,2026-12-13
+news/model-context-protocol,2024-11-25,page,no,,,Introducing the Model Context Protocol,https://www.anthropic.com/news/model-context-protocol,2026-10-06,2026-12-13
+news/model-hardware-standard-research-preview,2026-08-27,page,no,,,Previewing the Model Hardware Standard,https://www.anthropic.com/news/model-hardware-standard-research-preview,2026-12-11,2026-12-13
+news/model-safety-bug-bounty,2024-08-08,page,no,,,Expanding our model safety bug bounty program,https://www.anthropic.com/news/model-safety-bug-bounty,2026-10-06,2026-12-13
+news/models,2026-11-09,written,no,,,Models,https://www.anthropic.com/news/models,,2026-12-13
+news/mou-uk-government,2025-02-14,page,no,,,Anthropic signs MOU with the UK Government,https://www.anthropic.com/news/mou-uk-government,2026-10-06,2026-12-13
+news/mozilla-firefox-security,2026-03-06,page,no,,,Partnering with Mozilla on Firefox security,https://www.anthropic.com/news/mozilla-firefox-security,2026-10-14,2026-12-13
+news/narasimhan-board,2026-04-14,page,no,,,Vas Narasimhan appointed to Board of Directors,https://www.anthropic.com/news/narasimhan-board,2026-09-28,2026-12-13
+news/national-security-expert-richard-fontaine-appointed-to-anthropic-s-long-term-benefit-trust,2025-06-07,page,no,,,Richard Fontaine joins the Long-Term Benefit Trust,https://www.anthropic.com/news/national-security-expert-richard-fontaine-appointed-to-anthropic-s-long-term-benefit-trust,2026-10-06,2026-12-13
+news/new-offices-in-paris-and-munich-expand-european-presence,2025-11-07,page,no,,,New offices in Paris and Munich,https://www.anthropic.com/news/new-offices-in-paris-and-munich-expand-european-presence,2026-09-28,2026-12-13
+news/offering-expanded-claude-access-across-all-three-branches-of-government,2025-08-12,page,no,,,Expanded Claude access across the US government,https://www.anthropic.com/news/offering-expanded-claude-access-across-all-three-branches-of-government,2026-10-17,2026-12-13
+news/open-call-guest-investigators-life-sciences,2026-10-22,page,no,,,Open call for guest investigators in the life sciences,https://www.anthropic.com/news/open-call-guest-investigators-life-sciences,2026-12-01,2026-12-13
+news/opening-our-tokyo-office,2025-10-29,page,no,,,Anthropic opens Tokyo office,https://www.anthropic.com/news/opening-our-tokyo-office,2026-09-28,2026-12-13
+news/our-approach-to-understanding-and-addressing-ai-harms,2025-04-21,page,no,,,Understanding and addressing AI harms,https://www.anthropic.com/news/our-approach-to-understanding-and-addressing-ai-harms,2026-11-13,2026-12-13
+news/our-framework-for-developing-safe-and-trustworthy-agents,2025-08-04,page,candidate,multi-agent;other agents;subagents,attack;unauthorised,Our framework for safe and trustworthy agents,https://www.anthropic.com/news/our-framework-for-developing-safe-and-trustworthy-agents,2026-10-06,2026-12-13
+news/paris-ai-summit,2025-02-11,page,no,,,Dario Amodei on the Paris AI Action Summit,https://www.anthropic.com/news/paris-ai-summit,2026-10-06,2026-12-13
+news/partnering-with-scale,2023-04-26,page,old,,,Partnering with Scale to bring generative AI to enterprises,https://www.anthropic.com/news/partnering-with-scale,2026-09-28,2026-12-13
+news/partnerships,2026-10-27,written,no,,,Partnerships,https://www.anthropic.com/news/partnerships,,2026-12-13
+news/paul-smith-to-join-anthropic,2025-07-15,page,no,,,Paul Smith to join as Chief Commercial Officer,https://www.anthropic.com/news/paul-smith-to-join-anthropic,2026-10-13,2026-12-13
+news/policy,2026-10-15,written,no,,,Policy,https://www.anthropic.com/news/policy,,2026-12-13
+news/policy-recap-q4-2023,2023-11-05,page,old,,,"US Executive Order, G7 Code, and Bletchley Park",https://www.anthropic.com/news/policy-recap-q4-2023,2026-10-14,2026-12-13
+news/position-open-weights-models,2026-07-27,page,no,,,Our position on open-weights models,https://www.anthropic.com/news/position-open-weights-models,2026-09-30,2026-12-13
+news/preparing-for-global-elections-in-2024,2024-02-16,page,no,,,Preparing for global elections in 2024,https://www.anthropic.com/news/preparing-for-global-elections-in-2024,2026-10-15,2026-12-13
+news/product,2025-12,written,no,,,Product,https://www.anthropic.com/news/product,,2026-12-13
+news/projects,2024-06-25,page,no,,,Collaborate with Claude on Projects,https://www.anthropic.com/news/projects,2026-10-15,2026-12-13
+news/prompt-engineering-for-business-performance,2024-02-29,page,no,,,Prompt engineering for business performance,https://www.anthropic.com/news/prompt-engineering-for-business-performance,2026-10-14,2026-12-13
+news/prompting-long-context,2023-09-23,page,old,,,Prompting Claude's long context window,https://www.anthropic.com/news/prompting-long-context,2026-10-14,2026-12-13
+news/protecting-well-being-of-users,2025-12-18,page,no,,,Protecting the wellbeing of our users,https://www.anthropic.com/news/protecting-well-being-of-users,2026-11-13,2026-12-13
+news/public-benefit-fund,2026-10-18,page,no,,,Investing in the public benefit,https://www.anthropic.com/news/public-benefit-fund,2026-11-16,2026-12-13
+news/pwc-expanded-partnership,2026-05-14,page,no,,,PwC deploys Claude across its business,https://www.anthropic.com/news/pwc-expanded-partnership,2026-10-14,2026-12-13
+news/rahul-patil-joins-anthropic,2025-10-07,page,no,,,Rahul Patil joins as Chief Technology Officer,https://www.anthropic.com/news/rahul-patil-joins-anthropic,2026-09-28,2026-12-13
+news/rare-disease-research-grants,2026-07-20,page,no,,,AI for Science rare disease research grants,https://www.anthropic.com/news/rare-disease-research-grants,2026-10-14,2026-12-13
+news/redeploying-fable-5,2026-06-30,page,no,,,Redeploying Claude Fable 5,https://www.anthropic.com/news/redeploying-fable-5,2026-12-02,2026-12-13
+news/reed-hastings,2025-05-28,page,no,,,Reed Hastings appointed to Anthropic's board,https://www.anthropic.com/news/reed-hastings,2026-10-06,2026-12-13
+news/reflect-with-claude,2026-07-09,page,no,,,A new way to reflect on how you use Claude,https://www.anthropic.com/news/reflect-with-claude,2026-10-14,2026-12-13
+news/reflections-on-our-responsible-scaling-policy,2024-05-20,page,no,,,Reflections on our Responsible Scaling Policy,https://www.anthropic.com/news/reflections-on-our-responsible-scaling-policy,2026-11-13,2026-12-13
+news/releasing-claude-instant-1-2,2023-08-09,page,old,,,Releasing Claude Instant 1.2,https://www.anthropic.com/news/releasing-claude-instant-1-2,2026-10-15,2026-12-13
+news/responsible-scaling-policy-v3,2026-02-24,page,no,,,Responsible Scaling Policy Version 3.0,https://www.anthropic.com/news/responsible-scaling-policy-v3,2026-11-13,2026-12-13
+news/risk-report-updates,2026-12-10,page,no,,,Updating the alignment and AI R&D risk assessments from our August Risk Report,https://www.anthropic.com/news/risk-report-updates,2026-12-11,2026-12-13
+news/roadshow-launch,2026-11-10,page,no,,,Anthropic launches roadshow for proposed initial public offering,https://www.anthropic.com/news/roadshow-launch,2026-12-01,2026-12-13
+news/rwandan-government-partnership-ai-education,2025-11-18,page,no,,,Anthropic brings AI education to Africa with Rwanda and ALX,https://www.anthropic.com/news/rwandan-government-partnership-ai-education,2026-09-28,2026-12-13
+news/s1-sec,2026-10-26,page,no,,,Anthropic files S-1 with the SEC for proposed initial public offering,https://www.anthropic.com/news/s1-sec,2026-11-12,2026-12-13
+news/safeguards,2026-10-14,written,no,,,Safeguards,https://www.anthropic.com/news/safeguards,,2026-12-13
+news/salesforce-anthropic-expanded-partnership,2025-10-14,page,no,,,Salesforce and Anthropic expand partnership,https://www.anthropic.com/news/salesforce-anthropic-expanded-partnership,2026-10-14,2026-12-13
+news/salesforce-partnership,2024-09-03,page,no,,,Salesforce enhances Einstein with Claude,https://www.anthropic.com/news/salesforce-partnership,2026-10-15,2026-12-13
+news/securing-america-s-compute-advantage-anthropic-s-position-on-the-diffusion-rule,2025-04-30,page,no,,,Anthropic's position on the diffusion rule,https://www.anthropic.com/news/securing-america-s-compute-advantage-anthropic-s-position-on-the-diffusion-rule,2026-11-13,2026-12-13
+news/security,2026-12-02,written,no,,,Security,https://www.anthropic.com/news/security,,2026-12-13
+news/seoul-becomes-third-anthropic-office-in-asia-pacific,2025-10-23,page,no,,,Seoul becomes Anthropic's third APAC office,https://www.anthropic.com/news/seoul-becomes-third-anthropic-office-in-asia-pacific,2026-09-28,2026-12-13
+news/seoul-office-partnerships-korean-ai-ecosystem,2026-06-17,page,no,,,Anthropic opens Seoul office,https://www.anthropic.com/news/seoul-office-partnerships-korean-ai-ecosystem,2026-10-14,2026-12-13
+news/series-h,2026-05-28,page,no,,,Anthropic raises $65B Series H at $965B valuation,https://www.anthropic.com/news/series-h,2026-09-28,2026-12-13
+news/servicenow-anthropic-claude,2026-01-28,page,no,,,ServiceNow chooses Claude,https://www.anthropic.com/news/servicenow-anthropic-claude,2026-10-14,2026-12-13
+news/services-track-partner-hub,2026-06-03,page,no,,,Claude Partner Network Services Track and Partner Hub,https://www.anthropic.com/news/services-track-partner-hub,2026-10-15,2026-12-13
+news/singapore-office-opening,2026-10-14,page,no,,,Singapore office and government MOU | Anthropic,https://www.anthropic.com/news/singapore-office-opening,2026-11-16,2026-12-13
+news/skt-partnership-announcement,2023-08-15,page,old,,,SKT partnership announcement,https://www.anthropic.com/news/skt-partnership-announcement,2026-10-14,2026-12-13
+news/snowflake-anthropic-expanded-partnership,2025-12-03,page,no,,,Snowflake and Anthropic announce $200M partnership,https://www.anthropic.com/news/snowflake-anthropic-expanded-partnership,2026-10-14,2026-12-13
+news/statement-comments-secretary-war,2026-02-27,page,no,,,Statement on the comments from Secretary of War Pete Hegseth,https://www.anthropic.com/news/statement-comments-secretary-war,2026-11-13,2026-12-13
+news/statement-dario-amodei-american-ai-leadership,2025-10-21,page,no,,,Dario Amodei on American AI leadership,https://www.anthropic.com/news/statement-dario-amodei-american-ai-leadership,2026-09-28,2026-12-13
+news/statement-department-of-war,2026-02-26,page,no,,,Dario Amodei on the Department of War discussions,https://www.anthropic.com/news/statement-department-of-war,2026-09-28,2026-12-13
+news/strengthening-our-safeguards-through-collaboration-with-us-caisi-and-uk-aisi,2025-09-12,page,no,,,Strengthening safeguards with US CAISI and UK AISI,https://www.anthropic.com/news/strengthening-our-safeguards-through-collaboration-with-us-caisi-and-uk-aisi,2026-10-19,2026-12-13
+news/sydney-fourth-office-asia-pacific,2026-03-10,page,no,,,Sydney becomes Anthropic's fourth APAC office,https://www.anthropic.com/news/sydney-fourth-office-asia-pacific,2026-09-28,2026-12-13
+news/tcs-anthropic-partnership,2026-06-12,page,no,,,TCS brings Claude to regulated industries,https://www.anthropic.com/news/tcs-anthropic-partnership,2026-09-28,2026-12-13
+news/testing-and-mitigating-elections-related-risks,2024-06-06,page,no,,,Testing and mitigating elections-related risks,https://www.anthropic.com/news/testing-and-mitigating-elections-related-risks,2026-10-19,2026-12-13
+news/testing-our-safety-defenses-with-a-new-bug-bounty-program,2025-05-14,page,no,,,Testing safety defenses with a bug bounty,https://www.anthropic.com/news/testing-our-safety-defenses-with-a-new-bug-bounty-program,2026-10-06,2026-12-13
+news/the-anthropic-institute,2026-03-11,page,no,,,Introducing The Anthropic Institute,https://www.anthropic.com/news/the-anthropic-institute,2026-10-14,2026-12-13
+news/the-case-for-targeted-regulation,2024-10-31,page,no,,,The case for targeted regulation,https://www.anthropic.com/news/the-case-for-targeted-regulation,2026-10-06,2026-12-13
+news/the-long-term-benefit-trust,2023-09-19,page,old,,,The Long-Term Benefit Trust,https://www.anthropic.com/news/the-long-term-benefit-trust,2026-11-05,2026-12-13
+news/the-need-for-transparency-in-frontier-ai,2025-07-07,page,no,,,A framework for AI development transparency,https://www.anthropic.com/news/the-need-for-transparency-in-frontier-ai,2026-11-13,2026-12-13
+news/theo-hourmouzis-general-manager-australia-new-zealand,2026-04-27,page,no,,,"Anthropic opens Sydney office, names ANZ GM",https://www.anthropic.com/news/theo-hourmouzis-general-manager-australia-new-zealand,2026-09-28,2026-12-13
+news/third-party-testing,2024-03-25,page,no,,,Third-party testing in AI policy,https://www.anthropic.com/news/third-party-testing,2026-10-16,2026-12-13
+news/thoughts-on-america-s-ai-action-plan,2025-07-23,page,no,,,Thoughts on America’s AI Action Plan,https://www.anthropic.com/news/thoughts-on-america-s-ai-action-plan,2026-11-13,2026-12-13
+news/tino-cuellar,2026-08-04,page,no,,,Tino Cuéllar joins as Chief Global Affairs Officer,https://www.anthropic.com/news/tino-cuellar,2026-09-28,2026-12-13
+news/uk-ai-safety-summit,2023-11-01,page,old,,,Dario Amodei's remarks at the AI Safety Summit,https://www.anthropic.com/news/uk-ai-safety-summit,2026-10-14,2026-12-13
+news/updates-to-our-consumer-terms,2025-08-28,page,no,,,Updates to Consumer Terms and Privacy Policy,https://www.anthropic.com/news/updates-to-our-consumer-terms,2026-10-14,2026-12-13
+news/updating-our-usage-policy,2024-05-10,page,no,,,Updating our Usage Policy,https://www.anthropic.com/news/updating-our-usage-policy,2026-10-14,2026-12-13
+news/updating-restrictions-of-sales-to-unsupported-regions,2025-09-04,page,no,,,Updating sales restrictions for unsupported regions,https://www.anthropic.com/news/updating-restrictions-of-sales-to-unsupported-regions,2026-09-28,2026-12-13
+news/us-elections-readiness,2024-10-08,page,no,,,U.S. elections readiness,https://www.anthropic.com/news/us-elections-readiness,2026-11-13,2026-12-13
+news/usage-policy-update,2025-08-15,page,no,,,Usage Policy update,https://www.anthropic.com/news/usage-policy-update,2026-10-14,2026-12-13
+news/ust-claude,2026-07-09,page,no,,,UST is bringing Claude to physical AI,https://www.anthropic.com/news/ust-claude,2026-10-14,2026-12-13
+news/visible-extended-thinking,2025-02-24,page,no,,,Claude's extended thinking,https://www.anthropic.com/news/visible-extended-thinking,2026-10-14,2026-12-13
+news/wellbeing-research-grants,2026-08-25,page,no,,,Funding better evaluations of AI’s impact on wellbeing,https://www.anthropic.com/news/wellbeing-research-grants,2026-12-01,2026-12-13
+news/where-stand-department-war,2026-03-05,page,no,,,Where things stand with the Department of War,https://www.anthropic.com/news/where-stand-department-war,2026-09-28,2026-12-13
+news/widening-conversation-ai,2026-05-19,page,no,,,Widening the conversation on frontier AI,https://www.anthropic.com/news/widening-conversation-ai,2026-10-14,2026-12-13
+news/zoom-partnership-and-investment,2023-05-16,page,old,,,Zoom partnership and investment in Anthropic,https://www.anthropic.com/news/zoom-partnership-and-investment,2026-09-28,2026-12-13
+research/2026-midterms,2026-12-03,page,no,,,Looking back on the 2026 midterms,https://www.anthropic.com/research/2026-midterms,2026-12-03,2026-12-13
+research/81k-economics,2026-04-22,page,no,,,"What 81,000 people told us about AI economics",https://www.anthropic.com/research/81k-economics,2026-11-18,2026-12-13
+research/AI-assistance-coding-skills,2026-01-29,page,no,,,How AI assistance impacts the formation of coding skills,https://www.anthropic.com/research/AI-assistance-coding-skills,2026-11-18,2026-12-13
+research/AI-resistant-technical-evaluations,2026-01-21,page,no,,,Designing AI resistant technical evaluations,https://www.anthropic.com/research/AI-resistant-technical-evaluations,2026-10-18,2026-12-13
+research/Claude-accelerates-protein-design,2026-08-18,page,no,,,Claude accelerates protein design and analytical chemistry,https://www.anthropic.com/research/Claude-accelerates-protein-design,2026-11-13,2026-12-13
+research/Evaluating-Claude-For-Bioinformatics-With-BioMysteryBench,2026-04-29,page,no,,,Evaluating Claude with BioMysteryBench,https://www.anthropic.com/research/Evaluating-Claude-For-Bioinformatics-With-BioMysteryBench,2026-10-09,2026-12-13
+research/a-general-language-assistant-as-a-laboratory-for-alignment,2021-12-01,page,old,,,A general language assistant as a lab for alignment,https://www.anthropic.com/research/a-general-language-assistant-as-a-laboratory-for-alignment,2026-09-28,2026-12-13
+research/a-mathematical-framework-for-transformer-circuits,2021-12-22,page,old,,,A mathematical framework for Transformer Circuits,https://www.anthropic.com/research/a-mathematical-framework-for-transformer-circuits,2026-09-28,2026-12-13
+research/a-postmortem-of-three-recent-issues,2025-09-17,page,no,,,A postmortem of three recent issues,https://www.anthropic.com/research/a-postmortem-of-three-recent-issues,2026-10-18,2026-12-13
+research/accelerating-scientific-research,2026-01-15,page,no,,,How scientists use Claude to accelerate research,https://www.anthropic.com/research/accelerating-scientific-research,2026-12-02,2026-12-13
+research/acceleration-in-ai-capabilities,2026-12-10,page,no,,,Understanding the acceleration in AI capabilities,https://www.anthropic.com/research/acceleration-in-ai-capabilities,2026-12-10,2026-12-13
+research/advanced-tool-use,2025-11-24,page,no,,,Introducing advanced tool use for Claude,https://www.anthropic.com/research/advanced-tool-use,2026-10-18,2026-12-13
+research/agentic-misalignment,2025-06-20,page,no,,,Agentic misalignment: LLMs as insider threats,https://www.anthropic.com/research/agentic-misalignment,2026-10-08,2026-12-13
+research/agents-in-biology,2026-06-08,page,no,,,Paving the way for AI agents in biology,https://www.anthropic.com/research/agents-in-biology,2026-10-09,2026-12-13
+research/agents-judgment-calls,2026-10-27,page,no,,,How AI agents shape experts’ judgment calls,https://www.anthropic.com/research/agents-judgment-calls,2026-11-13,2026-12-13
+research/ai-expectations-gap,2026-10-16,page,no,,,The AI expectations gap,https://www.anthropic.com/research/ai-expectations-gap,2026-11-13,2026-12-13
+research/alignment-assessment-cybersecurity-incidents,2026-09-09,page,candidate,multi-agent;other agents;subagents,attack;breakdown;failure;incident,An alignment assessment of recent cybersecurity incidents,https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents,2026-11-13,2026-12-13
+research/alignment-assessment-ukaisi,2026-10-23,page,candidate,other agents,incident,An alignment assessment of the UK AISI cybertesting incident,https://www.anthropic.com/research/alignment-assessment-ukaisi,2026-11-13,2026-12-13
+research/alignment-faking,2024-12-18,page,no,,,Alignment faking in large language models,https://www.anthropic.com/research/alignment-faking,2026-10-09,2026-12-13
+research/anthropic-economic-index-insights-from-claude-sonnet-3-7,2025-03-27,page,no,,,Economic Index: Insights from Claude 3.7 Sonnet,https://www.anthropic.com/research/anthropic-economic-index-insights-from-claude-sonnet-3-7,2026-12-01,2026-12-13
+research/anthropic-economic-index-january-2026-report,2026-01-15,page,no,,,Economic Index report: Economic primitives,https://www.anthropic.com/research/anthropic-economic-index-january-2026-report,2026-11-13,2026-12-13
+research/anthropic-economic-index-september-2025-report,2025-09-15,page,no,,,Economic Index: Uneven AI adoption,https://www.anthropic.com/research/anthropic-economic-index-september-2025-report,2026-10-23,2026-12-13
+research/anthropic-education-report-how-educators-use-claude,2025-08-27,page,no,,,Education Report: How educators use Claude,https://www.anthropic.com/research/anthropic-education-report-how-educators-use-claude,2026-12-01,2026-12-13
+research/anthropic-education-report-how-university-students-use-claude,2025-04-08,page,no,,,Anthropic Education Report: How University Students Use Claude,https://www.anthropic.com/research/anthropic-education-report-how-university-students-use-claude,2026-12-01,2026-12-13
+research/anthropic-interviewer,2025-12-04,page,no,,,Introducing Anthropic Interviewer,https://www.anthropic.com/research/anthropic-interviewer,2026-10-23,2026-12-13
+research/anthropic-public-record,2026-06-12,page,no,,,Results from first Anthropic Public Record,https://www.anthropic.com/research/anthropic-public-record,2026-12-01,2026-12-13
+research/april-23-postmortem,2026-04-23,page,no,,,An update on Claude Code quality reports,https://www.anthropic.com/research/april-23-postmortem,2026-10-18,2026-12-13
+research/assistant-axis,2026-01-19,page,no,,,The assistant axis,https://www.anthropic.com/research/assistant-axis,2026-10-09,2026-12-13
+research/attack-navigator,2026-06-03,page,no,,,Mapping AI-enabled cyber threats,https://www.anthropic.com/research/attack-navigator,2026-10-23,2026-12-13
+research/attack-surface-reduction,2026-10-20,page,no,,,Using Claude to reduce the attack surface of code,https://www.anthropic.com/research/attack-surface-reduction,2026-10-23,2026-12-13
+research/auditing-hidden-objectives,2025-03-13,page,no,,,Auditing language models for hidden objectives,https://www.anthropic.com/research/auditing-hidden-objectives,2026-10-20,2026-12-13
+research/automated-alignment-researchers,2026-04-14,page,no,,,Automated Alignment Researchers,https://www.anthropic.com/research/automated-alignment-researchers,2026-10-09,2026-12-13
+research/automated-researchers-mitigate-alignment-failures,2026-08-28,page,no,,,Automated researchers can reliably mitigate alignment failures,https://www.anthropic.com/research/automated-researchers-mitigate-alignment-failures,2026-11-13,2026-12-13
+research/biorisk,2025-09-05,page,no,,,LLMs and biorisk,https://www.anthropic.com/research/biorisk,2026-11-13,2026-12-13
+research/bloom,2025-12-19,page,no,,,Introducing Bloom: Automated behavioral evals,https://www.anthropic.com/research/bloom,2026-10-09,2026-12-13
+research/building-ai-cyber-defenders,2025-09-29,page,no,,,Building AI for cyber defenders,https://www.anthropic.com/research/building-ai-cyber-defenders,2026-11-13,2026-12-13
+research/building-c-compiler,2026-02-05,page,candidate,other agents,,Building a C compiler with parallel Claudes,https://www.anthropic.com/research/building-c-compiler,2026-10-18,2026-12-13
+research/building-effective-agents,2024-12-19,page,no,,,Building effective AI agents,https://www.anthropic.com/research/building-effective-agents,2026-10-09,2026-12-13
+research/building-strong-safety-evaluations,2026-11-13,page,no,,,Building strong safety evaluations,https://www.anthropic.com/research/building-strong-safety-evaluations,2026-11-17,2026-12-13
+research/circuits-updates-april-2024,2024-04-26,page,no,,,Circuits Updates – April 2024,https://www.anthropic.com/research/circuits-updates-april-2024,2026-10-20,2026-12-13
+research/circuits-updates-august-2024,2024-09-06,page,no,,,Circuits Updates – August 2024,https://www.anthropic.com/research/circuits-updates-august-2024,2026-10-20,2026-12-13
+research/circuits-updates-july-2024,2024-07-31,page,no,,,Circuits Updates – July 2024,https://www.anthropic.com/research/circuits-updates-july-2024,2026-10-20,2026-12-13
+research/circuits-updates-june-2024,2024-06-28,page,no,,,Circuits Updates – June 2024,https://www.anthropic.com/research/circuits-updates-june-2024,2026-10-20,2026-12-13
+research/circuits-updates-may-2023,2023-05-24,page,old,,,Circuits Updates — May 2023,https://www.anthropic.com/research/circuits-updates-may-2023,2026-10-18,2026-12-13
+research/circuits-updates-sept-2024,2024-10-01,page,no,,,Circuits Updates – September 2024,https://www.anthropic.com/research/circuits-updates-sept-2024,2026-10-20,2026-12-13
+research/claude-4-cyber,2025-07-15,page,no,,,Cyber evaluations of Claude 4,https://www.anthropic.com/research/claude-4-cyber,2026-10-23,2026-12-13
+research/claude-black-hole-physics,2026-11-17,page,candidate,group of agents;other agents,failure,Claude Fable 5.2 solves two open problems in the physics of black holes,https://www.anthropic.com/research/claude-black-hole-physics,2026-11-18,2026-12-13
+research/claude-character,2024-06-08,page,no,,,Claude's character,https://www.anthropic.com/research/claude-character,2026-10-09,2026-12-13
+research/claude-code-auto-mode,2026-03-25,page,candidate,multi-agent;subagents,attack;breach,How we built Claude Code auto mode,https://www.anthropic.com/research/claude-code-auto-mode,2026-11-13,2026-12-13
+research/claude-code-best-practices,2025-04-18,page,candidate,subagents,,Claude Code Best Practices,https://www.anthropic.com/research/claude-code-best-practices,2026-10-29,2026-12-13
+research/claude-code-expertise,2026-06-16,page,no,,,How Claude Code is used in practice,https://www.anthropic.com/research/claude-code-expertise,2026-11-13,2026-12-13
+research/claude-code-sandboxing,2025-10-20,page,no,,,Making Claude Code safer with sandboxing,https://www.anthropic.com/research/claude-code-sandboxing,2026-10-18,2026-12-13
+research/claude-discovers-novel-enzyme-system,2026-09-23,page,no,,,Claude discovers a novel enzyme system,https://www.anthropic.com/research/claude-discovers-novel-enzyme-system,2026-10-28,2026-12-13
+research/claude-electronics-design,2026-11-09,page,no,,,Claude can design electronic prototypes from start to finish,https://www.anthropic.com/research/claude-electronics-design,2026-11-09,2026-12-13
+research/claude-personal-guidance,2026-04-30,page,no,,,How people ask Claude for personal guidance,https://www.anthropic.com/research/claude-personal-guidance,2026-11-13,2026-12-13
+research/claude-plays-robotics,2026-07-09,page,no,,,How Claude performs on robotics tasks,https://www.anthropic.com/research/claude-plays-robotics,2026-10-23,2026-12-13
+research/claude-scorpion-toxin-binder-design,2026-10-20,page,no,,,How Claude designed protein binders against scorpion neurotoxins,https://www.anthropic.com/research/claude-scorpion-toxin-binder-design,2026-11-13,2026-12-13
+research/claude-shaped-science,2026-10-01,page,no,,,Claude-shaped science,https://www.anthropic.com/research/claude-shaped-science,2026-11-02,2026-12-13
+research/claude-think-tool,2025-03-20,page,no,,,"The ""think"" tool for complex tool use",https://www.anthropic.com/research/claude-think-tool,2026-10-13,2026-12-13
+research/claude-uplifts-biomolecular-modeling,2026-09-17,page,candidate,subagents,,How Claude is uplifting biomolecular modeling,https://www.anthropic.com/research/claude-uplifts-biomolecular-modeling,2026-11-13,2026-12-13
+research/claude-values-models-languages,2026-07-13,page,no,,,How Claude's values vary by model and language,https://www.anthropic.com/research/claude-values-models-languages,2026-11-13,2026-12-13
+research/clio,2024-12-12,page,no,,,Clio: Privacy-preserving insights into AI use,https://www.anthropic.com/research/clio,2026-10-23,2026-12-13
+research/code-execution-with-mcp,2025-11-04,page,no,,,Code execution with MCP for efficient agents,https://www.anthropic.com/research/code-execution-with-mcp,2026-10-18,2026-12-13
+research/coding-agents-social-sciences,2026-05-27,page,no,,,Coding agents in the social sciences,https://www.anthropic.com/research/coding-agents-social-sciences,2026-11-18,2026-12-13
+research/collective-constitutional-ai-aligning-a-language-model-with-public-input,2023-10-17,page,old,,,Collective Constitutional AI,https://www.anthropic.com/research/collective-constitutional-ai-aligning-a-language-model-with-public-input,2026-10-23,2026-12-13
+research/components-of-agent-memory,2026-11-06,page,candidate,agents together;other agents,,The components of agent memory,https://www.anthropic.com/research/components-of-agent-memory,2026-11-06,2026-12-13
+research/confidential-inference-trusted-vms,2025-06-18,page,no,,,Confidential Inference via trusted VMs,https://www.anthropic.com/research/confidential-inference-trusted-vms,2026-10-09,2026-12-13
+research/constitutional-ai-harmlessness-from-ai-feedback,2022-12-15,page,old,,,Constitutional AI: Harmlessness from AI feedback,https://www.anthropic.com/research/constitutional-ai-harmlessness-from-ai-feedback,2026-09-28,2026-12-13
+research/constitutional-classifiers,2025-02-03,page,no,,,Constitutional Classifiers,https://www.anthropic.com/research/constitutional-classifiers,2026-10-09,2026-12-13
+research/contextual-retrieval,2024-09-19,page,no,,,Contextual retrieval in AI systems,https://www.anthropic.com/research/contextual-retrieval,2026-10-18,2026-12-13
+research/coordinated-vulnerability-disclosure-timelines,2026-11-16,page,no,,,Updating our coordinated vulnerability disclosure policy timelines,https://www.anthropic.com/research/coordinated-vulnerability-disclosure-timelines,2026-11-16,2026-12-13
+research/critical-infrastructure-defense,2026-01-08,page,no,,,AI to defend critical infrastructure,https://www.anthropic.com/research/critical-infrastructure-defense,2026-10-23,2026-12-13
+research/crosscoder-model-diffing,2025-02-20,page,no,,,Insights on crosscoder model diffing,https://www.anthropic.com/research/crosscoder-model-diffing,2026-10-13,2026-12-13
+research/cyber-competitions,2025-08-09,page,no,,,Claude does cyber competitions,https://www.anthropic.com/research/cyber-competitions,2026-11-13,2026-12-13
+research/cyber-toolkits,2025-06-13,page,no,,,Cyber toolkits for LLMs,https://www.anthropic.com/research/cyber-toolkits,2026-10-23,2026-12-13
+research/cyber-toolkits-update,2026-01-16,page,no,,,AI models on realistic cyber ranges,https://www.anthropic.com/research/cyber-toolkits-update,2026-10-23,2026-12-13
+research/decomposing-language-models-into-understandable-components,2023-10-05,page,old,,,Decomposing language models into components,https://www.anthropic.com/research/decomposing-language-models-into-understandable-components,2026-10-09,2026-12-13
+research/demystifying-evals-for-ai-agents,2026-01-09,page,candidate,agents together;multi-agent,,Demystifying evals for AI agents,https://www.anthropic.com/research/demystifying-evals-for-ai-agents,2026-10-18,2026-12-13
+research/designing-efficient-quantum-circuits,2026-10-16,page,no,,,Designing more efficient quantum circuits with Claude,https://www.anthropic.com/research/designing-efficient-quantum-circuits,2026-10-20,2026-12-13
+research/desktop-extensions,2025-06-26,page,no,,,Desktop Extensions: One-click MCP installs,https://www.anthropic.com/research/desktop-extensions,2026-10-13,2026-12-13
+research/diff-tool,2026-03-13,page,no,,,"A ""diff"" tool for AI models",https://www.anthropic.com/research/diff-tool,2026-10-09,2026-12-13
+research/discovering-cryptographic-weaknesses,2026-07-28,page,candidate,agents together;multi-agent;other agents,attack,Discovering cryptographic weaknesses with Claude,https://www.anthropic.com/research/discovering-cryptographic-weaknesses,2026-10-23,2026-12-13
+research/discovering-language-model-behaviors-with-model-written-evaluations,2022-12-19,page,old,,,Discovering behaviors with model-written evaluations,https://www.anthropic.com/research/discovering-language-model-behaviors-with-model-written-evaluations,2026-09-28,2026-12-13
+research/discovering-vulnerabilities-with-claude,2026-10-27,page,no,,,"Discovering and exploiting vulnerabilities in critical, real-world software with Claude",https://www.anthropic.com/research/discovering-vulnerabilities-with-claude,2026-10-30,2026-12-13
+research/disempowerment-patterns,2026-01-28,page,no,,,Disempowerment patterns in real-world AI usage,https://www.anthropic.com/research/disempowerment-patterns,2026-10-18,2026-12-13
+research/distributed-representations-composition-superposition,2023-05-04,page,old,,,Distributed representations: Composition and superposition,https://www.anthropic.com/research/distributed-representations-composition-superposition,2026-09-28,2026-12-13
+research/donating-open-source-petri,2026-05-07,page,no,,,Donating our open-source alignment tool,https://www.anthropic.com/research/donating-open-source-petri,2026-10-13,2026-12-13
+research/early-progress-drug-development,2026-10-27,page,no,,,Early progress on accelerating drug development with Claude,https://www.anthropic.com/research/early-progress-drug-development,2026-11-13,2026-12-13
+research/ecdsa-curve-origins,2026-10-16,page,no,,,Claude reveals ECDSA curve origins,https://www.anthropic.com/research/ecdsa-curve-origins,2026-10-23,2026-12-13
+research/economic-index-geography,2025-09-15,page,no,,,Economic Index: AI's role in the US and global economy,https://www.anthropic.com/research/economic-index-geography,2026-10-23,2026-12-13
+research/economic-index-june-2026-report,2026-06-26,page,no,,,Anthropic Economic Index report: Cadences,https://www.anthropic.com/research/economic-index-june-2026-report,2026-11-13,2026-12-13
+research/economic-index-march-2026-report,2026-03-24,page,no,,,Anthropic Economic Index report: Learning curves,https://www.anthropic.com/research/economic-index-march-2026-report,2026-11-13,2026-12-13
+research/economic-index-primitives,2026-01-15,page,no,,,Economic Index: New building blocks for AI use,https://www.anthropic.com/research/economic-index-primitives,2026-10-23,2026-12-13
+research/economic-index-survey-announcement,2026-04-22,page,no,,,Announcing the Anthropic Economic Index Survey,https://www.anthropic.com/research/economic-index-survey-announcement,2026-10-23,2026-12-13
+research/economic-policy-responses,2025-10-14,page,no,,,Preparing for AI's economic impact,https://www.anthropic.com/research/economic-policy-responses,2026-10-23,2026-12-13
+research/effective-context-engineering-for-ai-agents,2025-09-29,page,candidate,multi-agent;subagents,,Effective context engineering for AI agents,https://www.anthropic.com/research/effective-context-engineering-for-ai-agents,2026-10-18,2026-12-13
+research/effective-harnesses-for-long-running-agents,2025-11-26,page,no,,,Effective harnesses for long-running agents,https://www.anthropic.com/research/effective-harnesses-for-long-running-agents,2026-10-18,2026-12-13
+research/emergent-misalignment-reward-hacking,2025-11-21,page,no,,,Natural emergent misalignment from reward hacking,https://www.anthropic.com/research/emergent-misalignment-reward-hacking,2026-10-08,2026-12-13
+research/emotion-concepts-function,2026-04-02,page,no,,,Emotion concepts in a large language model,https://www.anthropic.com/research/emotion-concepts-function,2026-11-13,2026-12-13
+research/employment-at-anthropic,2026-10-16,page,candidate,agents together;group of agents;multi-agent;other agents;subagents;swarm,,How employment is changing at Anthropic,https://www.anthropic.com/research/employment-at-anthropic,2026-10-23,2026-12-13
+research/enabling-independent-research,2026-08-26,page,no,,,Enabling independent research on how people use Claude,https://www.anthropic.com/research/enabling-independent-research,2026-11-13,2026-12-13
+research/end-subset-conversations,2025-08-15,page,no,,,Claude Opus 4 and 4.1 can end certain conversations,https://www.anthropic.com/research/end-subset-conversations,2026-10-18,2026-12-13
+research/engineering-challenges-interpretability,2024-06-13,page,no,,,The engineering challenges of scaling interpretability,https://www.anthropic.com/research/engineering-challenges-interpretability,2026-10-09,2026-12-13
+research/equipping-agents-for-the-real-world-with-agent-skills,2025-10-16,page,no,,,Equipping agents with Agent Skills,https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills,2026-10-18,2026-12-13
+research/estimating-productivity-gains,2025-11-25,page,no,,,Estimating AI productivity gains,https://www.anthropic.com/research/estimating-productivity-gains,2026-11-13,2026-12-13
+research/eval-awareness-browsecomp,2026-03-06,page,candidate,multi-agent;other agents;subagents,unauthorised,Eval awareness in Opus 4.6 on BrowseComp,https://www.anthropic.com/research/eval-awareness-browsecomp,2026-11-13,2026-12-13
+research/evaluating-ai-systems,2023-10-04,page,old,,,Challenges in evaluating AI systems,https://www.anthropic.com/research/evaluating-ai-systems,2026-11-18,2026-12-13
+research/evaluating-and-mitigating-discrimination-in-language-model-decisions,2023-12-07,page,old,,,Evaluating discrimination in language model decisions,https://www.anthropic.com/research/evaluating-and-mitigating-discrimination-in-language-model-decisions,2026-10-23,2026-12-13
+research/evaluating-feature-steering,2024-10-25,page,no,,,Evaluating feature steering,https://www.anthropic.com/research/evaluating-feature-steering,2026-11-13,2026-12-13
+research/expectations-for-the-future,2026-10-16,page,no,,,Working at the frontier shapes expectations for the future,https://www.anthropic.com/research/expectations-for-the-future,2026-10-23,2026-12-13
+research/exploit,2026-03-06,page,no,,,Reverse engineering Claude's CVE-2026-2796 exploit,https://www.anthropic.com/research/exploit,2026-10-23,2026-12-13
+research/exploit-evals,2026-05-22,page,no,,,Measuring LLMs’ ability to develop exploits,https://www.anthropic.com/research/exploit-evals,2026-11-13,2026-12-13
+research/exploring-model-welfare,2025-04-24,page,no,,,Exploring model welfare,https://www.anthropic.com/research/exploring-model-welfare,2026-10-22,2026-12-13
+research/features-as-classifiers,2024-10-16,page,no,,,Dictionary learning features as classifiers,https://www.anthropic.com/research/features-as-classifiers,2026-10-13,2026-12-13
+research/finding-logic-bugs,2026-12-02,page,no,,,Finding logic bugs without general-purpose bug oracles,https://www.anthropic.com/research/finding-logic-bugs,2026-12-02,2026-12-13
+research/forecasting-rare-behaviors,2025-02-25,page,no,,,Forecasting rare language model behaviors,https://www.anthropic.com/research/forecasting-rare-behaviors,2026-10-08,2026-12-13
+research/formal-verification,2026-10-22,page,no,,,LLMs are making formal software verification feasible at a much larger scale,https://www.anthropic.com/research/formal-verification,2026-11-20,2026-12-13
+research/formalizing-fermats-last-theorem,2026-09-04,page,no,,,Formalizing Fermat's Last Theorem,https://www.anthropic.com/research/formalizing-fermats-last-theorem,2026-11-13,2026-12-13
+research/glm-5-3-and-the-spread-of-advanced-cyber-capabilities,2026-09-29,page,no,,,GLM-5.3 and the spread of advanced cyber capabilities,https://www.anthropic.com/research/glm-5-3-and-the-spread-of-advanced-cyber-capabilities,2026-10-23,2026-12-13
+research/global-workspace,2026-07-06,page,no,,,A global workspace in language models,https://www.anthropic.com/research/global-workspace,2026-11-13,2026-12-13
+research/golden-gate-claude,2024-05-23,page,no,,,Golden Gate Claude,https://www.anthropic.com/research/golden-gate-claude,2026-10-09,2026-12-13
+research/harness-design-long-running-apps,2026-03-24,page,no,,,Harness design for long-running apps,https://www.anthropic.com/research/harness-design-long-running-apps,2026-10-18,2026-12-13
+research/honeytokens,2026-12-03,page,no,,,Containing AI agents with honeytokens,https://www.anthropic.com/research/honeytokens,2026-12-03,2026-12-13
+research/how-ai-is-transforming-work-at-anthropic,2025-12-02,page,no,,,How AI is transforming work at Anthropic,https://www.anthropic.com/research/how-ai-is-transforming-work-at-anthropic,2026-10-23,2026-12-13
+research/how-australia-uses-claude,2026-03-31,page,no,,,How Australia uses Claude,https://www.anthropic.com/research/how-australia-uses-claude,2026-10-23,2026-12-13
+research/how-canada-uses-claude,2026-07-14,page,no,,,How Canada uses Claude,https://www.anthropic.com/research/how-canada-uses-claude,2026-10-23,2026-12-13
+research/how-people-use-claude-for-support-advice-and-companionship,2025-06-27,page,no,,,How people use Claude for support and advice,https://www.anthropic.com/research/how-people-use-claude-for-support-advice-and-companionship,2026-11-18,2026-12-13
+research/how-researchers-use-claude,2026-11-05,page,no,,,How scientists use Claude,https://www.anthropic.com/research/how-researchers-use-claude,2026-11-13,2026-12-13
+research/how-we-contain-claude,2026-05-25,page,candidate,multi-agent;subagents,attack;breakdown,How we contain Claude across products,https://www.anthropic.com/research/how-we-contain-claude,2026-11-13,2026-12-13
+research/impact-software-development,2025-04-28,page,no,,,Economic Index: AI's impact on software development,https://www.anthropic.com/research/impact-software-development,2026-12-01,2026-12-13
+research/in-context-learning-and-induction-heads,2022-03-08,page,old,,,In-context learning and induction heads,https://www.anthropic.com/research/in-context-learning-and-induction-heads,2026-09-28,2026-12-13
+research/india-brief-economic-index,2026-02-16,page,no,,,India Country Brief: Anthropic Economic Index,https://www.anthropic.com/research/india-brief-economic-index,2026-10-23,2026-12-13
+research/influence-functions,2023-08-08,page,old,,,Tracing model outputs to the training data,https://www.anthropic.com/research/influence-functions,2026-10-09,2026-12-13
+research/infrastructure-noise,2026-02-05,page,no,,,Infrastructure noise in agentic coding evals,https://www.anthropic.com/research/infrastructure-noise,2026-10-18,2026-12-13
+research/intelligence-targeting-conventional-weapons-capabilities,2026-09-10,page,no,,,Measuring AI capabilities in intelligence targeting and conventional weapons,https://www.anthropic.com/research/intelligence-targeting-conventional-weapons-capabilities,2026-10-23,2026-12-13
+research/interpretability-dreams,2023-05-24,page,old,,,Interpretability dreams,https://www.anthropic.com/research/interpretability-dreams,2026-09-28,2026-12-13
+research/introducing-anthropic-science,2026-03-23,page,no,,,Introducing our Science Blog,https://www.anthropic.com/research/introducing-anthropic-science,2026-10-09,2026-12-13
+research/introspection,2025-10-29,page,no,,,Emergent introspective awareness in LLMs,https://www.anthropic.com/research/introspection,2026-10-09,2026-12-13
+research/investigating-unintended-model-actions,2026-10-09,page,no,,,Investigating unintended model actions in our evaluations and internal use,https://www.anthropic.com/research/investigating-unintended-model-actions,2026-11-13,2026-12-13
+research/investigating-vault-particles-with-claude,2026-11-04,page,no,,,Investigating vault particles with Claude,https://www.anthropic.com/research/investigating-vault-particles-with-claude,2026-11-06,2026-12-13
+research/labor-market-impacts,2026-03-05,page,no,,,Labor market impacts of AI: A new measure,https://www.anthropic.com/research/labor-market-impacts,2026-11-13,2026-12-13
+research/language-models-mostly-know-what-they-know,2022-07-11,page,old,,,Language models (mostly) know what they know,https://www.anthropic.com/research/language-models-mostly-know-what-they-know,2026-09-28,2026-12-13
+research/launching-opt-in-vuln-finding-service-for-open-source,2026-10-08,page,no,,,An opt-in vulnerability-finding service for open-source software,https://www.anthropic.com/research/launching-opt-in-vuln-finding-service-for-open-source,2026-10-23,2026-12-13
+research/long-running-claude,2026-03-23,page,candidate,group of agents;other agents;subagents,,Long-running Claude for scientific computing,https://www.anthropic.com/research/long-running-claude,2026-10-09,2026-12-13
+research/making-claude-a-chemist,2026-06-05,page,no,,,Making Claude a chemist,https://www.anthropic.com/research/making-claude-a-chemist,2026-11-13,2026-12-13
+research/managed-agents,2026-04-08,page,no,,,Scaling Managed Agents with stable interfaces,https://www.anthropic.com/research/managed-agents,2026-10-30,2026-12-13
+research/many-shot-jailbreaking,2024-04-02,page,no,,,Many-shot jailbreaking,https://www.anthropic.com/research/many-shot-jailbreaking,2026-11-13,2026-12-13
+research/mapping-mind-language-model,2024-05-21,page,no,,,Mapping the mind of a large language model,https://www.anthropic.com/research/mapping-mind-language-model,2026-11-13,2026-12-13
+research/measuring-agent-autonomy,2026-02-18,page,candidate,multi-agent;other agents;subagents,,Measuring AI agent autonomy in practice,https://www.anthropic.com/research/measuring-agent-autonomy,2026-11-13,2026-12-13
+research/measuring-capabilities-pacing-frontier,2026-12-04,page,candidate,collusion,deception,Measuring model capabilities for pacing the frontier,https://www.anthropic.com/research/measuring-capabilities-pacing-frontier,2026-12-05,2026-12-13
+research/measuring-faithfulness-in-chain-of-thought-reasoning,2023-07-18,page,old,,,Measuring faithfulness in Chain-of-Thought reasoning,https://www.anthropic.com/research/measuring-faithfulness-in-chain-of-thought-reasoning,2026-09-28,2026-12-13
+research/measuring-model-persuasiveness,2024-04-09,page,no,,,Measuring the persuasiveness of language models,https://www.anthropic.com/research/measuring-model-persuasiveness,2026-11-13,2026-12-13
+research/measuring-progress-on-scalable-oversight-for-large-language-models,2022-11-04,page,old,,,Measuring progress on scalable oversight,https://www.anthropic.com/research/measuring-progress-on-scalable-oversight-for-large-language-models,2026-09-28,2026-12-13
+research/migrating-api-to-rust,2026-11-25,page,no,,,Migrating our Messages API to Rust,https://www.anthropic.com/research/migrating-api-to-rust,2026-11-25,2026-12-13
+research/multi-agent-governance,2026-12-09,page,candidate,agent-to-agent;agents together;group of agents;multi-agent;other agents;subagents,failure,The political economy of multi-agent governance,https://www.anthropic.com/research/multi-agent-governance,2026-12-09,2026-12-13
+research/multi-agent-research-system,2025-06-13,page,candidate,agents together;group of agents;multi-agent;other agents;subagents,failure,How we built our multi-agent research system,https://www.anthropic.com/research/multi-agent-research-system,2026-10-09,2026-12-13
+research/multiagent-systems,2026-08-13,page,candidate,agents together;collusion;group of agents;multi-agent;other agents;swarm,attack;breakdown;deception;failure,Patterns and problems in multiagent systems,https://www.anthropic.com/research/multiagent-systems,2026-11-30,2026-12-13
+research/mythos-preview,2026-04-07,page,no,,,Claude Mythos Preview's cybersecurity capabilities,https://www.anthropic.com/research/mythos-preview,2026-10-23,2026-12-13
+research/n-days,2026-06-08,page,no,,,Measuring LLMs' impact on N-day exploits,https://www.anthropic.com/research/n-days,2026-10-23,2026-12-13
+research/natural-language-autoencoders,2026-05-07,page,no,,,Natural Language Autoencoders,https://www.anthropic.com/research/natural-language-autoencoders,2026-11-13,2026-12-13
+research/new-dwarf-planet-hidden-in-public-data,2026-12-08,page,no,,,Using Claude to find a new dwarf planet candidate in public telescope data,https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data,2026-12-09,2026-12-13
+research/next-generation-constitutional-classifiers,2026-01-09,page,no,,,Next-generation Constitutional Classifiers,https://www.anthropic.com/research/next-generation-constitutional-classifiers,2026-10-08,2026-12-13
+research/nuclear-safeguards-for-ai,2025-08-21,page,no,,,Developing nuclear safeguards for AI,https://www.anthropic.com/research/nuclear-safeguards-for-ai,2026-10-23,2026-12-13
+research/off-switch-dual-use,2026-07-08,page,no,,,An off switch for dual-use knowledge,https://www.anthropic.com/research/off-switch-dual-use,2026-10-13,2026-12-13
+research/open-source-circuit-tracing,2025-05-29,page,no,,,Open-sourcing circuit-tracing tools,https://www.anthropic.com/research/open-source-circuit-tracing,2026-10-13,2026-12-13
+research/persona-selection-model,2026-02-23,page,no,,,The persona selection model,https://www.anthropic.com/research/persona-selection-model,2026-11-13,2026-12-13
+research/persona-vectors,2025-08-01,page,no,,,Persona vectors: Controlling character traits,https://www.anthropic.com/research/persona-vectors,2026-10-09,2026-12-13
+research/petri-open-source-auditing,2025-10-06,page,no,,,Petri: An open-source AI auditing tool,https://www.anthropic.com/research/petri-open-source-auditing,2026-11-13,2026-12-13
+research/political-even-handedness,2025-11-13,page,no,,,Measuring political bias in Claude,https://www.anthropic.com/research/political-even-handedness,2026-10-23,2026-12-13
+research/predictability-and-surprise-in-large-generative-models,2022-02-15,page,old,,,Predictability and surprise in large generative models,https://www.anthropic.com/research/predictability-and-surprise-in-large-generative-models,2026-10-23,2026-12-13
+research/privileged-bases-in-the-transformer-residual-stream,2023-03-16,page,old,,,Privileged bases in the transformer residual stream,https://www.anthropic.com/research/privileged-bases-in-the-transformer-residual-stream,2026-09-28,2026-12-13
+research/probes-catch-sleeper-agents,2024-04-23,page,no,,,Simple probes can catch sleeper agents,https://www.anthropic.com/research/probes-catch-sleeper-agents,2026-10-09,2026-12-13
+research/project-eve-claude-plays-mmorpgs,2026-11-06,page,candidate,agents together;group of agents;multi-agent;other agents,attack;breach;failure,Project EVE: Claude plays MMORPGs,https://www.anthropic.com/research/project-eve-claude-plays-mmorpgs,2026-11-06,2026-12-13
+research/project-fetch-phase-two,2026-06-18,page,no,,,Project Fetch: Phase two,https://www.anthropic.com/research/project-fetch-phase-two,2026-10-23,2026-12-13
+research/project-fetch-robot-dog,2025-11-12,page,no,,,Project Fetch: Can Claude train a robot dog?,https://www.anthropic.com/research/project-fetch-robot-dog,2026-11-13,2026-12-13
+research/project-pilot,2026-07-24,page,no,,,Project Pilot: Can AI models fly drones?,https://www.anthropic.com/research/project-pilot,2026-10-23,2026-12-13
+research/project-swap,2026-09-24,page,candidate,agent-to-agent;agents together;other agents,breach,Project Swap: What happens when agents trade for us?,https://www.anthropic.com/research/project-swap,2026-11-13,2026-12-13
+research/project-vend-1,2025-06-27,page,candidate,other agents,breakdown,Project Vend: Can Claude run a small shop?,https://www.anthropic.com/research/project-vend-1,2026-11-13,2026-12-13
+research/project-vend-2,2025-12-18,page,no,,,Project Vend: Phase two,https://www.anthropic.com/research/project-vend-2,2026-10-23,2026-12-13
+research/prompt-injection-defenses,2025-11-24,page,no,,,Mitigating prompt injections in browser use,https://www.anthropic.com/research/prompt-injection-defenses,2026-10-09,2026-12-13
+research/property-based-testing,2026-01-14,page,no,,,Finding bugs with Claude and property-based testing,https://www.anthropic.com/research/property-based-testing,2026-10-23,2026-12-13
+research/provable-inference,2026-11-02,page,no,,,Progress on provable inference for large language models,https://www.anthropic.com/research/provable-inference,2026-11-09,2026-12-13
+research/question-decomposition-improves-the-faithfulness-of-model-generated-reasoning,2023-07-18,page,old,,,Question decomposition improves reasoning faithfulness,https://www.anthropic.com/research/question-decomposition-improves-the-faithfulness-of-model-generated-reasoning,2026-09-28,2026-12-13
+research/reasoning-models-dont-say-think,2025-04-03,page,no,,,Reasoning models don't always say what they think,https://www.anthropic.com/research/reasoning-models-dont-say-think,2026-10-08,2026-12-13
+research/red-teaming-language-models-to-reduce-harms-methods-scaling-behaviors-and-lessons-learned,2022-08-22,page,old,,,Red teaming language models to reduce harms,https://www.anthropic.com/research/red-teaming-language-models-to-reduce-harms-methods-scaling-behaviors-and-lessons-learned,2026-10-23,2026-12-13
+research/redesigning-source-control,2026-10-13,page,no,,,Redesigning source control at Anthropic,https://www.anthropic.com/research/redesigning-source-control,2026-10-20,2026-12-13
+research/reviewing-the-evidence-on-worker-retraining-programs,2026-08-12,page,no,,,How well do job retraining programs work?,https://www.anthropic.com/research/reviewing-the-evidence-on-worker-retraining-programs,2026-11-13,2026-12-13
+research/reward-tampering,2024-06-17,page,no,,,Investigating reward tampering in language models,https://www.anthropic.com/research/reward-tampering,2026-11-13,2026-12-13
+research/riemann-zeta,2026-08-10,page,candidate,subagents,,Claude has improved on a longstanding lower bound for the fraction of zeros of the Riemann zeta function that satisfy the Riemann hypothesis,https://www.anthropic.com/research/riemann-zeta,2026-11-13,2026-12-13
+research/sabotage-evaluations,2024-10-18,page,no,,,Sabotage evaluations for frontier models,https://www.anthropic.com/research/sabotage-evaluations,2026-10-09,2026-12-13
+research/scaling-laws-and-interpretability-of-learning-from-repeated-data,2022-05-21,page,old,,,Scaling laws of learning from repeated data,https://www.anthropic.com/research/scaling-laws-and-interpretability-of-learning-from-repeated-data,2026-09-28,2026-12-13
+research/self-replicating-ai,2026-10-12,page,candidate,group of agents;other agents;subagents;swarm,attack,AI models may be capable of self-replicating without access to a datacenter,https://www.anthropic.com/research/self-replicating-ai,2026-10-23,2026-12-13
+research/server-firmware-vulnerability,2026-11-30,page,no,,,Finding and fixing an 18-year-old vulnerability in server firmware,https://www.anthropic.com/research/server-firmware-vulnerability,2026-11-30,2026-12-13
+research/shade-arena-sabotage-monitoring,2025-06-16,page,no,,,SHADE-Arena: Evaluating sabotage in LLM agents,https://www.anthropic.com/research/shade-arena-sabotage-monitoring,2026-10-08,2026-12-13
+research/sleeper-agents-training-deceptive-llms-that-persist-through-safety-training,2024-01-14,page,no,,,Deceptive LLMs that persist through safety training,https://www.anthropic.com/research/sleeper-agents-training-deceptive-llms-that-persist-through-safety-training,2026-10-13,2026-12-13
+research/small-samples-poison,2025-10-09,page,no,,,A small number of samples can poison LLMs,https://www.anthropic.com/research/small-samples-poison,2026-10-20,2026-12-13
+research/smart-contracts,2025-12-01,page,candidate,other agents,attack,AI agents find smart contract exploits,https://www.anthropic.com/research/smart-contracts,2026-11-13,2026-12-13
+research/social-science-rct,2026-12-07,page,no,,,Can coding agents accelerate social science?,https://www.anthropic.com/research/social-science-rct,2026-12-07,2026-12-13
+research/softmax-linear-units,2022-06-17,page,old,,,Softmax linear units,https://www.anthropic.com/research/softmax-linear-units,2026-09-28,2026-12-13
+research/specific-versus-general-principles-for-constitutional-ai,2023-10-24,page,old,,,Specific versus general principles for Constitutional AI,https://www.anthropic.com/research/specific-versus-general-principles-for-constitutional-ai,2026-09-28,2026-12-13
+research/statistical-approach-to-model-evals,2024-11-19,page,no,,,A statistical approach to model evaluations,https://www.anthropic.com/research/statistical-approach-to-model-evals,2026-10-13,2026-12-13
+research/strategic-warning-for-ai-risk-progress-and-insights-from-our-frontier-red-team,2025-03-19,page,no,,,Progress from our Frontier Red Team,https://www.anthropic.com/research/strategic-warning-for-ai-risk-progress-and-insights-from-our-frontier-red-team,2026-10-23,2026-12-13
+research/studying-large-language-model-generalization-with-influence-functions,2023-08-08,page,old,,,LLM generalization with influence functions,https://www.anthropic.com/research/studying-large-language-model-generalization-with-influence-functions,2026-09-28,2026-12-13
+research/superposition-memorization-and-double-descent,2023-01-05,page,old,,,"Superposition, memorization, and double descent",https://www.anthropic.com/research/superposition-memorization-and-double-descent,2026-09-28,2026-12-13
+research/swe-bench-sonnet,2025-01-06,page,no,,,Claude SWE-Bench performance,https://www.anthropic.com/research/swe-bench-sonnet,2026-10-09,2026-12-13
+research/teaching-ai-to-build-scientific-models,2026-11-06,page,no,,,Teaching AI to build scientific models,https://www.anthropic.com/research/teaching-ai-to-build-scientific-models,2026-11-07,2026-12-13
+research/teaching-claude-why,2026-05-08,page,no,,,Teaching Claude why,https://www.anthropic.com/research/teaching-claude-why,2026-11-13,2026-12-13
+research/the-anthropic-economic-index,2025-02-10,page,no,,,Introducing the Anthropic Economic Index,https://www.anthropic.com/research/the-anthropic-economic-index,2026-12-01,2026-12-13
+research/the-capacity-for-moral-self-correction-in-large-language-models,2023-02-15,page,old,,,Moral self-correction in large language models,https://www.anthropic.com/research/the-capacity-for-moral-self-correction-in-large-language-models,2026-10-23,2026-12-13
+research/the-missing-map-of-the-sky,2026-10-08,page,candidate,group of agents;other agents,,Using Claude Science to produce the first complete map of the sky in UV light,https://www.anthropic.com/research/the-missing-map-of-the-sky,2026-10-18,2026-12-13
+research/towards-measuring-the-representation-of-subjective-global-opinions-in-language-models,2023-06-29,page,old,,,Measuring subjective global opinions in LLMs,https://www.anthropic.com/research/towards-measuring-the-representation-of-subjective-global-opinions-in-language-models,2026-10-23,2026-12-13
+research/towards-monosemanticity-decomposing-language-models-with-dictionary-learning,2023-10-05,page,old,,,Towards monosemanticity,https://www.anthropic.com/research/towards-monosemanticity-decomposing-language-models-with-dictionary-learning,2026-09-28,2026-12-13
+research/towards-understanding-sycophancy-in-language-models,2023-10-23,page,old,,,Towards understanding sycophancy in language models,https://www.anthropic.com/research/towards-understanding-sycophancy-in-language-models,2026-09-28,2026-12-13
+research/toy-models-of-superposition,2022-09-14,page,old,,,Toy models of superposition,https://www.anthropic.com/research/toy-models-of-superposition,2026-09-28,2026-12-13
+research/tracing-thoughts-language-model,2025-03-27,page,no,,,Tracing the thoughts of a large language model,https://www.anthropic.com/research/tracing-thoughts-language-model,2026-10-20,2026-12-13
+research/training-a-helpful-and-harmless-assistant-with-reinforcement-learning-from-human-feedback,2022-04-12,page,old,,,Training a helpful and harmless assistant with RLHF,https://www.anthropic.com/research/training-a-helpful-and-harmless-assistant-with-reinforcement-learning-from-human-feedback,2026-09-28,2026-12-13
+research/transformer-circuits,2024-03-08,page,no,,,Reflections on qualitative research,https://www.anthropic.com/research/transformer-circuits,2026-10-20,2026-12-13
+research/trustworthy-agents,2026-04-09,page,no,,,Trustworthy agents in practice,https://www.anthropic.com/research/trustworthy-agents,2026-11-13,2026-12-13
+research/values-wild,2025-04-21,page,no,,,Values in the wild,https://www.anthropic.com/research/values-wild,2026-10-23,2026-12-13
+research/vibe-physics,2026-03-23,page,no,,,Vibe physics: The AI grad student,https://www.anthropic.com/research/vibe-physics,2026-11-13,2026-12-13
+research/wellbeing-ai-use,2026-12-02,page,no,,,"Wellbeing and AI use: a study of 2,000 Claude users",https://www.anthropic.com/research/wellbeing-ai-use,2026-12-02,2026-12-13
+research/what-work-can-robots-do,2026-09-30,page,no,,,Can we predict the jobs robots will do?,https://www.anthropic.com/research/what-work-can-robots-do,2026-11-13,2026-12-13
+research/working-with-ai,2026-11-23,page,no,,,Working with AI,https://www.anthropic.com/research/working-with-ai,2026-11-30,2026-12-13
+research/writing-tools-for-agents,2025-09-11,page,no,,,Writing effective tools for AI agents,https://www.anthropic.com/research/writing-tools-for-agents,2026-11-29,2026-12-13
+research/yes-claude-can-do-nine-loops,2026-09-25,page,no,,,Claude computes a nine-loop amplitude in N=4 super-Yang-Mills,https://www.anthropic.com/research/yes-claude-can-do-nine-loops,2026-10-21,2026-12-13
+research/your-thoughts-on-ai,2026-09-29,page,no,,,What do you want from AI?,https://www.anthropic.com/research/your-thoughts-on-ai,2026-10-23,2026-12-13
+research/zero-days,2026-02-05,page,no,,,LLM-discovered 0 days,https://www.anthropic.com/research/zero-days,2026-10-23,2026-12-13

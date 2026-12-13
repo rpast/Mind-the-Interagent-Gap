@@ -688,7 +688,7 @@ body[data-tab="docs"] .main, body[data-tab="docs"] .maponly { display: none !imp
         <label><input type="radio" name="fetch" value="refetch" id="frefetch"> Download it again <span class="note">(needs the AIID token and the network)</span></label>
         <p class="note" id="tokennote"></p>
       </div>
-      <label><input type="radio" name="scope" value="discover"> Also discover other sources <span class="pill none">not built yet</span></label>
+      <label><input type="radio" name="scope" value="discover"> Also discover other sources</label>
       <p class="note sub">Not built yet: these steps will be shown and skipped. The AIID copy choice above still applies.</p>
     </fieldset>
     <fieldset>
@@ -719,7 +719,7 @@ body[data-tab="docs"] .main, body[data-tab="docs"] .maponly { display: none !imp
       <p class="note sub">The first try fails on purpose, so you meet the choice the real fetch gives you: try again, or use the saved copy.</p>
       <label><input type="checkbox" id="tmanual"> Include a hand-written incident</label>
       <p class="note sub">A made-up write-up goes in as if you had added it by hand: the prefilter queues it on your word, it skips both readings and has Gate MA yes on your word.</p>
-      <label><input type="checkbox" id="tdiscover"> Also discover other sources <span class="pill none">not built yet</span></label>
+      <label><input type="checkbox" id="tdiscover"> Also discover other sources</label>
       <p class="note sub">Not built yet: these steps will be shown and skipped.</p>
     </fieldset>
     <p class="setuperr" id="tsetuperr" role="alert"></p>
@@ -824,17 +824,17 @@ function defs() {
     tech: "versions/0.2/registry/sources.csv. One row per source: role, access_method, adapter, reuse status. Rows with role reference are read for definitions, not for incidents.",
     byNote: "A person keeps this list; no program writes to it.",
     inp: "Nothing: a person edits it.", out: "The list of places to read.", prod: "versions/0.2/registry/sources.csv",
-    facts: [["Downloaded by a program", M.sources_automatic], ["Searched by a person, from a work order", M.sources_by_hand], ["No downloader built yet", M.sources_unbuilt]]
+    facts: [["Downloaded by a program", M.sources_automatic], ["Sites read by Discover", M.sources_sites], ["Searched by a person, from a work order", M.sources_by_hand], ["No downloader built yet", M.sources_unbuilt]]
       .concat(has(M, "sources_fetchable") ? [["Could be read for incidents", M.sources_fetchable]] : [])
       .concat(has(M, "sources_reference") ? [["Reference only, not read for incidents", M.sources_reference]] : []),
     cmd: "versions/0.2/registry/sources.csv" },
-  { id: "discover", status: "unbuilt", by: "script", x: 250, y: 30, title: "Discover",
-    num: "—", cap: "not built yet: a placeholder",
-    plain: ["A placeholder. It would search forums and other registries for incidents the main database never recorded. The gap matters: " + (nCanon ? n(nOther) + " of our " + n(nCanon) + " dossiers have their main source outside the AI Incident Database" : "many known incidents were reported outside the AI Incident Database") + ". Nothing here runs yet.",
-            "An update that asks for it shows this step as “not built yet” and goes on without it. Its one working part is the work orders drawn under it."],
-    tech: "run.py discover. The ForumMagnum and companyscope adapters are specified and not implemented; the stage returns no records. update --discover reports the step as placeholder and continues. Its sub-step, work orders, does run.",
-    byNote: "When built: run.py discover. Today it only writes the work orders.",
-    inp: "The list of sources.", out: "New records, once built. Today: only the work orders below.", prod: "versions/0.2/raw/<source>/ (once built)",
+  { id: "discover", status: kept("discover"), by: "script", x: 250, y: 30, title: "Discover",
+    num: n(M.sources_sites), cap: "sites read for what the main database lacks", unit: "Not a record count: sources",
+    plain: ["Reads the sites of AI labs and safety institutes, and one library of papers, for events the main database never recorded. The gap matters: " + (nCanon ? n(nOther) + " of our " + n(nCanon) + " dossiers have their main source outside the AI Incident Database" : "many known incidents were reported outside the AI Incident Database") + ".",
+            "Fixed words pick the pages that speak of several agents and of something that went wrong. Such a page is a candidate to read, nothing more. It runs only when an update asks for it. A site that shuts out programs is left to a person, through the work orders drawn under it."],
+    tech: "run.py discover, module discover.py. Sources with adapter site; their feeds and sitemaps are registry/discovery_sites.csv. robots.txt is obeyed for our agent and for Claude's. Page texts stay local (raw/<source>/pages/, gitignored); seen.csv lists every page with the screen's answer; found.jsonl holds the candidates with short extracts. The ForumMagnum and companyscope readers are not written.",
+    byNote: "run.py discover, or an update with --discover.",
+    inp: "The list of sources and where each site lists its pages.", out: "Candidate pages, one record each after Normalise.", prod: "versions/0.2/raw/<source>/found.jsonl and seen.csv",
     cmd: "python versions/0.2/pipeline/run.py discover" },
   { id: "orders", kind: "hand", status: kept("orders"), by: "person", x: 250, y: 150, title: "Work orders",
     num: n(M.sources_by_hand), cap: "work orders: one per source a program cannot read", unit: "Not a record count: work orders",
@@ -1129,7 +1129,7 @@ function wireDefs() {
   return [
     ["sources", "fetch", "", "ref"], ["sources", "discover", "", "ref"],
     ["discover", "orders", "one note per source", "hand ref", "bt"], ["orders", "normalise", "pasted back", "hand ref"],
-    ["discover", "normalise", "", "unbuilt"],
+    ["discover", "normalise", "candidates", "ref"],
     c("fetch", "normalise"),
     c("manual", "normalise", "hand"),
     c("normalise", "prefilter"),
@@ -1157,7 +1157,7 @@ function wireDefs() {
 
 const GROUPS = [
   ["1 · Collect", ["sources", "discover", "orders", "fetch", "manual", "normalise", "prefilter"]],
-  ["Discover · not built", ["discover", "orders"], "sub"],
+  ["Discover", ["discover", "orders"], "sub"],
   ["2 · Read", ["readrec", "readsrc", "outscope", "ready"]],
   ["3 · Judge", ["extract", "gate1", "scope", "gate2", "evtype", "instances", "taxonomy"]],
   ["4 · Record", ["review", "dossiers", "check", "index"]],
@@ -2059,7 +2059,7 @@ function render(run) {
   const o = O(run.options);
   ropts.textContent = test
     ? "Test run with: " + (o.refetch ? "a fresh fetch, simulated: the first try fails on purpose" : "the saved copy") + " · " + (o.manual ? "one made-up incident added by hand" : "nothing added by hand") + " · " + (o.discover ? "discovery (not built yet)" : "no discovery")
-    : "Started with: " + (o.discover ? "AIID and discovery (not built yet)" : "AIID baseline only") + " · " + (o.refetch ? "download AIID again" : "saved AIID copy") + " · " + (o.manual_dir ? "by hand from " + o.manual_dir : "nothing added by hand");
+    : "Started with: " + (o.discover ? "AIID and discovery" : "AIID baseline only") + " · " + (o.refetch ? "download AIID again" : "saved AIID copy") + " · " + (o.manual_dir ? "by hand from " + o.manual_dir : "nothing added by hand");
   testInfo(run);
   // which steps are open: the current one, any that need you, and any you opened
   const changed = (cur && cur.id) !== U.current; U.current = cur && cur.id;

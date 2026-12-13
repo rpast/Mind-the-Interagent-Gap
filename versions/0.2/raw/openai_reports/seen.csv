@@ -1,0 +1,695 @@
+source_record_id,date,date_basis,screen,agents_terms,event_terms,title,url,listed_mod,fetched_at
+alignment.openai.com/accidental-cot-grading,2026-05-06,feed,no,,,Investigating the consequences of accidentally grading CoT during RL,https://alignment.openai.com/accidental-cot-grading/,,2026-12-13
+alignment.openai.com/ai-discovered-unknowns,2026-02-06,feed,no,,,Discovering unknown AI misalignments in real-world usage,https://alignment.openai.com/ai-discovered-unknowns/,,2026-12-13
+alignment.openai.com/argo,2026-03-11,feed,no,,,Interpreting Black Box Reward Models,https://alignment.openai.com/argo/,,2026-12-13
+alignment.openai.com/auto-review,2026-04-30,feed,no,,,Auto-review of agent actions without synchronous human oversight,https://alignment.openai.com/auto-review/,,2026-12-13
+alignment.openai.com/beneficial-rl,2026-06-18,feed,no,,,Reinforcement learning towards broadly and persistently beneficial models,https://alignment.openai.com/beneficial-rl/,,2026-12-13
+alignment.openai.com/beyond-gmean-squared,2026-10-20,feed,no,,,Beyond g-mean²: complementary metrics for monitorability,https://alignment.openai.com/beyond-gmean-squared/,,2026-12-13
+alignment.openai.com/confessions,2026-01-12,feed,no,,,Why we are excited about confessions,https://alignment.openai.com/confessions/,,2026-12-13
+alignment.openai.com/cot-monitorability-model-lifecycle,2026-11-10,feed,no,,,What Affects CoT Monitorability Across The Model Lifecycle?,https://alignment.openai.com/cot-monitorability-model-lifecycle/,,2026-12-13
+alignment.openai.com/coval,2026-01-14,feed,no,,,CoVal: Learning values-aware rubrics from the crowd,https://alignment.openai.com/coval/,,2026-12-13
+alignment.openai.com/eval-production-behavior-gap,2026-11-03,feed,no,,,Eval-production behavior gaps in agent safety and the role of eval-awareness,https://alignment.openai.com/eval-production-behavior-gap/,,2026-12-13
+alignment.openai.com/fuzzy-robustness,2026-11-12,feed,no,,,Improving Fuzzy Robustness in LLM Safety with Automated Red Teaming,https://alignment.openai.com/fuzzy-robustness/,,2026-12-13
+alignment.openai.com/hello-world,2025-12-01,feed,no,,,Hello World,https://alignment.openai.com/hello-world/,,2026-12-13
+alignment.openai.com/helpful-assistant-features,2025-12-22,feed,no,,,Helpful assistant features suppress emergent misalignment,https://alignment.openai.com/helpful-assistant-features/,,2026-12-13
+alignment.openai.com/how-far-does-alignment-midtraining-generalize,2026-03-27,feed,candidate,collusion;subagents,deception,How far does alignment midtraining generalize?,https://alignment.openai.com/how-far-does-alignment-midtraining-generalize/,,2026-12-13
+alignment.openai.com/how-we-detect-frontier-model-misalignment,2026-10-29,feed,candidate,agents together;collusion;other agents,deception;failure;unauthorised,How we detect frontier model misalignment,https://alignment.openai.com/how-we-detect-frontier-model-misalignment/,,2026-12-13
+alignment.openai.com/measuring-reward-seeking,2026-07-21,feed,no,,,Measuring Reward-Seeking by Instilling Contrastive Beliefs,https://alignment.openai.com/measuring-reward-seeking/,,2026-12-13
+alignment.openai.com/metagaming-latents,2026-10-06,feed,no,,,Studying metagaming latents in language models,https://alignment.openai.com/metagaming-latents/,,2026-12-13
+alignment.openai.com/model-spec-evals,2026-03-25,feed,no,,,Introducing Model Spec Evals,https://alignment.openai.com/model-spec-evals/,,2026-12-13
+alignment.openai.com/monitorability-evals,2026-04-23,feed,no,,,Open Sourcing Monitorability Evaluations,https://alignment.openai.com/monitorability-evals/,,2026-12-13
+alignment.openai.com/prod-evals,2025-12-18,feed,no,,,Sidestepping Evaluation Awareness and Anticipating Misalignment with Production Evaluations,https://alignment.openai.com/prod-evals/,,2026-12-13
+alignment.openai.com/sae-latent-attribution,2025-12-01,feed,no,,,Debugging misaligned completions with sparse-autoencoder latent attribution,https://alignment.openai.com/sae-latent-attribution/,,2026-12-13
+alignment.openai.com/safety-fellowship,2026-04-06,feed,no,,,Introducing the OpenAI Safety Fellowship,https://alignment.openai.com/safety-fellowship/,,2026-12-13
+alignment.openai.com/scaling-code-verification,2025-12-01,feed,no,,,A Practical Approach to Verifying Code at Scale,https://alignment.openai.com/scaling-code-verification/,,2026-12-13
+alignment.openai.com/self-incrimination,2026-03-21,feed,no,,,Training agents to self-report misbehavior,https://alignment.openai.com/self-incrimination/,,2026-12-13
+alignment.openai.com/training-activation-classifiers,2026-11-02,feed,no,,,Training activation classifiers for safety and alignment,https://alignment.openai.com/training-activation-classifiers/,,2026-12-13
+alignment.openai.com/validating-public-evals,2026-06-16,feed,no,,,Can public chat data predict real-world AI misalignments?,https://alignment.openai.com/validating-public-evals/,,2026-12-13
+form/codex-originals,2026-09-28,feed,no,,,Are you a Codex Original?,https://openai.com/form/codex-originals,,2026-12-13
+form/stargate-infrastructure,2025-01-21,feed,no,,,Stargate Infrastructure,https://openai.com/form/stargate-infrastructure,,2026-12-13
+index/1-million-businesses-putting-ai-to-work,2025-11-05,feed,no,,,1 million business customers putting AI to work,https://openai.com/index/1-million-businesses-putting-ai-to-work,,2026-12-13
+index/1password,2026-09-08,feed,no,,,1Password increases engineering productivity 21% with Codex,https://openai.com/index/1password,,2026-12-13
+index/50-million-fund-to-build-with-communities,2025-07-18,feed,no,,,A $50 million fund to build with communities,https://openai.com/index/50-million-fund-to-build-with-communities,,2026-12-13
+index/a-business-that-scales-with-the-value-of-intelligence,2026-01-18,feed,no,,,A business that scales with the value of intelligence,https://openai.com/index/a-business-that-scales-with-the-value-of-intelligence,,2026-12-13
+index/a-content-and-product-partnership-with-vox-media,2024-05-29,feed,no,,,A Content and Product Partnership with Vox Media,https://openai.com/index/a-content-and-product-partnership-with-vox-media,,2026-12-13
+index/a-holistic-approach-to-undesired-content-detection-in-the-real-world,2024-06-20,feed,no,,,A Holistic Approach to Undesired Content Detection in the Real World,https://openai.com/index/a-holistic-approach-to-undesired-content-detection-in-the-real-world,,2026-12-13
+index/a-scorecard-for-the-ai-age,2026-07-17,feed,no,,,A scorecard for the AI age,https://openai.com/index/a-scorecard-for-the-ai-age,,2026-12-13
+index/a-thousand-fewer-paths-to-root,2026-11-04,feed,no,,,A thousand fewer paths to root,https://openai.com/index/a-thousand-fewer-paths-to-root,,2026-12-13
+index/accelerating-biological-research-in-the-wet-lab,2025-12-16,feed,no,,,Measuring AI’s capability to accelerate biological research,https://openai.com/index/accelerating-biological-research-in-the-wet-lab,,2026-12-13
+index/accelerating-cyber-defense-ecosystem,2026-04-16,feed,no,,,Accelerating the cyber defense ecosystem that protects us all,https://openai.com/index/accelerating-cyber-defense-ecosystem,,2026-12-13
+index/accelerating-engineering-for-the-physical-world,2026-11-03,feed,no,,,Accelerating engineering for the physical world,https://openai.com/index/accelerating-engineering-for-the-physical-world,,2026-12-13
+index/accelerating-life-sciences-research-with-retro-biosciences,2025-08-22,feed,no,,,Accelerating life sciences research,https://openai.com/index/accelerating-life-sciences-research-with-retro-biosciences,,2026-12-13
+index/accelerating-science-gpt-5,2025-11-20,feed,no,,,Early experiments in accelerating science with GPT-5,https://openai.com/index/accelerating-science-gpt-5,,2026-12-13
+index/accelerating-the-next-phase-ai,2026-03-31,feed,no,,,Accelerating the next phase of AI,https://openai.com/index/accelerating-the-next-phase-ai,,2026-12-13
+index/accenture-partnership,2025-12-01,feed,no,,,Accenture and OpenAI accelerate enterprise AI success,https://openai.com/index/accenture-partnership,,2026-12-13
+index/adebayo-ogunlesi-joins-openais-board-of-directors,2025-01-14,feed,no,,,Adebayo Ogunlesi joins OpenAI’s Board of Directors,https://openai.com/index/adebayo-ogunlesi-joins-openais-board-of-directors,,2026-12-13
+index/advancing-chip-design-with-our-models,2026-11-18,feed,no,,,Advancing chip design with OpenAI models,https://openai.com/index/advancing-chip-design-with-our-models,,2026-12-13
+index/advancing-computer-use-with-ironclad,2026-10-06,feed,no,,,Advancing computer use with Ironclad,https://openai.com/index/advancing-computer-use-with-ironclad,,2026-12-13
+index/advancing-content-provenance,2026-05-19,feed,no,,,"Advancing content provenance for a safer, more transparent AI ecosystem",https://openai.com/index/advancing-content-provenance,,2026-12-13
+index/advancing-red-teaming-with-people-and-ai,2024-11-21,feed,no,,,Advancing red teaming with people and AI,https://openai.com/index/advancing-red-teaming-with-people-and-ai,,2026-12-13
+index/advancing-youth-safety-in-emea,2026-05-05,feed,no,,,Advancing youth safety and wellbeing in EMEA,https://openai.com/index/advancing-youth-safety-in-emea,,2026-12-13
+index/adventhealth,2026-05-21,feed,no,,,AdventHealth advances whole-person care with OpenAI,https://openai.com/index/adventhealth,,2026-12-13
+index/advisory-group-on-mathematics-and-ai,2026-09-21,feed,no,,,Advisory Group on Mathematics and Artificial Intelligence,https://openai.com/index/advisory-group-on-mathematics-and-ai,,2026-12-13
+index/affective-use-study,2025-03-21,feed,no,,,Early methods for studying affective use and emotional well-being on ChatGPT,https://openai.com/index/affective-use-study,,2026-12-13
+index/ai-agent-link-safety,2026-01-28,feed,no,,,Keeping your data safe when an AI agent clicks a link,https://openai.com/index/ai-agent-link-safety,,2026-12-13
+index/ai-as-the-greatest-source-of-empowerment-for-all,2025-07-21,feed,no,,,AI as the greatest source of empowerment for all,https://openai.com/index/ai-as-the-greatest-source-of-empowerment-for-all,,2026-12-13
+index/ai-chemist-improves-reaction,2026-06-17,feed,no,,,A near-autonomous AI chemist improves a challenging reaction in medicinal chemistry,https://openai.com/index/ai-chemist-improves-reaction,,2026-12-13
+index/ai-clinical-copilot-penda-health,2025-07-22,feed,no,,,Pioneering an AI clinical copilot with Penda Health,https://openai.com/index/ai-clinical-copilot-penda-health,,2026-12-13
+index/ai-effect-on-freelance-work,2026-11-10,feed,no,,,Work at the Frontier: AI’s effect on freelance work,https://openai.com/index/ai-effect-on-freelance-work,,2026-12-13
+index/ai-literacy-resources-for-teens-and-parents,2025-12-18,feed,no,,,AI literacy resources for teens and parents,https://openai.com/index/ai-literacy-resources-for-teens-and-parents,,2026-12-13
+index/ai-mental-health-research-grants,2025-12-01,feed,no,,,Funding grants for new research into AI and mental health,https://openai.com/index/ai-mental-health-research-grants,,2026-12-13
+index/ai-progress-and-recommendations,2025-11-06,feed,no,,,AI progress and recommendations,https://openai.com/index/ai-progress-and-recommendations,,2026-12-13
+index/airbnb-gpt-6-astra,2026-09-23,feed,no,,,Airbnb widens access to GPT-6 Astra and OpenAI frontier models,https://openai.com/index/airbnb-gpt-6-astra,,2026-12-13
+index/albertsons-reimagining-retail,2026-10-01,feed,no,,,How Albertsons Companies is reimagining retail from the inside out,https://openai.com/index/albertsons-reimagining-retail,,2026-12-13
+index/amazon-partnership,2026-02-27,feed,no,,,OpenAI and Amazon announce strategic partnership,https://openai.com/index/amazon-partnership,,2026-12-13
+index/an-alien-mind,2026-09-06,feed,no,,,An Alien Mind,https://openai.com/index/an-alien-mind,,2026-12-13
+index/announcing-devday-2025,2025-07-23,feed,no,,,Announcing OpenAI DevDay 2025,https://openai.com/index/announcing-devday-2025,,2026-12-13
+index/announcing-the-stargate-project,2025-01-21,feed,no,,,Announcing The Stargate Project,https://openai.com/index/announcing-the-stargate-project,,2026-12-13
+index/api-partnership-with-stack-overflow,2024-05-06,feed,no,,,API Partnership with Stack Overflow,https://openai.com/index/api-partnership-with-stack-overflow,,2026-12-13
+index/apple-is-getting-this-wrong,2026-08-03,feed,no,,,Apple is getting this wrong,https://openai.com/index/apple-is-getting-this-wrong,,2026-12-13
+index/approach-to-data-and-ai,2024-05-07,feed,no,,,Our approach to data and AI,https://openai.com/index/approach-to-data-and-ai,,2026-12-13
+index/arvind-kc-chief-people-officer,2026-02-24,feed,no,,,Arvind KC appointed Chief People Officer,https://openai.com/index/arvind-kc-chief-people-officer,,2026-12-13
+index/asana,2026-08-18,feed,no,,,Asana completed a years-long code migration in 2 weeks with Codex,https://openai.com/index/asana,,2026-12-13
+index/asana-browser-agent,2026-10-09,feed,no,,,Asana cuts model costs 76x in browser tests with GPT-6.1 Sol,https://openai.com/index/asana-browser-agent,,2026-12-13
+index/astra-for-law,2026-09-17,feed,no,,,Introducing Astra for Law,https://openai.com/index/astra-for-law,,2026-12-13
+index/astra-law-6-2,2026-11-17,feed,no,,,Astra for Law leads in legal intelligence,https://openai.com/index/astra-law-6-2,,2026-12-13
+index/atlassian-partnership,2026-10-06,feed,no,,,Atlassian and OpenAI expand partnership to turn enterprise knowledge into action,https://openai.com/index/atlassian-partnership,,2026-12-13
+index/att-legal,2026-10-21,feed,no,,,How AT&T is rethinking in-house legal work with OpenAI,https://openai.com/index/att-legal,,2026-12-13
+index/atv-big-air-tour,2026-09-02,feed,no,,,ATV Big Air Tour turned 3 days of work into 3 hours with ChatGPT,https://openai.com/index/atv-big-air-tour,,2026-12-13
+index/australian-payments-plus,2026-07-07,feed,no,,,Australian Payments Plus moves faster with ChatGPT and Codex,https://openai.com/index/australian-payments-plus,,2026-12-13
+index/australian-universities-ai-native-graduates,2026-11-05,feed,no,,,Australian universities are creating AI-native graduates,https://openai.com/index/australian-universities-ai-native-graduates,,2026-12-13
+index/australian-youth-safety-blueprint,2026-09-18,feed,no,,,Introducing the Australian Youth Safety Blueprint,https://openai.com/index/australian-youth-safety-blueprint,,2026-12-13
+index/autoscout24,2026-05-12,feed,no,,,AutoScout24 scales engineering with AI-powered workflows,https://openai.com/index/autoscout24,,2026-12-13
+index/avatarin,2026-07-30,feed,no,,,How avatarin built a 24/7 retail agent with GPT-Realtime,https://openai.com/index/avatarin,,2026-12-13
+index/aws-and-openai-partnership,2025-11-03,feed,no,,,AWS and OpenAI announce multi-year strategic partnership,https://openai.com/index/aws-and-openai-partnership,,2026-12-13
+index/axios-allison-murphy,2026-03-04,feed,no,,,How Axios uses AI to help deliver high-impact local journalism,https://openai.com/index/axios-allison-murphy,,2026-12-13
+index/axios-developer-tool-compromise,2026-04-10,feed,no,,,Our response to the Axios developer tool compromise,https://openai.com/index/axios-developer-tool-compromise,,2026-12-13
+index/balyasny-asset-management,2026-03-06,feed,no,,,How Balyasny Asset Management built an AI research engine,https://openai.com/index/balyasny-asset-management,,2026-12-13
+index/basis,2025-08-12,feed,candidate,agents together;multi-agent;subagents,,Scaling accounting capacity with OpenAI,https://openai.com/index/basis,,2026-12-13
+index/basis-tax-workbook-with-astra,2026-09-28,feed,no,,,Basis completes a tax workbook 2x faster with GPT-6 Astra,https://openai.com/index/basis-tax-workbook-with-astra,,2026-12-13
+index/bbva,2026-06-11,feed,no,,,BBVA puts AI at the core of banking with OpenAI,https://openai.com/index/bbva,,2026-12-13
+index/benefit-street-partners,2026-10-16,feed,no,,,Benefit Street Partners answers questions faster with Codex,https://openai.com/index/benefit-street-partners,,2026-12-13
+index/bertelsmann-powers-creativity-and-productivity-with-openai,2025-01-22,feed,no,,,Bertelsmann powers creativity and productivity with OpenAI,https://openai.com/index/bertelsmann-powers-creativity-and-productivity-with-openai,,2026-12-13
+index/beyond-rate-limits,2026-02-13,feed,no,,,Beyond rate limits: scaling access to Codex and Sora,https://openai.com/index/beyond-rate-limits,,2026-12-13
+index/bio-bug-bounty,2026-07-09,feed,no,,,GPT-5.5 Bio Bug Bounty,https://openai.com/index/bio-bug-bounty,,2026-12-13
+index/block-ai-powered-security,2026-10-14,feed,no,,,How Block is building AI-powered security with OpenAI technology,https://openai.com/index/block-ai-powered-security,,2026-12-13
+index/bny,2025-12-12,feed,no,,,"BNY builds “AI for everyone, everywhere” with OpenAI",https://openai.com/index/bny,,2026-12-13
+index/booking-com,2025-03-20,feed,no,,,Personalizing travel at scale with OpenAI,https://openai.com/index/booking-com,,2026-12-13
+index/boston-childrens-hospital,2026-05-29,feed,no,,,Boston Children’s uses AI to unlock new diagnoses,https://openai.com/index/boston-childrens-hospital,,2026-12-13
+index/braintrust,2026-05-29,feed,no,,,How Braintrust turns customer requests into code with Codex,https://openai.com/index/braintrust,,2026-12-13
+index/broad-access-through-consistent-standards,2026-10-21,feed,no,,,Broad access through consistent standards,https://openai.com/index/broad-access-through-consistent-standards,,2026-12-13
+index/browsecomp,2025-04-10,feed,no,,,BrowseComp: a benchmark for browsing agents,https://openai.com/index/browsecomp,,2026-12-13
+index/builders-guide-to-gpt-5-6,2026-08-13,feed,candidate,group of agents;multi-agent;other agents;subagents,,The builder’s guide to GPT‑5.6,https://openai.com/index/builders-guide-to-gpt-5-6,,2026-12-13
+index/building-abundant-intelligence,2026-07-31,feed,no,,,Building abundant intelligence,https://openai.com/index/building-abundant-intelligence,,2026-12-13
+index/building-an-ai-native-finance-function,2026-08-10,feed,no,,,What building an AI-native finance function taught me,https://openai.com/index/building-an-ai-native-finance-function,,2026-12-13
+index/building-an-early-warning-system-for-llm-aided-biological-threat-creation,2024-01-31,feed,no,,,Building an early warning system for LLM-aided biological threat creation,https://openai.com/index/building-an-early-warning-system-for-llm-aided-biological-threat-creation,,2026-12-13
+index/building-chatgpt-ad-stack,2026-10-21,feed,no,,,How we built ChatGPT’s novel ad stack for user trust and relevance,https://openai.com/index/building-chatgpt-ad-stack,,2026-12-13
+index/building-chatgpt-atlas,2025-10-30,feed,no,,,"How we built OWL, the new architecture behind our ChatGPT-based browser, Atlas",https://openai.com/index/building-chatgpt-atlas,,2026-12-13
+index/building-codex-windows-sandbox,2026-05-13,feed,no,,,"Building a safe, effective sandbox to enable Codex on Windows",https://openai.com/index/building-codex-windows-sandbox,,2026-12-13
+index/building-more-helpful-chatgpt-experiences-for-everyone,2025-09-02,feed,no,,,Building more helpful ChatGPT experiences for everyone,https://openai.com/index/building-more-helpful-chatgpt-experiences-for-everyone,,2026-12-13
+index/building-scientific-understanding-with-academic-communities,2026-10-26,feed,no,,,Working with academic communities to build scientific understanding,https://openai.com/index/building-scientific-understanding-with-academic-communities,,2026-12-13
+index/building-self-improving-tax-agents-with-codex,2026-05-27,feed,no,,,Building self-improving tax agents with Codex,https://openai.com/index/building-self-improving-tax-agents-with-codex,,2026-12-13
+index/building-towards-age-prediction,2025-09-16,feed,no,,,Building towards age prediction,https://openai.com/index/building-towards-age-prediction,,2026-12-13
+index/built-to-benefit-everyone,2025-10-28,feed,no,,,Built to benefit everyone,https://openai.com/index/built-to-benefit-everyone,,2026-12-13
+index/built-to-benefit-everyone-our-plan,2026-06-08,feed,no,,,Built to benefit everyone: our plan,https://openai.com/index/built-to-benefit-everyone-our-plan,,2026-12-13
+index/canva-cam-adams,2025-04-07,feed,no,,,Canva enables creativity with AI,https://openai.com/index/canva-cam-adams,,2026-12-13
+index/cars24,2026-07-16,feed,no,,,How Cars24 scales conversations and builds faster with OpenAI,https://openai.com/index/cars24,,2026-12-13
+index/chain-of-thought-monitoring,2025-03-10,feed,no,,,Detecting misbehavior in frontier reasoning models,https://openai.com/index/chain-of-thought-monitoring,,2026-12-13
+index/chatgpt-agent-system-card,2025-07-17,feed,no,,,ChatGPT agent System Card,https://openai.com/index/chatgpt-agent-system-card,,2026-12-13
+index/chatgpt-expanding-world-of-work,2026-10-26,feed,no,,,ChatGPT’s expanding world of work,https://openai.com/index/chatgpt-expanding-world-of-work,,2026-12-13
+index/chatgpt-for-academic-researchers,2026-07-29,feed,no,,,Accelerating scientific discovery with ChatGPT for Academic Researchers,https://openai.com/index/chatgpt-for-academic-researchers,,2026-12-13
+index/chatgpt-for-veterans,2025-11-10,feed,no,,,Free ChatGPT for transitioning U.S. servicemembers and veterans,https://openai.com/index/chatgpt-for-veterans,,2026-12-13
+index/chatgpt-memory-dreaming,2026-06-04,feed,no,,,Dreaming: Better memory for a more helpful ChatGPT,https://openai.com/index/chatgpt-memory-dreaming,,2026-12-13
+index/chatgpt-plus-for-veterans,2026-11-11,feed,no,,,ChatGPT Plus for veterans and servicemembers,https://openai.com/index/chatgpt-plus-for-veterans,,2026-12-13
+index/chatgpt-recognize-context-in-sensitive-conversations,2026-05-14,feed,no,,,Helping ChatGPT better recognize context in sensitive conversations,https://openai.com/index/chatgpt-recognize-context-in-sensitive-conversations,,2026-12-13
+index/chatham-financial,2026-10-02,feed,no,,,Chatham scales its capital markets expertise with OpenAI,https://openai.com/index/chatham-financial,,2026-12-13
+index/check-point-daybreak,2026-10-27,feed,no,,,How Check Point accelerates vulnerability research with Daybreak,https://openai.com/index/check-point-daybreak,,2026-12-13
+index/child-safety-adopting-sbd-principles,2024-04-23,feed,no,,,OpenAI’s commitment to child safety: adopting safety by design principles,https://openai.com/index/child-safety-adopting-sbd-principles,,2026-12-13
+index/chime-vineet-mehra,2025-11-05,feed,no,,,How Chime is redefining marketing through AI,https://openai.com/index/chime-vineet-mehra,,2026-12-13
+index/choco,2026-04-27,feed,no,,,Choco automates food distribution with AI agents,https://openai.com/index/choco,,2026-12-13
+index/circles,2026-08-03,feed,no,,,Circles powers telco personalization with OpenAI technology,https://openai.com/index/circles,,2026-12-13
+index/cisco,2026-05-27,feed,no,,,Cisco and OpenAI redefine enterprise engineering with Codex,https://openai.com/index/cisco,,2026-12-13
+index/cisco-cyber,2026-11-03,feed,no,,,How Cisco defends at machine speed with OpenAI,https://openai.com/index/cisco-cyber,,2026-12-13
+index/closing-ai-guidance-gap-education,2026-11-10,feed,no,,,Closing the AI guidance gap in education,https://openai.com/index/closing-ai-guidance-gap-education,,2026-12-13
+index/cloudflare-cyber,2026-10-21,feed,no,,,Cloudflare links vulnerability discovery to defense with OpenAI,https://openai.com/index/cloudflare-cyber,,2026-12-13
+index/cna-walter-fernandez,2025-09-22,feed,no,,,CNA is transforming its newsroom with AI,https://openai.com/index/cna-walter-fernandez,,2026-12-13
+index/coderabbit,2025-05-22,feed,no,,,"Shipping code faster with o3, o4-mini, and GPT-4.1",https://openai.com/index/coderabbit,,2026-12-13
+index/codex-quantum-computing-experiments,2026-09-08,feed,no,,,How GPT-5.6 Sol helps run quantum computing experiments,https://openai.com/index/codex-quantum-computing-experiments,,2026-12-13
+index/cognition-devin-testing-with-astra,2026-09-11,feed,no,,,Cognition helps Devin test its own work with GPT‑6 Astra,https://openai.com/index/cognition-devin-testing-with-astra,,2026-12-13
+index/collective-alignment-aug-2025-updates,2025-08-27,feed,no,,,Collective alignment: public input on our Model Spec,https://openai.com/index/collective-alignment-aug-2025-updates,,2026-12-13
+index/combating-online-child-sexual-exploitation-abuse,2025-09-29,feed,no,,,Combating online child sexual exploitation & abuse,https://openai.com/index/combating-online-child-sexual-exploitation-abuse,,2026-12-13
+index/combatting-adversarial-distillation,2026-11-20,feed,no,,,Combatting adversarial distillation,https://openai.com/index/combatting-adversarial-distillation,,2026-12-13
+index/commonwealth-bank-of-australia,2025-12-09,feed,no,,,Commonwealth Bank of Australia builds AI fluency at scale,https://openai.com/index/commonwealth-bank-of-australia,,2026-12-13
+index/community-safety-report-and-new-protections-for-teens,2026-10-30,feed,no,,,Community safety report and new protections for teens,https://openai.com/index/community-safety-report-and-new-protections-for-teens,,2026-12-13
+index/computer-using-agent,2025-01-23,feed,no,,,Computer-Using Agent,https://openai.com/index/computer-using-agent,,2026-12-13
+index/conde-nast,2024-08-20,feed,no,,,OpenAI partners with Condé Nast,https://openai.com/index/conde-nast,,2026-12-13
+index/consensus,2025-10-23,feed,candidate,multi-agent;subagents,,Consensus accelerates research with GPT-5 and Responses API,https://openai.com/index/consensus,,2026-12-13
+index/consistency-models,2024-06-20,feed,no,,,Consistency Models,https://openai.com/index/consistency-models,,2026-12-13
+index/content-partnership-with-financial-times,2024-04-29,feed,no,,,We’re bringing the Financial Times’ world-class journalism to ChatGPT,https://openai.com/index/content-partnership-with-financial-times,,2026-12-13
+index/continuing-microsoft-partnership,2026-02-27,feed,no,,,Joint Statement from OpenAI and Microsoft,https://openai.com/index/continuing-microsoft-partnership,,2026-12-13
+index/continuous-voice-interaction-with-gpt-live,2026-08-03,feed,no,,,How we built a realtime system for responsive voice AI in six months,https://openai.com/index/continuous-voice-interaction-with-gpt-live,,2026-12-13
+index/control-room,2026-11-09,feed,no,,,Control Room: A central system to track and stop model workloads across our research infrastructure,https://openai.com/index/control-room,,2026-12-13
+index/cooley-gopublic,2026-09-17,feed,no,,,How Cooley is accelerating IPO work with ChatGPT,https://openai.com/index/cooley-gopublic,,2026-12-13
+index/coordinated-disclosure-of-critical-vulnerabilities,2026-10-21,feed,no,,,Patch the Planet: global response coordination as agents uncover critical vulnerabilities,https://openai.com/index/coordinated-disclosure-of-critical-vulnerabilities,,2026-12-13
+index/core-dump-epidemiology-data-infrastructure-bug,2026-06-30,feed,no,,,Core dump epidemiology: fixing an 18-year-old bug,https://openai.com/index/core-dump-epidemiology-data-infrastructure-bug,,2026-12-13
+index/court-rejects-elon,2025-03-14,feed,no,,,The court rejects Elon’s latest attempt to slow OpenAI down,https://openai.com/index/court-rejects-elon,,2026-12-13
+index/creating-with-sora-safely,2026-03-23,feed,no,,,Creating with Sora Safely,https://openai.com/index/creating-with-sora-safely,,2026-12-13
+index/credit-saison,2026-10-29,feed,no,,,Credit Saison achieves 954% ROI in a ChatGPT Enterprise pilot,https://openai.com/index/credit-saison,,2026-12-13
+index/cultfit-builds-with-codex,2026-11-05,feed,no,,,Cult.fit builds operational muscle with Codex,https://openai.com/index/cultfit-builds-with-codex,,2026-12-13
+index/cyberagent,2026-04-09,feed,no,,,CyberAgent moves faster with ChatGPT Enterprise and Codex,https://openai.com/index/cyberagent,,2026-12-13
+index/dai-nippon-printing,2025-10-28,feed,no,,,Advancing organizational transformation for business innovation,https://openai.com/index/dai-nippon-printing,,2026-12-13
+index/dali-rajic-chief-revenue-officer,2026-08-13,feed,no,,,OpenAI appoints Dali Rajic as Chief Revenue Officer,https://openai.com/index/dali-rajic-chief-revenue-officer,,2026-12-13
+index/dan-driscoll-joins-openai,2026-11-02,feed,no,,,OpenAI appoints Dan Driscoll as Senior Counselor for National Security Modernization,https://openai.com/index/dan-driscoll-joins-openai,,2026-12-13
+index/databricks,2026-05-15,feed,no,,,Databricks brings GPT-5.5 to enterprise agent workflows,https://openai.com/index/databricks,,2026-12-13
+index/datadog,2026-01-09,feed,no,,,Datadog uses Codex for system-level code review,https://openai.com/index/datadog,,2026-12-13
+index/david-velez-robin-vince-join-openai-boards,2026-07-21,feed,no,,,David Vélez and Robin Vince join the boards of the OpenAI Foundation and OpenAI Group PBC,https://openai.com/index/david-velez-robin-vince-join-openai-boards,,2026-12-13
+index/daybreak-for-frontline-defenders,2026-09-03,feed,no,,,Daybreak for Frontline Defenders: $1B to protect essential services,https://openai.com/index/daybreak-for-frontline-defenders,,2026-12-13
+index/daybreak-securing-the-world,2026-06-22,feed,no,,,Daybreak: Tools for securing every organization in the world,https://openai.com/index/daybreak-securing-the-world,,2026-12-13
+index/deep-research-system-card,2025-02-25,feed,no,,,Deep research System Card,https://openai.com/index/deep-research-system-card,,2026-12-13
+index/defining-and-evaluating-political-bias-in-llms,2025-10-09,feed,no,,,Defining and evaluating political bias in LLMs,https://openai.com/index/defining-and-evaluating-political-bias-in-llms,,2026-12-13
+index/deliberative-alignment,2024-12-20,feed,no,,,Deliberative alignment: reasoning enables safer language models,https://openai.com/index/deliberative-alignment,,2026-12-13
+index/delivering-low-latency-voice-ai-at-scale,2026-05-04,feed,no,,,How OpenAI delivers low-latency voice AI at scale,https://openai.com/index/delivering-low-latency-voice-ai-at-scale,,2026-12-13
+index/dell-codex-enterprise-partnership,2026-05-18,feed,no,,,OpenAI and Dell partner to bring Codex to hybrid and on-premise enterprise environments,https://openai.com/index/dell-codex-enterprise-partnership,,2026-12-13
+index/democratic-inputs-to-ai-grant-program-update,2024-01-16,feed,no,,,Democratic inputs to AI grant program: lessons learned and implementation plans,https://openai.com/index/democratic-inputs-to-ai-grant-program-update,,2026-12-13
+index/deployment-simulation,2026-06-16,feed,no,,,Predicting model behavior before release by simulating deployment,https://openai.com/index/deployment-simulation,,2026-12-13
+index/designing-agents-to-resist-prompt-injection,2026-03-11,feed,no,,,Designing AI agents to resist prompt injection,https://openai.com/index/designing-agents-to-resist-prompt-injection,,2026-12-13
+index/detecting-and-reducing-scheming-in-ai-models,2025-09-17,feed,no,,,Detecting and reducing scheming in AI models,https://openai.com/index/detecting-and-reducing-scheming-in-ai-models,,2026-12-13
+index/deutsche-telekom,2026-07-10,feed,no,,,How Deutsche Telekom is rewiring telecommunications with AI,https://openai.com/index/deutsche-telekom,,2026-12-13
+index/devday-2026-recap,2026-09-29,feed,candidate,agents together;multi-agent;other agents,,DevDay 2026 Recap,https://openai.com/index/devday-2026-recap,,2026-12-13
+index/diagnose-rare-childhood-diseases,2026-06-18,feed,no,,,Using AI to help physicians diagnose rare genetic diseases affecting children,https://openai.com/index/diagnose-rare-childhood-diseases,,2026-12-13
+index/disrupting-a-coordinated-model-distillation-campaign,2026-09-30,feed,no,,,Disrupting a coordinated model-distillation campaign,https://openai.com/index/disrupting-a-coordinated-model-distillation-campaign,,2026-12-13
+index/disrupting-a-covert-iranian-influence-operation,2024-08-16,feed,no,,,Disrupting a covert Iranian influence operation,https://openai.com/index/disrupting-a-covert-iranian-influence-operation,,2026-12-13
+index/disrupting-ai-enabled-false-front-operations,2026-10-08,feed,no,,,Disrupting AI-enabled “false front” operations,https://openai.com/index/disrupting-ai-enabled-false-front-operations,,2026-12-13
+index/disrupting-deceptive-uses-of-ai-by-covert-influence-operations,2024-05-30,feed,no,,,Disrupting deceptive uses of AI by covert influence operations,https://openai.com/index/disrupting-deceptive-uses-of-ai-by-covert-influence-operations,,2026-12-13
+index/disrupting-malicious-ai-uses,2026-02-25,feed,no,,,Disrupting malicious uses of AI | February 2026,https://openai.com/index/disrupting-malicious-ai-uses,,2026-12-13
+index/disrupting-malicious-uses-of-ai-a2z,2024-10-01,feed,no,,,Operation “A2Z”: Multilingual influence activity,https://openai.com/index/disrupting-malicious-uses-of-ai-a2z,,2026-12-13
+index/disrupting-malicious-uses-of-ai-bad-grammar,2024-05-01,feed,no,,,"""Bad Grammar"": Russian-linked Telegram comment activity",https://openai.com/index/disrupting-malicious-uses-of-ai-bad-grammar,,2026-12-13
+index/disrupting-malicious-uses-of-ai-bet-bot,2024-10-01,feed,no,,,Bet Bot: Gambling spam network,https://openai.com/index/disrupting-malicious-uses-of-ai-bet-bot,,2026-12-13
+index/disrupting-malicious-uses-of-ai-by-state-affiliated-threat-actors,2024-02-14,feed,no,,,Disrupting malicious uses of AI by state-affiliated threat actors,https://openai.com/index/disrupting-malicious-uses-of-ai-by-state-affiliated-threat-actors,,2026-12-13
+index/disrupting-malicious-uses-of-ai-corrupt-comment,2024-10-01,feed,no,,,Corrupt Comment: Anti-corruption foundation criticism,https://openai.com/index/disrupting-malicious-uses-of-ai-corrupt-comment,,2026-12-13
+index/disrupting-malicious-uses-of-ai-criminal-scam-operation,2026-07-31,feed,no,,,Disrupting a Cambodia-based criminal scam operation,https://openai.com/index/disrupting-malicious-uses-of-ai-criminal-scam-operation,,2026-12-13
+index/disrupting-malicious-uses-of-ai-cyber-special-operations,2026-02-01,feed,no,,,“Cyber Special Operations”: China-linked influence planning,https://openai.com/index/disrupting-malicious-uses-of-ai-cyber-special-operations,,2026-12-13
+index/disrupting-malicious-uses-of-ai-cyber-threat-actors,2025-02-01,feed,no,,,Cyber threat actors: AI-assisted intrusion research,https://openai.com/index/disrupting-malicious-uses-of-ai-cyber-threat-actors,,2026-12-13
+index/disrupting-malicious-uses-of-ai-cyberav3ngers,2024-10-01,feed,no,,,CyberAv3ngers: Iran-linked cyber research activity,https://openai.com/index/disrupting-malicious-uses-of-ai-cyberav3ngers,,2026-12-13
+index/disrupting-malicious-uses-of-ai-data-center-bandwagon,2026-06-01,feed,no,,,“Data Center Bandwagon” Campaign: US-targeted influence activity,https://openai.com/index/disrupting-malicious-uses-of-ai-data-center-bandwagon,,2026-12-13
+index/disrupting-malicious-uses-of-ai-date-bait,2026-02-01,feed,no,,,Operation “Date Bait”: AI-enabled scam targeting loveseekers,https://openai.com/index/disrupting-malicious-uses-of-ai-date-bait,,2026-12-13
+index/disrupting-malicious-uses-of-ai-deceptive-employment-scheme,2025-02-01,feed,no,,,Deceptive Employment Scheme: AI-assisted hiring deception,https://openai.com/index/disrupting-malicious-uses-of-ai-deceptive-employment-scheme,,2026-12-13
+index/disrupting-malicious-uses-of-ai-doppelganger,2024-05-01,feed,no,,,"Operation ""Doppelganger"": Russian influence activity targeting Ukraine",https://openai.com/index/disrupting-malicious-uses-of-ai-doppelganger,,2026-12-13
+index/disrupting-malicious-uses-of-ai-false-witness,2026-02-01,feed,no,,,Operation “False Witness”: Fake recovery service impersonating authorities,https://openai.com/index/disrupting-malicious-uses-of-ai-false-witness,,2026-12-13
+index/disrupting-malicious-uses-of-ai-fish-food,2026-02-01,feed,no,,,Operation “Fish Food”: Russia-origin content farm activity,https://openai.com/index/disrupting-malicious-uses-of-ai-fish-food,,2026-12-13
+index/disrupting-malicious-uses-of-ai-ghana-election,2025-02-01,feed,no,,,Covert influence operation: Ghana election activity,https://openai.com/index/disrupting-malicious-uses-of-ai-ghana-election,,2026-12-13
+index/disrupting-malicious-uses-of-ai-helgoland-bite,2025-06-01,feed,no,,,Operation “Helgoland Bite”: German-language influence activity,https://openai.com/index/disrupting-malicious-uses-of-ai-helgoland-bite,,2026-12-13
+index/disrupting-malicious-uses-of-ai-high-five,2025-06-01,feed,no,,,Operation “High Five”: Philippines political comments,https://openai.com/index/disrupting-malicious-uses-of-ai-high-five,,2026-12-13
+index/disrupting-malicious-uses-of-ai-hoax-russian-troll,2024-10-01,feed,no,,,Hoax: Fake Russian “troll” error message,https://openai.com/index/disrupting-malicious-uses-of-ai-hoax-russian-troll,,2026-12-13
+index/disrupting-malicious-uses-of-ai-influence-campaign-russia,2026-08-25,feed,no,,,Disrupting a new covert influence campaign from Russia,https://openai.com/index/disrupting-malicious-uses-of-ai-influence-campaign-russia,,2026-12-13
+index/disrupting-malicious-uses-of-ai-iranian-influence-nexus,2025-02-01,feed,no,,,Iranian influence nexus: Cross-platform activity,https://openai.com/index/disrupting-malicious-uses-of-ai-iranian-influence-nexus,,2026-12-13
+index/disrupting-malicious-uses-of-ai-it-workers,2025-06-01,feed,no,,,Deceptive Employment Scheme: IT worker activity,https://openai.com/index/disrupting-malicious-uses-of-ai-it-workers,,2026-12-13
+index/disrupting-malicious-uses-of-ai-iuvm,2024-05-01,feed,no,,,IUVM: Iran-linked influence content network,https://openai.com/index/disrupting-malicious-uses-of-ai-iuvm,,2026-12-13
+index/disrupting-malicious-uses-of-ai-korean-language-malware-support,2025-10-01,feed,no,,,Cyber Operation: Korean-language malware support,https://openai.com/index/disrupting-malicious-uses-of-ai-korean-language-malware-support,,2026-12-13
+index/disrupting-malicious-uses-of-ai-nine-emdash-line,2025-10-01,feed,no,,,Operation “Nine–emdash Line”: Regional influence activity,https://openai.com/index/disrupting-malicious-uses-of-ai-nine-emdash-line,,2026-12-13
+index/disrupting-malicious-uses-of-ai-no-bell,2026-02-01,feed,no,,,Operation “No Bell”: Coordinated criticism of the US and allies,https://openai.com/index/disrupting-malicious-uses-of-ai-no-bell,,2026-12-13
+index/disrupting-malicious-uses-of-ai-peer-review,2025-02-01,feed,no,,,Operation “Peer Review”: AI-assisted surveillance planning,https://openai.com/index/disrupting-malicious-uses-of-ai-peer-review,,2026-12-13
+index/disrupting-malicious-uses-of-ai-phishing-and-scripting-support,2025-10-01,feed,no,,,Cyber Operation: Phishing and scripting support,https://openai.com/index/disrupting-malicious-uses-of-ai-phishing-and-scripting-support,,2026-12-13
+index/disrupting-malicious-uses-of-ai-prc-linked-abuse,2025-10-01,feed,no,,,PRC-linked abuse: Surveillance and influence activity,https://openai.com/index/disrupting-malicious-uses-of-ai-prc-linked-abuse,,2026-12-13
+index/disrupting-malicious-uses-of-ai-romance-baiting-scam,2025-02-01,feed,no,,,Romance-baiting scam: AI-assisted pig butchering workflows,https://openai.com/index/disrupting-malicious-uses-of-ai-romance-baiting-scam,,2026-12-13
+index/disrupting-malicious-uses-of-ai-romance-scam,2026-02-01,feed,no,,,Romance scams: AI-enabled romance scam workflows,https://openai.com/index/disrupting-malicious-uses-of-ai-romance-scam,,2026-12-13
+index/disrupting-malicious-uses-of-ai-russian-speaking-malware-tooling,2025-10-01,feed,no,,,Cyber Operation: Russian-speaking malware tooling,https://openai.com/index/disrupting-malicious-uses-of-ai-russian-speaking-malware-tooling,,2026-12-13
+index/disrupting-malicious-uses-of-ai-rwandan-election-content,2024-10-01,feed,no,,,Rwandan election content: Political commenting network,https://openai.com/index/disrupting-malicious-uses-of-ai-rwandan-election-content,,2026-12-13
+index/disrupting-malicious-uses-of-ai-scam-operations,2025-10-01,feed,no,,,Scam operations: Online fraud networks,https://openai.com/index/disrupting-malicious-uses-of-ai-scam-operations,,2026-12-13
+index/disrupting-malicious-uses-of-ai-scopecreep,2025-06-01,feed,no,,,Operation “ScopeCreep”: Russian-speaking malware development,https://openai.com/index/disrupting-malicious-uses-of-ai-scopecreep,,2026-12-13
+index/disrupting-malicious-uses-of-ai-silver-lining-playbook,2026-02-01,feed,no,,,Silver lining playbook: Likely China-origin activity targeting US persons,https://openai.com/index/disrupting-malicious-uses-of-ai-silver-lining-playbook,,2026-12-13
+index/disrupting-malicious-uses-of-ai-sneer-review,2025-06-01,feed,no,,,Operation “Sneer Review”: China-origin influence activity,https://openai.com/index/disrupting-malicious-uses-of-ai-sneer-review,,2026-12-13
+index/disrupting-malicious-uses-of-ai-spamouflage,2024-05-01,feed,no,,,"Operation ""Spamouflage"": China-linked influence activity",https://openai.com/index/disrupting-malicious-uses-of-ai-spamouflage,,2026-12-13
+index/disrupting-malicious-uses-of-ai-sponsored-discontent,2025-02-01,feed,no,,,Operation “Sponsored Discontent”: Influence activity,https://openai.com/index/disrupting-malicious-uses-of-ai-sponsored-discontent,,2026-12-13
+index/disrupting-malicious-uses-of-ai-stop-news-2024,2024-10-01,feed,no,,,Operation “Stop News”: Russia-origin influence activity,https://openai.com/index/disrupting-malicious-uses-of-ai-stop-news-2024,,2026-12-13
+index/disrupting-malicious-uses-of-ai-stop-news-2025,2025-10-01,feed,no,,,Operation “Stop News”: Recidivist influence activity,https://openai.com/index/disrupting-malicious-uses-of-ai-stop-news-2025,,2026-12-13
+index/disrupting-malicious-uses-of-ai-storm-0817,2024-10-01,feed,no,,,STORM-0817: Iran-linked malware and scraping activity,https://openai.com/index/disrupting-malicious-uses-of-ai-storm-0817,,2026-12-13
+index/disrupting-malicious-uses-of-ai-storm-2035-2024,2024-10-01,feed,no,,,Operation “STORM-2035”: Iran-origin influence activity,https://openai.com/index/disrupting-malicious-uses-of-ai-storm-2035-2024,,2026-12-13
+index/disrupting-malicious-uses-of-ai-storm-2035-2025,2025-06-01,feed,no,,,STORM-2035: Recidivist influence activity,https://openai.com/index/disrupting-malicious-uses-of-ai-storm-2035-2025,,2026-12-13
+index/disrupting-malicious-uses-of-ai-sweetspecter,2024-10-01,feed,no,,,SweetSpecter: China-linked cyber activity,https://openai.com/index/disrupting-malicious-uses-of-ai-sweetspecter,,2026-12-13
+index/disrupting-malicious-uses-of-ai-task-scam,2025-02-01,feed,no,,,Task scam: AI-assisted fake review jobs,https://openai.com/index/disrupting-malicious-uses-of-ai-task-scam,,2026-12-13
+index/disrupting-malicious-uses-of-ai-tech-and-tariffs,2026-06-01,feed,no,,,“Tech and Tariffs” Campaign: Influence activity targeting US tech policy,https://openai.com/index/disrupting-malicious-uses-of-ai-tech-and-tariffs,,2026-12-13
+index/disrupting-malicious-uses-of-ai-tort-report,2024-10-01,feed,no,,,Tort Report: Abusive reporting activity,https://openai.com/index/disrupting-malicious-uses-of-ai-tort-report,,2026-12-13
+index/disrupting-malicious-uses-of-ai-trolling-stone,2026-02-01,feed,no,,,Operation “Trolling Stone”: Russia-linked influence activity,https://openai.com/index/disrupting-malicious-uses-of-ai-trolling-stone,,2026-12-13
+index/disrupting-malicious-uses-of-ai-uncle-spam,2025-06-01,feed,no,,,Operation “Uncle Spam”: US polarization influence activity,https://openai.com/index/disrupting-malicious-uses-of-ai-uncle-spam,,2026-12-13
+index/disrupting-malicious-uses-of-ai-vague-focus,2025-06-01,feed,no,,,Operation “VAGue Focus”: Social engineering and influence activity,https://openai.com/index/disrupting-malicious-uses-of-ai-vague-focus,,2026-12-13
+index/disrupting-malicious-uses-of-ai-vixen-keyhole-panda,2025-06-01,feed,no,,,Vixen and Keyhole Panda: China-linked cyber operations,https://openai.com/index/disrupting-malicious-uses-of-ai-vixen-keyhole-panda,,2026-12-13
+index/disrupting-malicious-uses-of-ai-wrong-number,2025-06-01,feed,no,,,Operation “Wrong Number”: AI-assisted task scam,https://openai.com/index/disrupting-malicious-uses-of-ai-wrong-number,,2026-12-13
+index/disrupting-malicious-uses-of-ai-zero-zeno,2024-05-01,feed,no,,,"Operation ""Zero Zeno"": Israel-linked influence activity",https://openai.com/index/disrupting-malicious-uses-of-ai-zero-zeno,,2026-12-13
+index/doordash-mariana-garavaglia,2025-08-18,feed,no,,,"Q&A with DoorDash’s CPO, Mariana Garavaglia",https://openai.com/index/doordash-mariana-garavaglia,,2026-12-13
+index/doppel,2025-10-28,feed,no,,,Doppel’s AI defense system stops attacks before they spread,https://openai.com/index/doppel,,2026-12-13
+index/eliseai-minna-song,2025-03-18,feed,no,,,EliseAI improves housing and healthcare efficiency with AI,https://openai.com/index/eliseai-minna-song,,2026-12-13
+index/elon-musk-wanted-an-openai-for-profit,2024-12-13,feed,candidate,multi-agent;other agents,,Elon Musk wanted an OpenAI for-profit,https://openai.com/index/elon-musk-wanted-an-openai-for-profit,,2026-12-13
+index/emergent-misalignment,2025-06-18,feed,no,,,Toward understanding and preventing misalignment generalization,https://openai.com/index/emergent-misalignment,,2026-12-13
+index/empowering-defenders-through-our-cybersecurity-grant-program,2024-06-20,feed,no,,,Empowering defenders through our Cybersecurity Grant Program,https://openai.com/index/empowering-defenders-through-our-cybersecurity-grant-program,,2026-12-13
+index/endava,2026-05-28,feed,no,,,How Endava builds an agentic organization with Codex,https://openai.com/index/endava,,2026-12-13
+index/endava-frontiers,2026-06-04,feed,no,,,How Endava is redesigning software delivery around AI agents,https://openai.com/index/endava-frontiers,,2026-12-13
+index/endex,2025-02-27,feed,no,,,Building an autonomous financial analyst with o1 and o3-mini,https://openai.com/index/endex,,2026-12-13
+index/eneos-materials,2025-09-24,feed,no,,,ENEOS Materials brings ChatGPT Enterprise to manufacturing,https://openai.com/index/eneos-materials,,2026-12-13
+index/enhancing-news-in-chatgpt-with-the-atlantic,2024-05-29,feed,no,,,Enhancing news in ChatGPT with The Atlantic,https://openai.com/index/enhancing-news-in-chatgpt-with-the-atlantic,,2026-12-13
+index/equip-responses-api-computer-environment,2026-03-11,feed,candidate,agent-to-agent;agents together,,From model to agent: Equipping the Responses API with a computer environment,https://openai.com/index/equip-responses-api-computer-environment,,2026-12-13
+index/estimating-worst-case-frontier-risks-of-open-weight-llms,2025-08-05,feed,no,,,Estimating worst case frontier risks of open weight LLMs,https://openai.com/index/estimating-worst-case-frontier-risks-of-open-weight-llms,,2026-12-13
+index/eu-text-provenance,2026-10-05,feed,no,,,Our approach to EU text provenance rules,https://openai.com/index/eu-text-provenance,,2026-12-13
+index/evals-drive-next-chapter-of-ai,2025-11-19,feed,no,,,How evals drive the next chapter in AI for businesses,https://openai.com/index/evals-drive-next-chapter-of-ai,,2026-12-13
+index/evaluating-chain-of-thought-monitorability,2025-12-18,feed,no,,,Evaluating chain-of-thought monitorability,https://openai.com/index/evaluating-chain-of-thought-monitorability,,2026-12-13
+index/evaluating-fairness-in-chatgpt,2024-10-15,feed,no,,,Evaluating fairness in ChatGPT,https://openai.com/index/evaluating-fairness-in-chatgpt,,2026-12-13
+index/evolving-our-structure,2025-05-05,feed,no,,,Evolving OpenAI’s structure,https://openai.com/index/evolving-our-structure,,2026-12-13
+index/expanding-chatgpt-for-academic-researchers,2026-11-16,feed,no,,,Broadening access to AI for scientists,https://openai.com/index/expanding-chatgpt-for-academic-researchers,,2026-12-13
+index/expanding-daybreak-as-the-cyber-defense-window-narrows,2026-08-10,feed,no,,,Expanding Daybreak as the Cyber Defense Window Narrows,https://openai.com/index/expanding-daybreak-as-the-cyber-defense-window-narrows,,2026-12-13
+index/expanding-economic-opportunity-with-ai,2025-09-04,feed,no,,,Expanding economic opportunity with AI,https://openai.com/index/expanding-economic-opportunity-with-ai,,2026-12-13
+index/expanding-on-how-voice-engine-works-and-our-safety-research,2024-06-07,feed,no,,,Expanding on how Voice Engine works and our safety research,https://openai.com/index/expanding-on-how-voice-engine-works-and-our-safety-research,,2026-12-13
+index/expanding-openai-academy-with-new-learning-paths,2026-09-21,feed,no,,,Expanding OpenAI Academy with new learning paths,https://openai.com/index/expanding-openai-academy-with-new-learning-paths,,2026-12-13
+index/expanding-our-presence-in-brazil,2026-08-27,feed,no,,,Expanding OpenAI’s presence in Brazil,https://openai.com/index/expanding-our-presence-in-brazil,,2026-12-13
+index/expanding-our-salesforce-partnership,2026-12-02,feed,no,,,OpenAI and Salesforce expand partnership to bring Salesforce workflows to ChatGPT and dots,https://openai.com/index/expanding-our-salesforce-partnership,,2026-12-13
+index/expanding-stargate-to-michigan,2025-10-30,feed,no,,,Expanding Stargate to Michigan,https://openai.com/index/expanding-stargate-to-michigan,,2026-12-13
+index/expedia-jochen-koedijk,2025-05-14,feed,no,,,AI powers Expedia’s marketing evolution,https://openai.com/index/expedia-jochen-koedijk,,2026-12-13
+index/expert-council-on-well-being-and-ai,2025-10-14,feed,no,,,Expert Council on Well-Being and AI,https://openai.com/index/expert-council-on-well-being-and-ai,,2026-12-13
+index/extending-single-minus-amplitudes-to-gravitons,2026-03-04,feed,no,,,Extending single-minus amplitudes to gravitons,https://openai.com/index/extending-single-minus-amplitudes-to-gravitons,,2026-12-13
+index/extracting-concepts-from-gpt-4,2024-06-06,feed,no,,,Extracting Concepts from GPT-4,https://openai.com/index/extracting-concepts-from-gpt-4,,2026-12-13
+index/factory,2025-03-06,feed,no,,,Accelerating engineering cycles 20% with OpenAI,https://openai.com/index/factory,,2026-12-13
+index/fair-use-benefits-everyone,2026-10-30,feed,no,,,Fair use benefits everyone,https://openai.com/index/fair-use-benefits-everyone,,2026-12-13
+index/fanatics-streamline-fan-experience,2026-10-26,feed,no,,,How Fanatics and OpenAI streamline the fan experience,https://openai.com/index/fanatics-streamline-fan-experience,,2026-12-13
+index/fighting-nyt-user-privacy-invasion,2025-11-12,feed,no,,,Fighting the New York Times’ invasion of user privacy,https://openai.com/index/fighting-nyt-user-privacy-invasion,,2026-12-13
+index/figma-david-kossnick,2025-08-01,feed,no,,,Figma uses AI to transform digital design,https://openai.com/index/figma-david-kossnick,,2026-12-13
+index/finding-gpt4s-mistakes-with-gpt-4,2024-06-27,feed,no,,,Finding GPT-4’s mistakes with GPT-4,https://openai.com/index/finding-gpt4s-mistakes-with-gpt-4,,2026-12-13
+index/first-proof-submissions,2026-02-20,feed,no,,,Our First Proof submissions,https://openai.com/index/first-proof-submissions,,2026-12-13
+index/five-new-stargate-sites,2025-09-23,feed,no,,,"OpenAI, Oracle, and SoftBank expand Stargate with five new AI datacenter sites",https://openai.com/index/five-new-stargate-sites,,2026-12-13
+index/franklin-templeton,2026-11-05,feed,no,,,Franklin Templeton uses OpenAI to support investment research,https://openai.com/index/franklin-templeton,,2026-12-13
+index/frontierscience,2025-12-16,feed,no,,,Evaluating AI’s ability to perform scientific research tasks,https://openai.com/index/frontierscience,,2026-12-13
+index/gartner-2025-emerging-leader,2025-11-17,feed,no,,,OpenAI named Emerging Leader in Generative AI,https://openai.com/index/gartner-2025-emerging-leader,,2026-12-13
+index/gdpval,2025-09-25,feed,no,,,Measuring the performance of our models on real-world tasks,https://openai.com/index/gdpval,,2026-12-13
+index/gedi,2024-09-26,feed,no,,,OpenAI and GEDI partner for Italian news content,https://openai.com/index/gedi,,2026-12-13
+index/genebench-pro/case-studies,2026-06-30,feed,no,,,Inside Genebench-Pro,https://openai.com/index/genebench-pro/case-studies,,2026-12-13
+index/genspark,2025-07-01,feed,no,,,"No-code personal agents, powered by GPT-4.1 and Realtime API",https://openai.com/index/genspark,,2026-12-13
+index/gilbert-tobin,2026-09-01,feed,no,,,How law firm Gilbert + Tobin governs and scales AI with OpenAI,https://openai.com/index/gilbert-tobin,,2026-12-13
+index/gilbert-tobin-sam-nickless,2026-11-12,feed,no,,,Gilbert + Tobin rethinks the business of law with AI,https://openai.com/index/gilbert-tobin-sam-nickless,,2026-12-13
+index/global-news-partnerships-le-monde-and-prisa-media,2024-03-13,feed,no,,,Global news partnerships: Le Monde and Prisa Media,https://openai.com/index/global-news-partnerships-le-monde-and-prisa-media,,2026-12-13
+index/gpt-4-5-system-card,2025-02-27,feed,no,,,OpenAI GPT-4.5 System Card,https://openai.com/index/gpt-4-5-system-card,,2026-12-13
+index/gpt-4o-image-generation-system-card-addendum,2025-03-25,feed,no,,,Addendum to GPT-4o System Card: 4o image generation,https://openai.com/index/gpt-4o-image-generation-system-card-addendum,,2026-12-13
+index/gpt-4o-mini-advancing-cost-efficient-intelligence,2024-07-18,feed,no,,,GPT-4o mini: advancing cost-efficient intelligence,https://openai.com/index/gpt-4o-mini-advancing-cost-efficient-intelligence,,2026-12-13
+index/gpt-4o-system-card,2024-08-08,feed,no,,,GPT-4o System Card,https://openai.com/index/gpt-4o-system-card,,2026-12-13
+index/gpt-5-1-codex-max-system-card,2025-11-19,feed,no,,,GPT-5.1-Codex-Max System Card,https://openai.com/index/gpt-5-1-codex-max-system-card,,2026-12-13
+index/gpt-5-2-codex-system-card,2025-12-18,feed,no,,,Addendum to GPT-5.2 System Card: GPT-5.2-Codex,https://openai.com/index/gpt-5-2-codex-system-card,,2026-12-13
+index/gpt-5-2-for-science-and-math,2025-12-11,feed,no,,,Advancing science and math with GPT-5.2,https://openai.com/index/gpt-5-2-for-science-and-math,,2026-12-13
+index/gpt-5-3-codex-system-card,2026-02-05,feed,no,,,GPT-5.3-Codex System Card,https://openai.com/index/gpt-5-3-codex-system-card,,2026-12-13
+index/gpt-5-3-instant-system-card,2026-03-03,feed,no,,,GPT-5.3 Instant System Card,https://openai.com/index/gpt-5-3-instant-system-card,,2026-12-13
+index/gpt-5-4-thinking-system-card,2026-03-05,feed,no,,,GPT-5.4 Thinking System Card,https://openai.com/index/gpt-5-4-thinking-system-card,,2026-12-13
+index/gpt-5-5-instant-system-card,2026-05-05,feed,no,,,GPT-5.5 Instant System Card,https://openai.com/index/gpt-5-5-instant-system-card,,2026-12-13
+index/gpt-5-5-system-card,2026-04-23,feed,no,,,GPT-5.5 System Card,https://openai.com/index/gpt-5-5-system-card,,2026-12-13
+index/gpt-5-5-with-trusted-access-for-cyber,2026-05-07,feed,no,,,Scaling Trusted Access for Cyber with GPT-5.5 and GPT-5.5-Cyber,https://openai.com/index/gpt-5-5-with-trusted-access-for-cyber,,2026-12-13
+index/gpt-5-6-frontier-intelligence-efficiency,2026-07-29,feed,no,,,How GPT-5.6 fuses frontier intelligence with frontier efficiency,https://openai.com/index/gpt-5-6-frontier-intelligence-efficiency,,2026-12-13
+index/gpt-5-immunology-mystery,2026-06-23,feed,no,,,How GPT-5 helped immunologist Derya Unutmaz solve a 3-year-old mystery,https://openai.com/index/gpt-5-immunology-mystery,,2026-12-13
+index/gpt-5-lowers-protein-synthesis-cost,2026-02-05,feed,no,,,GPT-5 lowers the cost of cell-free protein synthesis,https://openai.com/index/gpt-5-lowers-protein-synthesis-cost,,2026-12-13
+index/gpt-5-mathematical-discovery,2025-11-24,feed,no,,,GPT-5 and the future of mathematical discovery,https://openai.com/index/gpt-5-mathematical-discovery,,2026-12-13
+index/gpt-5-safe-completions,2025-08-07,feed,no,,,From hard refusals to safe-completions: toward output-centric safety training,https://openai.com/index/gpt-5-safe-completions,,2026-12-13
+index/gpt-5-system-card,2025-08-07,feed,no,,,GPT-5 System Card,https://openai.com/index/gpt-5-system-card,,2026-12-13
+index/gpt-5-system-card-addendum-gpt-5-1,2025-11-12,feed,no,,,GPT-5.1 Instant and GPT-5.1 Thinking System Card Addendum,https://openai.com/index/gpt-5-system-card-addendum-gpt-5-1,,2026-12-13
+index/gpt-5-system-card-addendum-gpt-5-codex,2025-09-15,feed,no,,,Addendum to GPT-5 system card: GPT-5-Codex,https://openai.com/index/gpt-5-system-card-addendum-gpt-5-codex,,2026-12-13
+index/gpt-5-system-card-sensitive-conversations,2025-10-27,feed,no,,,Addendum to GPT-5 System Card: Sensitive conversations,https://openai.com/index/gpt-5-system-card-sensitive-conversations,,2026-12-13
+index/gpt-5-system-card-update-gpt-5-2,2025-12-11,feed,no,,,Update to GPT-5 System Card: GPT-5.2,https://openai.com/index/gpt-5-system-card-update-gpt-5-2,,2026-12-13
+index/gpt-6-1-sol-coderabbit-code-security,2026-10-26,feed,no,,,GPT-6.1 Sol helps CodeRabbit strengthen security across complex codebases,https://openai.com/index/gpt-6-1-sol-coderabbit-code-security,,2026-12-13
+index/gpt-6-astra,2026-09-03,feed,no,,,GPT-6 Astra: A new generation of intelligence,https://openai.com/index/gpt-6-astra,,2026-12-13
+index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities,2026-11-24,feed,no,,,GPT-6 models demonstrate intrinsic protein-design capabilities,https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities,,2026-12-13
+index/gpt-oss-model-card,2025-08-05,feed,no,,,gpt-oss-120b & gpt-oss-20b Model Card,https://openai.com/index/gpt-oss-model-card,,2026-12-13
+index/gpt-oss-safeguard-technical-report,2025-10-29,feed,no,,,gpt-oss-safeguard technical report,https://openai.com/index/gpt-oss-safeguard-technical-report,,2026-12-13
+index/grupo-boticario,2026-10-16,feed,candidate,other agents,,How Grupo Boticário uses AI to strengthen human connections,https://openai.com/index/grupo-boticario,,2026-12-13
+index/hardening-atlas-against-prompt-injection,2025-12-22,feed,no,,,Continuously hardening ChatGPT Atlas against prompt injection,https://openai.com/index/hardening-atlas-against-prompt-injection,,2026-12-13
+index/harness-engineering,2026-02-11,feed,candidate,agent-to-agent;group of agents;other agents,,Harness engineering: leveraging Codex in an agent-first world,https://openai.com/index/harness-engineering,,2026-12-13
+index/healthbench,2025-05-12,feed,no,,,Introducing HealthBench,https://openai.com/index/healthbench,,2026-12-13
+index/hearst,2024-10-08,feed,no,,,OpenAI and Hearst Content Partnership,https://openai.com/index/hearst,,2026-12-13
+index/hebbia,2025-03-25,feed,candidate,multi-agent;other agents;swarm,,Automating 90% of finance and legal work with agents,https://openai.com/index/hebbia,,2026-12-13
+index/heimstaden,2026-11-03,feed,no,,,Heimstaden is changing residential real estate management with AI,https://openai.com/index/heimstaden,,2026-12-13
+index/hello-gpt-4o,2024-05-13,feed,no,,,Hello GPT-4o,https://openai.com/index/hello-gpt-4o,,2026-12-13
+index/helping-caregivers-use-ai-in-everyday-life,2026-11-10,feed,no,,,Helping caregivers use AI in everyday life,https://openai.com/index/helping-caregivers-use-ai-in-everyday-life,,2026-12-13
+index/helping-people-when-they-need-it-most,2025-08-26,feed,no,,,Helping people when they need it most,https://openai.com/index/helping-people-when-they-need-it-most,,2026-12-13
+index/helping-websites-express-ai-training-preferences,2026-10-30,feed,no,,,Making it easier for websites to express AI training preferences,https://openai.com/index/helping-websites-express-ai-training-preferences,,2026-12-13
+index/hibob,2025-10-08,feed,no,,,"HiBob turns 2,500 GPTs into product and team growth",https://openai.com/index/hibob,,2026-12-13
+index/how-agents-are-transforming-work,2026-06-25,feed,no,,,How agents are transforming work,https://openai.com/index/how-agents-are-transforming-work,,2026-12-13
+index/how-ai-is-expanding-what-people-do-at-work,2026-07-27,feed,no,,,How AI is expanding what people do at work,https://openai.com/index/how-ai-is-expanding-what-people-do-at-work,,2026-12-13
+index/how-confessions-can-keep-language-models-honest,2025-12-03,feed,no,,,How confessions can keep language models honest,https://openai.com/index/how-confessions-can-keep-language-models-honest,,2026-12-13
+index/how-enterprises-put-ai-to-work,2026-08-12,feed,no,,,From assistance to execution: How enterprises put AI to work,https://openai.com/index/how-enterprises-put-ai-to-work,,2026-12-13
+index/how-news-organizations-are-using-ai,2026-07-22,feed,no,,,How news organizations are using AI to advance their vital missions,https://openai.com/index/how-news-organizations-are-using-ai,,2026-12-13
+index/how-openai-is-approaching-2024-worldwide-elections,2024-01-15,feed,no,,,How OpenAI is approaching 2024 worldwide elections,https://openai.com/index/how-openai-is-approaching-2024-worldwide-elections,,2026-12-13
+index/how-openai-performance-factory-keeps-chatgpt-fast,2026-11-19,feed,no,,,How OpenAI’s Performance Factory keeps ChatGPT fast,https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast,,2026-12-13
+index/how-people-are-using-chatgpt,2025-09-15,feed,no,,,How people are using ChatGPT,https://openai.com/index/how-people-are-using-chatgpt,,2026-12-13
+index/how-the-world-is-putting-chatgpt-to-work,2026-08-06,feed,no,,,From asking to doing: How the world is putting ChatGPT to work,https://openai.com/index/how-the-world-is-putting-chatgpt-to-work,,2026-12-13
+index/how-two-settings-tripled-our-arc-agi-3-scores,2026-07-29,feed,no,,,How enabling two settings tripled our scores on the ARC-AGI-3 benchmark,https://openai.com/index/how-two-settings-tripled-our-arc-agi-3-scores,,2026-12-13
+index/how-we-detect-frontier-model-misalignment,2026-10-29,feed,no,,,How we detect frontier model misalignment,https://openai.com/index/how-we-detect-frontier-model-misalignment,,2026-12-13
+index/how-we-measure-alignment,2026-12-03,feed,candidate,other agents,unauthorised,How we measure alignment,https://openai.com/index/how-we-measure-alignment,,2026-12-13
+index/how-we-monitor-internal-coding-agents-misalignment,2026-03-19,feed,candidate,collusion,attack;deception;failure,How we monitor internal coding agents for misalignment,https://openai.com/index/how-we-monitor-internal-coding-agents-misalignment,,2026-12-13
+index/how-we-will-do-better-for-australia,2026-09-28,feed,no,,,How we will do better for Australia,https://openai.com/index/how-we-will-do-better-for-australia,,2026-12-13
+index/hp-frontier-partnership,2026-06-28,feed,no,,,HP Inc. launches Frontier strategic partnership with OpenAI,https://openai.com/index/hp-frontier-partnership,,2026-12-13
+index/hsp-gruppe,2026-08-07,feed,no,,,How HSP GRUPPE builds AI capabilities for tax advisory,https://openai.com/index/hsp-gruppe,,2026-12-13
+index/hugging-face-incident-and-the-road-ahead,2026-08-26,feed,candidate,agents together;group of agents;multi-agent;other agents;swarm,failure;incident;unauthorised,The Hugging Face incident and the road ahead,https://openai.com/index/hugging-face-incident-and-the-road-ahead,,2026-12-13
+index/hugging-face-model-evaluation-security-incident,2026-07-21,feed,no,,,OpenAI and Hugging Face partner to address security incident during model evaluation,https://openai.com/index/hugging-face-model-evaluation-security-incident,,2026-12-13
+index/hygh,2025-10-10,feed,no,,,HYGH speeds development and campaigns with ChatGPT Business,https://openai.com/index/hygh,,2026-12-13
+index/improved-techniques-for-training-consistency-models,2024-06-20,feed,no,,,Improved Techniques for Training Consistency Models,https://openai.com/index/improved-techniques-for-training-consistency-models,,2026-12-13
+index/improving-model-safety-behavior-with-rule-based-rewards,2024-07-24,feed,no,,,Improving Model Safety Behavior with Rule-Based Rewards,https://openai.com/index/improving-model-safety-behavior-with-rule-based-rewards,,2026-12-13
+index/indeed-maggie-hulce,2026-01-26,feed,no,,,How Indeed uses AI to help evolve the job search,https://openai.com/index/indeed-maggie-hulce,,2026-12-13
+index/inside-our-in-house-data-agent,2026-01-29,feed,no,,,Inside OpenAI’s in-house data agent,https://openai.com/index/inside-our-in-house-data-agent,,2026-12-13
+index/inside-the-codex-sandbox,2026-11-18,feed,no,,,Inside the Codex sandbox,https://openai.com/index/inside-the-codex-sandbox,,2026-12-13
+index/instruction-hierarchy-challenge,2026-03-10,feed,no,,,Improving instruction hierarchy in frontier LLMs,https://openai.com/index/instruction-hierarchy-challenge,,2026-12-13
+index/intercom,2025-07-30,feed,no,,,Three lessons for creating a sustainable AI advantage,https://openai.com/index/intercom,,2026-12-13
+index/introducing-aardvark,2025-10-30,feed,no,,,Introducing Aardvark: OpenAI’s agentic security researcher,https://openai.com/index/introducing-aardvark,,2026-12-13
+index/introducing-b2b-signals,2026-05-06,feed,no,,,How frontier firms are pulling ahead,https://openai.com/index/introducing-b2b-signals,,2026-12-13
+index/introducing-chatgpt-futures-class-of-2026,2026-05-06,feed,no,,,Introducing ChatGPT Futures: Class of 2026,https://openai.com/index/introducing-chatgpt-futures-class-of-2026,,2026-12-13
+index/introducing-child-safety-blueprint,2026-04-08,feed,no,,,Introducing the Child Safety Blueprint,https://openai.com/index/introducing-child-safety-blueprint,,2026-12-13
+index/introducing-codex,2025-05-16,feed,no,,,Introducing Codex,https://openai.com/index/introducing-codex,,2026-12-13
+index/introducing-deep-research,2025-02-02,feed,no,,,Introducing deep research,https://openai.com/index/introducing-deep-research,,2026-12-13
+index/introducing-evmbench,2026-02-18,feed,no,,,Introducing EVMbench,https://openai.com/index/introducing-evmbench,,2026-12-13
+index/introducing-genebench-pro,2026-06-30,feed,no,,,Introducing GeneBench-Pro,https://openai.com/index/introducing-genebench-pro,,2026-12-13
+index/introducing-gpt-5,2025-08-07,feed,no,,,Introducing GPT-5,https://openai.com/index/introducing-gpt-5,,2026-12-13
+index/introducing-gpt-5-4-mini-and-nano,2026-03-17,feed,candidate,subagents,,Introducing GPT-5.4 mini and nano,https://openai.com/index/introducing-gpt-5-4-mini-and-nano,,2026-12-13
+index/introducing-gpt-oss,2025-08-05,feed,no,,,Introducing gpt-oss,https://openai.com/index/introducing-gpt-oss,,2026-12-13
+index/introducing-gpt-rosalind,2026-04-16,feed,no,,,Introducing GPT-Rosalind for life sciences research,https://openai.com/index/introducing-gpt-rosalind,,2026-12-13
+index/introducing-indqa,2025-11-03,feed,no,,,Introducing IndQA,https://openai.com/index/introducing-indqa,,2026-12-13
+index/introducing-intelligence-age,2026-08-20,feed,no,,,Introducing Intelligence Age,https://openai.com/index/introducing-intelligence-age,,2026-12-13
+index/introducing-life-sci-bench,2026-06-17,feed,no,,,Introducing LifeSciBench,https://openai.com/index/introducing-life-sci-bench,,2026-12-13
+index/introducing-lockdown-mode-and-elevated-risk-labels-in-chatgpt,2026-02-13,feed,no,,,Introducing Lockdown Mode and Elevated Risk labels in ChatGPT,https://openai.com/index/introducing-lockdown-mode-and-elevated-risk-labels-in-chatgpt,,2026-12-13
+index/introducing-medchembench,2026-11-20,feed,no,,,Can AI help scientists identify promising drug candidates?,https://openai.com/index/introducing-medchembench,,2026-12-13
+index/introducing-mentalhealthbench,2026-09-23,feed,no,,,Introducing MentalHealthBench,https://openai.com/index/introducing-mentalhealthbench,,2026-12-13
+index/introducing-nextgenai,2025-03-04,feed,no,,,Introducing NextGenAI,https://openai.com/index/introducing-nextgenai,,2026-12-13
+index/introducing-o3-and-o4-mini,2025-04-16,feed,no,,,Introducing OpenAI o3 and o4-mini,https://openai.com/index/introducing-o3-and-o4-mini,,2026-12-13
+index/introducing-openai-japan,2024-04-14,feed,no,,,Introducing OpenAI Japan,https://openai.com/index/introducing-openai-japan,,2026-12-13
+index/introducing-openai-privacy-filter,2026-04-22,feed,no,,,Introducing OpenAI Privacy Filter,https://openai.com/index/introducing-openai-privacy-filter,,2026-12-13
+index/introducing-openai-safety-fellowship,2026-04-06,feed,no,,,Announcing the OpenAI Safety Fellowship,https://openai.com/index/introducing-openai-safety-fellowship,,2026-12-13
+index/introducing-our-next-generation-audio-models,2025-03-20,feed,no,,,Introducing next-generation audio models in the API,https://openai.com/index/introducing-our-next-generation-audio-models,,2026-12-13
+index/introducing-shirudo,2026-11-23,feed,no,,,OpenAI and Cisco introduce Shirudo,https://openai.com/index/introducing-shirudo,,2026-12-13
+index/introducing-simpleqa,2024-10-30,feed,no,,,Introducing SimpleQA,https://openai.com/index/introducing-simpleqa,,2026-12-13
+index/introducing-swe-bench-verified,2024-08-13,feed,no,,,Introducing SWE-bench Verified,https://openai.com/index/introducing-swe-bench-verified,,2026-12-13
+index/introducing-the-model-spec,2024-05-08,feed,no,,,Introducing the Model Spec,https://openai.com/index/introducing-the-model-spec,,2026-12-13
+index/introducing-the-openai-economic-research-exchange,2026-06-08,feed,no,,,Introducing the OpenAI Economic Research Exchange,https://openai.com/index/introducing-the-openai-economic-research-exchange,,2026-12-13
+index/introducing-the-rosalind-academic-plan,2026-10-15,feed,no,,,Bringing GPT-Rosalind to academic research labs,https://openai.com/index/introducing-the-rosalind-academic-plan,,2026-12-13
+index/introducing-the-stateful-runtime-environment-for-agents-in-amazon-bedrock,2026-02-27,feed,no,,,Introducing the Stateful Runtime Environment for Agents in Amazon Bedrock,https://openai.com/index/introducing-the-stateful-runtime-environment-for-agents-in-amazon-bedrock,,2026-12-13
+index/introducing-the-teen-safety-blueprint,2025-11-06,feed,no,,,Introducing the Teen Safety Blueprint,https://openai.com/index/introducing-the-teen-safety-blueprint,,2026-12-13
+index/introducing-trusted-contact-in-chatgpt,2026-05-07,feed,no,,,Introducing Trusted Contact in ChatGPT,https://openai.com/index/introducing-trusted-contact-in-chatgpt,,2026-12-13
+index/introducing-upgrades-to-codex,2025-09-15,feed,no,,,Introducing upgrades to Codex,https://openai.com/index/introducing-upgrades-to-codex,,2026-12-13
+index/intuit-partnership,2025-11-18,feed,no,,,Intuit and OpenAI join forces on new AI-powered experiences,https://openai.com/index/intuit-partnership,,2026-12-13
+index/invideo-ai,2025-07-17,feed,no,,,Invideo AI uses OpenAI models to create videos 10x faster,https://openai.com/index/invideo-ai,,2026-12-13
+index/invideo-builds-with-gpt-6-astra,2026-09-23,feed,no,,,How invideo improves color grading 3x with GPT‑6 Astra,https://openai.com/index/invideo-builds-with-gpt-6-astra,,2026-12-13
+index/itau-generative-ai,2026-10-16,feed,no,,,How Itaú is building generative AI for its entire customer base,https://openai.com/index/itau-generative-ai,,2026-12-13
+index/jakub-pachocki-announced-as-chief-scientist,2024-05-14,feed,no,,,"Ilya Sutskever to leave OpenAI, Jakub Pachocki announced as Chief Scientist",https://openai.com/index/jakub-pachocki-announced-as-chief-scientist,,2026-12-13
+index/jalapeno-first-results,2026-08-25,feed,no,,,Jalapeño’s first results show industry-leading speed and efficiency in AI inference,https://openai.com/index/jalapeno-first-results,,2026-12-13
+index/japan-economic-blueprint,2025-10-22,feed,no,,,AI in Japan—OpenAI’s Japan Economic Blueprint,https://openai.com/index/japan-economic-blueprint,,2026-12-13
+index/japan-teen-safety-blueprint,2026-03-17,feed,no,,,OpenAI Japan announces Japan Teen Safety Blueprint to put teen safety first,https://openai.com/index/japan-teen-safety-blueprint,,2026-12-13
+index/jetbrains-2025,2025-11-25,feed,no,,,Inside JetBrains—the company reshaping how the world writes code,https://openai.com/index/jetbrains-2025,,2026-12-13
+index/jill-hazelbaker-chief-corporate-affairs-officer,2026-11-03,feed,no,,,OpenAI appoints Jill Hazelbaker as Chief Corporate Affairs Officer,https://openai.com/index/jill-hazelbaker-chief-corporate-affairs-officer,,2026-12-13
+index/jiostar-vijay-seshadri,2026-11-11,feed,no,,,JioStar’s chief architect on AI discovery at 500M-user scale,https://openai.com/index/jiostar-vijay-seshadri,,2026-12-13
+index/joint-statement-from-openai-and-microsoft,2025-09-11,feed,no,,,A joint statement from OpenAI and Microsoft,https://openai.com/index/joint-statement-from-openai-and-microsoft,,2026-12-13
+index/joint-statement-post-quantum-cryptography,2026-12-02,feed,no,,,Joint statement on transition to post-quantum cryptography,https://openai.com/index/joint-statement-post-quantum-cryptography,,2026-12-13
+index/joint-statement-recent-advances-cryptography,2026-12-05,feed,no,,,Joint statement from OpenAI and Anthropic on recent advances in cryptography,https://openai.com/index/joint-statement-recent-advances-cryptography,,2026-12-13
+index/jump-trading,2026-10-06,feed,candidate,agents together;other agents,,How Jump Trading is scaling quant research with ChatGPT,https://openai.com/index/jump-trading,,2026-12-13
+index/kuken,2026-11-09,feed,no,,,Kuken Industries searches 70 years of drawings in minutes,https://openai.com/index/kuken,,2026-12-13
+index/launchdarkly-claire-vo,2025-03-04,feed,no,,,LaunchDarkly's approach to AI-powered product management,https://openai.com/index/launchdarkly-claire-vo,,2026-12-13
+index/launching-sora-responsibly,2025-09-30,feed,no,,,Launching Sora responsibly,https://openai.com/index/launching-sora-responsibly,,2026-12-13
+index/le-groupe-figaro-and-openai-announce-partnership,2026-11-18,feed,no,,,Le Groupe Figaro and OpenAI partner to bring Le Figaro journalism to ChatGPT,https://openai.com/index/le-groupe-figaro-and-openai-announce-partnership,,2026-12-13
+index/leadership-expansion-with-fidji-simo,2025-05-07,feed,no,,,OpenAI Expands Leadership with Fidji Simo,https://openai.com/index/leadership-expansion-with-fidji-simo,,2026-12-13
+index/leadership-updates-march-2025,2025-03-24,feed,no,,,Leadership updates,https://openai.com/index/leadership-updates-march-2025,,2026-12-13
+index/learning-to-reason-with-llms,2024-09-12,feed,no,,,Learning to reason with LLMs,https://openai.com/index/learning-to-reason-with-llms,,2026-12-13
+index/legalon-halves-codex-costs,2026-10-08,feed,no,,,LegalOn halves Codex costs while maintaining development speed,https://openai.com/index/legalon-halves-codex-costs,,2026-12-13
+index/legora,2026-10-28,feed,no,,,Legora is building the agentic operating system for legal work,https://openai.com/index/legora,,2026-12-13
+index/lenfest-ai-collaborative-expansion,2026-09-28,feed,no,,,The Lenfest Institute grows landmark program with expanded OpenAI support,https://openai.com/index/lenfest-ai-collaborative-expansion,,2026-12-13
+index/lenfest-institute,2024-10-22,feed,no,,,OpenAI and the Lenfest Institute AI Collaborative and Fellowship program,https://openai.com/index/lenfest-institute,,2026-12-13
+index/lifeval,2026-11-02,feed,no,,,LifeVal,https://openai.com/index/lifeval,,2026-12-13
+index/localiza-generative-ai,2026-10-16,feed,no,,,How Localiza reorganized work around generative AI,https://openai.com/index/localiza-generative-ai,,2026-12-13
+index/loveholidays,2026-08-26,feed,no,,,How loveholidays is making everyone a builder with Codex,https://openai.com/index/loveholidays,,2026-12-13
+index/low-resource-programming-languages,2026-10-19,feed,no,,,Advancing coding in low‑resource programming languages,https://openai.com/index/low-resource-programming-languages,,2026-12-13
+index/lowes,2026-09-25,feed,no,,,Lowe’s answers millions of home improvement questions with OpenAI,https://openai.com/index/lowes,,2026-12-13
+index/lowes-chandhu-nair,2025-05-05,feed,no,,,Lowe’s leverages AI to power home improvement retail,https://openai.com/index/lowes-chandhu-nair,,2026-12-13
+index/lseg,2026-06-10,feed,no,,,From data to decisions: how LSEG is scaling trusted AI,https://openai.com/index/lseg,,2026-12-13
+index/lvmh-media-division-partnership,2026-11-16,feed,no,,,LVMH’s Media Division announces strategic partnership with OpenAI,https://openai.com/index/lvmh-media-division-partnership,,2026-12-13
+index/ly-corporation,2025-03-12,feed,no,,,Driving growth and ‘WOW’ moments with OpenAI,https://openai.com/index/ly-corporation,,2026-12-13
+index/managing-frontier-ai-risk,2026-11-18,feed,candidate,group of agents,escape,Managing frontier AI risk: From training to deployment,https://openai.com/index/managing-frontier-ai-risk,,2026-12-13
+index/march-funding-updates,2025-03-31,feed,no,,,New funding to build towards AGI,https://openai.com/index/march-funding-updates,,2026-12-13
+index/mattels-iconic-brands,2025-06-12,feed,no,,,Bringing the magic of AI to Mattel’s iconic brands,https://openai.com/index/mattels-iconic-brands,,2026-12-13
+index/measuring-how-ai-agents-handle-wet-lab-science,2026-11-06,feed,no,,,Measuring how AI agents handle everyday wet-lab science,https://openai.com/index/measuring-how-ai-agents-handle-wet-lab-science,,2026-12-13
+index/mercari,2025-02-27,feed,no,,,Supporting sellers with enhanced product listings,https://openai.com/index/mercari,,2026-12-13
+index/merge-builds-with-openai,2026-11-05,feed,no,,,Merge builds product and business tools with OpenAI technology,https://openai.com/index/merge-builds-with-openai,,2026-12-13
+index/millennium-expands-openai-access,2026-12-08,feed,no,,,Millennium expands access to OpenAI models and expertise,https://openai.com/index/millennium-expands-openai-access,,2026-12-13
+index/mirakl,2025-12-01,feed,no,,,Inside Mirakl's agentic commerce vision,https://openai.com/index/mirakl,,2026-12-13
+index/mixi,2025-08-20,feed,no,,,Mixi reimagines communication with ChatGPT,https://openai.com/index/mixi,,2026-12-13
+index/mixpanel-incident,2025-11-26,feed,no,,,Mixpanel security incident: what OpenAI users need to know,https://openai.com/index/mixpanel-incident,,2026-12-13
+index/mle-bench,2024-10-10,feed,no,,,MLE-bench: Evaluating Machine Learning Agents on Machine Learning Engineering,https://openai.com/index/mle-bench,,2026-12-13
+index/model-disproves-discrete-geometry-conjecture,2026-05-20,feed,no,,,An OpenAI model has disproved a central conjecture in discrete geometry,https://openai.com/index/model-disproves-discrete-geometry-conjecture,,2026-12-13
+index/model-misalignment-reporting-framework,2026-09-16,feed,candidate,agents together,unauthorised,Our framework for reporting model misalignment,https://openai.com/index/model-misalignment-reporting-framework,,2026-12-13
+index/mrc-supercomputer-networking,2026-05-05,feed,no,,,Unlocking large scale AI training networks with MRC (Multipath Reliable Connection),https://openai.com/index/mrc-supercomputer-networking,,2026-12-13
+index/mufg,2026-07-07,feed,no,,,MUFG aims to become AI-native with OpenAI,https://openai.com/index/mufg,,2026-12-13
+index/navier-stokes-solution,2026-09-08,feed,candidate,agents together;group of agents;multi-agent;other agents,,On the Navier–Stokes Millennium Prize Problem,https://openai.com/index/navier-stokes-solution,,2026-12-13
+index/netomi,2026-01-08,feed,no,,,Netomi’s lessons for scaling agentic systems into the enterprise,https://openai.com/index/netomi,,2026-12-13
+index/neurogum,2025-11-12,feed,no,,,Neuro drives national retail wins with ChatGPT Business,https://openai.com/index/neurogum,,2026-12-13
+index/new-credit-facility-enhances-financial-flexibility,2024-10-03,feed,no,,,New Credit Facility Enhances Financial Flexibility,https://openai.com/index/new-credit-facility-enhances-financial-flexibility,,2026-12-13
+index/new-result-theoretical-physics,2026-02-13,feed,no,,,GPT-5.2 derives a new result in theoretical physics,https://openai.com/index/new-result-theoretical-physics,,2026-12-13
+index/news-corp-and-openai-sign-landmark-multi-year-global-partnership,2024-05-22,feed,no,,,A landmark multi-year global partnership with News Corp,https://openai.com/index/news-corp-and-openai-sign-landmark-multi-year-global-partnership,,2026-12-13
+index/newsroom-ai-catalyst-global-program-with-wan-ifra,2024-05-29,feed,no,,,The Newsroom AI Catalyst: a global program with WAN-IFRA,https://openai.com/index/newsroom-ai-catalyst-global-program-with-wan-ifra,,2026-12-13
+index/next-chapter-of-microsoft-openai-partnership,2025-10-28,feed,no,,,The next chapter of the Microsoft–OpenAI partnership,https://openai.com/index/next-chapter-of-microsoft-openai-partnership,,2026-12-13
+index/next-phase-of-enterprise-ai,2026-04-08,feed,candidate,group of agents;multi-agent;other agents,,The next phase of enterprise AI,https://openai.com/index/next-phase-of-enterprise-ai,,2026-12-13
+index/next-phase-of-microsoft-partnership,2026-04-27,feed,no,,,The next phase of the Microsoft OpenAI partnership,https://openai.com/index/next-phase-of-microsoft-partnership,,2026-12-13
+index/nextdoor,2026-06-09,feed,no,,,How engineers at Nextdoor use Codex to build without limits,https://openai.com/index/nextdoor,,2026-12-13
+index/nonprofit-commission-advisors,2025-04-15,feed,no,,,OpenAI announces nonprofit commission advisors,https://openai.com/index/nonprofit-commission-advisors,,2026-12-13
+index/nonprofit-commission-guidance,2025-04-02,feed,no,,,New commission to provide insight as OpenAI builds the world’s best-equipped nonprofit,https://openai.com/index/nonprofit-commission-guidance,,2026-12-13
+index/norad-holiday-collaboration,2025-12-01,feed,no,,,OpenAI and NORAD team up to bring new magic to “NORAD Tracks Santa”,https://openai.com/index/norad-holiday-collaboration,,2026-12-13
+index/notion,2026-06-09,feed,no,,,What Codex unlocks for Notion,https://openai.com/index/notion,,2026-12-13
+index/ntt-data,2026-07-22,feed,no,,,NTT DATA Group cuts incident analysis to 30 minutes with Codex,https://openai.com/index/ntt-data,,2026-12-13
+index/nvidia,2026-05-12,feed,no,,,How NVIDIA engineers and researchers build with Codex,https://openai.com/index/nvidia,,2026-12-13
+index/nvidia/chatgpt-work,2026-08-18,feed,no,,,How NVIDIA scales expertise with ChatGPT Work,https://openai.com/index/nvidia/chatgpt-work,,2026-12-13
+index/o3-mini-system-card,2025-01-31,feed,no,,,OpenAI o3-mini System Card,https://openai.com/index/o3-mini-system-card,,2026-12-13
+index/o3-o4-mini-codex-system-card-addendum,2025-05-16,feed,no,,,Addendum to o3 and o4-mini system card: Codex,https://openai.com/index/o3-o4-mini-codex-system-card-addendum,,2026-12-13
+index/o3-o4-mini-system-card,2025-04-16,feed,no,,,OpenAI o3 and o4-mini System Card,https://openai.com/index/o3-o4-mini-system-card,,2026-12-13
+index/o3-o4-mini-system-card-addendum-operator-o3,2025-05-23,feed,no,,,Addendum to OpenAI o3 and o4-mini system card: OpenAI o3 Operator,https://openai.com/index/o3-o4-mini-system-card-addendum-operator-o3,,2026-12-13
+index/offering-zero-data-retention-for-frontier-models,2026-08-19,feed,no,,,Offering Zero Data Retention for frontier models,https://openai.com/index/offering-zero-data-retention-for-frontier-models,,2026-12-13
+index/omio,2026-06-23,feed,no,,,How Omio is building the future of conversational travel,https://openai.com/index/omio,,2026-12-13
+index/one-in-a-million-customers,2025-12-22,feed,no,,,One in a million: celebrating the customers shaping AI’s future,https://openai.com/index/one-in-a-million-customers,,2026-12-13
+index/open-source-codex-orchestration-symphony,2026-04-27,feed,candidate,agents together;other agents;subagents,,An open-source spec for orchestration: Symphony,https://openai.com/index/open-source-codex-orchestration-symphony,,2026-12-13
+index/openai-acquires-rockset,2024-06-21,feed,no,,,OpenAI acquires Rockset,https://openai.com/index/openai-acquires-rockset,,2026-12-13
+index/openai-acquires-software-applications-incorporated,2025-10-23,feed,no,,,"OpenAI acquires Software Applications Incorporated, maker of Sky",https://openai.com/index/openai-acquires-software-applications-incorporated,,2026-12-13
+index/openai-acquires-tbpn,2026-04-02,feed,no,,,OpenAI acquires TBPN,https://openai.com/index/openai-acquires-tbpn,,2026-12-13
+index/openai-amd-strategic-partnership,2025-10-06,feed,no,,,AMD and OpenAI announce strategic partnership to deploy 6 gigawatts of AMD GPUs,https://openai.com/index/openai-amd-strategic-partnership,,2026-12-13
+index/openai-and-apa-partner-to-advance-responsible-ai,2026-08-06,feed,no,,,Working with the American Psychological Association on youth mental health and AI,https://openai.com/index/openai-and-apa-partner-to-advance-responsible-ai,,2026-12-13
+index/openai-and-apple-announce-partnership,2024-06-10,feed,no,,,OpenAI and Apple announce partnership,https://openai.com/index/openai-and-apple-announce-partnership,,2026-12-13
+index/openai-and-broadcom-announce-strategic-collaboration,2025-10-13,feed,no,,,OpenAI and Broadcom announce strategic collaboration to deploy 10 gigawatts of OpenAI-designed AI accelerators,https://openai.com/index/openai-and-broadcom-announce-strategic-collaboration,,2026-12-13
+index/openai-and-foxconn-collaborate,2025-11-20,feed,no,,,OpenAI and Foxconn collaborate to strengthen U.S. manufacturing across the AI supply chain,https://openai.com/index/openai-and-foxconn-collaborate,,2026-12-13
+index/openai-and-future-partner-on-specialist-content,2024-12-04,feed,no,,,OpenAI and Future partner on specialist content,https://openai.com/index/openai-and-future-partner-on-specialist-content,,2026-12-13
+index/openai-and-guardian-media-group-launch-content-partnership,2025-02-14,feed,no,,,OpenAI and Guardian Media Group launch content partnership,https://openai.com/index/openai-and-guardian-media-group-launch-content-partnership,,2026-12-13
+index/openai-and-journalism,2024-01-08,feed,no,,,OpenAI and journalism,https://openai.com/index/openai-and-journalism,,2026-12-13
+index/openai-and-los-alamos-national-laboratory-work-together,2024-07-10,feed,no,,,OpenAI and Los Alamos National Laboratory announce research partnership,https://openai.com/index/openai-and-los-alamos-national-laboratory-work-together,,2026-12-13
+index/openai-and-reddit-partnership,2024-05-16,feed,no,,,OpenAI and Reddit Partnership,https://openai.com/index/openai-and-reddit-partnership,,2026-12-13
+index/openai-and-the-csu-system,2025-02-04,feed,no,,,"OpenAI and the CSU system bring AI to 500,000 students & faculty",https://openai.com/index/openai-and-the-csu-system,,2026-12-13
+index/openai-announces-new-members-to-board-of-directors,2024-03-08,feed,no,,,OpenAI announces new members to board of directors,https://openai.com/index/openai-announces-new-members-to-board-of-directors,,2026-12-13
+index/openai-anthropic-safety-evaluation,2025-08-27,feed,no,,,OpenAI and Anthropic share findings from a joint safety evaluation,https://openai.com/index/openai-anthropic-safety-evaluation,,2026-12-13
+index/openai-appoints-denise-dresser,2025-12-09,feed,no,,,OpenAI appoints Denise Dresser as Chief Revenue Officer,https://openai.com/index/openai-appoints-denise-dresser,,2026-12-13
+index/openai-appoints-retired-us-army-general,2024-06-13,feed,no,,,OpenAI appoints Retired U.S. Army General Paul M. Nakasone to Board of Directors,https://openai.com/index/openai-appoints-retired-us-army-general,,2026-12-13
+index/openai-aws-reinvent-2026,2026-12-01,feed,no,,,OpenAI and AWS expand partnership at re:Invent,https://openai.com/index/openai-aws-reinvent-2026,,2026-12-13
+index/openai-board-forms-safety-and-security-committee,2024-05-28,feed,no,,,OpenAI Board Forms Safety and Security Committee,https://openai.com/index/openai-board-forms-safety-and-security-committee,,2026-12-13
+index/openai-broadcom-jalapeno-inference-chip,2026-06-24,feed,no,,,OpenAI and Broadcom unveil LLM-optimized inference chip,https://openai.com/index/openai-broadcom-jalapeno-inference-chip,,2026-12-13
+index/openai-campus-network-student-club-interest-form,2026-05-11,feed,no,,,OpenAI Campus Network: Student club interest form,https://openai.com/index/openai-campus-network-student-club-interest-form,,2026-12-13
+index/openai-deutschland,2025-05-22,feed,no,,,OpenAI Deutschland,https://openai.com/index/openai-deutschland,,2026-12-13
+index/openai-elon-musk,2024-03-05,feed,no,,,OpenAI and Elon Musk,https://openai.com/index/openai-elon-musk,,2026-12-13
+index/openai-en-france,2024-11-15,feed,no,,,OpenAI en France,https://openai.com/index/openai-en-france,,2026-12-13
+index/openai-frontier-governance-framework,2026-05-28,feed,no,,,OpenAI’s Frontier Governance Framework,https://openai.com/index/openai-frontier-governance-framework,,2026-12-13
+index/openai-grove,2026-01-02,feed,no,,,Announcing OpenAI Grove Cohort 2,https://openai.com/index/openai-grove,,2026-12-13
+index/openai-launches-the-deployment-company,2026-05-11,feed,no,,,OpenAI launches DeployCo to help businesses build around intelligence,https://openai.com/index/openai-launches-the-deployment-company,,2026-12-13
+index/openai-models-google-cloud,2026-10-21,feed,no,,,OpenAI models are coming to Google Cloud,https://openai.com/index/openai-models-google-cloud,,2026-12-13
+index/openai-nvidia-systems-partnership,2025-09-22,feed,no,,,OpenAI and NVIDIA announce strategic partnership to deploy 10 gigawatts of NVIDIA systems,https://openai.com/index/openai-nvidia-systems-partnership,,2026-12-13
+index/openai-o1-mini-advancing-cost-efficient-reasoning,2024-09-12,feed,no,,,OpenAI o1-mini,https://openai.com/index/openai-o1-mini-advancing-cost-efficient-reasoning,,2026-12-13
+index/openai-o1-system-card,2024-12-05,feed,no,,,OpenAI o1 System Card,https://openai.com/index/openai-o1-system-card,,2026-12-13
+index/openai-o3-mini,2025-01-31,feed,no,,,OpenAI o3-mini,https://openai.com/index/openai-o3-mini,,2026-12-13
+index/openai-on-oracle-cloud,2026-06-10,feed,no,,,Access OpenAI models and Codex through your Oracle cloud commitment,https://openai.com/index/openai-on-oracle-cloud,,2026-12-13
+index/openai-partners-with-schibsted-media-group,2025-02-10,feed,no,,,OpenAI partners with Schibsted Media Group,https://openai.com/index/openai-partners-with-schibsted-media-group,,2026-12-13
+index/openai-pioneers-program,2025-04-09,feed,no,,,OpenAI Pioneers Program,https://openai.com/index/openai-pioneers-program,,2026-12-13
+index/openai-safety-update,2024-05-21,feed,no,,,OpenAI safety practices,https://openai.com/index/openai-safety-update,,2026-12-13
+index/openai-servicenow-partnership-expansion,2026-10-28,feed,no,,,OpenAI and ServiceNow expand partnership across enterprise workflows,https://openai.com/index/openai-servicenow-partnership-expansion,,2026-12-13
+index/openai-submits-confidential-s-1,2026-06-08,feed,no,,,Confidential submission of draft S-1 to the SEC,https://openai.com/index/openai-submits-confidential-s-1,,2026-12-13
+index/openai-to-acquire-astral,2026-03-19,feed,no,,,OpenAI to acquire Astral,https://openai.com/index/openai-to-acquire-astral,,2026-12-13
+index/openai-to-acquire-neptune,2025-12-03,feed,no,,,OpenAI to acquire Neptune,https://openai.com/index/openai-to-acquire-neptune,,2026-12-13
+index/openai-to-acquire-ona,2026-06-11,feed,no,,,OpenAI to acquire Ona,https://openai.com/index/openai-to-acquire-ona,,2026-12-13
+index/openai-to-acquire-orchestra-bio,2026-10-20,feed,no,,,OpenAI acquires Orchestra Bio,https://openai.com/index/openai-to-acquire-orchestra-bio,,2026-12-13
+index/openai-to-acquire-pierre,2026-11-04,feed,no,,,"OpenAI to acquire Pierre Computer Company, Inc.",https://openai.com/index/openai-to-acquire-pierre,,2026-12-13
+index/openai-to-acquire-promptfoo,2026-03-09,feed,no,,,OpenAI to acquire Promptfoo,https://openai.com/index/openai-to-acquire-promptfoo,,2026-12-13
+index/openai-welcomes-cfo-cpo,2024-06-10,feed,no,,,OpenAI welcomes Sarah Friar (CFO) and Kevin Weil (CPO),https://openai.com/index/openai-welcomes-cfo-cpo,,2026-12-13
+index/operator-system-card,2025-01-23,feed,no,,,Operator System Card,https://openai.com/index/operator-system-card,,2026-12-13
+index/optimizing-chatgpt,2025-08-04,feed,no,,,What we’re optimizing ChatGPT for,https://openai.com/index/optimizing-chatgpt,,2026-12-13
+index/oracle,2026-10-08,feed,no,,,How Oracle turns days of work into minutes with ChatGPT and Codex,https://openai.com/index/oracle,,2026-12-13
+index/oracle-apps-in-chatgpt,2026-10-27,feed,no,,,OpenAI expands partnership with Oracle to bring its apps to ChatGPT,https://openai.com/index/oracle-apps-in-chatgpt,,2026-12-13
+index/our-agreement-with-the-department-of-war,2026-02-28,feed,no,,,Our agreement with the Department of War,https://openai.com/index/our-agreement-with-the-department-of-war,,2026-12-13
+index/our-approach-to-advertising-and-expanding-access,2026-01-16,feed,no,,,Our approach to advertising and expanding access to ChatGPT,https://openai.com/index/our-approach-to-advertising-and-expanding-access,,2026-12-13
+index/our-approach-to-age-prediction,2026-01-20,feed,no,,,Our approach to age prediction,https://openai.com/index/our-approach-to-age-prediction,,2026-12-13
+index/our-approach-to-the-model-spec,2026-03-25,feed,no,,,Inside our approach to the Model Spec,https://openai.com/index/our-approach-to-the-model-spec,,2026-12-13
+index/our-commitment-to-community-safety,2026-04-28,feed,no,,,Our commitment to community safety,https://openai.com/index/our-commitment-to-community-safety,,2026-12-13
+index/our-decision-on-cursor-following-its-acquisition-by-spacex,2026-08-28,feed,no,,,Our decision on Cursor following its acquisition by SpaceX,https://openai.com/index/our-decision-on-cursor-following-its-acquisition-by-spacex,,2026-12-13
+index/our-first-phase-of-embedded-assessments,2026-11-16,feed,no,,,Our first phase of embedded assessments,https://openai.com/index/our-first-phase-of-embedded-assessments,,2026-12-13
+index/our-new-blog-for-science,2026-11-15,feed,no,,,Our new blog for science,https://openai.com/index/our-new-blog-for-science,,2026-12-13
+index/our-principles,2026-04-26,feed,no,,,Our principles,https://openai.com/index/our-principles,,2026-12-13
+index/our-response-to-the-tanstack-npm-supply-chain-attack,2026-05-13,feed,no,,,Our response to the TanStack npm supply chain attack,https://openai.com/index/our-response-to-the-tanstack-npm-supply-chain-attack,,2026-12-13
+index/outtake,2025-07-24,feed,no,,,Resolving digital threats 100x faster with OpenAI,https://openai.com/index/outtake,,2026-12-13
+index/pacing-model-development-cyber-capabilities,2026-08-18,feed,no,,,Pacing model development in an era of cyber-critical capabilities,https://openai.com/index/pacing-model-development-cyber-capabilities,,2026-12-13
+index/paperbench,2025-04-02,feed,no,,,PaperBench: Evaluating AI’s Ability to Replicate AI Research,https://openai.com/index/paperbench,,2026-12-13
+index/partnering-with-axios-expands-openai-work-with-the-news-industry,2025-01-15,feed,no,,,Partnering with Axios expands OpenAI’s work with the news industry,https://openai.com/index/partnering-with-axios-expands-openai-work-with-the-news-industry,,2026-12-13
+index/partnering-with-codeai,2026-08-18,feed,no,,,Partnering with CodeAI to prepare the first AI generation,https://openai.com/index/partnering-with-codeai,,2026-12-13
+index/partnering-with-hacktron,2026-11-06,feed,no,,,Partnering with Hacktron to find vulnerabilities in OpenAI’s systems,https://openai.com/index/partnering-with-hacktron,,2026-12-13
+index/patch-the-planet,2026-06-22,feed,no,,,Patch the Planet: a Daybreak initiative to support open source maintainers,https://openai.com/index/patch-the-planet,,2026-12-13
+index/path-to-astra,2026-09-01,feed,no,,,Path to Astra: critical capabilities and frontier safeguards,https://openai.com/index/path-to-astra,,2026-12-13
+index/paul-christiano-joins-openai-foundation-board,2026-09-09,feed,no,,,Paul Christiano joins OpenAI Foundation Board,https://openai.com/index/paul-christiano-joins-openai-foundation-board,,2026-12-13
+index/people-first-ai-fund,2025-09-08,feed,no,,,A People-First AI Fund: $50M to support nonprofits,https://openai.com/index/people-first-ai-fund,,2026-12-13
+index/people-first-ai-fund-grantees,2025-12-03,feed,no,,,Announcing the initial People-First AI Fund grantees,https://openai.com/index/people-first-ai-fund-grantees,,2026-12-13
+index/people-must-remain-in-control-of-the-future,2026-11-30,feed,no,,,People must remain in control of the future,https://openai.com/index/people-must-remain-in-control-of-the-future,,2026-12-13
+index/perplexity-and-intelligence,2026-11-22,feed,no,,,Perplexity and Intelligence,https://openai.com/index/perplexity-and-intelligence,,2026-12-13
+index/perplexity-improving-accuracy-with-astra,2026-09-14,feed,no,,,Perplexity trusts GPT-6 Astra with end-to-end systems,https://openai.com/index/perplexity-improving-accuracy-with-astra,,2026-12-13
+index/philips,2025-11-13,feed,no,,,"How Philips is scaling AI literacy across 70,000 employees",https://openai.com/index/philips,,2026-12-13
+index/plex-coffee,2025-10-15,feed,no,,,"Plex Coffee delivers fast, personal service with ChatGPT",https://openai.com/index/plex-coffee,,2026-12-13
+index/podium,2025-12-11,feed,no,,,"How Podium is arming 10,000+ SMBs with AI agents",https://openai.com/index/podium,,2026-12-13
+index/polimill,2026-08-31,feed,no,,,Polimill builds Japan's next-generation public AI infrastructure,https://openai.com/index/polimill,,2026-12-13
+index/preparing-for-future-ai-capabilities-in-biology,2025-06-18,feed,no,,,Preparing for future AI risks in biology,https://openai.com/index/preparing-for-future-ai-capabilities-in-biology,,2026-12-13
+index/preparing-our-next-security-sprint-to-harden-openai,2026-11-02,feed,no,,,Preparing our next security sprint to harden OpenAI,https://openai.com/index/preparing-our-next-security-sprint-to-harden-openai,,2026-12-13
+index/preply,2026-06-12,feed,no,,,How Preply combines AI and human tutors to personalize learning,https://openai.com/index/preply,,2026-12-13
+index/priorities-principles-third-party-assessments,2026-09-22,feed,candidate,agents together,failure,Priorities and principles for effective third party assessments,https://openai.com/index/priorities-principles-third-party-assessments,,2026-12-13
+index/proaction,2026-09-25,feed,no,,,Proaction boosts sales 60% and saves 75+ hours with Codex,https://openai.com/index/proaction,,2026-12-13
+index/prompt-injections,2025-11-07,feed,no,,,Understanding prompt injections: a frontier security challenge,https://openai.com/index/prompt-injections,,2026-12-13
+index/prover-verifier-games-improve-legibility,2024-07-17,feed,no,,,Prover-Verifier Games improve legibility of language model outputs,https://openai.com/index/prover-verifier-games-improve-legibility,,2026-12-13
+index/providing-chatgpt-to-the-entire-us-federal-workforce,2025-08-06,feed,no,,,Providing ChatGPT to the Entire U.S. Federal Workforce,https://openai.com/index/providing-chatgpt-to-the-entire-us-federal-workforce,,2026-12-13
+index/putting-frontier-cyber-models-in-more-trusted-hands,2026-08-10,feed,no,,,Putting frontier cyber models in more trusted hands,https://openai.com/index/putting-frontier-cyber-models-in-more-trusted-hands,,2026-12-13
+index/radisson,2026-10-07,feed,no,,,Radisson Hotel Group brings hotel discovery into ChatGPT,https://openai.com/index/radisson,,2026-12-13
+index/rakuten,2026-03-11,feed,no,,,Rakuten fixes issues twice as fast with Codex,https://openai.com/index/rakuten,,2026-12-13
+index/ramp,2026-05-20,feed,no,,,How Ramp engineers accelerate code review with Codex,https://openai.com/index/ramp,,2026-12-13
+index/reasoning-models-chain-of-thought-controllability,2026-03-05,feed,no,,,"Reasoning models struggle to control their chains of thought, and that’s good",https://openai.com/index/reasoning-models-chain-of-thought-controllability,,2026-12-13
+index/reconstructing-molecular-structures-with-ai,2026-12-10,feed,no,,,Reconstructing molecular structures with AI,https://openai.com/index/reconstructing-molecular-structures-with-ai,,2026-12-13
+index/research-acceleration-jagged-frontier,2026-11-18,feed,no,,,Research acceleration: The jagged frontier,https://openai.com/index/research-acceleration-jagged-frontier,,2026-12-13
+index/research-acceleration-view-inside-openai,2026-09-06,feed,no,,,Research acceleration: The view inside OpenAI,https://openai.com/index/research-acceleration-view-inside-openai,,2026-12-13
+index/responding-next-frontier-critical-cyber-capabilities,2026-08-07,feed,no,,,Responding to the next frontier of critical cyber capabilities,https://openai.com/index/responding-next-frontier-critical-cyber-capabilities,,2026-12-13
+index/response-to-nyt-data-demands,2025-06-05,feed,no,,,How we’re responding to The New York Times’ data demands in order to protect user privacy,https://openai.com/index/response-to-nyt-data-demands,,2026-12-13
+index/retell-ai,2026-10-27,feed,no,,,Retell uses OpenAI models to help power 100M monthly calls,https://openai.com/index/retell-ai,,2026-12-13
+index/review-completed-altman-brockman-to-continue-to-lead-openai,2024-03-08,feed,no,,,"Review completed & Altman, Brockman to continue to lead OpenAI",https://openai.com/index/review-completed-altman-brockman-to-continue-to-lead-openai,,2026-12-13
+index/rewarding-defenders-with-bigger-bug-bounties,2026-11-02,feed,no,,,Rewarding defenders with bigger bug bounties,https://openai.com/index/rewarding-defenders-with-bigger-bug-bounties,,2026-12-13
+index/ringcentral,2026-08-12,feed,no,,,How RingCentral builds AI-native work from engineering to ops,https://openai.com/index/ringcentral,,2026-12-13
+index/ringg,2026-09-23,feed,candidate,subagents,breakdown,Ringg’s AI agents resolve up to 65% of customer calls with OpenAI,https://openai.com/index/ringg,,2026-12-13
+index/rogo,2025-02-13,feed,no,,,Using OpenAI o1 for financial analysis,https://openai.com/index/rogo,,2026-12-13
+index/ropes-gray-ai-diligence,2026-10-29,feed,no,,,How Ropes & Gray is developing AI for transactional diligence,https://openai.com/index/ropes-gray-ai-diligence,,2026-12-13
+index/running-codex-safely,2026-05-08,feed,candidate,subagents,unauthorised,Running Codex safely at OpenAI,https://openai.com/index/running-codex-safely,,2026-12-13
+index/safety-alignment-long-horizon-models,2026-07-20,feed,no,,,Safety and alignment in an era of long-horizon models,https://openai.com/index/safety-alignment-long-horizon-models,,2026-12-13
+index/safety-bug-bounty,2026-03-25,feed,no,,,Introducing the OpenAI Safety Bug Bounty program,https://openai.com/index/safety-bug-bounty,,2026-12-13
+index/safety-overview-gpt-6-astra,2026-09-03,feed,no,,,Safety overview: GPT-6 Astra,https://openai.com/index/safety-overview-gpt-6-astra,,2026-12-13
+index/safetykit,2025-09-09,feed,no,,,SafetyKit scales risk agents with OpenAI’s most capable models,https://openai.com/index/safetykit,,2026-12-13
+index/samsung-electronics-chatgpt-codex-deployment,2026-06-21,feed,no,,,Samsung Electronics brings ChatGPT and Codex to employees,https://openai.com/index/samsung-electronics-chatgpt-codex-deployment,,2026-12-13
+index/san-antonio-spurs,2025-05-07,feed,no,,,The San Antonio Spurs use ChatGPT to scale impact on and off the court,https://openai.com/index/san-antonio-spurs,,2026-12-13
+index/scale-the-benefits-of-ai,2024-10-02,feed,no,,,New funding to scale the benefits of AI,https://openai.com/index/scale-the-benefits-of-ai,,2026-12-13
+index/scaling-ai-for-everyone,2026-02-27,feed,no,,,Scaling AI for everyone,https://openai.com/index/scaling-ai-for-everyone,,2026-12-13
+index/scaling-ai-research-for-complex-biological-data,2026-10-21,feed,candidate,other agents,unauthorised,Using thousands of AI agents to uncover new leads in biological data,https://openai.com/index/scaling-ai-research-for-complex-biological-data,,2026-12-13
+index/scaling-codex-to-enterprises-worldwide,2026-04-21,feed,no,,,Scaling Codex to enterprises worldwide,https://openai.com/index/scaling-codex-to-enterprises-worldwide,,2026-12-13
+index/scaling-coordinated-vulnerability-disclosure,2025-06-09,feed,no,,,Scaling security with responsible disclosure,https://openai.com/index/scaling-coordinated-vulnerability-disclosure,,2026-12-13
+index/scaling-git-at-openai,2026-11-02,feed,no,,,Scaling Git at OpenAI,https://openai.com/index/scaling-git-at-openai,,2026-12-13
+index/scaling-postgresql,2026-01-22,feed,no,,,Scaling PostgreSQL to power 800 million ChatGPT users,https://openai.com/index/scaling-postgresql,,2026-12-13
+index/scaling-storage-one-billion-users-part-one,2026-09-11,feed,no,,,Rapidly scaling online storage to serve over 1 billion ChatGPT users,https://openai.com/index/scaling-storage-one-billion-users-part-one,,2026-12-13
+index/scaling-storage-one-billion-users-part-two,2026-10-23,feed,no,,,Rapidly scaling online storage to serve over 1 billion ChatGPT users (Part II),https://openai.com/index/scaling-storage-one-billion-users-part-two,,2026-12-13
+index/scaling-trusted-access-for-cyber-defense,2026-04-14,feed,no,,,Trusted access for the next era of cyber defense,https://openai.com/index/scaling-trusted-access-for-cyber-defense,,2026-12-13
+index/scania,2025-11-19,feed,no,,,How Scania accelerates work with AI across its global workforce,https://openai.com/index/scania,,2026-12-13
+index/schoolai,2025-09-22,feed,no,,,SchoolAI builds an AI platform that empowers teachers,https://openai.com/index/schoolai,,2026-12-13
+index/science-at-the-frontier,2026-11-16,feed,no,,,Science at the Frontier: How scientists use ChatGPT,https://openai.com/index/science-at-the-frontier,,2026-12-13
+index/scientific-computing-agentic-ai,2026-07-28,feed,no,,,Scientific computing in the age of agentic AI,https://openai.com/index/scientific-computing-agentic-ai,,2026-12-13
+index/scout24,2025-12-09,feed,no,,,How Scout24 is building the next generation of real-estate search with AI,https://openai.com/index/scout24,,2026-12-13
+index/sea-david-chen,2026-05-14,feed,no,,,Sea's View on the Future of Agentic Software Development with Codex,https://openai.com/index/sea-david-chen,,2026-12-13
+index/searching-for-distant-planets-with-astra,2026-11-24,feed,no,,,Searching for distant planets with Astra,https://openai.com/index/searching-for-distant-planets-with-astra,,2026-12-13
+index/securing-our-frontier-model-training-environment,2026-10-23,feed,candidate,agents together;group of agents;other agents,breach;escape;failure;incident;unauthorised,Securing our frontier model training environment,https://openai.com/index/securing-our-frontier-model-training-environment,,2026-12-13
+index/security-on-the-path-to-agi,2025-03-26,feed,no,,,Security on the path to AGI,https://openai.com/index/security-on-the-path-to-agi,,2026-12-13
+index/sentinelone,2026-10-14,feed,no,,,SentinelOne cuts malware analysis from weeks to hours,https://openai.com/index/sentinelone,,2026-12-13
+index/separating-signal-from-noise-coding-evaluations,2026-07-08,feed,no,,,Separating signal from noise in coding evaluations,https://openai.com/index/separating-signal-from-noise-coding-evaluations,,2026-12-13
+index/sharing-ai-progress-in-mathematics,2026-10-06,feed,no,,,Sharing AI progress in mathematics,https://openai.com/index/sharing-ai-progress-in-mathematics,,2026-12-13
+index/sharing-the-latest-model-spec,2025-02-12,feed,no,,,Sharing the latest Model Spec,https://openai.com/index/sharing-the-latest-model-spec,,2026-12-13
+index/shipping-sora-for-android-with-codex,2025-12-12,feed,no,,,How We Used Codex to Ship Sora for Android in 28 Days,https://openai.com/index/shipping-sora-for-android-with-codex,,2026-12-13
+index/simplex,2026-05-07,feed,no,,,Simplex rethinks software development with Codex,https://openai.com/index/simplex,,2026-12-13
+index/simplifying-stabilizing-and-scaling-continuous-time-consistency-models,2024-10-23,feed,no,,,"Simplifying, stabilizing, and scaling continuous-time consistency models",https://openai.com/index/simplifying-stabilizing-and-scaling-continuous-time-consistency-models,,2026-12-13
+index/singapore-airlines-travel-work,2026-11-10,feed,no,,,Singapore Airlines elevates travel & work with OpenAI technology,https://openai.com/index/singapore-airlines-travel-work,,2026-12-13
+index/singular-bank,2026-05-06,feed,no,,,Singular Bank helps bankers move fast with ChatGPT and Codex,https://openai.com/index/singular-bank,,2026-12-13
+index/small-business-ai-jam,2025-11-20,feed,no,,,"Helping 1,000 small businesses build with AI",https://openai.com/index/small-business-ai-jam,,2026-12-13
+index/sophos,2026-10-09,feed,no,,,Sophos cuts threat investigation time by 96% with OpenAI Daybreak,https://openai.com/index/sophos,,2026-12-13
+index/sora-2,2025-09-30,feed,no,,,Sora 2 is here,https://openai.com/index/sora-2,,2026-12-13
+index/sora-2-system-card,2025-09-30,feed,no,,,Sora 2 System Card,https://openai.com/index/sora-2-system-card,,2026-12-13
+index/sora-system-card,2024-12-09,feed,no,,,Sora System Card,https://openai.com/index/sora-system-card,,2026-12-13
+index/south-korea-economic-blueprint,2025-10-23,feed,no,,,AI in South Korea—OpenAI’s Economic Blueprint,https://openai.com/index/south-korea-economic-blueprint,,2026-12-13
+index/speeding-up-agentic-workflows-with-websockets,2026-04-22,feed,no,,,Speeding up agentic workflows with WebSockets in the Responses API,https://openai.com/index/speeding-up-agentic-workflows-with-websockets,,2026-12-13
+index/spring-update,2024-05-13,feed,no,,,Spring Update,https://openai.com/index/spring-update,,2026-12-13
+index/stadler,2026-03-27,feed,no,,,STADLER reshapes knowledge work at a 230-year-old company,https://openai.com/index/stadler,,2026-12-13
+index/stampli,2026-08-20,feed,no,,,Stampli cuts launch hours by 68% using ChatGPT Work,https://openai.com/index/stampli,,2026-12-13
+index/stargate-advances-with-partnership-with-oracle,2025-07-22,feed,no,,,Stargate advances with 4.5 GW partnership with Oracle,https://openai.com/index/stargate-advances-with-partnership-with-oracle,,2026-12-13
+index/statement-on-openai-nonprofit-and-pbc,2025-09-11,feed,no,,,Statement on OpenAI’s Nonprofit and PBC,https://openai.com/index/statement-on-openai-nonprofit-and-pbc,,2026-12-13
+index/step-toward-defining-the-standard-model,2026-11-15,feed,no,,,A step toward defining the Standard Model on a lattice,https://openai.com/index/step-toward-defining-the-standard-model,,2026-12-13
+index/steuerrecht,2025-10-27,feed,no,,,Steuerrecht.com delivers client-ready legal analysis with ChatGPT,https://openai.com/index/steuerrecht,,2026-12-13
+index/strategic-content-partnership-with-time,2024-06-27,feed,no,,,Strategic Content Partnership with TIME,https://openai.com/index/strategic-content-partnership-with-time,,2026-12-13
+index/strengthening-americas-ai-leadership-with-the-us-national-laboratories,2025-01-30,feed,no,,,Strengthening America’s AI leadership with the U.S. National Laboratories,https://openai.com/index/strengthening-americas-ai-leadership-with-the-us-national-laboratories,,2026-12-13
+index/strengthening-chatgpt-responses-in-sensitive-conversations,2025-10-27,feed,no,,,Strengthening ChatGPT’s responses in sensitive conversations,https://openai.com/index/strengthening-chatgpt-responses-in-sensitive-conversations,,2026-12-13
+index/strengthening-cyber-resilience,2025-12-10,feed,no,,,Strengthening cyber resilience as AI capabilities advance,https://openai.com/index/strengthening-cyber-resilience,,2026-12-13
+index/strengthening-online-child-safety,2026-11-16,feed,no,,,Strengthening the fight against online child sexual abuse with new tools and support,https://openai.com/index/strengthening-online-child-safety,,2026-12-13
+index/strengthening-safety-with-external-testing,2025-11-19,feed,no,,,Strengthening our safety ecosystem with external testing,https://openai.com/index/strengthening-safety-with-external-testing,,2026-12-13
+index/sullivan-cromwell,2026-10-15,feed,no,,,Sullivan & Cromwell brings legal expertise into agreement review,https://openai.com/index/sullivan-cromwell,,2026-12-13
+index/supporting-california-bill-advance-ai-youth-safety,2026-08-31,feed,no,,,OpenAI supports California’s bill to advance youth AI safety,https://openai.com/index/supporting-california-bill-advance-ai-youth-safety,,2026-12-13
+index/supporting-journalism-from-classrooms-to-newsrooms,2026-09-08,feed,no,,,OpenAI expands initiatives to support journalism from classrooms to newsrooms,https://openai.com/index/supporting-journalism-from-classrooms-to-newsrooms,,2026-12-13
+index/supporting-next-generation-ai-startups-thailand,2026-08-28,feed,no,,,Supporting Thailand’s next generation of AI startups,https://openai.com/index/supporting-next-generation-ai-startups-thailand,,2026-12-13
+index/supporting-nonprofit-and-community-innovation,2025-08-28,feed,no,,,Supporting nonprofit and community innovation,https://openai.com/index/supporting-nonprofit-and-community-innovation,,2026-12-13
+index/swe-lancer,2025-02-18,feed,no,,,Introducing the SWE-Lancer benchmark,https://openai.com/index/swe-lancer,,2026-12-13
+index/taisei,2026-01-29,feed,no,,,Taisei Corporation shapes the next generation of talent with AI,https://openai.com/index/taisei,,2026-12-13
+index/target-partnership,2025-11-19,feed,no,,,OpenAI and Target team up on new AI-powered experiences,https://openai.com/index/target-partnership,,2026-12-13
+index/teaching-students-to-think-and-learn-through-questions,2026-10-15,feed,no,,,Teaching students to think and learn through questions,https://openai.com/index/teaching-students-to-think-and-learn-through-questions,,2026-12-13
+index/ted-taylor-restaurant,2026-10-20,feed,no,,,Franchisee reconciles cash in 94% less time with ChatGPT Work,https://openai.com/index/ted-taylor-restaurant,,2026-12-13
+index/teen-development-research-grants,2026-09-08,feed,no,,,Funding grants for new research into AI and teen development,https://openai.com/index/teen-development-research-grants,,2026-12-13
+index/teen-safety-freedom-and-privacy,2025-09-16,feed,no,,,"Teen safety, freedom, and privacy",https://openai.com/index/teen-safety-freedom-and-privacy,,2026-12-13
+index/teen-safety-policies-gpt-oss-safeguard,2026-03-24,feed,no,,,Helping developers build safer AI experiences for teens,https://openai.com/index/teen-safety-policies-gpt-oss-safeguard,,2026-12-13
+index/ten-advances-in-mathematics,2026-08-01,feed,no,,,Ten advances in mathematics and theoretical computer science,https://openai.com/index/ten-advances-in-mathematics,,2026-12-13
+index/ten-years,2025-12-11,feed,no,,,Ten years,https://openai.com/index/ten-years,,2026-12-13
+index/testing-ads-in-chatgpt,2026-08-11,feed,no,,,Testing ads in ChatGPT,https://openai.com/index/testing-ads-in-chatgpt,,2026-12-13
+index/the-defenders-window,2026-08-17,feed,no,,,The Defender’s Window,https://openai.com/index/the-defenders-window,,2026-12-13
+index/the-demand-for-frontier-intelligence,2026-12-02,feed,no,,,The demand for frontier intelligence,https://openai.com/index/the-demand-for-frontier-intelligence,,2026-12-13
+index/the-den-family-social,2026-10-01,feed,no,,,The Den frees up 10-15 hours a week to grow with ChatGPT Work,https://openai.com/index/the-den-family-social,,2026-12-13
+index/the-eternal-complement,2026-10-01,feed,no,,,The eternal complement,https://openai.com/index/the-eternal-complement,,2026-12-13
+index/the-full-stack-behind-abundant-intelligence,2026-08-25,feed,no,,,The full stack behind abundant intelligence,https://openai.com/index/the-full-stack-behind-abundant-intelligence,,2026-12-13
+index/the-future-of-the-firm,2026-10-28,feed,candidate,agents together;group of agents;other agents;subagents,breakdown,The future of the firm,https://openai.com/index/the-future-of-the-firm,,2026-12-13
+index/the-instruction-hierarchy,2024-04-19,feed,no,,,The Instruction Hierarchy: Training LLMs to Prioritize Privileged Instructions,https://openai.com/index/the-instruction-hierarchy,,2026-12-13
+index/the-silent-consensus,2026-11-18,feed,no,,,The silent consensus,https://openai.com/index/the-silent-consensus,,2026-12-13
+index/the-work-now-within-reach,2026-09-08,feed,no,,,The Work Now Within Reach,https://openai.com/index/the-work-now-within-reach,,2026-12-13
+index/thinking-with-images,2025-04-16,feed,no,,,Thinking with images,https://openai.com/index/thinking-with-images,,2026-12-13
+index/third-party-cyber-evaluations-involving-openai-models,2026-08-04,feed,no,,,Third-party cyber evaluations involving OpenAI models,https://openai.com/index/third-party-cyber-evaluations-involving-openai-models,,2026-12-13
+index/thrive-holdings,2025-12-01,feed,no,,,OpenAI takes an ownership stake in Thrive Holdings to accelerate enterprise AI adoption,https://openai.com/index/thrive-holdings,,2026-12-13
+index/towards-safety-cases-for-frontier-ai-training,2026-09-28,feed,candidate,multi-agent,incident,Towards safety cases for frontier AI training,https://openai.com/index/towards-safety-cases-for-frontier-ai-training,,2026-12-13
+index/trading-inference-time-compute-for-adversarial-robustness,2025-01-22,feed,no,,,Trading inference-time compute for adversarial robustness,https://openai.com/index/trading-inference-time-compute-for-adversarial-robustness,,2026-12-13
+index/travelers,2026-06-02,feed,no,,,Travelers deploys AI-powered claims countrywide with OpenAI,https://openai.com/index/travelers,,2026-12-13
+index/trustbank,2026-01-27,feed,candidate,multi-agent;subagents,,TRUSTBANK uses AI agents to personalize Furusato Nozei gifts,https://openai.com/index/trustbank,,2026-12-13
+index/trusted-access-for-cyber,2026-02-05,feed,no,,,Introducing Trusted Access for Cyber,https://openai.com/index/trusted-access-for-cyber,,2026-12-13
+index/trustworthy-third-party-evaluations-foundations,2026-05-29,feed,no,,,A shared playbook for trustworthy third party evaluations,https://openai.com/index/trustworthy-third-party-evaluations-foundations,,2026-12-13
+index/two-years-of-openai-academy,2026-09-23,feed,no,,,Two years of OpenAI Academy,https://openai.com/index/two-years-of-openai-academy,,2026-12-13
+index/uber,2026-05-06,feed,no,,,Uber uses OpenAI to help people earn smarter and book faster,https://openai.com/index/uber,,2026-12-13
+index/uber-chatgpt-work-rollout,2026-10-22,feed,no,,,Uber brings ChatGPT Work to all employees with OpenAI,https://openai.com/index/uber-chatgpt-work-rollout,,2026-12-13
+index/understanding-neural-networks-through-sparse-circuits,2025-11-13,feed,no,,,Understanding neural networks through sparse circuits,https://openai.com/index/understanding-neural-networks-through-sparse-circuits,,2026-12-13
+index/understanding-the-source-of-what-we-see-and-hear-online,2024-05-07,feed,no,,,Understanding the source of what we see and hear online,https://openai.com/index/understanding-the-source-of-what-we-see-and-hear-online,,2026-12-13
+index/unive,2026-07-31,feed,no,,,Univé builds an AI-ready workforce,https://openai.com/index/unive,,2026-12-13
+index/unlocking-self-improvement-gpt-red,2026-07-15,feed,no,,,GPT-Red: Unlocking Self-Improvement for Robustness,https://openai.com/index/unlocking-self-improvement-gpt-red,,2026-12-13
+index/unlocking-the-codex-harness,2026-02-04,feed,no,,,Unlocking the Codex harness: how we built the App Server,https://openai.com/index/unlocking-the-codex-harness,,2026-12-13
+index/unrolling-the-codex-agent-loop,2026-01-23,feed,no,,,Unrolling the Codex agent loop,https://openai.com/index/unrolling-the-codex-agent-loop,,2026-12-13
+index/update-on-mental-health-related-work,2026-02-27,feed,no,,,An update on our mental health-related work,https://openai.com/index/update-on-mental-health-related-work,,2026-12-13
+index/update-on-safety-and-security-practices,2024-09-16,feed,no,,,An update on our safety & security practices,https://openai.com/index/update-on-safety-and-security-practices,,2026-12-13
+index/update-on-the-openai-foundation,2026-03-24,feed,no,,,Update on the OpenAI Foundation,https://openai.com/index/update-on-the-openai-foundation,,2026-12-13
+index/updated-model-spec,2026-10-29,feed,no,,,An updated Model Spec for more capable and beneficial AI,https://openai.com/index/updated-model-spec,,2026-12-13
+index/updating-model-spec-with-teen-protections,2025-12-18,feed,no,,,Updating our Model Spec with teen protections,https://openai.com/index/updating-model-spec-with-teen-protections,,2026-12-13
+index/updating-our-preparedness-framework,2025-04-15,feed,no,,,Our updated Preparedness Framework,https://openai.com/index/updating-our-preparedness-framework,,2026-12-13
+index/using-codex-chatgpt-to-search-for-new-antimicrobials,2026-09-10,feed,no,,,How a researcher uses Codex and ChatGPT to search for new antimicrobial molecules,https://openai.com/index/using-codex-chatgpt-to-search-for-new-antimicrobials,,2026-12-13
+index/using-codex-to-simulate-black-holes,2026-06-11,feed,no,,,How an astrophysicist uses Codex to help simulate black holes,https://openai.com/index/using-codex-to-simulate-black-holes,,2026-12-13
+index/vfl-wolfsburg,2026-03-05,feed,no,,,VfL Wolfsburg turns ChatGPT into a club-wide capability,https://openai.com/index/vfl-wolfsburg,,2026-12-13
+index/video-generation-models-as-world-simulators,2024-02-15,feed,no,,,Video generation models as world simulators,https://openai.com/index/video-generation-models-as-world-simulators,,2026-12-13
+index/vijaye-raji-to-become-cto-of-applications-with-acquisition-of-statsig,2025-09-02,feed,no,,,Vijaye Raji to become CTO of Applications with acquisition of Statsig,https://openai.com/index/vijaye-raji-to-become-cto-of-applications-with-acquisition-of-statsig,,2026-12-13
+index/violence-interventions-in-chatgpt,2026-12-09,feed,no,,,OpenAI and Moonshot partner to introduce earlier interventions to help prevent violence-related harm,https://openai.com/index/violence-interventions-in-chatgpt,,2026-12-13
+index/virgin-atlantic,2026-05-22,feed,no,,,How Virgin Atlantic ships faster with Codex,https://openai.com/index/virgin-atlantic,,2026-12-13
+index/virgin-atlantic-oliver-byers,2025-12-08,feed,no,,,How Virgin Atlantic uses AI to enhance every step of travel,https://openai.com/index/virgin-atlantic-oliver-byers,,2026-12-13
+index/virgin-atlantic/chatgpt-work,2026-08-10,feed,no,,,Virgin Atlantic sharpens customer journeys with ChatGPT Work,https://openai.com/index/virgin-atlantic/chatgpt-work,,2026-12-13
+index/vulnerability-response-with-ai,2026-12-08,feed,no,,,Scaling a coordinated response to critical vulnerabilities,https://openai.com/index/vulnerability-response-with-ai,,2026-12-13
+index/wasmer,2026-06-03,feed,no,,,How Wasmer used Codex to build a Node.js runtime for the edge,https://openai.com/index/wasmer,,2026-12-13
+index/wayfair,2026-09-25,feed,no,,,Wayfair boosts catalog accuracy and support speed with OpenAI,https://openai.com/index/wayfair,,2026-12-13
+index/what-parameter-golf-taught-us,2026-05-12,feed,no,,,What Parameter Golf taught us about AI-assisted research,https://openai.com/index/what-parameter-golf-taught-us,,2026-12-13
+index/what-students-gain-from-chatgpt-critical-thinking-training,2026-08-27,feed,no,,,"Better answers, broader thinking: What students gain from ChatGPT and critical-thinking training",https://openai.com/index/what-students-gain-from-chatgpt-critical-thinking-training,,2026-12-13
+index/where-the-goblins-came-from,2026-04-29,feed,no,,,Where the goblins came from,https://openai.com/index/where-the-goblins-came-from,,2026-12-13
+index/why-language-models-hallucinate,2025-09-05,feed,no,,,Why language models hallucinate,https://openai.com/index/why-language-models-hallucinate,,2026-12-13
+index/why-our-structure-must-evolve-to-advance-our-mission,2024-12-27,feed,no,,,Why OpenAI’s structure must evolve to advance our mission,https://openai.com/index/why-our-structure-must-evolve-to-advance-our-mission,,2026-12-13
+index/why-teens-deserve-access-safe-ai,2026-07-16,feed,no,,,Why teens deserve access to safe AI,https://openai.com/index/why-teens-deserve-access-safe-ai,,2026-12-13
+index/why-we-no-longer-evaluate-swe-bench-verified,2026-02-23,feed,no,,,Why we no longer evaluate SWE-bench Verified,https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified,,2026-12-13
+index/wrtn,2025-10-02,feed,no,,,"With GPT-5, Wrtn builds lifestyle AI for millions in Korea",https://openai.com/index/wrtn,,2026-12-13
+index/zapier,2026-08-10,feed,no,,,How Zapier transformed core marketing processes with ChatGPT Work,https://openai.com/index/zapier,,2026-12-13
+index/zendesk,2025-03-27,feed,no,,,Moving from intent-based bots to proactive AI agents,https://openai.com/index/zendesk,,2026-12-13
+index/zenken,2026-01-13,feed,no,,,Zenken boosts a lean sales team with ChatGPT Enterprise,https://openai.com/index/zenken,,2026-12-13
+index/zico-kolter-joins-openais-board-of-directors,2024-08-08,feed,no,,,Zico Kolter Joins OpenAI’s Board of Directors,https://openai.com/index/zico-kolter-joins-openais-board-of-directors,,2026-12-13
+openai-o1-contributions,2024-09-12,feed,no,,,OpenAI o1 Contributions,https://openai.com/openai-o1-contributions,,2026-12-13
+signals/research/2026q1-update,2026-05-11,feed,no,,,How ChatGPT adoption broadened in early 2026,https://openai.com/signals/research/2026q1-update,,2026-12-13

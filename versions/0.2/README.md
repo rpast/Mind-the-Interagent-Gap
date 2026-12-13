@@ -71,7 +71,7 @@ each change of state. `run.py runs` lists them; `run.py runs RUN` prints what ch
 - `--refetch`: fetch AIID afresh; needs the AIID token (`--token-file F`) and network
 - `--manual DIR`: add incidents the curator wrote up by hand, one `.txt` or `.md` per
   incident; Gate MA is yes on the curator's word; Gate H is still judged
-- `--discover`: search the discovery sources. A placeholder: not built yet
+- `--discover`: read the sites of the discovery sources for new candidates (`docs/input_layer.md`)
 
 Reading sources and judging are not in `run.py`. They are the `/classify-incidents` skill,
 run in Claude Code. The labels are not the model's: `run.py derive` applies the rules in
