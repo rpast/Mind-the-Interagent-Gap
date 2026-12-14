@@ -1555,11 +1555,13 @@ def stage_discover(source_ids):
     for row in unwritten:
         info(f"  todo  {row['source_id']}: the {row['adapter']} reader is not written yet; "
              f"a script could reach {row['url']}")
-    done = discover.discover_sites(todo, RAW, RECENT_FROM, TODAY, info) if todo else {}
+    done = discover.discover_sites(todo, RAW, RECENT_FROM, TODAY, info,
+                                   TREE / "prompts") if todo else {}
     for sid, c in sorted(done.items()):
         if "error" not in c:
             info(f"  ok    {sid}: {c['listed']} pages listed, {c['fetched']} read now, "
                  f"{c['candidates']} candidates"
+                 + (f", {c['unscreened']} not screened" if c["unscreened"] else "")
                  + (f", {c['refused']} refused" if c["refused"] else "")
                  + (f", {c['failed']} failed" if c["failed"] else ""))
     if manual:
@@ -1636,7 +1638,8 @@ def stage_prefilter():
                outside "yes" or "maybe" is queued and flagged.
       frozen   its record_key is on the frozen pre-2024 list (registry/frozen_pre2024.csv)
       manual   added by hand (update --manual)
-      found    a page of a discovery source that passed the screen of discover.py
+      found    a page of a discovery source that passes discover's screen. One that
+               passed under an earlier prompt only stays a record, unqueued
 
     Flags, any number, computed live for every queued record:
 
@@ -1673,9 +1676,15 @@ def stage_prefilter():
     return rows
 
 
+def found_now():
+    """(source_id, source_record_id) of every page that passes discover's screen today."""
+    return {(path.parent.name, str(r["source_record_id"]))
+            for path in RAW.glob("*/found.jsonl") for r in read_jsonl(path)}
+
+
 def prefilter_rows(records):
     """The queue rows the prefilter makes of these records, written nowhere."""
-    known = dossier_source_refs()
+    known, passing = dossier_source_refs(), found_now()
     frozen = read_frozen()
     rows = []
     for (sid, rid), rec in sorted(records.items()):
@@ -1690,7 +1699,7 @@ def prefilter_rows(records):
             basis = BASIS_RECENT
         elif key in frozen:
             basis = BASIS_FROZEN
-        elif (rec.get("meta") or {}).get("found_by") == "discover":
+        elif (rec.get("meta") or {}).get("found_by") == "discover" and (sid, rid) in passing:
             basis = BASIS_FOUND
         else:
             continue
@@ -2791,6 +2800,8 @@ def ledger_outcome(write=True):
                     "pipeline never screened it.")
             else:
                 stage, why = "1 Prefilter: no rule queues it", (
+                    "Passed an earlier screen of discover, not the present one."
+                    if (rec.get("meta") or {}).get("found_by") == "discover" else
                     "No prefilter rule queues it (not a recent AIID record, not on the "
                     "frozen list, not added by hand).")
         elif not r["rules_status"] and out_of_scope(
@@ -5504,6 +5515,9 @@ class UpdateRun:
         self.count(step, "Sites read", sum(1 for c in sites if "error" not in c))
         self.count(step, "Pages read now", sum(c.get("fetched", 0) for c in sites))
         self.count(step, "Candidates", sum(c.get("candidates", 0) for c in sites))
+        waiting = sum(c.get("unscreened", 0) for c in sites)
+        if waiting:
+            self.count(step, "Pages not screened", waiting)
         self.count(step, "To-do notes written", got["orders"])
         bad = sorted(s for s, c in got["sites"].items() if "error" in c)
         if bad:      # the run goes on: what was found before is still in raw/

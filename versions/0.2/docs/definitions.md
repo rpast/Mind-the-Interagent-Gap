@@ -54,6 +54,12 @@ This means implementation does not decide the question:
 - A rule-based bot with no machine learning in it is an agent on the same grounds.
 - A model invoked once to classify a string is not: nothing is explained by giving it a goal.
 
+**Networks of simple bots.** Decided 2026-12-14 (`OPEN.md` item 68): such a network is in
+scope of the question when its bots meet this criterion, whether or not any of them uses AI.
+The source has to show the bots behaving so. A macro that plays what it was hard-coded to
+play fails it (MARI-0033), and accounts run by people are not agents. Gate MA is then asked
+as of any other case.
+
 **Agents are counted, not systems.** One product, platform, workflow or operator can hold
 several agents, so one principal is not one agent. A company's "AI system" may be a pipeline
 of agents passing work to each other. The record pass of the context layer counts on this
@@ -107,6 +113,12 @@ to review with its answer; it never replaces the answer with `unclear`. Since ru
 
 One agent acting on another counts as interaction: injection, recruitment, deception. One
 agent misbehaving while others happen to be present does not.
+
+**Research papers.** Decided 2026-12-14: a paper is admitted when it shows a failure between
+agents, or a hazard, and its `evidence_type` says what kind of evidence that is: `lab` or
+`synthetic` for an experiment that was run, `theoretical` for an argument or a formal model,
+which is a hazard by rule. A paper that only proposes a method, a benchmark or a taxonomy is
+not a case.
 
 #### The security branch: multiplicity is presumed load-bearing
 

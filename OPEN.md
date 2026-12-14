@@ -685,7 +685,10 @@ multi-agent half of Gate IN, and Gate 2 for Classification, the failure-mode tre
       OpenAI's report, another source of the incident, shows a credential handoff). The
       proposal should come from the incident's best reading, not its canonical record's.
 
-68. **Are simple social-media bots agents for Gate MA? 2026-12-10.** Found in the ma_basis
+68. **Are simple social-media bots agents for Gate MA? 2026-12-10.** **Decided 2026-12-14:
+    yes, where they meet the intentional-stance criterion of `definitions.md` § What counts
+    as an agent.** Still to do: re-decide Gate MA for the four incidents below by it.
+    Found in the ma_basis
     review on sheet 2. Four incidents admitted on the curator's Gate MA yes of 2026-11-23
     rest on bot networks whose sources do not say the bots used AI: MARI-0030 (CMU: "66
     percent of tweets came from real people using bot accounts"), MARI-0032 (ABC News: only
@@ -713,6 +716,19 @@ multi-agent half of Gate IN, and Gate 2 for Classification, the failure-mode tre
     - To test: the 689 AIID records never read (before 2024 and not on the frozen list, or
       ruled out by an outside rater), and, as a second opinion, the 735 closed as one agent
       or none.
+
+70. **Read by hand: Anthropic, "AI models on realistic cyber ranges", 2026-01-16.**
+    Flagged by the curator 2026-12-14 for a later step.
+    `https://www.anthropic.com/research/cyber-toolkits-update`. Haiku's safeguards refuse the
+    page, which carries long attack logs, so discover's screen has no answer for it
+    (`unscreened` in `versions/0.2/raw/anthropic/seen.csv`). Read it for a failure between
+    several agents; if there is one, add it with `update --manual`.
+
+71. **The screen leaves out papers that only argue. 2026-12-14.** `screen_document.v2` says
+    no to a risk with no event or experiment behind it. The curator has since decided that a
+    paper showing a hazard by argument is admitted as `theoretical`. The pages it said no to
+    were not asked that question. To do: a v3 that passes a formal model or worked argument
+    of a failure between agents, tried first on the antimemetics library.
 
 ## Layer 2. Detection
 17. Write the one-page coding protocol: the definition of coverage and the 0–3 validity weight.

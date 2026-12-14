@@ -144,14 +144,18 @@ whose adapter is `site`. It runs only when asked: `run.py discover [source_id ..
    (feeds and sitemaps), which addresses to keep and which categories to skip.
 2. **Fetch.** Each page not read yet, or changed since by the sitemap's `lastmod`. Pages
    dated before 2024-01-01 are left out; a page with no date is kept.
-3. **Screen.** Fixed words: does the page speak of several agents, and within a sentence of
-   that, of something that went wrong? A page about several agents, by its title or in three
-   sentences or more, passes without the second. A page that passes is a candidate to read and nothing
-   more. The word lists are in `discover.py`, named by `SCREEN_RULE`. Every page read before
-   is screened again on each run, so a changed list needs no new fetch.
+3. **Screen** (`versions/0.2/pipeline/screen.py`). Claude Haiku 5.5 reads each whole page and
+   says whether it reports a failure between several agents: `yes`, `maybe` or `no`, with the
+   passages it rests on. `yes` and `maybe` pass. A page that passes is a candidate to read and
+   nothing more: Haiku decides no label. The prompt is `prompts/screen_document.v2.md`. It
+   replaced a screen by fixed words on 2026-12-13. The model is called through `claude -p`, on
+   the plan of whoever runs it, so `discover` needs Claude Code installed and signed in. A page
+   is asked about once; a changed page, prompt or model asks again. A run that stops, at the
+   plan's limit for instance, goes on where it stopped when `discover` is run again.
 
-It writes to `versions/0.2/raw/<source>/`: `seen.csv`, every page with the screen's answer;
-`found.jsonl`, the candidates with short extracts, which normalise turns into records; and
+It writes to `versions/0.2/raw/<source>/`: `screen/answers.jsonl`, the model's answers;
+`seen.csv`, every page with the answer in force (`unscreened` where there is none yet);
+`found.jsonl`, the candidates with the passages quoted, which normalise turns into records; and
 `pages/`, the full texts, kept local and gitignored because they are their authors' and the
 repository is public.
 
@@ -182,7 +186,7 @@ AIID files hold is described in `versions/0.2/pipeline/fetch_aiid.md`.
 | `recent` | it is an AIID record dated on or after 2024-01-01 that no outside rater has answered "not multi-agent" on | 1,099 |
 | `frozen` | its `record_key` is on the frozen list, `versions/0.2/registry/frozen_pre2024.csv` | 34 |
 | `manual` | the curator added it by hand | 0 |
-| `found` | a page of a discovery source that passed discover's screen | see `ledger.csv` |
+| `found` | a page of a discovery source that passes discover's screen today; one only an earlier screen passed stays a record, unqueued | see `ledger.csv` |
 
 The queue is 1,133 records. Each has exactly one basis.
 
@@ -339,8 +343,11 @@ A source may appear in all three. Each note belongs to exactly one.
   implemented, and neither is the companyscope reader. Those four sources get no work order:
   a script could reach them, so `discover` lists them as readers still to write. Work orders
   go only to the sources a person has to read.
-- The recall of discover's screen is unmeasured: what it leaves out is in `seen.csv`, and
-  nobody has read a sample of it yet.
+- The recall of discover's screen is known from two trials only, and the prompt was written
+  after seeing the first answers of both, so they are optimistic: 27 of the 28 AIID records
+  whose Gate MA a person left at yes, and all 19 pages Opus was sure of among 100 pages of the
+  new sources (`out/calibration/screen_document_*_20261213.jsonl`). What it leaves out is in
+  `seen.csv`, with the reason.
 - The test run does not cover the `site` reader: its fixtures have a work-order source only.
 - None of the 27 migrated incidents, now 26 dossiers after one merge, is linked to an AIID
   record. The migration looked for

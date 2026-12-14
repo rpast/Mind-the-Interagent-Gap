@@ -47,7 +47,7 @@ Reportedly Used German Programming Wiki DSEWiki for Coordination and Restriction
 
 `versions/0.2/registry/sources.csv`, edited by a person, read by the script: 26 sources with their
 role (`baseline`, `discovery`, `reference`), access method and reuse terms. AIID, the AI
-Incident Database, is the only `baseline` source. Seven discovery sources are read by `run.py discover`.
+Incident Database, is the only `baseline` source. Eight discovery sources are read by `run.py discover`, where a small model picks the pages to read.
 
 ### 2. Fetch
 

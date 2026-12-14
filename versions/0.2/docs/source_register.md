@@ -9,14 +9,14 @@ and since when. Sources used only for reference, such as the taxonomy paper, are
 | Source | Access | Checked | Candidates | Not judged yet | Incidents | Implemented | Report version | Implemented on | Last query | Comment |
 |---|---|---:|---:|---:|---:|---|---|---|---|---|
 | [AI Incident Database](https://incidentdatabase.ai/) | API | 1857 | 1168 | 0 | 25 | yes | 0.1 | 2026-11-09 | 2026-12-03 | The baseline source |
-| [AI Village operator write-ups](https://aivillageblog.substack.com/archive) | script | 27 | 7 | 0 | 4 | yes | 0.3 (not released yet) | 2026-12-13 | 2026-12-13 | Added in 0.3: every post on the operators' blog is read. 7 records were picked by hand before, in the report since 0.1 |
-| [Antimemetics Multi-Agent Databank](https://databank.antimemetics.institute) | script | 62 | 42 | 42 | 0 | yes | 0.3 (not released yet) | 2026-12-13 | 2026-12-13 | A library of research papers, not an incident database |
-| [Anthropic safety reporting](https://www.anthropic.com/news) | script | 512 | 37 | 37 | 0 | yes | 0.3 (not released yet) | 2026-12-13 | 2026-12-13 | PDFs, such as system cards and reports, are not read |
-| [OpenAI incident reports](https://openai.com/) | script | 694 | 29 | 29 | 0 | yes | 0.3 (not released yet) | 2026-12-13 | 2026-12-13 | PDFs, such as system cards and reports, are not read |
-| [METR](https://metr.org/) | script | 98 | 19 | 19 | 0 | yes | 0.3 (not released yet) | 2026-12-13 | 2026-12-13 | PDFs, such as system cards and reports, are not read |
-| [UK AI Safety Institute](https://www.aisi.gov.uk/) | script | 184 | 14 | 14 | 0 | yes | 0.3 (not released yet) | 2026-12-13 | 2026-12-13 | PDFs, such as system cards and reports, are not read |
-| [Google DeepMind](https://deepmind.google/) | script | 688 | 10 | 10 | 0 | yes | 0.3 (not released yet) | 2026-12-13 | 2026-12-13 | PDFs, such as system cards and reports, are not read |
-| [CeSIA, French Center for AI Safety](https://cesia.org/) | script | 63 | 1 | 1 | 0 | yes | 0.3 (not released yet) | 2026-12-13 | 2026-12-13 | English pages only |
+| [AI Village operator write-ups](https://aivillageblog.substack.com/archive) | script | 27 | 29 | 22 | 4 | yes | 0.3 (not released yet) | 2026-12-13 | 2026-12-13 | Added in 0.3: every post on the operators' blog is read. 7 records were picked by hand before, in the report since 0.1 |
+| [OpenAI incident reports](https://openai.com/) | script | 694 | 76 | 76 | 0 | yes | 0.3 (not released yet) | 2026-12-13 | 2026-12-13 | PDFs, such as system cards and reports, are not read |
+| [Antimemetics Multi-Agent Databank](https://databank.antimemetics.institute) | script | 62 | 46 | 46 | 0 | yes | 0.3 (not released yet) | 2026-12-13 | 2026-12-13 | A library of research papers, not an incident database |
+| [Anthropic safety reporting](https://www.anthropic.com/news) | script | 512 | 44 | 44 | 0 | yes | 0.3 (not released yet) | 2026-12-13 | 2026-12-13 | PDFs, such as system cards and reports, are not read |
+| [METR](https://metr.org/) | script | 98 | 20 | 20 | 0 | yes | 0.3 (not released yet) | 2026-12-13 | 2026-12-13 | PDFs, such as system cards and reports, are not read |
+| [UK AI Safety Institute](https://www.aisi.gov.uk/) | script | 184 | 18 | 18 | 0 | yes | 0.3 (not released yet) | 2026-12-13 | 2026-12-13 | PDFs, such as system cards and reports, are not read |
+| [CeSIA, French Center for AI Safety](https://cesia.org/) | script | 63 | 7 | 7 | 0 | yes | 0.3 (not released yet) | 2026-12-13 | 2026-12-13 | English pages only |
+| [Google DeepMind](https://deepmind.google/) | script | 688 | 4 | 4 | 0 | yes | 0.3 (not released yet) | 2026-12-13 | 2026-12-13 | PDFs, such as system cards and reports, are not read |
 | [Agent Incident Registry (Enkrypt AI)](https://air.enkryptai.com/) | export | 15 | 15 | 0 | 7 | off | – | – | 2026-10-25 | Switched off for report 0.3: nothing is downloaded or extracted from it, since its terms ask for contact before reuse and no permission has been given. The records picked by hand stay, in the report since 0.1 |
 | [LessWrong](https://www.lesswrong.com/graphql) | API | 5 | 5 | 0 | 0 | no | – | – | 2026-10-25 | Not in report 0.3: it needs a reader of its own for posts, not written yet. Records picked by hand stay; a second source for some incidents |
 | [AI Agent Incident Register (companyscope)](https://companyscope.io/api/register) | API | 0 | 0 | 0 | 0 | no | – | – | – | No reader written. A trial look at its 28 entries found many already in AIID |
@@ -28,7 +28,7 @@ and since when. Sources used only for reference, such as the taxonomy paper, are
 | [OECD AI Incidents Monitor](https://oecd.ai/en/incidents) | manual | 0 | 0 | 0 | 0 | no | – | – | – | Not looked through yet |
 | [Redwood Research](https://blog.redwoodresearch.org/) | manual | 0 | 0 | 0 | 0 | no | – | – | – | The blog's robots.txt shuts out Claude's crawlers |
 | Curator write-ups | manual | 0 | 0 | 0 | 0 | no | – | – | – | Incidents the curator writes up, added with `update --manual`. None so far |
-| **Total** | – | **4205** | **1347** | **152** | **36** | – | – | – | – | – |
+| **Total** | – | **4205** | **1432** | **237** | **36** | – | – | – | – | – |
 
 ## How to read it
 

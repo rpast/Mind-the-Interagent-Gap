@@ -9,28 +9,6 @@
 
 **To do:** open the URL, find incidents involving two or more AI agents that are not already in `versions/0.2/records/`, and save what you find to `versions/0.2/raw/mit_navigator/` as JSON lines with at least `source_record_id`, `title`, `text`, `date` and `url`. Then run `python versions/0.2/pipeline/run.py normalise mit_navigator`.
 
-## Agent Incident Registry (Enkrypt AI) (`air_enkrypt`)
-
-- URL: https://air.enkryptai.com/
-- Access: browser — a script cannot reach this.
-- Last fetched: 2026-10-25
-- Reuse: permission_needed
-- Multi-agent label: yes at multi_agent_system attack surface
-- Caveat: Contact Enkrypt before reusing the data. Tagging is incomplete: the Hugging Face swarm is missing from the multi_agent_system view. JS-rendered.
-
-**To do:** open the URL, find incidents involving two or more AI agents that are not already in `versions/0.2/records/`, and save what you find to `versions/0.2/raw/air_enkrypt/` as JSON lines with at least `source_record_id`, `title`, `text`, `date` and `url`. Then run `python versions/0.2/pipeline/run.py normalise air_enkrypt`.
-
-## AI Village operator write-ups (`aivillage`)
-
-- URL: https://aivillageblog.substack.com/archive
-- Access: manual — a script cannot reach this.
-- Last fetched: 2026-10-26
-- Reuse: unknown
-- Multi-agent label: no
-- Caveat: The Substack copies are reachable where theaidigest.org and X are not. All 7 of our AI Village incidents are absent from AIID entirely.
-
-**To do:** open the URL, find incidents involving two or more AI agents that are not already in `versions/0.2/records/`, and save what you find to `versions/0.2/raw/aivillage/` as JSON lines with at least `source_record_id`, `title`, `text`, `date` and `url`. Then run `python versions/0.2/pipeline/run.py normalise aivillage`.
-
 ## OECD AI Incidents Monitor (`oecd_aim`)
 
 - URL: https://oecd.ai/en/incidents
