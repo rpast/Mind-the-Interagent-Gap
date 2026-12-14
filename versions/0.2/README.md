@@ -1,5 +1,10 @@
 # 0.2
 
+> **Frozen on 2026-12-14**, at the state of report 0.2.5.1. This tree was copied whole to
+> `versions/0.3/`, which is the live build and carries its data on. `versions/0.2/` still
+> runs, but gets no new data and no new features; do not write to it. Its docs below
+> describe it as it was.
+
 **Owner:** [@rpast](https://github.com/rpast)
 
 The current build. It began on 2026-11-25 as a copy of `versions/mvp/` (started from zero on
@@ -71,7 +76,7 @@ each change of state. `run.py runs` lists them; `run.py runs RUN` prints what ch
 - `--refetch`: fetch AIID afresh; needs the AIID token (`--token-file F`) and network
 - `--manual DIR`: add incidents the curator wrote up by hand, one `.txt` or `.md` per
   incident; Gate MA is yes on the curator's word; Gate H is still judged
-- `--discover`: read the sites of the discovery sources for new candidates (`docs/input_layer.md`)
+- `--discover`: search the discovery sources. A placeholder: not built yet
 
 Reading sources and judging are not in `run.py`. They are the `/classify-incidents` skill,
 run in Claude Code. The labels are not the model's: `run.py derive` applies the rules in

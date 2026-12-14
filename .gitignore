@@ -25,8 +25,8 @@ shots/
 resources/*.pdf
 !resources/README.md
 
-# The pipeline trees: versions/mvp/ (frozen) and versions/0.2/ (live) have the same layout, so the same
-# rules apply to both.
+# The pipeline trees: versions/mvp/ and versions/0.2/ (frozen) and versions/0.3/ (live) have the same layout, so the same
+# rules apply to all three.
 # Local Python environment for the notebooks
 versions/mvp/notebooks/venv/
 versions/0.2/notebooks/venv/
@@ -65,3 +65,22 @@ versions/0.2/.dev/
 # discover: the texts of the pages it read are their authors'; only the list and short
 # extracts are tracked
 versions/0.2/raw/*/pages/
+
+# versions/0.3/, the live build since 2026-12-14: the rules of versions/0.2/, for the same reasons
+versions/0.3/notebooks/venv/
+versions/0.3/raw/aiid/*.csv
+versions/0.3/state/run.json
+versions/0.3/state/run.json.tmp
+versions/0.3/state/runs/
+versions/0.3/review/*.xlsx
+versions/0.3/review/*.xlsx.tmp
+versions/0.3/review/*.tmp
+versions/0.3/review/.~lock.*
+versions/0.3/ledger/ledger.lock
+versions/0.3/ledger/ledger.csv.tmp
+versions/0.3/.dev/
+versions/0.3/raw/*/pages/
+
+# Development notes: internal plans, reviews and to-do lists, kept apart from the docs for
+# readers of the index (curator, 2026-12-15). Never committed
+versions/0.3/docs/dev_notes/

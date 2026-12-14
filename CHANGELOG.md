@@ -2,8 +2,8 @@
 
 Versions of the published report, the *Multi-Agent Risk Index* (until 0.2.5.1 *Multi-agent AI
 incidents taxonomy mapping*), newest first. The report is work in progress: incidents, labels and counts can change from one
-version to the next. A version's number is in `versions/0.2/pipeline/report/VERSION`; the build
-tree's folder follows its first two parts (`versions/0.2/`).
+version to the next. A version's number is in `versions/0.3/pipeline/report/VERSION`; the build
+tree's folder follows its first two parts (`versions/0.3/`).
 
 Each entry says what a reader of the report would notice: the incidents counted, the labels,
 the method, the page. The commit history holds the detail.
@@ -136,7 +136,7 @@ the method, the page. The commit history holds the detail.
 - MIG-0382 (DisMech curation agent) is out: one agent could have taken the relayed task
   alone.
 - The 284 AIID records left undecided on the record sheet are decided out, on a stratified
-  spot check of 43 that found no wrong out (`versions/0.2/review/spot_checks.md`).
+  spot check of 43 that found no wrong out (`versions/0.3/review/spot_checks.md`).
 
 **Labels**
 - Instances revised on review: MIG-0016 is I35, with I28 dropped; MIG-0017 carries I28,

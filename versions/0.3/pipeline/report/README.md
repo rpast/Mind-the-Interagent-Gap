@@ -1,0 +1,91 @@
+# The report
+
+The published report: one page for readers, the successor to the PoC's
+`versions/poc/build/dashboard_template.html`. Built by its own step, from what the last `index`
+wrote:
+
+    python versions/0.3/pipeline/run.py index     # if the dossiers changed
+    python versions/0.3/pipeline/run.py report    # -> versions/0.3/out/index_report.html and ./index.html
+
+`report` is deliberately not part of `update`, `viz` or `serve`. The index is rebuilt on
+every run; a report is built when someone decides the index is worth reporting.
+
+| file | what |
+|---|---|
+| `head.html` | title, fonts and all CSS |
+| `body.html` | the sections; the §5 flowchart SVG is pasted in from `flow.py` |
+| `app.js` | renders every figure and the table from the inlined data; the shared click filter and side panel |
+| `VERSION` | the report's version, shown in the top bar and above the title |
+| `flow.py` | writes the §5 method flowchart as SVG (`flow.svg`), to paste into `body.html` by hand |
+
+`stage_report` in `run.py` gathers the data (`report_data`) and joins the three parts into
+one file with the data inlined; it opens on file://. The data is
+`versions/0.3/out/incident_index.csv`, each dossier's canonical link, `versions/0.3/taxonomy/risks.csv` and
+`instances.csv`, and `versions/0.3/registry/sources.csv`.
+
+The report shows the incidents and hazards in the index: the dossiers whose decided Gate MA
+and Gate H make them admitted (`in_index`). Those decided out, out kept or unclear are left
+out of it entirely; they stay in `versions/0.3/out/incident_index.csv` with their outcome,
+and in their dossiers. Every count, figure and chart is over incidents; hazards are counted
+apart: the lede names their number, and the table's outcome switch shows them. With no
+hazard yet, the chip says "none yet" and cannot be clicked into an empty table.
+
+**The report always shows the labels, and never lets a proposal pass for a decision.**
+Where a person has decided a label it shows the decision; where nobody has, it shows the
+pipeline's proposal, marked `proposed` in the table cell, the dossier view and the CSV, and
+counted apart ("proposed, not yet decided") wherever a count rests on it. `report_data`
+carries, per incident, `p`: the labels that are proposals (from the ledger's `*_decision`
+and `*_proposed` columns). The CSV adds a `<label>_status` column, `decided` or `proposed`,
+after each label. The dossier's "Classifier answers" paragraph and its "Verification
+notes" are left out of the page.
+
+## Version and dates
+
+- **Version** comes from `VERSION`. Change it by hand when a release's scope changes:
+  0.1 mapped failure modes only, built from `versions/mvp/`; 0.2 from `versions/0.2/`, 0.3 from
+  `versions/0.3/`: the folder's name follows this version. Every version gets an entry in `CHANGELOG.md` at the
+  repository's root, written by hand with the version: what a reader would notice.
+- **Work in progress.** A notice at the top of the page says the report is still being
+  built and its values can change, and links to the changelog. It stays until the curator
+  decides the report is stable.
+- **Sources last refreshed** is the AIID fetch date in `versions/0.3/raw/aiid/FETCHED.md`. Sources
+  added by hand have no fetch date, so the page shows none for them.
+- **Index as of** is `generated_at` in `versions/0.3/state/pipeline.json`, written by `index`.
+
+## Publishing
+
+The claude.ai page is a separate copy. It changes only when
+`versions/0.3/out/index_report.html` is published to it, which is always a deliberate step,
+never automatic.
+
+GitHub Pages serves `index.html` at the repository's root. `report` writes it as a copy of
+`versions/0.3/out/index_report.html`, so the two never differ; never edit it by hand. It goes live
+when it reaches the branch Pages publishes from, so merging to that branch publishes the
+report too.
+
+## Design decisions
+
+- Counts only. No score or grounding, since scoring is parked.
+- Failure modes come only from the dossier's `failure_mode`. Risk factors come only from the
+  incident's `risk_factors`, decided by a person on sheet 2; no incident is given one through
+  its instances or its failure mode, and no figure links the two. §1 counts them in rows of
+  their own below the failure modes; an incident with several counts in each.
+- The four result figures sit in one row; two by two below 860px, one column below 480px.
+- One set of filters for the whole page, the global filters: the evidence type, a label picked
+  by a click on any label, number, bar, quarter, month or year, and one filter per table column. They are set
+  in the Filters menu under the top bar's button and apply to every chart and to the table.
+  Each chart and the table has its own switch that sets them aside for it alone. The table's
+  outcome switch (incidents, hazards or both) and the presumed-instances switch live in the
+  same menu; the outcome switch filters the table only, since every chart counts incidents.
+  The table itself carries no filters. The lede, the findings and the check line describe the
+  whole index and are not filtered.
+- The instance matrix (§2) lists instances flat, in id order, against two groups of columns
+  ruled apart: failure modes, then risk factors, each with its own None. An incident has at
+  most one failure mode and can have several risk factors, so the groups are counted apart
+  and shaded on their own scales. Failure modes and risk factors map one to many in Hammond
+  et al.; the page says so and draws no such link. It stands at full height, its header stuck
+  under the top bar; below 900px it scrolls sideways with the instance's id and name pinned.
+  The incident table (§4) stands at full height too, with its header stuck the same way.
+- Each section is a window (`.fold`): a frame with the § label on a tab above it. The tab and
+  the headline fold it.
+- The top bar folds to its title and Filters; the choice is kept in the reader's browser.

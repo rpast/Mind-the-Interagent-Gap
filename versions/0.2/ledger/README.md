@@ -26,7 +26,7 @@ produced for it. It is the source of truth for every column it holds. The design
 | | `content_hash` | the hash of its newest version (`records/<source>.jsonl`) |
 | | `external_ma_label` | outside raters' answers to the multi-agent question, `rater=value` |
 | prefilter | `queued` | `true` if a prefilter rule queued it for reading |
-| | `queue_basis` | the rule: `recent`, `frozen`, `manual` or `found` |
+| | `queue_basis` | the rule: `recent`, `frozen` or `manual` |
 | | `flags` | `label` (an outside rater said yes or maybe), `keyword`, or both |
 | | `keyword_terms`, `label_values` | what set the flags |
 | readiness | `read_depth` | how far the source was read: `record` … `primary_full`, `curator`, `unreadable` |

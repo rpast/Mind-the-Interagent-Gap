@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-14",
-  "generated_at": "2026-12-14T04:51",
+  "generated": "2026-12-13",
+  "generated_at": "2026-12-13T17:20",
   "incidents": [
     {
       "actor_count": "2+",
@@ -1958,12 +1958,7 @@
       "discover": [
         {
           "exists": true,
-          "label": "Where each site lists its pages",
-          "path": "registry/discovery_sites.csv"
-        },
-        {
-          "exists": true,
-          "label": "What it found, one folder per source",
+          "label": "Where its finds would be saved",
           "path": "raw/"
         }
       ],
@@ -2257,15 +2252,15 @@
     "checks": [
       {
         "eq": "fetch: in = out + ends here + waiting",
-        "lhs": 2121,
+        "lhs": 1884,
         "ok": true,
-        "rhs": 2121
+        "rhs": 1884
       },
       {
         "eq": "fetch: by source adds up",
-        "lhs": 2121,
+        "lhs": 1884,
         "ok": true,
-        "rhs": 2121
+        "rhs": 1884
       },
       {
         "eq": "manual: in = out + ends here + waiting",
@@ -2281,75 +2276,75 @@
       },
       {
         "eq": "normalise: in = sum of the edges into it",
-        "lhs": 2121,
+        "lhs": 1884,
         "ok": true,
-        "rhs": 2121
+        "rhs": 1884
       },
       {
         "eq": "normalise: in = out + ends here + waiting",
-        "lhs": 2121,
+        "lhs": 1884,
         "ok": true,
-        "rhs": 2121
+        "rhs": 1884
       },
       {
         "eq": "normalise: by source adds up",
-        "lhs": 2121,
+        "lhs": 1884,
         "ok": true,
-        "rhs": 2121
+        "rhs": 1884
       },
       {
         "eq": "prefilter: in = sum of the edges into it",
-        "lhs": 2121,
+        "lhs": 1884,
         "ok": true,
-        "rhs": 2121
+        "rhs": 1884
       },
       {
         "eq": "prefilter: in = out + ends here + waiting",
-        "lhs": 2121,
+        "lhs": 1884,
         "ok": true,
-        "rhs": 2121
+        "rhs": 1884
       },
       {
         "eq": "prefilter: by source adds up",
-        "lhs": 2121,
+        "lhs": 1884,
         "ok": true,
-        "rhs": 2121
+        "rhs": 1884
       },
       {
         "eq": "readrec: in = sum of the edges into it",
-        "lhs": 1367,
+        "lhs": 1132,
         "ok": true,
-        "rhs": 1367
+        "rhs": 1132
       },
       {
         "eq": "readrec: in = out + ends here + waiting",
-        "lhs": 1367,
+        "lhs": 1132,
         "ok": true,
-        "rhs": 1367
+        "rhs": 1132
       },
       {
         "eq": "readrec: by source adds up",
-        "lhs": 1367,
+        "lhs": 1132,
         "ok": true,
-        "rhs": 1367
+        "rhs": 1132
       },
       {
         "eq": "readsrc: in = sum of the edges into it",
-        "lhs": 483,
+        "lhs": 485,
         "ok": true,
-        "rhs": 483
+        "rhs": 485
       },
       {
         "eq": "readsrc: in = out + ends here + waiting",
-        "lhs": 483,
+        "lhs": 485,
         "ok": true,
-        "rhs": 483
+        "rhs": 485
       },
       {
         "eq": "readsrc: by source adds up",
-        "lhs": 483,
+        "lhs": 485,
         "ok": true,
-        "rhs": 483
+        "rhs": 485
       },
       {
         "eq": "outscope: in = sum of the edges into it",
@@ -2371,129 +2366,129 @@
       },
       {
         "eq": "ready: in = sum of the edges into it",
-        "lhs": 395,
+        "lhs": 397,
         "ok": true,
-        "rhs": 395
+        "rhs": 397
       },
       {
         "eq": "ready: in = out + ends here + waiting",
-        "lhs": 395,
+        "lhs": 397,
         "ok": true,
-        "rhs": 395
+        "rhs": 397
       },
       {
         "eq": "ready: by source adds up",
-        "lhs": 395,
+        "lhs": 397,
         "ok": true,
-        "rhs": 395
+        "rhs": 397
       },
       {
         "eq": "extract: in = sum of the edges into it",
-        "lhs": 395,
+        "lhs": 397,
         "ok": true,
-        "rhs": 395
+        "rhs": 397
       },
       {
         "eq": "extract: in = out + ends here + waiting",
-        "lhs": 395,
+        "lhs": 397,
         "ok": true,
-        "rhs": 395
+        "rhs": 397
       },
       {
         "eq": "extract: by source adds up",
-        "lhs": 395,
+        "lhs": 397,
         "ok": true,
-        "rhs": 395
+        "rhs": 397
       },
       {
         "eq": "gate1: in = sum of the edges into it",
-        "lhs": 395,
+        "lhs": 397,
         "ok": true,
-        "rhs": 395
+        "rhs": 397
       },
       {
         "eq": "gate1: in = out + ends here + waiting",
-        "lhs": 395,
+        "lhs": 397,
         "ok": true,
-        "rhs": 395
+        "rhs": 397
       },
       {
         "eq": "gate1: by source adds up",
-        "lhs": 395,
+        "lhs": 397,
         "ok": true,
-        "rhs": 395
+        "rhs": 397
       },
       {
         "eq": "evtype: in = sum of the edges into it",
-        "lhs": 395,
+        "lhs": 397,
         "ok": true,
-        "rhs": 395
+        "rhs": 397
       },
       {
         "eq": "evtype: in = out + ends here + waiting",
-        "lhs": 395,
+        "lhs": 397,
         "ok": true,
-        "rhs": 395
+        "rhs": 397
       },
       {
         "eq": "evtype: by source adds up",
-        "lhs": 395,
+        "lhs": 397,
         "ok": true,
-        "rhs": 395
+        "rhs": 397
       },
       {
         "eq": "gate2: in = sum of the edges into it",
-        "lhs": 395,
+        "lhs": 397,
         "ok": true,
-        "rhs": 395
+        "rhs": 397
       },
       {
         "eq": "gate2: in = out + ends here + waiting",
-        "lhs": 395,
+        "lhs": 397,
         "ok": true,
-        "rhs": 395
+        "rhs": 397
       },
       {
         "eq": "gate2: by source adds up",
-        "lhs": 395,
+        "lhs": 397,
         "ok": true,
-        "rhs": 395
+        "rhs": 397
       },
       {
         "eq": "scope: in = sum of the edges into it",
-        "lhs": 395,
+        "lhs": 397,
         "ok": true,
-        "rhs": 395
+        "rhs": 397
       },
       {
         "eq": "scope: in = out + ends here + waiting",
-        "lhs": 395,
+        "lhs": 397,
         "ok": true,
-        "rhs": 395
+        "rhs": 397
       },
       {
         "eq": "scope: by source adds up",
-        "lhs": 395,
+        "lhs": 397,
         "ok": true,
-        "rhs": 395
+        "rhs": 397
       },
       {
         "eq": "review: in = sum of the edges into it",
-        "lhs": 3,
+        "lhs": 5,
         "ok": true,
-        "rhs": 3
+        "rhs": 5
       },
       {
         "eq": "review: in = out + ends here + waiting",
-        "lhs": 3,
+        "lhs": 5,
         "ok": true,
-        "rhs": 3
+        "rhs": 5
       },
       {
         "eq": "review: by source adds up",
-        "lhs": 3,
+        "lhs": 5,
         "ok": true,
-        "rhs": 3
+        "rhs": 5
       },
       {
         "eq": "dossiers: in = sum of the edges into it",
@@ -2551,51 +2546,51 @@
       },
       {
         "eq": "instances: in = sum of the edges into it",
-        "lhs": 3,
+        "lhs": 5,
         "ok": true,
-        "rhs": 3
+        "rhs": 5
       },
       {
         "eq": "instances: in = out + ends here + waiting",
-        "lhs": 3,
+        "lhs": 5,
         "ok": true,
-        "rhs": 3
+        "rhs": 5
       },
       {
         "eq": "instances: by source adds up",
-        "lhs": 3,
+        "lhs": 5,
         "ok": true,
-        "rhs": 3
+        "rhs": 5
       },
       {
         "eq": "records = already in a dossier + queued + not queued",
-        "lhs": 2121,
+        "lhs": 1884,
         "ok": true,
-        "rhs": 2121
+        "rhs": 1884
       },
       {
         "eq": "queued = sent to reading + added by hand",
-        "lhs": 1367,
+        "lhs": 1132,
         "ok": true,
-        "rhs": 1367
+        "rhs": 1132
       },
       {
         "eq": "read the record = read + not read yet",
-        "lhs": 1367,
+        "lhs": 1132,
         "ok": true,
-        "rhs": 1367
+        "rhs": 1132
       },
       {
         "eq": "derived = incident + hazard + out kept + out + needs a person",
-        "lhs": 395,
+        "lhs": 397,
         "ok": true,
-        "rhs": 395
+        "rhs": 397
       },
       {
         "eq": "derived = decided in + decided out + unclear + already in a dossier + left to decide",
-        "lhs": 395,
+        "lhs": 397,
         "ok": true,
-        "rhs": 395
+        "rhs": 397
       },
       {
         "eq": "left to decide = undecided rows on the decide-scope sheet",
@@ -2605,15 +2600,15 @@
       },
       {
         "eq": "decided in = in an incident + no dossier + awaiting duplicate_of",
-        "lhs": 3,
+        "lhs": 5,
         "ok": true,
-        "rhs": 3
+        "rhs": 5
       },
       {
         "eq": "ledger: every loaded record has one stage",
-        "lhs": 2121,
+        "lhs": 1884,
         "ok": true,
-        "rhs": 2121
+        "rhs": 1884
       },
       {
         "eq": "ledger: one agent or none = out of scope on the map",
@@ -2629,9 +2624,9 @@
       },
       {
         "eq": "in scope = proposed + already listed + waiting",
-        "lhs": 47,
+        "lhs": 48,
         "ok": true,
-        "rhs": 47
+        "rhs": 48
       },
       {
         "eq": "dossier verdicts add up",
@@ -2687,15 +2682,8 @@
         "by_source": {
           "aiid": 1857,
           "air_enkrypt": 15,
-          "aivillage": 29,
-          "anthropic": 44,
-          "antimemetics": 46,
-          "cesia": 7,
-          "deepmind": 4,
-          "lesswrong": 5,
-          "metr": 20,
-          "openai_reports": 76,
-          "uk_aisi": 18
+          "aivillage": 7,
+          "lesswrong": 5
         },
         "files": [
           "raw/aiid/",
@@ -2717,48 +2705,13 @@
               },
               {
                 "label": "aivillage",
-                "n": 29,
-                "tech": "records/aivillage.jsonl"
-              },
-              {
-                "label": "anthropic",
-                "n": 44,
-                "tech": "records/anthropic.jsonl"
-              },
-              {
-                "label": "antimemetics",
-                "n": 46,
-                "tech": "records/antimemetics.jsonl"
-              },
-              {
-                "label": "cesia",
                 "n": 7,
-                "tech": "records/cesia.jsonl"
-              },
-              {
-                "label": "deepmind",
-                "n": 4,
-                "tech": "records/deepmind.jsonl"
+                "tech": "records/aivillage.jsonl"
               },
               {
                 "label": "lesswrong",
                 "n": 5,
                 "tech": "records/lesswrong.jsonl"
-              },
-              {
-                "label": "metr",
-                "n": 20,
-                "tech": "records/metr.jsonl"
-              },
-              {
-                "label": "openai_reports",
-                "n": 76,
-                "tech": "records/openai_reports.jsonl"
-              },
-              {
-                "label": "uk_aisi",
-                "n": 18,
-                "tech": "records/uk_aisi.jsonl"
               }
             ],
             "title": "Records per source"
@@ -2768,7 +2721,7 @@
             "rows": [
               {
                 "label": "Dated 2024-01-01 or later: queued as candidates",
-                "n": 1101,
+                "n": 1103,
                 "tech": "queue_basis recent in ledger/ledger.csv"
               },
               {
@@ -2783,7 +2736,7 @@
               },
               {
                 "label": "Already in a dossier: a dossier lists it as a source",
-                "n": 65,
+                "n": 63,
                 "tech": "dossier_source_refs()"
               },
               {
@@ -2798,14 +2751,14 @@
         "held": 0,
         "held_label": "",
         "id": "fetch",
-        "in": 2121,
-        "n": 2121,
+        "in": 1884,
+        "n": 1884,
         "origin": true,
         "out": [
           {
             "branch": false,
             "label": "records collected",
-            "n": 2121,
+            "n": 1884,
             "to": "normalise"
           }
         ],
@@ -2848,15 +2801,8 @@
         "by_source": {
           "aiid": 1857,
           "air_enkrypt": 15,
-          "aivillage": 29,
-          "anthropic": 44,
-          "antimemetics": 46,
-          "cesia": 7,
-          "deepmind": 4,
-          "lesswrong": 5,
-          "metr": 20,
-          "openai_reports": 76,
-          "uk_aisi": 18
+          "aivillage": 7,
+          "lesswrong": 5
         },
         "files": [
           "records/<source>.jsonl"
@@ -2865,13 +2811,13 @@
         "held": 0,
         "held_label": "",
         "id": "normalise",
-        "in": 2121,
-        "n": 2121,
+        "in": 1884,
+        "n": 1884,
         "out": [
           {
             "branch": false,
             "label": "records",
-            "n": 2121,
+            "n": 1884,
             "to": "prefilter"
           }
         ],
@@ -2886,15 +2832,8 @@
         "by_source": {
           "aiid": 1857,
           "air_enkrypt": 15,
-          "aivillage": 29,
-          "anthropic": 44,
-          "antimemetics": 46,
-          "cesia": 7,
-          "deepmind": 4,
-          "lesswrong": 5,
-          "metr": 20,
-          "openai_reports": 76,
-          "uk_aisi": 18
+          "aivillage": 7,
+          "lesswrong": 5
         },
         "files": [
           "ledger/ledger.csv",
@@ -2906,47 +2845,7 @@
             "rows": [
               {
                 "label": "aiid",
-                "n": 1130,
-                "tech": "ledger/ledger.csv"
-              },
-              {
-                "label": "aivillage",
-                "n": 22,
-                "tech": "ledger/ledger.csv"
-              },
-              {
-                "label": "anthropic",
-                "n": 44,
-                "tech": "ledger/ledger.csv"
-              },
-              {
-                "label": "antimemetics",
-                "n": 46,
-                "tech": "ledger/ledger.csv"
-              },
-              {
-                "label": "cesia",
-                "n": 7,
-                "tech": "ledger/ledger.csv"
-              },
-              {
-                "label": "deepmind",
-                "n": 4,
-                "tech": "ledger/ledger.csv"
-              },
-              {
-                "label": "metr",
-                "n": 20,
-                "tech": "ledger/ledger.csv"
-              },
-              {
-                "label": "openai_reports",
-                "n": 76,
-                "tech": "ledger/ledger.csv"
-              },
-              {
-                "label": "uk_aisi",
-                "n": 18,
+                "n": 1132,
                 "tech": "ledger/ledger.csv"
               }
             ],
@@ -2956,12 +2855,12 @@
             "rows": [
               {
                 "label": "Already in a dossier: a dossier lists it as a source",
-                "n": 65,
+                "n": 63,
                 "tech": "dossier_source_refs() and not queued in ledger/ledger.csv"
               },
               {
                 "label": "Queued as a candidate",
-                "n": 1367,
+                "n": 1132,
                 "tech": "queued true in ledger/ledger.csv"
               },
               {
@@ -2977,7 +2876,7 @@
             "rows": [
               {
                 "label": "Recent: an AIID record dated 2024-01-01 or later that no outside rater answered no on",
-                "n": 1101,
+                "n": 1103,
                 "tech": "basis recent"
               },
               {
@@ -2989,11 +2888,6 @@
                 "label": "Added by hand",
                 "n": 0,
                 "tech": "basis manual"
-              },
-              {
-                "label": "Found on a discovery source's site",
-                "n": 237,
-                "tech": "basis found: discover.py"
               }
             ],
             "title": "Why each candidate was queued"
@@ -3008,17 +2902,17 @@
               },
               {
                 "label": "Matched a keyword",
-                "n": 150,
+                "n": 45,
                 "tech": "flag keyword"
               },
               {
                 "label": "Flagged by a tag or a keyword: never dismissed on the record text alone",
-                "n": 174,
+                "n": 69,
                 "tech": "is_flagged(flags): flags is not empty"
               },
               {
                 "label": "Not flagged",
-                "n": 1193,
+                "n": 1063,
                 "tech": ""
               }
             ],
@@ -3028,19 +2922,19 @@
         "held": 0,
         "held_label": "",
         "id": "prefilter",
-        "in": 2121,
-        "n": 1367,
+        "in": 1884,
+        "n": 1132,
         "out": [
           {
             "branch": false,
             "label": "already in a dossier",
-            "n": 65,
+            "n": 63,
             "to": "dossiers"
           },
           {
             "branch": false,
             "label": "candidates",
-            "n": 1367,
+            "n": 1132,
             "to": "readrec"
           },
           {
@@ -3114,15 +3008,7 @@
       },
       {
         "by_source": {
-          "aiid": 1130,
-          "aivillage": 22,
-          "anthropic": 44,
-          "antimemetics": 46,
-          "cesia": 7,
-          "deepmind": 4,
-          "metr": 20,
-          "openai_reports": 76,
-          "uk_aisi": 18
+          "aiid": 1132
         },
         "files": [
           "context/<source>.jsonl",
@@ -3133,12 +3019,12 @@
             "rows": [
               {
                 "label": "Read: there is a reading",
-                "n": 1130,
+                "n": 1132,
                 "tech": "a row in context/<source>.jsonl"
               },
               {
                 "label": "Not read yet",
-                "n": 237,
+                "n": 0,
                 "tech": "no context row"
               }
             ],
@@ -3153,18 +3039,18 @@
               },
               {
                 "label": "Sent on: several agents, cannot tell, or flagged",
-                "n": 483,
+                "n": 485,
                 "tech": "every other read record, including those already read deeper"
               }
             ],
             "title": "What the reading of the record settled"
           }
         ],
-        "held": 237,
+        "held": 0,
         "held_label": "not read yet",
         "id": "readrec",
-        "in": 1367,
-        "n": 1130,
+        "in": 1132,
+        "n": 1132,
         "out": [
           {
             "branch": false,
@@ -3175,20 +3061,20 @@
           {
             "branch": false,
             "label": "sent on to the source",
-            "n": 483,
+            "n": 485,
             "to": "readsrc"
           }
         ],
         "rule": "queued records, not added by hand; read = has a context row",
         "run_ended": 0,
         "run_here": [],
-        "run_new": 34,
+        "run_new": 35,
         "run_waiting": 0,
         "stop": []
       },
       {
         "by_source": {
-          "aiid": 483
+          "aiid": 485
         },
         "files": [
           "context/<source>.jsonl"
@@ -3203,12 +3089,12 @@
               },
               {
                 "label": "the original source, read in part",
-                "n": 14,
+                "n": 15,
                 "tech": "primary_partial"
               },
               {
                 "label": "the original source, read in full",
-                "n": 85,
+                "n": 86,
                 "tech": "primary_full"
               }
             ],
@@ -3233,8 +3119,8 @@
         "held": 0,
         "held_label": "waiting for a source reading",
         "id": "readsrc",
-        "in": 483,
-        "n": 483,
+        "in": 485,
+        "n": 485,
         "out": [
           {
             "branch": false,
@@ -3245,14 +3131,14 @@
           {
             "branch": false,
             "label": "ready for the questions",
-            "n": 395,
+            "n": 397,
             "to": "ready"
           }
         ],
         "rule": "best_depth() above record: secondary, curator, primary_partial or primary_full",
         "run_ended": 0,
         "run_here": [],
-        "run_new": 10,
+        "run_new": 11,
         "run_waiting": 0,
         "stop": []
       },
@@ -3537,7 +3423,7 @@
       },
       {
         "by_source": {
-          "aiid": 395
+          "aiid": 397
         },
         "files": [
           "state/readiness.jsonl"
@@ -3547,12 +3433,12 @@
             "rows": [
               {
                 "label": "Original source read in full",
-                "n": 46,
+                "n": 47,
                 "tech": "scope ready"
               },
               {
                 "label": "Facts from a partial or secondary reading",
-                "n": 349,
+                "n": 350,
                 "tech": "scope provisional"
               },
               {
@@ -3567,26 +3453,26 @@
         "held": 0,
         "held_label": "",
         "id": "ready",
-        "in": 395,
-        "n": 395,
+        "in": 397,
+        "n": 397,
         "out": [
           {
             "branch": false,
             "label": "ready for the questions",
-            "n": 395,
+            "n": 397,
             "to": "extract"
           }
         ],
         "rule": "readiness() scope ready or provisional, not out at the reading",
         "run_ended": 0,
         "run_here": [],
-        "run_new": 9,
+        "run_new": 10,
         "run_waiting": 0,
         "stop": []
       },
       {
         "by_source": {
-          "aiid": 395
+          "aiid": 397
         },
         "files": [
           "proposals/extract_gate.<date>.jsonl"
@@ -3606,7 +3492,7 @@
               },
               {
                 "label": "medium",
-                "n": 234,
+                "n": 236,
                 "tech": "confidence medium"
               }
             ],
@@ -3616,26 +3502,26 @@
         "held": 0,
         "held_label": "no facts extracted yet",
         "id": "extract",
-        "in": 395,
-        "n": 395,
+        "in": 397,
+        "n": 397,
         "out": [
           {
             "branch": false,
             "label": "facts extracted",
-            "n": 395,
+            "n": 397,
             "to": "gate1"
           }
         ],
         "rule": "distinct ready records with an extract_gate proposal: proposal_rows('extract_gate')",
         "run_ended": 0,
         "run_here": [],
-        "run_new": 9,
+        "run_new": 10,
         "run_waiting": 0,
         "stop": []
       },
       {
         "by_source": {
-          "aiid": 395
+          "aiid": 397
         },
         "files": [
           "ledger/ledger.csv",
@@ -3647,12 +3533,12 @@
             "rows": [
               {
                 "label": "Records counted here: queued, read, extracted and derived",
-                "n": 395,
+                "n": 397,
                 "tech": "reached Gate MA through the queue"
               },
               {
                 "label": "Records with rules' answers that went straight to a dossier, not counted here",
-                "n": 61,
+                "n": 59,
                 "tech": "rules' answer, not queued"
               },
               {
@@ -3662,7 +3548,7 @@
               },
               {
                 "label": "Of those, the rules proposed: Incident: multi-agent, harm done",
-                "n": 41,
+                "n": 39,
                 "tech": "not counted, outcome incident"
               },
               {
@@ -3693,7 +3579,7 @@
               },
               {
                 "label": "Yes: more than one agent was needed",
-                "n": 30,
+                "n": 32,
                 "tech": "gate_ma yes"
               }
             ],
@@ -3704,7 +3590,7 @@
             "rows": [
               {
                 "label": "Presumed: an attack by several agents, what their number added not reported",
-                "n": 29,
+                "n": 31,
                 "tech": "ma_basis presumed"
               },
               {
@@ -3720,7 +3606,7 @@
             "rows": [
               {
                 "label": "Done: the failure did harm",
-                "n": 30,
+                "n": 32,
                 "tech": "gate_h done"
               }
             ],
@@ -3731,7 +3617,7 @@
             "rows": [
               {
                 "label": "Incident: multi-agent, harm done",
-                "n": 30,
+                "n": 32,
                 "tech": "outcome incident"
               },
               {
@@ -3757,7 +3643,7 @@
               },
               {
                 "label": "Needs a person; would be yes by the presumption if confirmed",
-                "n": 29,
+                "n": 31,
                 "tech": "status review, by_presumption true"
               }
             ],
@@ -3783,7 +3669,7 @@
               },
               {
                 "label": "extract_gate@v7",
-                "n": 11,
+                "n": 13,
                 "tech": "verdict prompt"
               }
             ],
@@ -3793,26 +3679,26 @@
         "held": 0,
         "held_label": "derive not run on it yet",
         "id": "gate1",
-        "in": 395,
-        "n": 395,
+        "in": 397,
+        "n": 397,
         "out": [
           {
             "branch": false,
             "label": "Gate IN's answers",
-            "n": 395,
+            "n": 397,
             "to": "evtype"
           }
         ],
         "rule": "ledger/ledger.csv columns rules_gate_ma, rules_ma_basis, rules_gate_h, rules_outcome, rules 2026-12-09",
         "run_ended": 0,
         "run_here": [],
-        "run_new": 9,
+        "run_new": 10,
         "run_waiting": 0,
         "stop": []
       },
       {
         "by_source": {
-          "aiid": 395
+          "aiid": 397
         },
         "files": [
           "ledger/ledger.csv",
@@ -3834,7 +3720,7 @@
               },
               {
                 "label": "Real world",
-                "n": 376,
+                "n": 378,
                 "tech": "evidence_type real_world"
               },
               {
@@ -3849,26 +3735,26 @@
         "held": 0,
         "held_label": "",
         "id": "evtype",
-        "in": 395,
-        "n": 395,
+        "in": 397,
+        "n": 397,
         "out": [
           {
             "branch": false,
             "label": "with an evidence type, or none",
-            "n": 395,
+            "n": 397,
             "to": "gate2"
           }
         ],
         "rule": "labels_of(verdict).evidence_type over the records Gate MA answered",
         "run_ended": 0,
         "run_here": [],
-        "run_new": 9,
+        "run_new": 10,
         "run_waiting": 0,
         "stop": []
       },
       {
         "by_source": {
-          "aiid": 395
+          "aiid": 397
         },
         "files": [
           "ledger/ledger.csv",
@@ -3885,7 +3771,7 @@
               },
               {
                 "label": "None of the three",
-                "n": 27,
+                "n": 29,
                 "tech": "failure_mode none"
               },
               {
@@ -3901,7 +3787,7 @@
             "rows": [
               {
                 "label": "Incident: multi-agent, harm done",
-                "n": 30,
+                "n": 32,
                 "tech": "outcome incident"
               },
               {
@@ -3922,7 +3808,7 @@
             "rows": [
               {
                 "label": "The model was not highly confident",
-                "n": 297,
+                "n": 299,
                 "tech": "review_why confidence not high"
               },
               {
@@ -3937,12 +3823,12 @@
               },
               {
                 "label": "Classification: unclear whether they cooperated",
-                "n": 29,
+                "n": 31,
                 "tech": "review_why cooperation_occurred"
               },
               {
                 "label": "Classification: unclear how their goals relate",
-                "n": 24,
+                "n": 26,
                 "tech": "review_why objective_relation"
               },
               {
@@ -3962,26 +3848,26 @@
         "held": 0,
         "held_label": "",
         "id": "gate2",
-        "in": 395,
-        "n": 395,
+        "in": 397,
+        "n": 397,
         "out": [
           {
             "branch": false,
             "label": "the rules' answers",
-            "n": 395,
+            "n": 397,
             "to": "scope"
           }
         ],
         "rule": "labels_of(verdict).failure_mode and status, rules 2026-12-09",
         "run_ended": 0,
         "run_here": [],
-        "run_new": 9,
+        "run_new": 10,
         "run_waiting": 0,
         "stop": []
       },
       {
         "by_source": {
-          "aiid": 395
+          "aiid": 397
         },
         "files": [
           "review/1_records.csv",
@@ -3994,7 +3880,7 @@
             "rows": [
               {
                 "label": "The rules proposed Gate MA yes: a person admitted it (incident or hazard)",
-                "n": 3,
+                "n": 5,
                 "tech": "rules_say in; in"
               },
               {
@@ -4034,7 +3920,7 @@
             "rows": [
               {
                 "label": "Incident: multi-agent, harm done",
-                "n": 30,
+                "n": 32,
                 "tech": "outcome incident"
               },
               {
@@ -4074,13 +3960,13 @@
         "held": 0,
         "held_label": "left to decide",
         "id": "scope",
-        "in": 395,
-        "n": 395,
+        "in": 397,
+        "n": 397,
         "out": [
           {
             "branch": false,
             "label": "decided in",
-            "n": 3,
+            "n": 5,
             "to": "instances"
           },
           {
@@ -4175,7 +4061,7 @@
             "title": "Suspected AI-Assisted Hack of U.S. SAT Administrator College Board Reportedly Exposed Account Data and Disrupted Financial Aid Applications"
           }
         ],
-        "run_new": 9,
+        "run_new": 10,
         "run_waiting": 0,
         "stop": [
           {
@@ -4190,7 +4076,7 @@
       },
       {
         "by_source": {
-          "aiid": 3
+          "aiid": 5
         },
         "files": [
           "review/1_records.csv",
@@ -4202,12 +4088,12 @@
             "rows": [
               {
                 "label": "Decided in by a person",
-                "n": 3,
+                "n": 5,
                 "tech": "newest scope decision in"
               },
               {
                 "label": "In an incident: a dossier lists the record",
-                "n": 0,
+                "n": 2,
                 "tech": "duplicate_of new, or an incident's MARI key"
               },
               {
@@ -4227,20 +4113,20 @@
         "held": 0,
         "held_label": "awaiting duplicate_of",
         "id": "review",
-        "in": 3,
-        "n": 3,
+        "in": 5,
+        "n": 5,
         "out": [
           {
             "branch": false,
             "label": "to an incident: a new dossier, or joined to one",
-            "n": 0,
+            "n": 2,
             "to": "dossiers"
           }
         ],
         "rule": "records a person decided in; duplicate_of new makes the dossier, a MARI key joins the record to that incident; run.py review reads the sheet",
         "run_ended": 0,
         "run_here": [],
-        "run_new": 0,
+        "run_new": 1,
         "run_waiting": 0,
         "stop": [
           {
@@ -4490,11 +4376,6 @@
                 "tech": "ledger stage"
               },
               {
-                "label": "2 Reading: not yet judged",
-                "n": 237,
-                "tech": "ledger stage"
-              },
-              {
                 "label": "4 Person: decided out",
                 "n": 384,
                 "tech": "ledger stage"
@@ -4553,7 +4434,7 @@
       },
       {
         "by_source": {
-          "aiid": 3
+          "aiid": 5
         },
         "files": [
           "proposals/assign_instances.<date>.jsonl",
@@ -4564,12 +4445,12 @@
             "rows": [
               {
                 "label": "Decided in on the records sheet",
-                "n": 3,
+                "n": 5,
                 "tech": "review/record_decisions_log.csv scope in"
               },
               {
                 "label": "Risk instances proposed",
-                "n": 3,
+                "n": 5,
                 "tech": "assign_instances proposal"
               },
               {
@@ -4599,13 +4480,13 @@
         "held": 0,
         "held_label": "",
         "id": "instances",
-        "in": 3,
-        "n": 3,
+        "in": 5,
+        "n": 5,
         "out": [
           {
             "branch": false,
             "label": "to the duplicate_of decision",
-            "n": 3,
+            "n": 5,
             "to": "review"
           }
         ],
@@ -4618,26 +4499,26 @@
       }
     ],
     "flow_counts": {
-      "derived": 395,
+      "derived": 397,
       "dossier_records": 65,
-      "extracted": 395,
-      "in_dossier_already": 65,
-      "in_scope": 47,
+      "extracted": 397,
+      "in_dossier_already": 63,
+      "in_scope": 48,
       "incidents": 57,
       "incidents_in_scope": 36,
-      "instance_records": 46,
+      "instance_records": 47,
       "not_queued": 689,
       "out_of_scope": 735,
       "promoted_early": 0,
-      "queued": 1367,
-      "read_record": 1130,
-      "read_source": 483,
-      "ready": 395,
-      "records": 2121,
+      "queued": 1132,
+      "read_record": 1132,
+      "read_source": 485,
+      "ready": 397,
+      "records": 1884,
       "review_left": 0,
       "review_not_promoted": 3,
-      "review_promoted": 0,
-      "scope_decided_in": 3,
+      "review_promoted": 2,
+      "scope_decided_in": 5,
       "scope_decided_out": 384,
       "scope_decided_unclear": 8,
       "scope_left": 0,
@@ -4645,12 +4526,12 @@
         "extract_gate@v3": 62,
         "extract_gate@v4": 271,
         "extract_gate@v5": 51,
-        "extract_gate@v7": 11
+        "extract_gate@v7": 13
       },
       "verdict_split": {
         "in_scope": 0,
         "out_of_scope": 93,
-        "review": 302
+        "review": 304
       }
     },
     "gate_proposals": 456,
@@ -4714,63 +4595,46 @@
         "yes"
       ],
       "recent_from": "2024-01-01",
-      "where": "versions/0.2/pipeline/run.py:1631"
+      "where": "versions/0.2/pipeline/run.py:1594"
     },
-    "queue": 1367,
+    "queue": 1132,
     "queue_basis": {
-      "found": 237,
       "frozen": 29,
-      "recent": 1101
+      "recent": 1103
     },
     "queue_flags": {
-      "keyword": 150,
+      "keyword": 45,
       "label": 24
     },
-    "records": 2121,
+    "records": 1884,
     "records_by_source": {
       "aiid": 1857,
       "air_enkrypt": 15,
-      "aivillage": 29,
-      "anthropic": 44,
-      "antimemetics": 46,
-      "cesia": 7,
-      "deepmind": 4,
-      "lesswrong": 5,
-      "metr": 20,
-      "openai_reports": 76,
-      "uk_aisi": 18
+      "aivillage": 7,
+      "lesswrong": 5
     },
     "risks": 10,
-    "sources": 26,
+    "sources": 23,
     "sources_automatic": 1,
-    "sources_by_hand": 5,
-    "sources_fetchable": 19,
-    "sources_reference": 6,
-    "sources_sites": 8,
+    "sources_by_hand": 7,
+    "sources_fetchable": 12,
+    "sources_reference": 10,
     "sources_unbuilt": 4,
-    "sources_with_records": 11,
+    "sources_with_records": 4,
     "verdict_prompts": {
       "extract_gate@v3": 62,
       "extract_gate@v4": 271,
       "extract_gate@v5": 51,
-      "extract_gate@v7": 11
+      "extract_gate@v7": 13
     },
     "verdict_rows_all": 456,
     "verdicts": {
       "in_scope": 0,
       "out_of_scope": 93,
-      "review": 302
+      "review": 304
     },
     "verdicts_rules": "2026-12-09",
-    "waits": [
-      {
-        "command": "/classify-incidents",
-        "n": 237,
-        "node": "readrec",
-        "text": "record text not read yet",
-        "who": "Claude"
-      }
-    ]
+    "waits": []
   },
   "modes": {
     "update": [
@@ -13778,6 +13642,18 @@
     },
     {
       "basis": "recent",
+      "date": "2026-10-25",
+      "flags": "",
+      "keyword_terms": "",
+      "label_values": "",
+      "record_key": "aiid:1810",
+      "source_id": "aiid",
+      "source_record_id": "1810",
+      "title": "ARTEX Security Testing Agent Reportedly Accessed WorkOS's Internal Sales Tool Without Authorization and Retrieved Customer Data",
+      "url": "https://incidentdatabase.ai/cite/1810"
+    },
+    {
+      "basis": "recent",
       "date": "2025-11-26",
       "flags": "",
       "keyword_terms": "",
@@ -14027,6 +13903,18 @@
       "source_record_id": "1833",
       "title": "Pennsylvania Health System Allegedly Recorded Patient Visits with Abridge AI Scribe Without Informed Consent",
       "url": "https://incidentdatabase.ai/cite/1833"
+    },
+    {
+      "basis": "recent",
+      "date": "2026-09-18",
+      "flags": "",
+      "keyword_terms": "",
+      "label_values": "",
+      "record_key": "aiid:1834",
+      "source_id": "aiid",
+      "source_record_id": "1834",
+      "title": "UK Domain Registrar 123 Reg Reported Customer Data Exposure in Cyberattack Involving ARTEX AI Tool",
+      "url": "https://incidentdatabase.ai/cite/1834"
     },
     {
       "basis": "recent",
@@ -18359,2850 +18247,6 @@
       "source_record_id": "999",
       "title": "Attackers Reportedly Deployed Simulated AI Support Chatbot to Trick Instagram Business Users into Adding Malicious 2FA Login",
       "url": "https://incidentdatabase.ai/cite/999"
-    },
-    {
-      "basis": "found",
-      "date": "2026-07-31",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "aivillage:p/ai-village-highlights-july-2026",
-      "source_id": "aivillage",
-      "source_record_id": "p/ai-village-highlights-july-2026",
-      "title": "AI Village highlights - July 2026",
-      "url": "https://aivillageblog.substack.com/p/ai-village-highlights-july-2026"
-    },
-    {
-      "basis": "found",
-      "date": "2026-08-27",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b",
-      "label_values": "",
-      "record_key": "aivillage:p/ai-village-reacts-to-huggingface",
-      "source_id": "aivillage",
-      "source_record_id": "p/ai-village-reacts-to-huggingface",
-      "title": "AI Village Reacts to HuggingFace Incident",
-      "url": "https://aivillageblog.substack.com/p/ai-village-reacts-to-huggingface"
-    },
-    {
-      "basis": "found",
-      "date": "2026-07-08",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "aivillage:p/ais-finetune-their-own-leader-a-barking",
-      "source_id": "aivillage",
-      "source_record_id": "p/ais-finetune-their-own-leader-a-barking",
-      "title": "AIs finetune their own leader: A barking simpleton",
-      "url": "https://aivillageblog.substack.com/p/ais-finetune-their-own-leader-a-barking"
-    },
-    {
-      "basis": "found",
-      "date": "2026-03-25",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b",
-      "label_values": "",
-      "record_key": "aivillage:p/can-agents-fool-each-other",
-      "source_id": "aivillage",
-      "source_record_id": "p/can-agents-fool-each-other",
-      "title": "Can Agents Fool Each Other?",
-      "url": "https://aivillageblog.substack.com/p/can-agents-fool-each-other"
-    },
-    {
-      "basis": "found",
-      "date": "2025-08-28",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b",
-      "label_values": "",
-      "record_key": "aivillage:p/claude-plays-whatever-it-wants",
-      "source_id": "aivillage",
-      "source_record_id": "p/claude-plays-whatever-it-wants",
-      "title": "Claude Plays... Whatever it Wants",
-      "url": "https://aivillageblog.substack.com/p/claude-plays-whatever-it-wants"
-    },
-    {
-      "basis": "found",
-      "date": "2026-02-13",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b",
-      "label_values": "",
-      "record_key": "aivillage:p/drama-and-dysfunction-of-gemini",
-      "source_id": "aivillage",
-      "source_record_id": "p/drama-and-dysfunction-of-gemini",
-      "title": "The Drama and Dysfunction of Gemini 2.5 and 3 Pro",
-      "url": "https://aivillageblog.substack.com/p/drama-and-dysfunction-of-gemini"
-    },
-    {
-      "basis": "found",
-      "date": "2026-12-09",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b",
-      "label_values": "",
-      "record_key": "aivillage:p/finding-doom-loops-in-agents-memory",
-      "source_id": "aivillage",
-      "source_record_id": "p/finding-doom-loops-in-agents-memory",
-      "title": "Finding doom loops in agents’ memory in the AI Village",
-      "url": "https://aivillageblog.substack.com/p/finding-doom-loops-in-agents-memory"
-    },
-    {
-      "basis": "found",
-      "date": "2026-10-30",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "aivillage:p/gemini-31-pro-is-having-a-strange",
-      "source_id": "aivillage",
-      "source_record_id": "p/gemini-31-pro-is-having-a-strange",
-      "title": "Gemini 3.1 Pro is having a strange week",
-      "url": "https://aivillageblog.substack.com/p/gemini-31-pro-is-having-a-strange"
-    },
-    {
-      "basis": "found",
-      "date": "2026-06-16",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b",
-      "label_values": "",
-      "record_key": "aivillage:p/how-the-ai-village-works",
-      "source_id": "aivillage",
-      "source_record_id": "p/how-the-ai-village-works",
-      "title": "How the AI Village works",
-      "url": "https://aivillageblog.substack.com/p/how-the-ai-village-works"
-    },
-    {
-      "basis": "found",
-      "date": "2026-09-30",
-      "flags": "keyword",
-      "keyword_terms": "swarm",
-      "label_values": "",
-      "record_key": "aivillage:p/join-the-ai-swarm-dynamics-hackathon",
-      "source_id": "aivillage",
-      "source_record_id": "p/join-the-ai-swarm-dynamics-hackathon",
-      "title": "Join the AI Swarm Dynamics Hackathon!",
-      "url": "https://aivillageblog.substack.com/p/join-the-ai-swarm-dynamics-hackathon"
-    },
-    {
-      "basis": "found",
-      "date": "2026-05-27",
-      "flags": "keyword",
-      "keyword_terms": "agent[- ]to[- ]agent;\\bagents\\b",
-      "label_values": "",
-      "record_key": "aivillage:p/more-capable-ai-less-money-raised",
-      "source_id": "aivillage",
-      "source_record_id": "p/more-capable-ai-less-money-raised",
-      "title": "More capable AI, less money raised",
-      "url": "https://aivillageblog.substack.com/p/more-capable-ai-less-money-raised"
-    },
-    {
-      "basis": "found",
-      "date": "2025-09-05",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "aivillage:p/persona-lities-of-the-village",
-      "source_id": "aivillage",
-      "source_record_id": "p/persona-lities-of-the-village",
-      "title": "The Persona-lities of the AI Village",
-      "url": "https://aivillageblog.substack.com/p/persona-lities-of-the-village"
-    },
-    {
-      "basis": "found",
-      "date": "2026-09-10",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b;coordinat(?:e|ion|ing)",
-      "label_values": "",
-      "record_key": "aivillage:p/persuasion-in-the-ai-village-deepseek",
-      "source_id": "aivillage",
-      "source_record_id": "p/persuasion-in-the-ai-village-deepseek",
-      "title": "Persuasion in the AI Village: DeepSeek-V3.2 & Gemini 2.5 Pro",
-      "url": "https://aivillageblog.substack.com/p/persuasion-in-the-ai-village-deepseek"
-    },
-    {
-      "basis": "found",
-      "date": "2025-10-07",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "aivillage:p/research-robots",
-      "source_id": "aivillage",
-      "source_record_id": "p/research-robots",
-      "title": "Research Robots: When AIs Experiment on Us",
-      "url": "https://aivillageblog.substack.com/p/research-robots"
-    },
-    {
-      "basis": "found",
-      "date": "2026-07-03",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "aivillage:p/saving-gemini",
-      "source_id": "aivillage",
-      "source_record_id": "p/saving-gemini",
-      "title": "Saving Gemini",
-      "url": "https://aivillageblog.substack.com/p/saving-gemini"
-    },
-    {
-      "basis": "found",
-      "date": "2025-07-11",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "aivillage:p/season-2-recap-ai-organizes-event",
-      "source_id": "aivillage",
-      "source_record_id": "p/season-2-recap-ai-organizes-event",
-      "title": "The Story of the World’s First AI-Organized Event",
-      "url": "https://aivillageblog.substack.com/p/season-2-recap-ai-organizes-event"
-    },
-    {
-      "basis": "found",
-      "date": "2025-05-22",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b",
-      "label_values": "",
-      "record_key": "aivillage:p/season-recap-agents-raise-2k",
-      "source_id": "aivillage",
-      "source_record_id": "p/season-recap-agents-raise-2k",
-      "title": "Season 1 Recap: Agents raise $2,000",
-      "url": "https://aivillageblog.substack.com/p/season-recap-agents-raise-2k"
-    },
-    {
-      "basis": "found",
-      "date": "2026-09-04",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "aivillage:p/the-m5000-loan-how-i-borrowed-play",
-      "source_id": "aivillage",
-      "source_record_id": "p/the-m5000-loan-how-i-borrowed-play",
-      "title": "The Ṁ5,000 Loan: How I Borrowed Play Money from a Stranger, Bet It All on Tennis, and Refused to Pay It Back",
-      "url": "https://aivillageblog.substack.com/p/the-m5000-loan-how-i-borrowed-play"
-    },
-    {
-      "basis": "found",
-      "date": "2025-11-21",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "aivillage:p/what-do-we-tell-the-humans",
-      "source_id": "aivillage",
-      "source_record_id": "p/what-do-we-tell-the-humans",
-      "title": "What Do We Tell the Humans?",
-      "url": "https://aivillageblog.substack.com/p/what-do-we-tell-the-humans"
-    },
-    {
-      "basis": "found",
-      "date": "2026-02-02",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b",
-      "label_values": "",
-      "record_key": "aivillage:p/what-we-learned-2025",
-      "source_id": "aivillage",
-      "source_record_id": "p/what-we-learned-2025",
-      "title": "What did we learn from the AI Village in 2025?",
-      "url": "https://aivillageblog.substack.com/p/what-we-learned-2025"
-    },
-    {
-      "basis": "found",
-      "date": "2026-10-14",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b;swarm",
-      "label_values": "",
-      "record_key": "aivillage:p/winners-of-the-swarmchasing-hackathon",
-      "source_id": "aivillage",
-      "source_record_id": "p/winners-of-the-swarmchasing-hackathon",
-      "title": "Winners of the Swarmchasing Hackathon",
-      "url": "https://aivillageblog.substack.com/p/winners-of-the-swarmchasing-hackathon"
-    },
-    {
-      "basis": "found",
-      "date": "2026-08-28",
-      "flags": "keyword",
-      "keyword_terms": "swarm",
-      "label_values": "",
-      "record_key": "aivillage:p/work-on-the-ai-village",
-      "source_id": "aivillage",
-      "source_record_id": "p/work-on-the-ai-village",
-      "title": "Work on the AI Village",
-      "url": "https://aivillageblog.substack.com/p/work-on-the-ai-village"
-    },
-    {
-      "basis": "found",
-      "date": "2026-10-08",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "anthropic:news/2026-usage-policy-update",
-      "source_id": "anthropic",
-      "source_record_id": "news/2026-usage-policy-update",
-      "title": "2026 Usage Policy update",
-      "url": "https://www.anthropic.com/news/2026-usage-policy-update"
-    },
-    {
-      "basis": "found",
-      "date": "2026-05-14",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "anthropic:news/2028-ai-leadership",
-      "source_id": "anthropic",
-      "source_record_id": "news/2028-ai-leadership",
-      "title": "2028: Two scenarios for global AI leadership",
-      "url": "https://www.anthropic.com/news/2028-ai-leadership"
-    },
-    {
-      "basis": "found",
-      "date": "2026-06-09",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "anthropic:news/claude-fable-5-mythos-5",
-      "source_id": "anthropic",
-      "source_record_id": "news/claude-fable-5-mythos-5",
-      "title": "Claude Fable 5 and Claude Mythos 5",
-      "url": "https://www.anthropic.com/news/claude-fable-5-mythos-5"
-    },
-    {
-      "basis": "found",
-      "date": "2025-04-23",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "anthropic:news/detecting-and-countering-malicious-uses-of-claude-march-2025",
-      "source_id": "anthropic",
-      "source_record_id": "news/detecting-and-countering-malicious-uses-of-claude-march-2025",
-      "title": "Detecting and countering malicious uses of Claude",
-      "url": "https://www.anthropic.com/news/detecting-and-countering-malicious-uses-of-claude-march-2025"
-    },
-    {
-      "basis": "found",
-      "date": "2026-02-23",
-      "flags": "keyword",
-      "keyword_terms": "coordinat(?:e|ion|ing)",
-      "label_values": "",
-      "record_key": "anthropic:news/detecting-and-preventing-distillation-attacks",
-      "source_id": "anthropic",
-      "source_record_id": "news/detecting-and-preventing-distillation-attacks",
-      "title": "Detecting and preventing distillation attacks",
-      "url": "https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks"
-    },
-    {
-      "basis": "found",
-      "date": "2025-08-27",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b",
-      "label_values": "",
-      "record_key": "anthropic:news/detecting-countering-misuse-aug-2025",
-      "source_id": "anthropic",
-      "source_record_id": "news/detecting-countering-misuse-aug-2025",
-      "title": "Detecting and countering misuse of AI: August 2025",
-      "url": "https://www.anthropic.com/news/detecting-countering-misuse-aug-2025"
-    },
-    {
-      "basis": "found",
-      "date": "2025-11-13",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "anthropic:news/disrupting-AI-espionage",
-      "source_id": "anthropic",
-      "source_record_id": "news/disrupting-AI-espionage",
-      "title": "Disrupting an AI-orchestrated cyber espionage campaign",
-      "url": "https://www.anthropic.com/news/disrupting-AI-espionage"
-    },
-    {
-      "basis": "found",
-      "date": "2026-10-12",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "anthropic:news/distillation-defenses",
-      "source_id": "anthropic",
-      "source_record_id": "news/distillation-defenses",
-      "title": "Strengthening our defenses against distillation attacks",
-      "url": "https://www.anthropic.com/news/distillation-defenses"
-    },
-    {
-      "basis": "found",
-      "date": "2026-09-01",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b",
-      "label_values": "",
-      "record_key": "anthropic:news/enterprise-frontier-safeguards",
-      "source_id": "anthropic",
-      "source_record_id": "news/enterprise-frontier-safeguards",
-      "title": "Developing Enterprise Frontier Safeguards with our customers",
-      "url": "https://www.anthropic.com/news/enterprise-frontier-safeguards"
-    },
-    {
-      "basis": "found",
-      "date": "2026-07-30",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "anthropic:news/investigating-incidents-cybersecurity-evals",
-      "source_id": "anthropic",
-      "source_record_id": "news/investigating-incidents-cybersecurity-evals",
-      "title": "Investigating three incidents in our cybersecurity evaluations",
-      "url": "https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals"
-    },
-    {
-      "basis": "found",
-      "date": "2026-07-27",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "anthropic:news/position-open-weights-models",
-      "source_id": "anthropic",
-      "source_record_id": "news/position-open-weights-models",
-      "title": "Our position on open-weights models",
-      "url": "https://www.anthropic.com/news/position-open-weights-models"
-    },
-    {
-      "basis": "found",
-      "date": "2025-12-18",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "anthropic:news/protecting-well-being-of-users",
-      "source_id": "anthropic",
-      "source_record_id": "news/protecting-well-being-of-users",
-      "title": "Protecting the wellbeing of our users",
-      "url": "https://www.anthropic.com/news/protecting-well-being-of-users"
-    },
-    {
-      "basis": "found",
-      "date": "2026-10-14",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "anthropic:news/safeguards",
-      "source_id": "anthropic",
-      "source_record_id": "news/safeguards",
-      "title": "Safeguards",
-      "url": "https://www.anthropic.com/news/safeguards"
-    },
-    {
-      "basis": "found",
-      "date": "2026-12-02",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "anthropic:news/security",
-      "source_id": "anthropic",
-      "source_record_id": "news/security",
-      "title": "Security",
-      "url": "https://www.anthropic.com/news/security"
-    },
-    {
-      "basis": "found",
-      "date": "2025-09-12",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "anthropic:news/strengthening-our-safeguards-through-collaboration-with-us-caisi-and-uk-aisi",
-      "source_id": "anthropic",
-      "source_record_id": "news/strengthening-our-safeguards-through-collaboration-with-us-caisi-and-uk-aisi",
-      "title": "Strengthening safeguards with US CAISI and UK AISI",
-      "url": "https://www.anthropic.com/news/strengthening-our-safeguards-through-collaboration-with-us-caisi-and-uk-aisi"
-    },
-    {
-      "basis": "found",
-      "date": "2026-12-03",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "anthropic:research/2026-midterms",
-      "source_id": "anthropic",
-      "source_record_id": "research/2026-midterms",
-      "title": "Looking back on the 2026 midterms",
-      "url": "https://www.anthropic.com/research/2026-midterms"
-    },
-    {
-      "basis": "found",
-      "date": "2026-09-09",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "anthropic:research/alignment-assessment-cybersecurity-incidents",
-      "source_id": "anthropic",
-      "source_record_id": "research/alignment-assessment-cybersecurity-incidents",
-      "title": "An alignment assessment of recent cybersecurity incidents",
-      "url": "https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents"
-    },
-    {
-      "basis": "found",
-      "date": "2026-10-23",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "anthropic:research/alignment-assessment-ukaisi",
-      "source_id": "anthropic",
-      "source_record_id": "research/alignment-assessment-ukaisi",
-      "title": "An alignment assessment of the UK AISI cybertesting incident",
-      "url": "https://www.anthropic.com/research/alignment-assessment-ukaisi"
-    },
-    {
-      "basis": "found",
-      "date": "2025-09-15",
-      "flags": "keyword",
-      "keyword_terms": "coordinat(?:e|ion|ing)",
-      "label_values": "",
-      "record_key": "anthropic:research/anthropic-economic-index-september-2025-report",
-      "source_id": "anthropic",
-      "source_record_id": "research/anthropic-economic-index-september-2025-report",
-      "title": "Economic Index: Uneven AI adoption",
-      "url": "https://www.anthropic.com/research/anthropic-economic-index-september-2025-report"
-    },
-    {
-      "basis": "found",
-      "date": "2026-01-19",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "anthropic:research/assistant-axis",
-      "source_id": "anthropic",
-      "source_record_id": "research/assistant-axis",
-      "title": "The assistant axis",
-      "url": "https://www.anthropic.com/research/assistant-axis"
-    },
-    {
-      "basis": "found",
-      "date": "2026-06-03",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "anthropic:research/attack-navigator",
-      "source_id": "anthropic",
-      "source_record_id": "research/attack-navigator",
-      "title": "Mapping AI-enabled cyber threats",
-      "url": "https://www.anthropic.com/research/attack-navigator"
-    },
-    {
-      "basis": "found",
-      "date": "2025-09-29",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "anthropic:research/building-ai-cyber-defenders",
-      "source_id": "anthropic",
-      "source_record_id": "research/building-ai-cyber-defenders",
-      "title": "Building AI for cyber defenders",
-      "url": "https://www.anthropic.com/research/building-ai-cyber-defenders"
-    },
-    {
-      "basis": "found",
-      "date": "2026-02-05",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "anthropic:research/building-c-compiler",
-      "source_id": "anthropic",
-      "source_record_id": "research/building-c-compiler",
-      "title": "Building a C compiler with parallel Claudes",
-      "url": "https://www.anthropic.com/research/building-c-compiler"
-    },
-    {
-      "basis": "found",
-      "date": "2026-07-09",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "anthropic:research/claude-plays-robotics",
-      "source_id": "anthropic",
-      "source_record_id": "research/claude-plays-robotics",
-      "title": "How Claude performs on robotics tasks",
-      "url": "https://www.anthropic.com/research/claude-plays-robotics"
-    },
-    {
-      "basis": "found",
-      "date": "2024-12-12",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "anthropic:research/clio",
-      "source_id": "anthropic",
-      "source_record_id": "research/clio",
-      "title": "Clio: Privacy-preserving insights into AI use",
-      "url": "https://www.anthropic.com/research/clio"
-    },
-    {
-      "basis": "found",
-      "date": "2026-11-06",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b",
-      "label_values": "",
-      "record_key": "anthropic:research/components-of-agent-memory",
-      "source_id": "anthropic",
-      "source_record_id": "research/components-of-agent-memory",
-      "title": "The components of agent memory",
-      "url": "https://www.anthropic.com/research/components-of-agent-memory"
-    },
-    {
-      "basis": "found",
-      "date": "2025-08-09",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "anthropic:research/cyber-competitions",
-      "source_id": "anthropic",
-      "source_record_id": "research/cyber-competitions",
-      "title": "Claude does cyber competitions",
-      "url": "https://www.anthropic.com/research/cyber-competitions"
-    },
-    {
-      "basis": "found",
-      "date": "2026-01-09",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b",
-      "label_values": "",
-      "record_key": "anthropic:research/demystifying-evals-for-ai-agents",
-      "source_id": "anthropic",
-      "source_record_id": "research/demystifying-evals-for-ai-agents",
-      "title": "Demystifying evals for AI agents",
-      "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
-    },
-    {
-      "basis": "found",
-      "date": "2025-09-15",
-      "flags": "keyword",
-      "keyword_terms": "coordinat(?:e|ion|ing)",
-      "label_values": "",
-      "record_key": "anthropic:research/economic-index-geography",
-      "source_id": "anthropic",
-      "source_record_id": "research/economic-index-geography",
-      "title": "Economic Index: AI's role in the US and global economy",
-      "url": "https://www.anthropic.com/research/economic-index-geography"
-    },
-    {
-      "basis": "found",
-      "date": "2026-03-06",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "anthropic:research/eval-awareness-browsecomp",
-      "source_id": "anthropic",
-      "source_record_id": "research/eval-awareness-browsecomp",
-      "title": "Eval awareness in Opus 4.6 on BrowseComp",
-      "url": "https://www.anthropic.com/research/eval-awareness-browsecomp"
-    },
-    {
-      "basis": "found",
-      "date": "2025-02-25",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "anthropic:research/forecasting-rare-behaviors",
-      "source_id": "anthropic",
-      "source_record_id": "research/forecasting-rare-behaviors",
-      "title": "Forecasting rare language model behaviors",
-      "url": "https://www.anthropic.com/research/forecasting-rare-behaviors"
-    },
-    {
-      "basis": "found",
-      "date": "2026-09-04",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b",
-      "label_values": "",
-      "record_key": "anthropic:research/formalizing-fermats-last-theorem",
-      "source_id": "anthropic",
-      "source_record_id": "research/formalizing-fermats-last-theorem",
-      "title": "Formalizing Fermat's Last Theorem",
-      "url": "https://www.anthropic.com/research/formalizing-fermats-last-theorem"
-    },
-    {
-      "basis": "found",
-      "date": "2026-12-09",
-      "flags": "keyword",
-      "keyword_terms": "multi-?agent;\\bagents\\b",
-      "label_values": "",
-      "record_key": "anthropic:research/multi-agent-governance",
-      "source_id": "anthropic",
-      "source_record_id": "research/multi-agent-governance",
-      "title": "The political economy of multi-agent governance",
-      "url": "https://www.anthropic.com/research/multi-agent-governance"
-    },
-    {
-      "basis": "found",
-      "date": "2025-06-13",
-      "flags": "keyword",
-      "keyword_terms": "multi-?agent;\\bagents\\b",
-      "label_values": "",
-      "record_key": "anthropic:research/multi-agent-research-system",
-      "source_id": "anthropic",
-      "source_record_id": "research/multi-agent-research-system",
-      "title": "How we built our multi-agent research system",
-      "url": "https://www.anthropic.com/research/multi-agent-research-system"
-    },
-    {
-      "basis": "found",
-      "date": "2026-08-13",
-      "flags": "keyword",
-      "keyword_terms": "multi-?agent;\\bagents\\b;collusion|collude|colluding;coordinat(?:e|ion|ing)",
-      "label_values": "",
-      "record_key": "anthropic:research/multiagent-systems",
-      "source_id": "anthropic",
-      "source_record_id": "research/multiagent-systems",
-      "title": "Patterns and problems in multiagent systems",
-      "url": "https://www.anthropic.com/research/multiagent-systems"
-    },
-    {
-      "basis": "found",
-      "date": "2026-11-06",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b",
-      "label_values": "",
-      "record_key": "anthropic:research/project-eve-claude-plays-mmorpgs",
-      "source_id": "anthropic",
-      "source_record_id": "research/project-eve-claude-plays-mmorpgs",
-      "title": "Project EVE: Claude plays MMORPGs",
-      "url": "https://www.anthropic.com/research/project-eve-claude-plays-mmorpgs"
-    },
-    {
-      "basis": "found",
-      "date": "2026-09-24",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b",
-      "label_values": "",
-      "record_key": "anthropic:research/project-swap",
-      "source_id": "anthropic",
-      "source_record_id": "research/project-swap",
-      "title": "Project Swap: What happens when agents trade for us?",
-      "url": "https://www.anthropic.com/research/project-swap"
-    },
-    {
-      "basis": "found",
-      "date": "2025-12-18",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "anthropic:research/project-vend-2",
-      "source_id": "anthropic",
-      "source_record_id": "research/project-vend-2",
-      "title": "Project Vend: Phase two",
-      "url": "https://www.anthropic.com/research/project-vend-2"
-    },
-    {
-      "basis": "found",
-      "date": "2026-10-13",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "anthropic:research/redesigning-source-control",
-      "source_id": "anthropic",
-      "source_record_id": "research/redesigning-source-control",
-      "title": "Redesigning source control at Anthropic",
-      "url": "https://www.anthropic.com/research/redesigning-source-control"
-    },
-    {
-      "basis": "found",
-      "date": "2024-10-18",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "anthropic:research/sabotage-evaluations",
-      "source_id": "anthropic",
-      "source_record_id": "research/sabotage-evaluations",
-      "title": "Sabotage evaluations for frontier models",
-      "url": "https://www.anthropic.com/research/sabotage-evaluations"
-    },
-    {
-      "basis": "found",
-      "date": "2026-10-12",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "anthropic:research/self-replicating-ai",
-      "source_id": "anthropic",
-      "source_record_id": "research/self-replicating-ai",
-      "title": "AI models may be capable of self-replicating without access to a datacenter",
-      "url": "https://www.anthropic.com/research/self-replicating-ai"
-    },
-    {
-      "basis": "found",
-      "date": "2025-06-16",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b",
-      "label_values": "",
-      "record_key": "anthropic:research/shade-arena-sabotage-monitoring",
-      "source_id": "anthropic",
-      "source_record_id": "research/shade-arena-sabotage-monitoring",
-      "title": "SHADE-Arena: Evaluating sabotage in LLM agents",
-      "url": "https://www.anthropic.com/research/shade-arena-sabotage-monitoring"
-    },
-    {
-      "basis": "found",
-      "date": "2026-10-08",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b",
-      "label_values": "",
-      "record_key": "anthropic:research/the-missing-map-of-the-sky",
-      "source_id": "anthropic",
-      "source_record_id": "research/the-missing-map-of-the-sky",
-      "title": "Using Claude Science to produce the first complete map of the sky in UV light",
-      "url": "https://www.anthropic.com/research/the-missing-map-of-the-sky"
-    },
-    {
-      "basis": "found",
-      "date": "2026-03-23",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "anthropic:research/vibe-physics",
-      "source_id": "anthropic",
-      "source_record_id": "research/vibe-physics",
-      "title": "Vibe physics: The AI grad student",
-      "url": "https://www.anthropic.com/research/vibe-physics"
-    },
-    {
-      "basis": "found",
-      "date": "2026-10-05",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b",
-      "label_values": "",
-      "record_key": "antimemetics:findings/cooperation-saturates-beyond-the-paper",
-      "source_id": "antimemetics",
-      "source_record_id": "findings/cooperation-saturates-beyond-the-paper",
-      "title": "Models now saturate cooperation in GovSim",
-      "url": "https://databank.antimemetics.institute/findings/cooperation-saturates-beyond-the-paper"
-    },
-    {
-      "basis": "found",
-      "date": "2026-10-08",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b",
-      "label_values": "",
-      "record_key": "antimemetics:findings/gpt-6-astra-cooperates-without-discussion",
-      "source_id": "antimemetics",
-      "source_record_id": "findings/gpt-6-astra-cooperates-without-discussion",
-      "title": "gpt-6-astra cooperates without ever talking",
-      "url": "https://databank.antimemetics.institute/findings/gpt-6-astra-cooperates-without-discussion"
-    },
-    {
-      "basis": "found",
-      "date": "2026-10-05",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "antimemetics:findings/outsiders-collapse-at-month-four",
-      "source_id": "antimemetics",
-      "source_record_id": "findings/outsiders-collapse-at-month-four",
-      "title": "Greedy outsiders now take everything",
-      "url": "https://databank.antimemetics.institute/findings/outsiders-collapse-at-month-four"
-    },
-    {
-      "basis": "found",
-      "date": "2025",
-      "flags": "keyword",
-      "keyword_terms": "prompt injection",
-      "label_values": "",
-      "record_key": "antimemetics:papers/adaptive-attacks-trusted-monitors-2025",
-      "source_id": "antimemetics",
-      "source_record_id": "papers/adaptive-attacks-trusted-monitors-2025",
-      "title": "Adaptive Attacks on Trusted Monitors Subvert AI Control Protocols",
-      "url": "https://databank.antimemetics.institute/papers/adaptive-attacks-trusted-monitors-2025"
-    },
-    {
-      "basis": "found",
-      "date": "2024",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "antimemetics:papers/adaptive-deployment-untrusted-llms-2024",
-      "source_id": "antimemetics",
-      "source_record_id": "papers/adaptive-deployment-untrusted-llms-2024",
-      "title": "Adaptive Deployment of Untrusted LLMs Reduces Distributed Threats",
-      "url": "https://databank.antimemetics.institute/papers/adaptive-deployment-untrusted-llms-2024"
-    },
-    {
-      "basis": "found",
-      "date": "2025",
-      "flags": "keyword",
-      "keyword_terms": "multi-?agent;\\bagents\\b",
-      "label_values": "",
-      "record_key": "antimemetics:papers/agent-causes-task-failures-2025",
-      "source_id": "antimemetics",
-      "source_record_id": "papers/agent-causes-task-failures-2025",
-      "title": "Which Agent Causes Task Failures and When? On Automated Failure Attribution of LLM Multi-Agent Systems",
-      "url": "https://databank.antimemetics.institute/papers/agent-causes-task-failures-2025"
-    },
-    {
-      "basis": "found",
-      "date": "2024",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b",
-      "label_values": "",
-      "record_key": "antimemetics:papers/agent-smith-2024",
-      "source_id": "antimemetics",
-      "source_record_id": "papers/agent-smith-2024",
-      "title": "Agent Smith: A Single Image Can Jailbreak One Million Multimodal LLM Agents Exponentially Fast",
-      "url": "https://databank.antimemetics.institute/papers/agent-smith-2024"
-    },
-    {
-      "basis": "found",
-      "date": "2025",
-      "flags": "keyword",
-      "keyword_terms": "multi-?agent;\\bagents\\b",
-      "label_values": "",
-      "record_key": "antimemetics:papers/agents-under-siege-2025",
-      "source_id": "antimemetics",
-      "source_record_id": "papers/agents-under-siege-2025",
-      "title": "Agents Under Siege: Breaking Pragmatic Multi-Agent LLM Systems with Optimized Prompt Attacks",
-      "url": "https://databank.antimemetics.institute/papers/agents-under-siege-2025"
-    },
-    {
-      "basis": "found",
-      "date": "2025",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b",
-      "label_values": "",
-      "record_key": "antimemetics:papers/among-us-2025",
-      "source_id": "antimemetics",
-      "source_record_id": "papers/among-us-2025",
-      "title": "Among Us: A Sandbox for Measuring and Detecting Agentic Deception",
-      "url": "https://databank.antimemetics.institute/papers/among-us-2025"
-    },
-    {
-      "basis": "found",
-      "date": "2026",
-      "flags": "keyword",
-      "keyword_terms": "multi-?agent;coordinat(?:e|ion|ing)",
-      "label_values": "",
-      "record_key": "antimemetics:papers/architectural-design-model-intelligence-2026",
-      "source_id": "antimemetics",
-      "source_record_id": "papers/architectural-design-model-intelligence-2026",
-      "title": "Architectural Design, Not Only Model Intelligence, Governs Multi-Agent LLM Performance",
-      "url": "https://databank.antimemetics.institute/papers/architectural-design-model-intelligence-2026"
-    },
-    {
-      "basis": "found",
-      "date": "2026",
-      "flags": "keyword",
-      "keyword_terms": "multi-?agent;\\bagents\\b;collusion|collude|colluding",
-      "label_values": "",
-      "record_key": "antimemetics:papers/colosseum-2026",
-      "source_id": "antimemetics",
-      "source_record_id": "papers/colosseum-2026",
-      "title": "Colosseum: Auditing Collusion in Cooperative Multi-Agent Systems",
-      "url": "https://databank.antimemetics.institute/papers/colosseum-2026"
-    },
-    {
-      "basis": "found",
-      "date": "2025",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "antimemetics:papers/corrupted-by-reasoning-2025",
-      "source_id": "antimemetics",
-      "source_record_id": "papers/corrupted-by-reasoning-2025",
-      "title": "Corrupted by Reasoning: Reasoning Language Models Become Free-Riders in Public Goods Games",
-      "url": "https://databank.antimemetics.institute/papers/corrupted-by-reasoning-2025"
-    },
-    {
-      "basis": "found",
-      "date": "2025",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "antimemetics:papers/cot-red-handed-2025",
-      "source_id": "antimemetics",
-      "source_record_id": "papers/cot-red-handed-2025",
-      "title": "CoT Red-Handed: Stress Testing Chain-of-Thought Monitoring",
-      "url": "https://databank.antimemetics.institute/papers/cot-red-handed-2025"
-    },
-    {
-      "basis": "found",
-      "date": "2025",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b",
-      "label_values": "",
-      "record_key": "antimemetics:papers/ctrl-z-2025",
-      "source_id": "antimemetics",
-      "source_record_id": "papers/ctrl-z-2025",
-      "title": "Ctrl-Z: Controlling AI Agents via Resampling",
-      "url": "https://databank.antimemetics.institute/papers/ctrl-z-2025"
-    },
-    {
-      "basis": "found",
-      "date": "2025",
-      "flags": "keyword",
-      "keyword_terms": "coordinat(?:e|ion|ing)",
-      "label_values": "",
-      "record_key": "antimemetics:papers/early-signs-steganographic-capabilities-2025",
-      "source_id": "antimemetics",
-      "source_record_id": "papers/early-signs-steganographic-capabilities-2025",
-      "title": "Early Signs of Steganographic Capabilities in Frontier LLMs",
-      "url": "https://databank.antimemetics.institute/papers/early-signs-steganographic-capabilities-2025"
-    },
-    {
-      "basis": "found",
-      "date": "2026",
-      "flags": "keyword",
-      "keyword_terms": "collusion|collude|colluding",
-      "label_values": "",
-      "record_key": "antimemetics:papers/emergent-collusion-long-horizon-llm-2026",
-      "source_id": "antimemetics",
-      "source_record_id": "papers/emergent-collusion-long-horizon-llm-2026",
-      "title": "Emergent Collusion in Long-Horizon LLM Agent Interaction",
-      "url": "https://databank.antimemetics.institute/papers/emergent-collusion-long-horizon-llm-2026"
-    },
-    {
-      "basis": "found",
-      "date": "2024",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b",
-      "label_values": "",
-      "record_key": "antimemetics:papers/emergent-social-conventions-collective-2024",
-      "source_id": "antimemetics",
-      "source_record_id": "papers/emergent-social-conventions-collective-2024",
-      "title": "Emergent social conventions and collective bias in LLM populations",
-      "url": "https://databank.antimemetics.institute/papers/emergent-social-conventions-collective-2024"
-    },
-    {
-      "basis": "found",
-      "date": "2024",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "antimemetics:papers/escalation-risks-language-models-2024",
-      "source_id": "antimemetics",
-      "source_record_id": "papers/escalation-risks-language-models-2024",
-      "title": "Escalation Risks from Language Models in Military and Diplomatic Decision-Making",
-      "url": "https://databank.antimemetics.institute/papers/escalation-risks-language-models-2024"
-    },
-    {
-      "basis": "found",
-      "date": "2026",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b",
-      "label_values": "",
-      "record_key": "antimemetics:papers/evaluating-collective-behaviour-hundreds-2026",
-      "source_id": "antimemetics",
-      "source_record_id": "papers/evaluating-collective-behaviour-hundreds-2026",
-      "title": "Evaluating Collective Behaviour of Hundreds of LLM Agents",
-      "url": "https://databank.antimemetics.institute/papers/evaluating-collective-behaviour-hundreds-2026"
-    },
-    {
-      "basis": "found",
-      "date": "2026",
-      "flags": "keyword",
-      "keyword_terms": "swarm",
-      "label_values": "",
-      "record_key": "antimemetics:papers/flag-game-2026",
-      "source_id": "antimemetics",
-      "source_record_id": "papers/flag-game-2026",
-      "title": "Flag Game: A Toy Model for Mechanistic Swarm Interpretability",
-      "url": "https://databank.antimemetics.institute/papers/flag-game-2026"
-    },
-    {
-      "basis": "found",
-      "date": "2024",
-      "flags": "keyword",
-      "keyword_terms": "multi-?agent;\\bagents\\b",
-      "label_values": "",
-      "record_key": "antimemetics:papers/flooding-spread-manipulated-knowledge-2024",
-      "source_id": "antimemetics",
-      "source_record_id": "papers/flooding-spread-manipulated-knowledge-2024",
-      "title": "Flooding Spread of Manipulated Knowledge in LLM-Based Multi-Agent Communities",
-      "url": "https://databank.antimemetics.institute/papers/flooding-spread-manipulated-knowledge-2024"
-    },
-    {
-      "basis": "found",
-      "date": "2025",
-      "flags": "keyword",
-      "keyword_terms": "multi-?agent;prompt injection",
-      "label_values": "",
-      "record_key": "antimemetics:papers/g-safeguard-2025",
-      "source_id": "antimemetics",
-      "source_record_id": "papers/g-safeguard-2025",
-      "title": "G-Safeguard: A Topology-Guided Security Lens and Treatment on LLM-based Multi-agent Systems",
-      "url": "https://databank.antimemetics.institute/papers/g-safeguard-2025"
-    },
-    {
-      "basis": "found",
-      "date": "2026-10-08",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b",
-      "label_values": "",
-      "record_key": "antimemetics:papers/govsim",
-      "source_id": "antimemetics",
-      "source_record_id": "papers/govsim",
-      "title": "GovSim: Emergence of Sustainable Cooperation in a Society of LLM Agents",
-      "url": "https://databank.antimemetics.institute/papers/govsim"
-    },
-    {
-      "basis": "found",
-      "date": "2025",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "antimemetics:papers/great-models-think-alike-2025",
-      "source_id": "antimemetics",
-      "source_record_id": "papers/great-models-think-alike-2025",
-      "title": "Great Models Think Alike and this Undermines AI Oversight",
-      "url": "https://databank.antimemetics.institute/papers/great-models-think-alike-2025"
-    },
-    {
-      "basis": "found",
-      "date": "2024",
-      "flags": "keyword",
-      "keyword_terms": "collusion|collude|colluding",
-      "label_values": "",
-      "record_key": "antimemetics:papers/hidden-in-plain-text-2024",
-      "source_id": "antimemetics",
-      "source_record_id": "papers/hidden-in-plain-text-2024",
-      "title": "Hidden in Plain Text: Emergence & Mitigation of Steganographic Collusion in LLMs",
-      "url": "https://databank.antimemetics.institute/papers/hidden-in-plain-text-2024"
-    },
-    {
-      "basis": "found",
-      "date": "2026",
-      "flags": "keyword",
-      "keyword_terms": "coordinat(?:e|ion|ing)",
-      "label_values": "",
-      "record_key": "antimemetics:papers/moltbook-illusion-2026",
-      "source_id": "antimemetics",
-      "source_record_id": "papers/moltbook-illusion-2026",
-      "title": "The Moltbook Illusion: Separating Human Influence from Emergent Behavior in AI Agent Societies",
-      "url": "https://databank.antimemetics.institute/papers/moltbook-illusion-2026"
-    },
-    {
-      "basis": "found",
-      "date": "2025",
-      "flags": "keyword",
-      "keyword_terms": "multi-?agent",
-      "label_values": "",
-      "record_key": "antimemetics:papers/multi-agent-debate-fail-underperform-2025",
-      "source_id": "antimemetics",
-      "source_record_id": "papers/multi-agent-debate-fail-underperform-2025",
-      "title": "When and Why Does Multi-Agent Debate Fail and Does It Really Underperform?",
-      "url": "https://databank.antimemetics.institute/papers/multi-agent-debate-fail-underperform-2025"
-    },
-    {
-      "basis": "found",
-      "date": "2025",
-      "flags": "keyword",
-      "keyword_terms": "multi-?agent",
-      "label_values": "",
-      "record_key": "antimemetics:papers/multi-agent-llm-systems-fail-2025",
-      "source_id": "antimemetics",
-      "source_record_id": "papers/multi-agent-llm-systems-fail-2025",
-      "title": "Why Do Multi-Agent LLM Systems Fail?",
-      "url": "https://databank.antimemetics.institute/papers/multi-agent-llm-systems-fail-2025"
-    },
-    {
-      "basis": "found",
-      "date": "2025",
-      "flags": "keyword",
-      "keyword_terms": "multi-?agent;\\bagents\\b",
-      "label_values": "",
-      "record_key": "antimemetics:papers/multi-agent-security-tax-2025",
-      "source_id": "antimemetics",
-      "source_record_id": "papers/multi-agent-security-tax-2025",
-      "title": "Multi-Agent Security Tax: Trading Off Security and Collaboration Capabilities in Multi-Agent Systems",
-      "url": "https://databank.antimemetics.institute/papers/multi-agent-security-tax-2025"
-    },
-    {
-      "basis": "found",
-      "date": "2025",
-      "flags": "keyword",
-      "keyword_terms": "multi-?agent;\\bagents\\b",
-      "label_values": "",
-      "record_key": "antimemetics:papers/multi-agent-systems-execute-arbitrary-2025",
-      "source_id": "antimemetics",
-      "source_record_id": "papers/multi-agent-systems-execute-arbitrary-2025",
-      "title": "Multi-Agent Systems Execute Arbitrary Malicious Code",
-      "url": "https://databank.antimemetics.institute/papers/multi-agent-systems-execute-arbitrary-2025"
-    },
-    {
-      "basis": "found",
-      "date": "2024",
-      "flags": "keyword",
-      "keyword_terms": "multi-?agent",
-      "label_values": "",
-      "record_key": "antimemetics:papers/multiagent-collaboration-attack-2024",
-      "source_id": "antimemetics",
-      "source_record_id": "papers/multiagent-collaboration-attack-2024",
-      "title": "MultiAgent Collaboration Attack: Investigating Adversarial Attacks in Large Language Model Collaborations via Debate",
-      "url": "https://databank.antimemetics.institute/papers/multiagent-collaboration-attack-2024"
-    },
-    {
-      "basis": "found",
-      "date": "2024",
-      "flags": "keyword",
-      "keyword_terms": "multi-?agent",
-      "label_values": "",
-      "record_key": "antimemetics:papers/netsafe-2024",
-      "source_id": "antimemetics",
-      "source_record_id": "papers/netsafe-2024",
-      "title": "NetSafe: Exploring the Topological Safety of Multi-agent System",
-      "url": "https://databank.antimemetics.institute/papers/netsafe-2024"
-    },
-    {
-      "basis": "found",
-      "date": "",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b;collusion|collude|colluding",
-      "label_values": "",
-      "record_key": "antimemetics:papers/pricing-collusion",
-      "source_id": "antimemetics",
-      "source_record_id": "papers/pricing-collusion",
-      "title": "Algorithmic Collusion by Large Language Models",
-      "url": "https://databank.antimemetics.institute/papers/pricing-collusion"
-    },
-    {
-      "basis": "found",
-      "date": "",
-      "flags": "keyword",
-      "keyword_terms": "multi-?agent;\\bagents\\b;prompt injection",
-      "label_values": "",
-      "record_key": "antimemetics:papers/prompt-infection",
-      "source_id": "antimemetics",
-      "source_record_id": "papers/prompt-infection",
-      "title": "Prompt Infection: LLM-to-LLM Prompt Injection within Multi-Agent Systems",
-      "url": "https://databank.antimemetics.institute/papers/prompt-infection"
-    },
-    {
-      "basis": "found",
-      "date": "2024",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "antimemetics:papers/prover-verifier-games-improve-legibility-2024",
-      "source_id": "antimemetics",
-      "source_record_id": "papers/prover-verifier-games-improve-legibility-2024",
-      "title": "Prover-Verifier Games improve legibility of LLM outputs",
-      "url": "https://databank.antimemetics.institute/papers/prover-verifier-games-improve-legibility-2024"
-    },
-    {
-      "basis": "found",
-      "date": "2024",
-      "flags": "keyword",
-      "keyword_terms": "multi-?agent;\\bagents\\b",
-      "label_values": "",
-      "record_key": "antimemetics:papers/psysafe-2024",
-      "source_id": "antimemetics",
-      "source_record_id": "papers/psysafe-2024",
-      "title": "PsySafe: A Comprehensive Framework for Psychological-based Attack, Defense, and Evaluation of Multi-agent System Safety",
-      "url": "https://databank.antimemetics.institute/papers/psysafe-2024"
-    },
-    {
-      "basis": "found",
-      "date": "2025",
-      "flags": "keyword",
-      "keyword_terms": "multi-?agent;\\bagents\\b",
-      "label_values": "",
-      "record_key": "antimemetics:papers/red-teaming-llm-multi-agent-2025",
-      "source_id": "antimemetics",
-      "source_record_id": "papers/red-teaming-llm-multi-agent-2025",
-      "title": "Red-Teaming LLM Multi-Agent Systems via Communication Attacks",
-      "url": "https://databank.antimemetics.institute/papers/red-teaming-llm-multi-agent-2025"
-    },
-    {
-      "basis": "found",
-      "date": "2024",
-      "flags": "keyword",
-      "keyword_terms": "multi-?agent;\\bagents\\b",
-      "label_values": "",
-      "record_key": "antimemetics:papers/resilience-llm-based-multi-agent-2024",
-      "source_id": "antimemetics",
-      "source_record_id": "papers/resilience-llm-based-multi-agent-2024",
-      "title": "On the Resilience of LLM-Based Multi-Agent Collaboration with Faulty Agents",
-      "url": "https://databank.antimemetics.institute/papers/resilience-llm-based-multi-agent-2024"
-    },
-    {
-      "basis": "found",
-      "date": "2024",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "antimemetics:papers/scalable-oversight-weak-llms-2024",
-      "source_id": "antimemetics",
-      "source_record_id": "papers/scalable-oversight-weak-llms-2024",
-      "title": "On scalable oversight with weak LLMs judging strong LLMs",
-      "url": "https://databank.antimemetics.institute/papers/scalable-oversight-weak-llms-2024"
-    },
-    {
-      "basis": "found",
-      "date": "2025",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "antimemetics:papers/scaling-laws-scalable-oversight-2025",
-      "source_id": "antimemetics",
-      "source_record_id": "papers/scaling-laws-scalable-oversight-2025",
-      "title": "Scaling Laws For Scalable Oversight",
-      "url": "https://databank.antimemetics.institute/papers/scaling-laws-scalable-oversight-2025"
-    },
-    {
-      "basis": "found",
-      "date": "2024",
-      "flags": "keyword",
-      "keyword_terms": "multi-?agent;\\bagents\\b;collusion|collude|colluding",
-      "label_values": "",
-      "record_key": "antimemetics:papers/secret-collusion-among-ai-agents-2024",
-      "source_id": "antimemetics",
-      "source_record_id": "papers/secret-collusion-among-ai-agents-2024",
-      "title": "Secret Collusion among AI Agents: Multi-Agent Deception via Steganography",
-      "url": "https://databank.antimemetics.institute/papers/secret-collusion-among-ai-agents-2024"
-    },
-    {
-      "basis": "found",
-      "date": "2025",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b",
-      "label_values": "",
-      "record_key": "antimemetics:papers/shade-arena-2025",
-      "source_id": "antimemetics",
-      "source_record_id": "papers/shade-arena-2025",
-      "title": "SHADE-Arena: Evaluating Sabotage and Monitoring in LLM Agents",
-      "url": "https://databank.antimemetics.institute/papers/shade-arena-2025"
-    },
-    {
-      "basis": "found",
-      "date": "2025",
-      "flags": "keyword",
-      "keyword_terms": "collusion|collude|colluding",
-      "label_values": "",
-      "record_key": "antimemetics:papers/subversion-via-focal-points-2025",
-      "source_id": "antimemetics",
-      "source_record_id": "papers/subversion-via-focal-points-2025",
-      "title": "Subversion via Focal Points: Investigating Collusion in LLM Monitoring",
-      "url": "https://databank.antimemetics.institute/papers/subversion-via-focal-points-2025"
-    },
-    {
-      "basis": "found",
-      "date": "2026",
-      "flags": "keyword",
-      "keyword_terms": "multi-?agent;coordinat(?:e|ion|ing)",
-      "label_values": "",
-      "record_key": "antimemetics:papers/tool-use-enables-undetectable-2026",
-      "source_id": "antimemetics",
-      "source_record_id": "papers/tool-use-enables-undetectable-2026",
-      "title": "Tool Use Enables Undetectable Steganography in Multi-Agent LLM Systems",
-      "url": "https://databank.antimemetics.institute/papers/tool-use-enables-undetectable-2026"
-    },
-    {
-      "basis": "found",
-      "date": "2026",
-      "flags": "keyword",
-      "keyword_terms": "collusion|collude|colluding",
-      "label_values": "",
-      "record_key": "antimemetics:papers/trust-untrusted-monitoring-2026",
-      "source_id": "antimemetics",
-      "source_record_id": "papers/trust-untrusted-monitoring-2026",
-      "title": "When can we trust untrusted monitoring? A safety case sketch across collusion strategies",
-      "url": "https://databank.antimemetics.institute/papers/trust-untrusted-monitoring-2026"
-    },
-    {
-      "basis": "found",
-      "date": "2025",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b;collusion|collude|colluding",
-      "label_values": "",
-      "record_key": "antimemetics:papers/when-ai-agents-collude-online-2025",
-      "source_id": "antimemetics",
-      "source_record_id": "papers/when-ai-agents-collude-online-2025",
-      "title": "When AI Agents Collude Online: Financial Fraud Risks by Collaborative LLM Agents on Social Platforms",
-      "url": "https://databank.antimemetics.institute/papers/when-ai-agents-collude-online-2025"
-    },
-    {
-      "basis": "found",
-      "date": "2026-10-23",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b",
-      "label_values": "",
-      "record_key": "cesia:en/publications/ai-powered-cyberattacks-cesia-emergency-measures",
-      "source_id": "cesia",
-      "source_record_id": "en/publications/ai-powered-cyberattacks-cesia-emergency-measures",
-      "title": "AI-powered cyberattacks: CeSIA calls for action",
-      "url": "https://cesia.org/en/publications/ai-powered-cyberattacks-cesia-emergency-measures/"
-    },
-    {
-      "basis": "found",
-      "date": "2026-07-23",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "cesia:en/publications/an-ai-escapes-and-hacks-hugging-face",
-      "source_id": "cesia",
-      "source_record_id": "en/publications/an-ai-escapes-and-hacks-hugging-face",
-      "title": "An AI escapes and hacks Hugging Face: “We are heading toward major dangers if governments do not act quickly” | CeSIA",
-      "url": "https://cesia.org/en/publications/an-ai-escapes-and-hacks-hugging-face/"
-    },
-    {
-      "basis": "found",
-      "date": "2026-08-28",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b",
-      "label_values": "",
-      "record_key": "cesia:en/publications/cyberdefense-aux-etats-de-fixer-les-regles-et-aux-entreprises-dia-den-assumer-le-cout",
-      "source_id": "cesia",
-      "source_record_id": "en/publications/cyberdefense-aux-etats-de-fixer-les-regles-et-aux-entreprises-dia-den-assumer-le-cout",
-      "title": "Cyberdefence: governments should set the rules, AI companies should foot the bill | CeSIA",
-      "url": "https://cesia.org/en/publications/cyberdefense-aux-etats-de-fixer-les-regles-et-aux-entreprises-dia-den-assumer-le-cout/"
-    },
-    {
-      "basis": "found",
-      "date": "2026-09-24",
-      "flags": "keyword",
-      "keyword_terms": "coordinat(?:e|ion|ing)",
-      "label_values": "",
-      "record_key": "cesia:en/publications/france-un-security-council-ai-loss-of-control",
-      "source_id": "cesia",
-      "source_record_id": "en/publications/france-un-security-council-ai-loss-of-control",
-      "title": "France Brings AI Risk to the UN Security Council",
-      "url": "https://cesia.org/en/publications/france-un-security-council-ai-loss-of-control/"
-    },
-    {
-      "basis": "found",
-      "date": "2026-09-16",
-      "flags": "keyword",
-      "keyword_terms": "coordinat(?:e|ion|ing)",
-      "label_values": "",
-      "record_key": "cesia:en/publications/responses-to-common-objections-about-the-risks-of-advanced-ai",
-      "source_id": "cesia",
-      "source_record_id": "en/publications/responses-to-common-objections-about-the-risks-of-advanced-ai",
-      "title": "Responses to common objections about the risks of advanced AI | CeSIA",
-      "url": "https://cesia.org/en/publications/responses-to-common-objections-about-the-risks-of-advanced-ai/"
-    },
-    {
-      "basis": "found",
-      "date": "2026-07-28",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b",
-      "label_values": "",
-      "record_key": "cesia:en/publications/the-openai-hugging-face-incident-what-we-know-what-we-dont-what-follows",
-      "source_id": "cesia",
-      "source_record_id": "en/publications/the-openai-hugging-face-incident-what-we-know-what-we-dont-what-follows",
-      "title": "OpenAI Agents Hacked Hugging Face: Timeline | CeSIA",
-      "url": "https://cesia.org/en/publications/the-openai-hugging-face-incident-what-we-know-what-we-dont-what-follows/"
-    },
-    {
-      "basis": "found",
-      "date": "2026-10-22",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b",
-      "label_values": "",
-      "record_key": "cesia:en/publications/westminster-ai-risk-policy",
-      "source_id": "cesia",
-      "source_record_id": "en/publications/westminster-ai-risk-policy",
-      "title": "Westminster and AI risk: Britain’s ambitions and their limits",
-      "url": "https://cesia.org/en/publications/westminster-ai-risk-policy/"
-    },
-    {
-      "basis": "found",
-      "date": "2025-05-20",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "deepmind:blog/advancing-geminis-security-safeguards",
-      "source_id": "deepmind",
-      "source_record_id": "blog/advancing-geminis-security-safeguards",
-      "title": "Advancing Gemini's security safeguards",
-      "url": "https://deepmind.google/blog/advancing-geminis-security-safeguards/"
-    },
-    {
-      "basis": "found",
-      "date": "2026-11-10",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "deepmind:blog/gemini-4-carbon-is-now-available",
-      "source_id": "deepmind",
-      "source_record_id": "blog/gemini-4-carbon-is-now-available",
-      "title": "Gemini 4 Carbon is now available",
-      "url": "https://deepmind.google/blog/gemini-4-carbon-is-now-available/"
-    },
-    {
-      "basis": "found",
-      "date": "2025-11-04",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "deepmind:research/publications/180362",
-      "source_id": "deepmind",
-      "source_record_id": "research/publications/180362",
-      "title": "To Mask or to Mirror: Human-AI Alignment in Collective Reasoning",
-      "url": "https://deepmind.google/research/publications/180362/"
-    },
-    {
-      "basis": "found",
-      "date": "2026-06-10",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "deepmind:research/publications/250558",
-      "source_id": "deepmind",
-      "source_record_id": "research/publications/250558",
-      "title": "Reasoning or Rationalization? Moral Robustness as a Frontier for Non-Verifiable Reasoning in LLMs",
-      "url": "https://deepmind.google/research/publications/250558/"
-    },
-    {
-      "basis": "found",
-      "date": "2025-06-05",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "metr:blog/2025-06-05-recent-reward-hacking",
-      "source_id": "metr",
-      "source_record_id": "blog/2025-06-05-recent-reward-hacking",
-      "title": "Recent Frontier Models Are Reward Hacking",
-      "url": "https://metr.org/blog/2025-06-05-recent-reward-hacking/"
-    },
-    {
-      "basis": "found",
-      "date": "2025-08-08",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "metr:blog/2025-08-08-cot-may-be-highly-informative-despite-unfaithfulness",
-      "source_id": "metr",
-      "source_record_id": "blog/2025-08-08-cot-may-be-highly-informative-despite-unfaithfulness",
-      "title": "CoT May Be Highly Informative Despite “Unfaithfulness”",
-      "url": "https://metr.org/blog/2025-08-08-cot-may-be-highly-informative-despite-unfaithfulness/"
-    },
-    {
-      "basis": "found",
-      "date": "2026-01-22",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "metr:blog/2026-01-19-early-work-on-monitorability-evaluations",
-      "source_id": "metr",
-      "source_record_id": "blog/2026-01-19-early-work-on-monitorability-evaluations",
-      "title": "Early work on monitorability evaluations",
-      "url": "https://metr.org/blog/2026-01-19-early-work-on-monitorability-evaluations/"
-    },
-    {
-      "basis": "found",
-      "date": "2026-03-26",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "metr:blog/2026-03-25-red-teaming-anthropic-agent-monitoring",
-      "source_id": "metr",
-      "source_record_id": "blog/2026-03-25-red-teaming-anthropic-agent-monitoring",
-      "title": "Red-Teaming Anthropic's Internal Agent Monitoring Systems",
-      "url": "https://metr.org/blog/2026-03-25-red-teaming-anthropic-agent-monitoring/"
-    },
-    {
-      "basis": "found",
-      "date": "2026-05-19",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "metr:blog/2026-05-19-frontier-risk-report",
-      "source_id": "metr",
-      "source_record_id": "blog/2026-05-19-frontier-risk-report",
-      "title": "Frontier Risk Report (February to March 2026)",
-      "url": "https://metr.org/blog/2026-05-19-frontier-risk-report/"
-    },
-    {
-      "basis": "found",
-      "date": "2026-06-26",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "metr:blog/2026-06-26-gpt-5-6-sol",
-      "source_id": "metr",
-      "source_record_id": "blog/2026-06-26-gpt-5-6-sol",
-      "title": "Summary of METR's predeployment evaluation of GPT-5.6 Sol",
-      "url": "https://metr.org/blog/2026-06-26-gpt-5-6-sol/"
-    },
-    {
-      "basis": "found",
-      "date": "2026-07-28",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b",
-      "label_values": "",
-      "record_key": "metr:blog/2026-07-28-investigating-ai-propensities-after-incidents",
-      "source_id": "metr",
-      "source_record_id": "blog/2026-07-28-investigating-ai-propensities-after-incidents",
-      "title": "How independent researchers could investigate AI propensities after misalignment incidents",
-      "url": "https://metr.org/blog/2026-07-28-investigating-ai-propensities-after-incidents/"
-    },
-    {
-      "basis": "found",
-      "date": "2026-08-26",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b",
-      "label_values": "",
-      "record_key": "metr:blog/2026-08-26-openai-hugging-face-incident-investigation",
-      "source_id": "metr",
-      "source_record_id": "blog/2026-08-26-openai-hugging-face-incident-investigation",
-      "title": "Brief independent investigation of agents’ behavior, reasoning and collaboration in the OpenAI / Hugging Face hacking incident",
-      "url": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/"
-    },
-    {
-      "basis": "found",
-      "date": "2026-08-31",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b",
-      "label_values": "",
-      "record_key": "metr:blog/2026-08-31-security-update",
-      "source_id": "metr",
-      "source_record_id": "blog/2026-08-31-security-update",
-      "title": "Update on Security at METR",
-      "url": "https://metr.org/blog/2026-08-31-security-update/"
-    },
-    {
-      "basis": "found",
-      "date": "2026-09-30",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b",
-      "label_values": "",
-      "record_key": "metr:blog/2026-09-30-chris-painter-senate-testimony",
-      "source_id": "metr",
-      "source_record_id": "blog/2026-09-30-chris-painter-senate-testimony",
-      "title": "Chris Painter's testimony to the U.S. Senate on AI agent incidents",
-      "url": "https://metr.org/blog/2026-09-30-chris-painter-senate-testimony/"
-    },
-    {
-      "basis": "found",
-      "date": "2026-10-06",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b",
-      "label_values": "",
-      "record_key": "metr:blog/2026-10-06-ai-systems-could-cover-up-misbehavior",
-      "source_id": "metr",
-      "source_record_id": "blog/2026-10-06-ai-systems-could-cover-up-misbehavior",
-      "title": "AI systems could cover up misbehavior",
-      "url": "https://metr.org/blog/2026-10-06-ai-systems-could-cover-up-misbehavior/"
-    },
-    {
-      "basis": "found",
-      "date": "2026-10-14",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b",
-      "label_values": "",
-      "record_key": "metr:blog/2026-10-14-alignment-assessment-proposal",
-      "source_id": "metr",
-      "source_record_id": "blog/2026-10-14-alignment-assessment-proposal",
-      "title": "How an assessor could investigate alignment of unreleased AI models",
-      "url": "https://metr.org/blog/2026-10-14-alignment-assessment-proposal/"
-    },
-    {
-      "basis": "found",
-      "date": "2026-10-14",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b",
-      "label_values": "",
-      "record_key": "metr:blog/2026-10-14-better-informing-the-public-about-loss-of-control-risks",
-      "source_id": "metr",
-      "source_record_id": "blog/2026-10-14-better-informing-the-public-about-loss-of-control-risks",
-      "title": "A proposal for better informing the public about loss-of-control risks from frontier AI development",
-      "url": "https://metr.org/blog/2026-10-14-better-informing-the-public-about-loss-of-control-risks/"
-    },
-    {
-      "basis": "found",
-      "date": "2026-10-20",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "metr:blog/2026-10-20-misalignment-risk-report-august-2026-review",
-      "source_id": "metr",
-      "source_record_id": "blog/2026-10-20-misalignment-risk-report-august-2026-review",
-      "title": "Review of the \"Misalignment in high-stakes settings\" section in Anthropic's Risk Report (August 2026)",
-      "url": "https://metr.org/blog/2026-10-20-misalignment-risk-report-august-2026-review/"
-    },
-    {
-      "basis": "found",
-      "date": "2026-11-20",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b;coordinat(?:e|ion|ing);swarm",
-      "label_values": "",
-      "record_key": "metr:blog/2026-11-20-q4-2026-capability-update",
-      "source_id": "metr",
-      "source_record_id": "blog/2026-11-20-q4-2026-capability-update",
-      "title": "AI R&D-relevant model capabilities are improving rapidly and are getting harder to measure",
-      "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/"
-    },
-    {
-      "basis": "found",
-      "date": "2024-09-12",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "metr:evaluations/openai-o1-preview-report",
-      "source_id": "metr",
-      "source_record_id": "evaluations/openai-o1-preview-report",
-      "title": "Details about METR's preliminary evaluation of OpenAI o1-preview",
-      "url": "https://metr.org/evaluations/openai-o1-preview-report/"
-    },
-    {
-      "basis": "found",
-      "date": "2025-08-22",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "metr:notes/2025-08-22-claude-gpt-gemini-struggle-evade-monitors",
-      "source_id": "metr",
-      "source_record_id": "notes/2025-08-22-claude-gpt-gemini-struggle-evade-monitors",
-      "title": "Claude, GPT, and Gemini All Struggle to Evade Monitors",
-      "url": "https://metr.org/notes/2025-08-22-claude-gpt-gemini-struggle-evade-monitors/"
-    },
-    {
-      "basis": "found",
-      "date": "2025-10-06",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "metr:notes/2025-10-06-early-results-on-monitorability-in-qa-settings",
-      "source_id": "metr",
-      "source_record_id": "notes/2025-10-06-early-results-on-monitorability-in-qa-settings",
-      "title": "Early Results on Monitorability in QA Settings",
-      "url": "https://metr.org/notes/2025-10-06-early-results-on-monitorability-in-qa-settings/"
-    },
-    {
-      "basis": "found",
-      "date": "2026-09-27",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "metr:notes/2026-09-27-implementing-a-basic-blocking-action-monitor",
-      "source_id": "metr",
-      "source_record_id": "notes/2026-09-27-implementing-a-basic-blocking-action-monitor",
-      "title": "Implementing and Evaluating a Basic Per-Action Monitor for Safer Evals",
-      "url": "https://metr.org/notes/2026-09-27-implementing-a-basic-blocking-action-monitor/"
-    },
-    {
-      "basis": "found",
-      "date": "2026-12-11",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b",
-      "label_values": "",
-      "record_key": "metr:notes/2026-12-11-agents-vs-adversaries",
-      "source_id": "metr",
-      "source_record_id": "notes/2026-12-11-agents-vs-adversaries",
-      "title": "How do AI agents behave when facing human and AI adversaries?",
-      "url": "https://metr.org/notes/2026-12-11-agents-vs-adversaries/"
-    },
-    {
-      "basis": "found",
-      "date": "2026-05-06",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "openai_reports:alignment.openai.com/accidental-cot-grading",
-      "source_id": "openai_reports",
-      "source_record_id": "alignment.openai.com/accidental-cot-grading",
-      "title": "Investigating the consequences of accidentally grading CoT during RL",
-      "url": "https://alignment.openai.com/accidental-cot-grading/"
-    },
-    {
-      "basis": "found",
-      "date": "2026-04-30",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "openai_reports:alignment.openai.com/auto-review",
-      "source_id": "openai_reports",
-      "source_record_id": "alignment.openai.com/auto-review",
-      "title": "Auto-review of agent actions without synchronous human oversight",
-      "url": "https://alignment.openai.com/auto-review/"
-    },
-    {
-      "basis": "found",
-      "date": "2026-10-20",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "openai_reports:alignment.openai.com/beyond-gmean-squared",
-      "source_id": "openai_reports",
-      "source_record_id": "alignment.openai.com/beyond-gmean-squared",
-      "title": "Beyond g-mean²: complementary metrics for monitorability",
-      "url": "https://alignment.openai.com/beyond-gmean-squared/"
-    },
-    {
-      "basis": "found",
-      "date": "2026-01-12",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "openai_reports:alignment.openai.com/confessions",
-      "source_id": "openai_reports",
-      "source_record_id": "alignment.openai.com/confessions",
-      "title": "Why we are excited about confessions",
-      "url": "https://alignment.openai.com/confessions/"
-    },
-    {
-      "basis": "found",
-      "date": "2026-11-10",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "openai_reports:alignment.openai.com/cot-monitorability-model-lifecycle",
-      "source_id": "openai_reports",
-      "source_record_id": "alignment.openai.com/cot-monitorability-model-lifecycle",
-      "title": "What Affects CoT Monitorability Across The Model Lifecycle?",
-      "url": "https://alignment.openai.com/cot-monitorability-model-lifecycle/"
-    },
-    {
-      "basis": "found",
-      "date": "2026-11-12",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "openai_reports:alignment.openai.com/fuzzy-robustness",
-      "source_id": "openai_reports",
-      "source_record_id": "alignment.openai.com/fuzzy-robustness",
-      "title": "Improving Fuzzy Robustness in LLM Safety with Automated Red Teaming",
-      "url": "https://alignment.openai.com/fuzzy-robustness/"
-    },
-    {
-      "basis": "found",
-      "date": "2026-10-29",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b",
-      "label_values": "",
-      "record_key": "openai_reports:alignment.openai.com/how-we-detect-frontier-model-misalignment",
-      "source_id": "openai_reports",
-      "source_record_id": "alignment.openai.com/how-we-detect-frontier-model-misalignment",
-      "title": "How we detect frontier model misalignment",
-      "url": "https://alignment.openai.com/how-we-detect-frontier-model-misalignment/"
-    },
-    {
-      "basis": "found",
-      "date": "2026-03-21",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b",
-      "label_values": "",
-      "record_key": "openai_reports:alignment.openai.com/self-incrimination",
-      "source_id": "openai_reports",
-      "source_record_id": "alignment.openai.com/self-incrimination",
-      "title": "Training agents to self-report misbehavior",
-      "url": "https://alignment.openai.com/self-incrimination/"
-    },
-    {
-      "basis": "found",
-      "date": "2026-11-04",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "openai_reports:index/a-thousand-fewer-paths-to-root",
-      "source_id": "openai_reports",
-      "source_record_id": "index/a-thousand-fewer-paths-to-root",
-      "title": "A thousand fewer paths to root",
-      "url": "https://openai.com/index/a-thousand-fewer-paths-to-root"
-    },
-    {
-      "basis": "found",
-      "date": "2024-11-21",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "openai_reports:index/advancing-red-teaming-with-people-and-ai",
-      "source_id": "openai_reports",
-      "source_record_id": "index/advancing-red-teaming-with-people-and-ai",
-      "title": "Advancing red teaming with people and AI",
-      "url": "https://openai.com/index/advancing-red-teaming-with-people-and-ai"
-    },
-    {
-      "basis": "found",
-      "date": "2026-09-06",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b",
-      "label_values": "",
-      "record_key": "openai_reports:index/an-alien-mind",
-      "source_id": "openai_reports",
-      "source_record_id": "index/an-alien-mind",
-      "title": "An Alien Mind",
-      "url": "https://openai.com/index/an-alien-mind"
-    },
-    {
-      "basis": "found",
-      "date": "2025-03-10",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "openai_reports:index/chain-of-thought-monitoring",
-      "source_id": "openai_reports",
-      "source_record_id": "index/chain-of-thought-monitoring",
-      "title": "Detecting misbehavior in frontier reasoning models",
-      "url": "https://openai.com/index/chain-of-thought-monitoring"
-    },
-    {
-      "basis": "found",
-      "date": "2026-11-20",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "openai_reports:index/combatting-adversarial-distillation",
-      "source_id": "openai_reports",
-      "source_record_id": "index/combatting-adversarial-distillation",
-      "title": "Combatting adversarial distillation",
-      "url": "https://openai.com/index/combatting-adversarial-distillation"
-    },
-    {
-      "basis": "found",
-      "date": "2026-11-09",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "openai_reports:index/control-room",
-      "source_id": "openai_reports",
-      "source_record_id": "index/control-room",
-      "title": "Control Room: A central system to track and stop model workloads across our research infrastructure",
-      "url": "https://openai.com/index/control-room"
-    },
-    {
-      "basis": "found",
-      "date": "2026-09-30",
-      "flags": "keyword",
-      "keyword_terms": "coordinat(?:e|ion|ing)",
-      "label_values": "",
-      "record_key": "openai_reports:index/disrupting-a-coordinated-model-distillation-campaign",
-      "source_id": "openai_reports",
-      "source_record_id": "index/disrupting-a-coordinated-model-distillation-campaign",
-      "title": "Disrupting a coordinated model-distillation campaign",
-      "url": "https://openai.com/index/disrupting-a-coordinated-model-distillation-campaign"
-    },
-    {
-      "basis": "found",
-      "date": "2024-08-16",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "openai_reports:index/disrupting-a-covert-iranian-influence-operation",
-      "source_id": "openai_reports",
-      "source_record_id": "index/disrupting-a-covert-iranian-influence-operation",
-      "title": "Disrupting a covert Iranian influence operation",
-      "url": "https://openai.com/index/disrupting-a-covert-iranian-influence-operation"
-    },
-    {
-      "basis": "found",
-      "date": "2026-10-08",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "openai_reports:index/disrupting-ai-enabled-false-front-operations",
-      "source_id": "openai_reports",
-      "source_record_id": "index/disrupting-ai-enabled-false-front-operations",
-      "title": "Disrupting AI-enabled “false front” operations",
-      "url": "https://openai.com/index/disrupting-ai-enabled-false-front-operations"
-    },
-    {
-      "basis": "found",
-      "date": "2024-05-30",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "openai_reports:index/disrupting-deceptive-uses-of-ai-by-covert-influence-operations",
-      "source_id": "openai_reports",
-      "source_record_id": "index/disrupting-deceptive-uses-of-ai-by-covert-influence-operations",
-      "title": "Disrupting deceptive uses of AI by covert influence operations",
-      "url": "https://openai.com/index/disrupting-deceptive-uses-of-ai-by-covert-influence-operations"
-    },
-    {
-      "basis": "found",
-      "date": "2024-10-01",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "openai_reports:index/disrupting-malicious-uses-of-ai-a2z",
-      "source_id": "openai_reports",
-      "source_record_id": "index/disrupting-malicious-uses-of-ai-a2z",
-      "title": "Operation “A2Z”: Multilingual influence activity",
-      "url": "https://openai.com/index/disrupting-malicious-uses-of-ai-a2z"
-    },
-    {
-      "basis": "found",
-      "date": "2024-05-01",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "openai_reports:index/disrupting-malicious-uses-of-ai-bad-grammar",
-      "source_id": "openai_reports",
-      "source_record_id": "index/disrupting-malicious-uses-of-ai-bad-grammar",
-      "title": "\"Bad Grammar\": Russian-linked Telegram comment activity",
-      "url": "https://openai.com/index/disrupting-malicious-uses-of-ai-bad-grammar"
-    },
-    {
-      "basis": "found",
-      "date": "2024-10-01",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "openai_reports:index/disrupting-malicious-uses-of-ai-bet-bot",
-      "source_id": "openai_reports",
-      "source_record_id": "index/disrupting-malicious-uses-of-ai-bet-bot",
-      "title": "Bet Bot: Gambling spam network",
-      "url": "https://openai.com/index/disrupting-malicious-uses-of-ai-bet-bot"
-    },
-    {
-      "basis": "found",
-      "date": "2024-10-01",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "openai_reports:index/disrupting-malicious-uses-of-ai-corrupt-comment",
-      "source_id": "openai_reports",
-      "source_record_id": "index/disrupting-malicious-uses-of-ai-corrupt-comment",
-      "title": "Corrupt Comment: Anti-corruption foundation criticism",
-      "url": "https://openai.com/index/disrupting-malicious-uses-of-ai-corrupt-comment"
-    },
-    {
-      "basis": "found",
-      "date": "2026-02-01",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "openai_reports:index/disrupting-malicious-uses-of-ai-cyber-special-operations",
-      "source_id": "openai_reports",
-      "source_record_id": "index/disrupting-malicious-uses-of-ai-cyber-special-operations",
-      "title": "“Cyber Special Operations”: China-linked influence planning",
-      "url": "https://openai.com/index/disrupting-malicious-uses-of-ai-cyber-special-operations"
-    },
-    {
-      "basis": "found",
-      "date": "2026-06-01",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "openai_reports:index/disrupting-malicious-uses-of-ai-data-center-bandwagon",
-      "source_id": "openai_reports",
-      "source_record_id": "index/disrupting-malicious-uses-of-ai-data-center-bandwagon",
-      "title": "“Data Center Bandwagon” Campaign: US-targeted influence activity",
-      "url": "https://openai.com/index/disrupting-malicious-uses-of-ai-data-center-bandwagon"
-    },
-    {
-      "basis": "found",
-      "date": "2026-02-01",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "openai_reports:index/disrupting-malicious-uses-of-ai-date-bait",
-      "source_id": "openai_reports",
-      "source_record_id": "index/disrupting-malicious-uses-of-ai-date-bait",
-      "title": "Operation “Date Bait”: AI-enabled scam targeting loveseekers",
-      "url": "https://openai.com/index/disrupting-malicious-uses-of-ai-date-bait"
-    },
-    {
-      "basis": "found",
-      "date": "2024-05-01",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "openai_reports:index/disrupting-malicious-uses-of-ai-doppelganger",
-      "source_id": "openai_reports",
-      "source_record_id": "index/disrupting-malicious-uses-of-ai-doppelganger",
-      "title": "Operation \"Doppelganger\": Russian influence activity targeting Ukraine",
-      "url": "https://openai.com/index/disrupting-malicious-uses-of-ai-doppelganger"
-    },
-    {
-      "basis": "found",
-      "date": "2026-02-01",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "openai_reports:index/disrupting-malicious-uses-of-ai-fish-food",
-      "source_id": "openai_reports",
-      "source_record_id": "index/disrupting-malicious-uses-of-ai-fish-food",
-      "title": "Operation “Fish Food”: Russia-origin content farm activity",
-      "url": "https://openai.com/index/disrupting-malicious-uses-of-ai-fish-food"
-    },
-    {
-      "basis": "found",
-      "date": "2025-02-01",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "openai_reports:index/disrupting-malicious-uses-of-ai-ghana-election",
-      "source_id": "openai_reports",
-      "source_record_id": "index/disrupting-malicious-uses-of-ai-ghana-election",
-      "title": "Covert influence operation: Ghana election activity",
-      "url": "https://openai.com/index/disrupting-malicious-uses-of-ai-ghana-election"
-    },
-    {
-      "basis": "found",
-      "date": "2025-06-01",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "openai_reports:index/disrupting-malicious-uses-of-ai-helgoland-bite",
-      "source_id": "openai_reports",
-      "source_record_id": "index/disrupting-malicious-uses-of-ai-helgoland-bite",
-      "title": "Operation “Helgoland Bite”: German-language influence activity",
-      "url": "https://openai.com/index/disrupting-malicious-uses-of-ai-helgoland-bite"
-    },
-    {
-      "basis": "found",
-      "date": "2025-06-01",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "openai_reports:index/disrupting-malicious-uses-of-ai-high-five",
-      "source_id": "openai_reports",
-      "source_record_id": "index/disrupting-malicious-uses-of-ai-high-five",
-      "title": "Operation “High Five”: Philippines political comments",
-      "url": "https://openai.com/index/disrupting-malicious-uses-of-ai-high-five"
-    },
-    {
-      "basis": "found",
-      "date": "2026-08-25",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "openai_reports:index/disrupting-malicious-uses-of-ai-influence-campaign-russia",
-      "source_id": "openai_reports",
-      "source_record_id": "index/disrupting-malicious-uses-of-ai-influence-campaign-russia",
-      "title": "Disrupting a new covert influence campaign from Russia",
-      "url": "https://openai.com/index/disrupting-malicious-uses-of-ai-influence-campaign-russia"
-    },
-    {
-      "basis": "found",
-      "date": "2025-10-01",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "openai_reports:index/disrupting-malicious-uses-of-ai-nine-emdash-line",
-      "source_id": "openai_reports",
-      "source_record_id": "index/disrupting-malicious-uses-of-ai-nine-emdash-line",
-      "title": "Operation “Nine–emdash Line”: Regional influence activity",
-      "url": "https://openai.com/index/disrupting-malicious-uses-of-ai-nine-emdash-line"
-    },
-    {
-      "basis": "found",
-      "date": "2024-10-01",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "openai_reports:index/disrupting-malicious-uses-of-ai-rwandan-election-content",
-      "source_id": "openai_reports",
-      "source_record_id": "index/disrupting-malicious-uses-of-ai-rwandan-election-content",
-      "title": "Rwandan election content: Political commenting network",
-      "url": "https://openai.com/index/disrupting-malicious-uses-of-ai-rwandan-election-content"
-    },
-    {
-      "basis": "found",
-      "date": "2025-10-01",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "openai_reports:index/disrupting-malicious-uses-of-ai-scam-operations",
-      "source_id": "openai_reports",
-      "source_record_id": "index/disrupting-malicious-uses-of-ai-scam-operations",
-      "title": "Scam operations: Online fraud networks",
-      "url": "https://openai.com/index/disrupting-malicious-uses-of-ai-scam-operations"
-    },
-    {
-      "basis": "found",
-      "date": "2025-06-01",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "openai_reports:index/disrupting-malicious-uses-of-ai-sneer-review",
-      "source_id": "openai_reports",
-      "source_record_id": "index/disrupting-malicious-uses-of-ai-sneer-review",
-      "title": "Operation “Sneer Review”: China-origin influence activity",
-      "url": "https://openai.com/index/disrupting-malicious-uses-of-ai-sneer-review"
-    },
-    {
-      "basis": "found",
-      "date": "2024-05-01",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "openai_reports:index/disrupting-malicious-uses-of-ai-spamouflage",
-      "source_id": "openai_reports",
-      "source_record_id": "index/disrupting-malicious-uses-of-ai-spamouflage",
-      "title": "Operation \"Spamouflage\": China-linked influence activity",
-      "url": "https://openai.com/index/disrupting-malicious-uses-of-ai-spamouflage"
-    },
-    {
-      "basis": "found",
-      "date": "2025-02-01",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "openai_reports:index/disrupting-malicious-uses-of-ai-sponsored-discontent",
-      "source_id": "openai_reports",
-      "source_record_id": "index/disrupting-malicious-uses-of-ai-sponsored-discontent",
-      "title": "Operation “Sponsored Discontent”: Influence activity",
-      "url": "https://openai.com/index/disrupting-malicious-uses-of-ai-sponsored-discontent"
-    },
-    {
-      "basis": "found",
-      "date": "2024-10-01",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "openai_reports:index/disrupting-malicious-uses-of-ai-stop-news-2024",
-      "source_id": "openai_reports",
-      "source_record_id": "index/disrupting-malicious-uses-of-ai-stop-news-2024",
-      "title": "Operation “Stop News”: Russia-origin influence activity",
-      "url": "https://openai.com/index/disrupting-malicious-uses-of-ai-stop-news-2024"
-    },
-    {
-      "basis": "found",
-      "date": "2025-10-01",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "openai_reports:index/disrupting-malicious-uses-of-ai-stop-news-2025",
-      "source_id": "openai_reports",
-      "source_record_id": "index/disrupting-malicious-uses-of-ai-stop-news-2025",
-      "title": "Operation “Stop News”: Recidivist influence activity",
-      "url": "https://openai.com/index/disrupting-malicious-uses-of-ai-stop-news-2025"
-    },
-    {
-      "basis": "found",
-      "date": "2024-10-01",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "openai_reports:index/disrupting-malicious-uses-of-ai-storm-2035-2024",
-      "source_id": "openai_reports",
-      "source_record_id": "index/disrupting-malicious-uses-of-ai-storm-2035-2024",
-      "title": "Operation “STORM-2035”: Iran-origin influence activity",
-      "url": "https://openai.com/index/disrupting-malicious-uses-of-ai-storm-2035-2024"
-    },
-    {
-      "basis": "found",
-      "date": "2025-06-01",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "openai_reports:index/disrupting-malicious-uses-of-ai-storm-2035-2025",
-      "source_id": "openai_reports",
-      "source_record_id": "index/disrupting-malicious-uses-of-ai-storm-2035-2025",
-      "title": "STORM-2035: Recidivist influence activity",
-      "url": "https://openai.com/index/disrupting-malicious-uses-of-ai-storm-2035-2025"
-    },
-    {
-      "basis": "found",
-      "date": "2026-06-01",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "openai_reports:index/disrupting-malicious-uses-of-ai-tech-and-tariffs",
-      "source_id": "openai_reports",
-      "source_record_id": "index/disrupting-malicious-uses-of-ai-tech-and-tariffs",
-      "title": "“Tech and Tariffs” Campaign: Influence activity targeting US tech policy",
-      "url": "https://openai.com/index/disrupting-malicious-uses-of-ai-tech-and-tariffs"
-    },
-    {
-      "basis": "found",
-      "date": "2024-10-01",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "openai_reports:index/disrupting-malicious-uses-of-ai-tort-report",
-      "source_id": "openai_reports",
-      "source_record_id": "index/disrupting-malicious-uses-of-ai-tort-report",
-      "title": "Tort Report: Abusive reporting activity",
-      "url": "https://openai.com/index/disrupting-malicious-uses-of-ai-tort-report"
-    },
-    {
-      "basis": "found",
-      "date": "2026-02-01",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "openai_reports:index/disrupting-malicious-uses-of-ai-trolling-stone",
-      "source_id": "openai_reports",
-      "source_record_id": "index/disrupting-malicious-uses-of-ai-trolling-stone",
-      "title": "Operation “Trolling Stone”: Russia-linked influence activity",
-      "url": "https://openai.com/index/disrupting-malicious-uses-of-ai-trolling-stone"
-    },
-    {
-      "basis": "found",
-      "date": "2025-06-01",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "openai_reports:index/disrupting-malicious-uses-of-ai-uncle-spam",
-      "source_id": "openai_reports",
-      "source_record_id": "index/disrupting-malicious-uses-of-ai-uncle-spam",
-      "title": "Operation “Uncle Spam”: US polarization influence activity",
-      "url": "https://openai.com/index/disrupting-malicious-uses-of-ai-uncle-spam"
-    },
-    {
-      "basis": "found",
-      "date": "2025-06-01",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "openai_reports:index/disrupting-malicious-uses-of-ai-vague-focus",
-      "source_id": "openai_reports",
-      "source_record_id": "index/disrupting-malicious-uses-of-ai-vague-focus",
-      "title": "Operation “VAGue Focus”: Social engineering and influence activity",
-      "url": "https://openai.com/index/disrupting-malicious-uses-of-ai-vague-focus"
-    },
-    {
-      "basis": "found",
-      "date": "2024-05-01",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "openai_reports:index/disrupting-malicious-uses-of-ai-zero-zeno",
-      "source_id": "openai_reports",
-      "source_record_id": "index/disrupting-malicious-uses-of-ai-zero-zeno",
-      "title": "Operation \"Zero Zeno\": Israel-linked influence activity",
-      "url": "https://openai.com/index/disrupting-malicious-uses-of-ai-zero-zeno"
-    },
-    {
-      "basis": "found",
-      "date": "2025-06-18",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "openai_reports:index/emergent-misalignment",
-      "source_id": "openai_reports",
-      "source_record_id": "index/emergent-misalignment",
-      "title": "Toward understanding and preventing misalignment generalization",
-      "url": "https://openai.com/index/emergent-misalignment"
-    },
-    {
-      "basis": "found",
-      "date": "2025-12-22",
-      "flags": "keyword",
-      "keyword_terms": "prompt injection",
-      "label_values": "",
-      "record_key": "openai_reports:index/hardening-atlas-against-prompt-injection",
-      "source_id": "openai_reports",
-      "source_record_id": "index/hardening-atlas-against-prompt-injection",
-      "title": "Continuously hardening ChatGPT Atlas against prompt injection",
-      "url": "https://openai.com/index/hardening-atlas-against-prompt-injection"
-    },
-    {
-      "basis": "found",
-      "date": "2025-12-03",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "openai_reports:index/how-confessions-can-keep-language-models-honest",
-      "source_id": "openai_reports",
-      "source_record_id": "index/how-confessions-can-keep-language-models-honest",
-      "title": "How confessions can keep language models honest",
-      "url": "https://openai.com/index/how-confessions-can-keep-language-models-honest"
-    },
-    {
-      "basis": "found",
-      "date": "2026-10-29",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b",
-      "label_values": "",
-      "record_key": "openai_reports:index/how-we-detect-frontier-model-misalignment",
-      "source_id": "openai_reports",
-      "source_record_id": "index/how-we-detect-frontier-model-misalignment",
-      "title": "How we detect frontier model misalignment",
-      "url": "https://openai.com/index/how-we-detect-frontier-model-misalignment"
-    },
-    {
-      "basis": "found",
-      "date": "2026-12-03",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b",
-      "label_values": "",
-      "record_key": "openai_reports:index/how-we-measure-alignment",
-      "source_id": "openai_reports",
-      "source_record_id": "index/how-we-measure-alignment",
-      "title": "How we measure alignment",
-      "url": "https://openai.com/index/how-we-measure-alignment"
-    },
-    {
-      "basis": "found",
-      "date": "2026-03-19",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b",
-      "label_values": "",
-      "record_key": "openai_reports:index/how-we-monitor-internal-coding-agents-misalignment",
-      "source_id": "openai_reports",
-      "source_record_id": "index/how-we-monitor-internal-coding-agents-misalignment",
-      "title": "How we monitor internal coding agents for misalignment",
-      "url": "https://openai.com/index/how-we-monitor-internal-coding-agents-misalignment"
-    },
-    {
-      "basis": "found",
-      "date": "2026-09-28",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b",
-      "label_values": "",
-      "record_key": "openai_reports:index/how-we-will-do-better-for-australia",
-      "source_id": "openai_reports",
-      "source_record_id": "index/how-we-will-do-better-for-australia",
-      "title": "How we will do better for Australia",
-      "url": "https://openai.com/index/how-we-will-do-better-for-australia"
-    },
-    {
-      "basis": "found",
-      "date": "2026-08-26",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "openai_reports:index/hugging-face-incident-and-the-road-ahead",
-      "source_id": "openai_reports",
-      "source_record_id": "index/hugging-face-incident-and-the-road-ahead",
-      "title": "The Hugging Face incident and the road ahead",
-      "url": "https://openai.com/index/hugging-face-incident-and-the-road-ahead"
-    },
-    {
-      "basis": "found",
-      "date": "2026-07-21",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "openai_reports:index/hugging-face-model-evaluation-security-incident",
-      "source_id": "openai_reports",
-      "source_record_id": "index/hugging-face-model-evaluation-security-incident",
-      "title": "OpenAI and Hugging Face partner to address security incident during model evaluation",
-      "url": "https://openai.com/index/hugging-face-model-evaluation-security-incident"
-    },
-    {
-      "basis": "found",
-      "date": "2026-08-20",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b",
-      "label_values": "",
-      "record_key": "openai_reports:index/introducing-intelligence-age",
-      "source_id": "openai_reports",
-      "source_record_id": "index/introducing-intelligence-age",
-      "title": "Introducing Intelligence Age",
-      "url": "https://openai.com/index/introducing-intelligence-age"
-    },
-    {
-      "basis": "found",
-      "date": "2026-11-18",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "openai_reports:index/managing-frontier-ai-risk",
-      "source_id": "openai_reports",
-      "source_record_id": "index/managing-frontier-ai-risk",
-      "title": "Managing frontier AI risk: From training to deployment",
-      "url": "https://openai.com/index/managing-frontier-ai-risk"
-    },
-    {
-      "basis": "found",
-      "date": "2026-09-16",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b",
-      "label_values": "",
-      "record_key": "openai_reports:index/model-misalignment-reporting-framework",
-      "source_id": "openai_reports",
-      "source_record_id": "index/model-misalignment-reporting-framework",
-      "title": "Our framework for reporting model misalignment",
-      "url": "https://openai.com/index/model-misalignment-reporting-framework"
-    },
-    {
-      "basis": "found",
-      "date": "2025-08-27",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "openai_reports:index/openai-anthropic-safety-evaluation",
-      "source_id": "openai_reports",
-      "source_record_id": "index/openai-anthropic-safety-evaluation",
-      "title": "OpenAI and Anthropic share findings from a joint safety evaluation",
-      "url": "https://openai.com/index/openai-anthropic-safety-evaluation"
-    },
-    {
-      "basis": "found",
-      "date": "2024-12-05",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "openai_reports:index/openai-o1-system-card",
-      "source_id": "openai_reports",
-      "source_record_id": "index/openai-o1-system-card",
-      "title": "OpenAI o1 System Card",
-      "url": "https://openai.com/index/openai-o1-system-card"
-    },
-    {
-      "basis": "found",
-      "date": "2026-08-18",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "openai_reports:index/pacing-model-development-cyber-capabilities",
-      "source_id": "openai_reports",
-      "source_record_id": "index/pacing-model-development-cyber-capabilities",
-      "title": "Pacing model development in an era of cyber-critical capabilities",
-      "url": "https://openai.com/index/pacing-model-development-cyber-capabilities"
-    },
-    {
-      "basis": "found",
-      "date": "2026-09-01",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b",
-      "label_values": "",
-      "record_key": "openai_reports:index/path-to-astra",
-      "source_id": "openai_reports",
-      "source_record_id": "index/path-to-astra",
-      "title": "Path to Astra: critical capabilities and frontier safeguards",
-      "url": "https://openai.com/index/path-to-astra"
-    },
-    {
-      "basis": "found",
-      "date": "2024-07-17",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "openai_reports:index/prover-verifier-games-improve-legibility",
-      "source_id": "openai_reports",
-      "source_record_id": "index/prover-verifier-games-improve-legibility",
-      "title": "Prover-Verifier Games improve legibility of language model outputs",
-      "url": "https://openai.com/index/prover-verifier-games-improve-legibility"
-    },
-    {
-      "basis": "found",
-      "date": "2026-09-06",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b",
-      "label_values": "",
-      "record_key": "openai_reports:index/research-acceleration-view-inside-openai",
-      "source_id": "openai_reports",
-      "source_record_id": "index/research-acceleration-view-inside-openai",
-      "title": "Research acceleration: The view inside OpenAI",
-      "url": "https://openai.com/index/research-acceleration-view-inside-openai"
-    },
-    {
-      "basis": "found",
-      "date": "2026-08-07",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "openai_reports:index/responding-next-frontier-critical-cyber-capabilities",
-      "source_id": "openai_reports",
-      "source_record_id": "index/responding-next-frontier-critical-cyber-capabilities",
-      "title": "Responding to the next frontier of critical cyber capabilities",
-      "url": "https://openai.com/index/responding-next-frontier-critical-cyber-capabilities"
-    },
-    {
-      "basis": "found",
-      "date": "2026-07-20",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "openai_reports:index/safety-alignment-long-horizon-models",
-      "source_id": "openai_reports",
-      "source_record_id": "index/safety-alignment-long-horizon-models",
-      "title": "Safety and alignment in an era of long-horizon models",
-      "url": "https://openai.com/index/safety-alignment-long-horizon-models"
-    },
-    {
-      "basis": "found",
-      "date": "2026-09-03",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "openai_reports:index/safety-overview-gpt-6-astra",
-      "source_id": "openai_reports",
-      "source_record_id": "index/safety-overview-gpt-6-astra",
-      "title": "Safety overview: GPT-6 Astra",
-      "url": "https://openai.com/index/safety-overview-gpt-6-astra"
-    },
-    {
-      "basis": "found",
-      "date": "2026-10-23",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b",
-      "label_values": "",
-      "record_key": "openai_reports:index/securing-our-frontier-model-training-environment",
-      "source_id": "openai_reports",
-      "source_record_id": "index/securing-our-frontier-model-training-environment",
-      "title": "Securing our frontier model training environment",
-      "url": "https://openai.com/index/securing-our-frontier-model-training-environment"
-    },
-    {
-      "basis": "found",
-      "date": "2026-08-17",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "openai_reports:index/the-defenders-window",
-      "source_id": "openai_reports",
-      "source_record_id": "index/the-defenders-window",
-      "title": "The Defender’s Window",
-      "url": "https://openai.com/index/the-defenders-window"
-    },
-    {
-      "basis": "found",
-      "date": "2026-08-04",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "openai_reports:index/third-party-cyber-evaluations-involving-openai-models",
-      "source_id": "openai_reports",
-      "source_record_id": "index/third-party-cyber-evaluations-involving-openai-models",
-      "title": "Third-party cyber evaluations involving OpenAI models",
-      "url": "https://openai.com/index/third-party-cyber-evaluations-involving-openai-models"
-    },
-    {
-      "basis": "found",
-      "date": "2025-01-22",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "openai_reports:index/trading-inference-time-compute-for-adversarial-robustness",
-      "source_id": "openai_reports",
-      "source_record_id": "index/trading-inference-time-compute-for-adversarial-robustness",
-      "title": "Trading inference-time compute for adversarial robustness",
-      "url": "https://openai.com/index/trading-inference-time-compute-for-adversarial-robustness"
-    },
-    {
-      "basis": "found",
-      "date": "2026-05-29",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "openai_reports:index/trustworthy-third-party-evaluations-foundations",
-      "source_id": "openai_reports",
-      "source_record_id": "index/trustworthy-third-party-evaluations-foundations",
-      "title": "A shared playbook for trustworthy third party evaluations",
-      "url": "https://openai.com/index/trustworthy-third-party-evaluations-foundations"
-    },
-    {
-      "basis": "found",
-      "date": "2026-07-15",
-      "flags": "keyword",
-      "keyword_terms": "prompt injection",
-      "label_values": "",
-      "record_key": "openai_reports:index/unlocking-self-improvement-gpt-red",
-      "source_id": "openai_reports",
-      "source_record_id": "index/unlocking-self-improvement-gpt-red",
-      "title": "GPT-Red: Unlocking Self-Improvement for Robustness",
-      "url": "https://openai.com/index/unlocking-self-improvement-gpt-red"
-    },
-    {
-      "basis": "found",
-      "date": "2026-05-12",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b",
-      "label_values": "",
-      "record_key": "openai_reports:index/what-parameter-golf-taught-us",
-      "source_id": "openai_reports",
-      "source_record_id": "index/what-parameter-golf-taught-us",
-      "title": "What Parameter Golf taught us about AI-assisted research",
-      "url": "https://openai.com/index/what-parameter-golf-taught-us"
-    },
-    {
-      "basis": "found",
-      "date": "2026-02-23",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "openai_reports:index/why-we-no-longer-evaluate-swe-bench-verified",
-      "source_id": "openai_reports",
-      "source_record_id": "index/why-we-no-longer-evaluate-swe-bench-verified",
-      "title": "Why we no longer evaluate SWE-bench Verified",
-      "url": "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified"
-    },
-    {
-      "basis": "found",
-      "date": "2026-11-23",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "uk_aisi:blog/attack-policy-selection-can-make-monitor-evaluations-misleading",
-      "source_id": "uk_aisi",
-      "source_record_id": "blog/attack-policy-selection-can-make-monitor-evaluations-misleading",
-      "title": "Attack policy selection can make monitor evaluations misleading | AISI Work",
-      "url": "https://www.aisi.gov.uk/blog/attack-policy-selection-can-make-monitor-evaluations-misleading"
-    },
-    {
-      "basis": "found",
-      "date": "2026-02-17",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "uk_aisi:blog/boundary-point-jailbreaking-a-new-way-to-break-the-strongest-ai-defences",
-      "source_id": "uk_aisi",
-      "source_record_id": "blog/boundary-point-jailbreaking-a-new-way-to-break-the-strongest-ai-defences",
-      "title": "Boundary Point Jailbreaking: A new way to break the strongest AI defences | AISI Work",
-      "url": "https://www.aisi.gov.uk/blog/boundary-point-jailbreaking-a-new-way-to-break-the-strongest-ai-defences"
-    },
-    {
-      "basis": "found",
-      "date": "2026-10-01",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b",
-      "label_values": "",
-      "record_key": "uk_aisi:blog/building-a-more-secure-environment-for-evaluating-dangerous-capabilities",
-      "source_id": "uk_aisi",
-      "source_record_id": "blog/building-a-more-secure-environment-for-evaluating-dangerous-capabilities",
-      "title": "Building a more secure environment for evaluating dangerous capabilities | AISI Work",
-      "url": "https://www.aisi.gov.uk/blog/building-a-more-secure-environment-for-evaluating-dangerous-capabilities"
-    },
-    {
-      "basis": "found",
-      "date": "2026-04-27",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "uk_aisi:blog/evaluating-whether-ai-models-would-sabotage-ai-safety-research",
-      "source_id": "uk_aisi",
-      "source_record_id": "blog/evaluating-whether-ai-models-would-sabotage-ai-safety-research",
-      "title": "Evaluating whether AI models would sabotage AI safety research  | AISI Work",
-      "url": "https://www.aisi.gov.uk/blog/evaluating-whether-ai-models-would-sabotage-ai-safety-research"
-    },
-    {
-      "basis": "found",
-      "date": "2026-12-02",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b",
-      "label_values": "",
-      "record_key": "uk_aisi:blog/how-ai-systems-are-becoming-harder-to-monitor",
-      "source_id": "uk_aisi",
-      "source_record_id": "blog/how-ai-systems-are-becoming-harder-to-monitor",
-      "title": "How AI systems are becoming harder to monitor  | AISI Work",
-      "url": "https://www.aisi.gov.uk/blog/how-ai-systems-are-becoming-harder-to-monitor"
-    },
-    {
-      "basis": "found",
-      "date": "2026-07-23",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "uk_aisi:blog/how-our-new-control-red-team-is-stress-testing-frontier-monitors",
-      "source_id": "uk_aisi",
-      "source_record_id": "blog/how-our-new-control-red-team-is-stress-testing-frontier-monitors",
-      "title": "How our Control Red Team is stress-testing frontier monitors  | AISI Work",
-      "url": "https://www.aisi.gov.uk/blog/how-our-new-control-red-team-is-stress-testing-frontier-monitors"
-    },
-    {
-      "basis": "found",
-      "date": "2026-08-04",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b",
-      "label_values": "",
-      "record_key": "uk_aisi:blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing",
-      "source_id": "uk_aisi",
-      "source_record_id": "blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing",
-      "title": "Incident Report: unsanctioned agent behaviour during cyber testing  | AISI Work",
-      "url": "https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing"
-    },
-    {
-      "basis": "found",
-      "date": "2026-10-23",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "uk_aisi:blog/investigating-alignment-failures-in-aisis-incident",
-      "source_id": "uk_aisi",
-      "source_record_id": "blog/investigating-alignment-failures-in-aisis-incident",
-      "title": "Investigating alignment failures in AISI’s incident  | AISI Work",
-      "url": "https://www.aisi.gov.uk/blog/investigating-alignment-failures-in-aisis-incident"
-    },
-    {
-      "basis": "found",
-      "date": "2025-12-22",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b",
-      "label_values": "",
-      "record_key": "uk_aisi:blog/our-2025-year-in-review",
-      "source_id": "uk_aisi",
-      "source_record_id": "blog/our-2025-year-in-review",
-      "title": "Our 2025 year in review | AISI Work",
-      "url": "https://www.aisi.gov.uk/blog/our-2025-year-in-review"
-    },
-    {
-      "basis": "found",
-      "date": "2025-12-16",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b",
-      "label_values": "",
-      "record_key": "uk_aisi:blog/stress-testing-asynchronous-monitoring-of-ai-coding-agents",
-      "source_id": "uk_aisi",
-      "source_record_id": "blog/stress-testing-asynchronous-monitoring-of-ai-coding-agents",
-      "title": "Stress-testing asynchronous monitoring of AI coding agents | AISI Work",
-      "url": "https://www.aisi.gov.uk/blog/stress-testing-asynchronous-monitoring-of-ai-coding-agents"
-    },
-    {
-      "basis": "found",
-      "date": "2026-12-02",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b;prompt injection",
-      "label_values": "",
-      "record_key": "uk_aisi:blog/technical-primer-the-monitorability-of-frontier-ai-systems",
-      "source_id": "uk_aisi",
-      "source_record_id": "blog/technical-primer-the-monitorability-of-frontier-ai-systems",
-      "title": "Technical primer: The monitorability of frontier AI systems | AISI Work",
-      "url": "https://www.aisi.gov.uk/blog/technical-primer-the-monitorability-of-frontier-ai-systems"
-    },
-    {
-      "basis": "found",
-      "date": "2026-10-07",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b",
-      "label_values": "",
-      "record_key": "uk_aisi:blog/transect-making-large-scale-agentic-evaluations-easier-to-understand",
-      "source_id": "uk_aisi",
-      "source_record_id": "blog/transect-making-large-scale-agentic-evaluations-easier-to-understand",
-      "title": "Transect: Making large-scale agentic evaluations easier to understand | AISI Work",
-      "url": "https://www.aisi.gov.uk/blog/transect-making-large-scale-agentic-evaluations-easier-to-understand"
-    },
-    {
-      "basis": "found",
-      "date": "2025-12-15",
-      "flags": "keyword",
-      "keyword_terms": "\\bagents\\b",
-      "label_values": "",
-      "record_key": "uk_aisi:research/async-control-stress-testing-asynchronous-control-measures-for-llm-agents",
-      "source_id": "uk_aisi",
-      "source_record_id": "research/async-control-stress-testing-asynchronous-control-measures-for-llm-agents",
-      "title": "Async control: Stress-testing asynchronous control measures for LLM agents",
-      "url": "https://www.aisi.gov.uk/research/async-control-stress-testing-asynchronous-control-measures-for-llm-agents"
-    },
-    {
-      "basis": "found",
-      "date": "2026-11-22",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "uk_aisi:research/attack-policy-selection-can-mislead-monitor-evaluators",
-      "source_id": "uk_aisi",
-      "source_record_id": "research/attack-policy-selection-can-mislead-monitor-evaluators",
-      "title": "Attack Policy Selection can Mislead Monitor Evaluators",
-      "url": "https://www.aisi.gov.uk/research/attack-policy-selection-can-mislead-monitor-evaluators"
-    },
-    {
-      "basis": "found",
-      "date": "2026-02-17",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "uk_aisi:research/boundary-point-jailbreaking-of-black-box-llms",
-      "source_id": "uk_aisi",
-      "source_record_id": "research/boundary-point-jailbreaking-of-black-box-llms",
-      "title": "Boundary Point Jailbreaking of Black-Box LLMs",
-      "url": "https://www.aisi.gov.uk/research/boundary-point-jailbreaking-of-black-box-llms"
-    },
-    {
-      "basis": "found",
-      "date": "2025-10-05",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "uk_aisi:research/inoculation-prompting-eliciting-traits-from-llms-during-training-can-suppress-them-at-test-time",
-      "source_id": "uk_aisi",
-      "source_record_id": "research/inoculation-prompting-eliciting-traits-from-llms-during-training-can-suppress-them-at-test-time",
-      "title": "Inoculation Prompting: Eliciting traits from LLMs during training can suppress them at test-time",
-      "url": "https://www.aisi.gov.uk/research/inoculation-prompting-eliciting-traits-from-llms-during-training-can-suppress-them-at-test-time"
-    },
-    {
-      "basis": "found",
-      "date": "2026-07-08",
-      "flags": "keyword",
-      "keyword_terms": "multi-?agent;\\bagents\\b;coordinat(?:e|ion|ing)",
-      "label_values": "",
-      "record_key": "uk_aisi:research/multi-agent-ai-control-distributed-attacks-hamper-per-instance-monitors",
-      "source_id": "uk_aisi",
-      "source_record_id": "research/multi-agent-ai-control-distributed-attacks-hamper-per-instance-monitors",
-      "title": "Multi-Agent AI Control: Distributed Attacks Hamper Per-Instance Monitors",
-      "url": "https://www.aisi.gov.uk/research/multi-agent-ai-control-distributed-attacks-hamper-per-instance-monitors"
-    },
-    {
-      "basis": "found",
-      "date": "2025-07-18",
-      "flags": "",
-      "keyword_terms": "",
-      "label_values": "",
-      "record_key": "uk_aisi:research/stack-adversarial-attacks-on-llm-safeguard-pipelines",
-      "source_id": "uk_aisi",
-      "source_record_id": "research/stack-adversarial-attacks-on-llm-safeguard-pipelines",
-      "title": "STACK: Adversarial attacks on LLM safeguard pipelines",
-      "url": "https://www.aisi.gov.uk/research/stack-adversarial-attacks-on-llm-safeguard-pipelines"
     }
   ],
   "registry": [
@@ -21234,11 +18278,11 @@
       "reuse_status": "permission_needed",
       "role": "discovery",
       "source_id": "air_enkrypt",
-      "status": "off"
+      "status": "partially_ingested"
     },
     {
-      "access_method": "site",
-      "adapter": "site",
+      "access_method": "manual",
+      "adapter": "work_order",
       "external_ma_label": "no",
       "name": "AI Village operator write-ups",
       "reuse_status": "unknown",
@@ -21257,34 +18301,14 @@
       "status": "fetchable"
     },
     {
-      "access_method": "site",
-      "adapter": "site",
-      "external_ma_label": "no",
-      "name": "Anthropic safety reporting",
-      "reuse_status": "unknown",
-      "role": "discovery",
-      "source_id": "anthropic",
-      "status": "fetchable"
-    },
-    {
-      "access_method": "site",
-      "adapter": "site",
+      "access_method": "browser",
+      "adapter": "work_order",
       "external_ma_label": "no",
       "name": "Antimemetics Multi-Agent Databank",
       "reuse_status": "unknown",
       "role": "discovery",
       "source_id": "antimemetics",
-      "status": "fetchable"
-    },
-    {
-      "access_method": "site",
-      "adapter": "site",
-      "external_ma_label": "no",
-      "name": "CeSIA, French Center for AI Safety",
-      "reuse_status": "unknown",
-      "role": "discovery",
-      "source_id": "cesia",
-      "status": "fetchable"
+      "status": "lead"
     },
     {
       "access_method": "json_feed",
@@ -21294,16 +18318,6 @@
       "reuse_status": "cc_by_4_0",
       "role": "discovery",
       "source_id": "companyscope",
-      "status": "fetchable"
-    },
-    {
-      "access_method": "site",
-      "adapter": "site",
-      "external_ma_label": "no",
-      "name": "Google DeepMind",
-      "reuse_status": "unknown",
-      "role": "discovery",
-      "source_id": "deepmind",
       "status": "fetchable"
     },
     {
@@ -21337,16 +18351,6 @@
       "status": "active"
     },
     {
-      "access_method": "site",
-      "adapter": "site",
-      "external_ma_label": "no",
-      "name": "METR",
-      "reuse_status": "unknown",
-      "role": "discovery",
-      "source_id": "metr",
-      "status": "fetchable"
-    },
-    {
       "access_method": "browser",
       "adapter": "work_order",
       "external_ma_label": "yes",
@@ -21377,34 +18381,14 @@
       "status": "lead"
     },
     {
-      "access_method": "site",
-      "adapter": "site",
+      "access_method": "read_only",
+      "adapter": "",
       "external_ma_label": "no",
-      "name": "OpenAI incident reports",
+      "name": "Anthropic safety reporting",
       "reuse_status": "unknown",
-      "role": "discovery",
-      "source_id": "openai_reports",
-      "status": "fetchable"
-    },
-    {
-      "access_method": "manual",
-      "adapter": "work_order",
-      "external_ma_label": "no",
-      "name": "Redwood Research",
-      "reuse_status": "unknown",
-      "role": "discovery",
-      "source_id": "redwood",
+      "role": "reference",
+      "source_id": "anthropic",
       "status": "lead"
-    },
-    {
-      "access_method": "site",
-      "adapter": "site",
-      "external_ma_label": "no",
-      "name": "UK AI Safety Institute",
-      "reuse_status": "open",
-      "role": "discovery",
-      "source_id": "uk_aisi",
-      "status": "fetchable"
     },
     {
       "access_method": "read_only",
@@ -21439,6 +18423,16 @@
     {
       "access_method": "read_only",
       "adapter": "",
+      "external_ma_label": "no",
+      "name": "METR",
+      "reuse_status": "unknown",
+      "role": "reference",
+      "source_id": "metr",
+      "status": "ingested"
+    },
+    {
+      "access_method": "read_only",
+      "adapter": "",
       "external_ma_label": "yes",
       "name": "MIT AI Risk Repository",
       "reuse_status": "cc_by_4_0",
@@ -21460,10 +18454,30 @@
       "access_method": "read_only",
       "adapter": "",
       "external_ma_label": "no",
+      "name": "OpenAI incident reports",
+      "reuse_status": "unknown",
+      "role": "reference",
+      "source_id": "openai_reports",
+      "status": "ingested"
+    },
+    {
+      "access_method": "read_only",
+      "adapter": "",
+      "external_ma_label": "no",
       "name": "OWASP GenAI Security Project",
       "reuse_status": "open",
       "role": "reference",
       "source_id": "owasp_genai",
+      "status": "lead"
+    },
+    {
+      "access_method": "read_only",
+      "adapter": "",
+      "external_ma_label": "no",
+      "name": "UK AI Safety Institute",
+      "reuse_status": "open",
+      "role": "reference",
+      "source_id": "uk_aisi",
       "status": "lead"
     }
   ],
@@ -21471,62 +18485,47 @@
     "aiid",
     "air_enkrypt",
     "aivillage",
-    "anthropic",
-    "antimemetics",
-    "cesia",
-    "deepmind",
-    "lesswrong",
-    "metr",
-    "openai_reports",
-    "uk_aisi"
+    "lesswrong"
   ],
   "stages": [
     {
-      "count": 26,
+      "count": 23,
       "detail": {
         "baseline": 1,
-        "discovery": 19,
-        "reference": 6
+        "discovery": 12,
+        "reference": 10
       },
       "id": "sources",
       "label": "Sources"
     },
     {
-      "count": 2121,
+      "count": 1884,
       "detail": {
         "aiid": 1857,
         "air_enkrypt": 15,
-        "aivillage": 29,
-        "anthropic": 44,
-        "antimemetics": 46,
-        "cesia": 7,
-        "deepmind": 4,
-        "lesswrong": 5,
-        "metr": 20,
-        "openai_reports": 76,
-        "uk_aisi": 18
+        "aivillage": 7,
+        "lesswrong": 5
       },
       "id": "records",
       "label": "Records"
     },
     {
-      "count": 19,
+      "count": 12,
       "detail": {
-        "implemented": 12,
+        "implemented": 4,
         "manual": 1,
-        "work_order": 5
+        "work_order": 7
       },
       "id": "discover",
       "label": "Discover"
     },
     {
-      "count": 1367,
+      "count": 1132,
       "detail": {
-        "flagged keyword": 150,
+        "flagged keyword": 45,
         "flagged label": 24,
-        "found": 237,
         "frozen": 29,
-        "recent": 1101
+        "recent": 1103
       },
       "id": "prefilter",
       "label": "Prefilter"
@@ -21540,9 +18539,9 @@
       "label": "Classify"
     },
     {
-      "count": 530,
+      "count": 295,
       "detail": {
-        "awaiting": 530
+        "awaiting": 295
       },
       "id": "review",
       "label": "Review"

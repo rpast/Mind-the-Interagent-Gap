@@ -143,7 +143,6 @@ The prefilter (`run.py`, step `prefilter`) queues a record for one reason, its `
 | `recent` | it is an AIID record dated 2024-01-01 or later, whatever any label says |
 | `frozen` | it is on the hand-kept list of pre-2024 candidates, `versions/0.2/registry/frozen_pre2024.csv` |
 | `manual` | the curator added it by hand |
-| `found` | discover found it on the site of a discovery source |
 
 It then flags a queued record, in `flags`, when an outside label or a keyword says it may be
 multi-agent:

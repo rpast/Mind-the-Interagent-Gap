@@ -45,9 +45,9 @@ Reportedly Used German Programming Wiki DSEWiki for Coordination and Restriction
 
 ### 1. Sources registry
 
-`versions/0.2/registry/sources.csv`, edited by a person, read by the script: 26 sources with their
+`versions/0.2/registry/sources.csv`, edited by a person, read by the script: 23 sources with their
 role (`baseline`, `discovery`, `reference`), access method and reuse terms. AIID, the AI
-Incident Database, is the only `baseline` source. Eight discovery sources are read by `run.py discover`, where a small model picks the pages to read.
+Incident Database, is the only `baseline` source; no discovery source has a working fetcher.
 
 ### 2. Fetch
 
@@ -102,7 +102,6 @@ Incident Database, is the only `baseline` source. Eight discovery sources are re
   | `recent` | it is an AIID record dated 2024-01-01 or later that no outside rater has answered "not multi-agent" on |
   | `frozen` | it is on the hand-kept list of pre-2024 candidates (`registry/frozen_pre2024.csv`) |
   | `manual` | the curator added it by hand |
-  | `found` | discover found it on the site of a discovery source |
 
   A queued record is then *flagged*, in `flags`, when an outside label or a keyword calls it
   multi-agent:
@@ -569,8 +568,8 @@ It is not a verdict for the index until a person has read the source.
    `versions/0.2/review/` and ask for them to be filled in), then "Not waiting: the run goes on
    without it." It ends `done.` and the path of its log, `versions/0.2/state/runs/<run id>.json`;
    `python versions/0.2/pipeline/run.py runs` lists past runs.
-   Options: `--refetch` (fresh AIID download), `--manual DIR`, `--discover` (read the sites
-   of the discovery sources).
+   Options: `--refetch` (fresh AIID download), `--manual DIR`, `--discover` (a placeholder:
+   not built yet).
 2. **Classify.** In Claude Code, run `/classify-incidents`. It reads sources (step 0),
    writes proposals for call 1, runs `run.py derive`, then call 2 for what is due. It asks
    before long runs and before fetching. It writes only to `context/` and `proposals/`; the `run.py derive` it runs also writes
@@ -670,7 +669,7 @@ All paths under `versions/0.2/` unless shown.
 - **Source-pass quotes came through a summarising fetcher** and must be checked against the
   page before they enter a dossier (item 63).
 - **Dossiers are not yet linked to their AIID records** (items 25, 63).
-- **Discovery covers eight sites, not the forums**; the forum adapter is the main gap
+- **Discovery of non-AIID sources is not built**; the forum adapter is the main gap
   (item 24).
 - **The map's node counts mix populations** (item 58).
 - **The record pass has not been measured on the gold set** before a full run

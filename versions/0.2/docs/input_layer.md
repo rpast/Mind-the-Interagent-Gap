@@ -62,7 +62,7 @@ names `versions/poc/data/incidents.csv` and the `event_id`. It is not part of th
 python versions/0.2/pipeline/run.py update                       # AIID baseline refresh, from the saved snapshot
 python versions/0.2/pipeline/run.py update --refetch             # fetch AIID afresh; needs the token and network
 python versions/0.2/pipeline/run.py update --manual DIR          # also add incidents written up by hand in DIR
-python versions/0.2/pipeline/run.py update --discover            # also read the sites of the discovery sources
+python versions/0.2/pipeline/run.py update --discover            # also run discover: a placeholder, not built yet
 python versions/0.2/pipeline/run.py update --token-file F        # read the AIID token from F
 python versions/0.2/pipeline/run.py serve [--port 8765]          # the front end, on 127.0.0.1 only
 ```
@@ -74,8 +74,8 @@ the index and renders the pages.
 
 AIID is the **baseline** source. Everything else is a **discovery** source, searched for
 incidents AIID does not carry — which matters, because 18 of the 27 incidents the project
-started with are absent from AIID entirely, including all 7 AI Village rows. See
-**discover** below.
+started with are absent from AIID entirely, including all 7 AI Village rows. Discovery has
+no working module yet; see **discover** below.
 
 Each stage is also runnable alone: `fetch`, `normalise`, `discover`, `prefilter`, `readiness`,
 `derive`, `instances-due`, `promote`, `index`, `viz`, `check`.
@@ -136,38 +136,12 @@ alone. See `context_layer.md` § Manual records.
 saved AIID snapshot unless `--refetch` is given. A refetch with no token, or with no
 network, fails the step and offers to retry or to fall back on the snapshot.
 
-**discover** (`versions/0.2/pipeline/discover.py`) reads the sites of the discovery sources
-whose adapter is `site`. It runs only when asked: `run.py discover [source_id ...]`, or
-`update --discover`.
-
-1. **List.** `versions/0.2/registry/discovery_sites.csv` says where each site lists its pages
-   (feeds and sitemaps), which addresses to keep and which categories to skip.
-2. **Fetch.** Each page not read yet, or changed since by the sitemap's `lastmod`. Pages
-   dated before 2024-01-01 are left out; a page with no date is kept.
-3. **Screen** (`versions/0.2/pipeline/screen.py`). Claude Haiku 5.5 reads each whole page and
-   says whether it reports a failure between several agents: `yes`, `maybe` or `no`, with the
-   passages it rests on. `yes` and `maybe` pass. A page that passes is a candidate to read and
-   nothing more: Haiku decides no label. The prompt is `prompts/screen_document.v2.md`. It
-   replaced a screen by fixed words on 2026-12-13. The model is called through `claude -p`, on
-   the plan of whoever runs it, so `discover` needs Claude Code installed and signed in. A page
-   is asked about once; a changed page, prompt or model asks again. A run that stops, at the
-   plan's limit for instance, goes on where it stopped when `discover` is run again.
-
-It writes to `versions/0.2/raw/<source>/`: `screen/answers.jsonl`, the model's answers;
-`seen.csv`, every page with the answer in force (`unscreened` where there is none yet);
-`found.jsonl`, the candidates with the passages quoted, which normalise turns into records; and
-`pages/`, the full texts, kept local and gitignored because they are their authors' and the
-repository is public.
-
-`robots.txt` is obeyed for our own agent and for Claude's agents by name, since a Claude
-model reads what is found. A site that refuses is reported and left to a person. This is why
-Redwood Research has a work order: its blog shuts out Claude's crawlers.
-
-Not read: PDFs (system cards, technical reports) and pages a site lists nowhere.
-
-Work orders are a sub-step of discover. A work order is a note **per source**, not per incident,
-written to `versions/0.2/state/work_orders.md`: for a source no script may or can read, it says
-what to search, where, and what to paste back. A human-in-the-loop source is a stage,
+**discover** is a **placeholder**. Searching the discovery sources for new incidents is not
+built yet: `update --discover` reports the step as "not built yet" and carries on. Work
+orders are a sub-step of discover. A work order is a note **per source**, not per incident,
+written to `versions/0.2/state/work_orders.md`: for a source no script can reach, it says what to
+search, where, and what to paste back. `run.py discover` still writes these notes on its
+own, but an `update` run does not depend on them. A human-in-the-loop source is a stage,
 not a gap.
 
 **normalise** writes one record per source record. AIID needs a join: `incidents.jsonl` at
@@ -186,7 +160,6 @@ AIID files hold is described in `versions/0.2/pipeline/fetch_aiid.md`.
 | `recent` | it is an AIID record dated on or after 2024-01-01 that no outside rater has answered "not multi-agent" on | 1,099 |
 | `frozen` | its `record_key` is on the frozen list, `versions/0.2/registry/frozen_pre2024.csv` | 34 |
 | `manual` | the curator added it by hand | 0 |
-| `found` | a page of a discovery source that passes discover's screen today; one only an earlier screen passed stays a record, unqueued | see `ledger.csv` |
 
 The queue is 1,133 records. Each has exactly one basis.
 
@@ -342,13 +315,8 @@ A source may appear in all three. Each note belongs to exactly one.
 - The ForumMagnum adapter (LessWrong, Alignment Forum, EA Forum) is specified but not
   implemented, and neither is the companyscope reader. Those four sources get no work order:
   a script could reach them, so `discover` lists them as readers still to write. Work orders
-  go only to the sources a person has to read.
-- The recall of discover's screen is known from two trials only, and the prompt was written
-  after seeing the first answers of both, so they are optimistic: 27 of the 28 AIID records
-  whose Gate MA a person left at yes, and all 19 pages Opus was sure of among 100 pages of the
-  new sources (`out/calibration/screen_document_*_20261213.jsonl`). What it leaves out is in
-  `seen.csv`, with the reason.
-- The test run does not cover the `site` reader: its fixtures have a work-order source only.
+  go only to the seven sources a person has to read.
+- The discover step as a whole is a placeholder. `update --discover` does nothing yet.
 - None of the 27 migrated incidents, now 26 dossiers after one merge, is linked to an AIID
   record. The migration looked for
   close title matches and found none above threshold; linking is deliberately not automatic,
