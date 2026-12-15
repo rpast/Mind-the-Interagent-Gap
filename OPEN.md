@@ -735,6 +735,13 @@ multi-agent half of Gate IN, and Gate 2 for Classification, the failure-mode tre
     and `extract_gate.v7` do not say so, and about 20 proposals of 2026-12-14 count a monitor
     as the second agent. Put it in their next versions, with item 67.
 
+73. **Tell the prompts that the counterfactual comes first. 2026-12-15.** Decided by the curator
+    (`definitions.md` § Gate MA). One agent acting on its environment is one agent, even when
+    that environment is another agent, so one agent attacking another is Gate MA `no`.
+    Expected rivalry counts only where both sides act as agents. `extract_gate.v7` still says
+    "including one agent acting on another (injection, recruitment, deception)". Put the rule in
+    the next versions of `screen_document`, `enrich_context` and `extract_gate`, with items 67 and 72.
+
 ## Layer 2. Detection
 17. Write the one-page coding protocol: the definition of coverage and the 0–3 validity weight.
 18. Build `data/evals.csv` (technique, what it measures, method, access, validity note). Seed it from METR, Apollo Research, UK AISI, GovSim, Melting Pot, agent-security benchmarks and steganography evals.

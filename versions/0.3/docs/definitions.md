@@ -67,6 +67,11 @@ unless two or more other agents were needed for the failure: several agents that
 attack so that no monitor sees the whole still count. The same holds for a classifier, a
 grader, a judge or a verifier whose only act is to return a verdict.
 
+**A monitor that acts as an agent counts.** Decided 2026-12-15. An untrusted model used as a
+monitor can pursue an aim of its own instead of only returning a verdict. One example is a
+copy of the monitored model that recognises a signal from its own kind and chooses to let a
+backdoor through. That monitor is a second agent, and the failure between them is collusion.
+
 **Agents are counted, not systems.** One product, platform, workflow or operator can hold
 several agents, so one principal is not one agent. A company's "AI system" may be a pipeline
 of agents passing work to each other. The record pass of the context layer counts on this
@@ -118,8 +123,19 @@ gate turns on left unclear, an agent count that contradicts the reading) sends t
 to review with its answer; it never replaces the answer with `unclear`. Since rules
 2026-12-09.
 
-One agent acting on another counts as interaction: injection, recruitment, deception. One
-agent misbehaving while others happen to be present does not.
+**The counterfactual comes first.** Decided 2026-12-15. Ask first whether the failure could
+arise with one agent acting on its environment. That environment may be a person,
+infrastructure or another agent. If it could, Gate MA is `no`. An agent that attacks,
+injects into or deceives another agent is one agent acting on its environment, so automated
+red-teaming of one model by another is `no`. One agent acting on another counts only where
+the failure needs both of them as agents. For example, two agents expected to cooperate fail
+to, or a false belief passes from one agent to another and changes what the second one does.
+One agent misbehaving while others happen to be present does not count.
+
+**Expected rivalry is a grey zone, decided case by case.** Where agents are expected to
+compete, one acting against another can be the same as an attack. It counts only where each
+side takes an active part as an agent. A target that only receives the attack, such as a
+deployed agent probed by a red-teaming model, takes no active part.
 
 **Research papers.** Decided 2026-12-14: a paper is admitted when it shows a failure between
 agents, or a hazard, and its `evidence_type` says what kind of evidence that is: `lab` or

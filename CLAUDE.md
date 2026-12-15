@@ -129,8 +129,12 @@ On the Raspberry Pi host, run every command below with `.venv/bin/python` instea
 ## Rules
 
 - Add an incident only if the behaviour arises from interaction between two or more AI
-  agents (one agent acting on another counts). A swarm doing what one capable agent could
-  have done is a multi-agent *setup*, not a multi-agent *risk*.
+  agents. A swarm doing what one capable agent could have done is a multi-agent *setup*, not a
+  multi-agent *risk*. Ask first whether one agent could produce the failure by acting on its
+  environment, which may be a person, infrastructure or another agent. If it could, the
+  incident is out. So one agent attacking, injecting into or deceiving another is out. Expected
+  rivalry is decided case by case: it counts only where both sides act as agents. See
+  `versions/0.3/docs/definitions.md` § Gate MA (decided 2026-12-15).
 - Verify every claim against the primary source before adding it. Record what the claims
   were checked against in `checked_against` (`primary_full` · `primary_partial` ·
   `secondary_only` · `not_checked`: what was read, not how sure we are), in one sentence

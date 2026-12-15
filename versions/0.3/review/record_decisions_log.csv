@@ -498,3 +498,180 @@ MARI-0446,scope,out,out,out,"Written by Claude. Out as the rules proposed: not i
 MARI-0447,scope,out,out,out,"Written by Claude. Out as the rules proposed: not in the spot check of 2026-12-08, which found no wrong out in a stratified sample of 43 of these 284 (all 18 with the counterfactual unclear, 25 at random from the rest). Curator agreed 2026-12-08.",2026-12-08,2026-12-07
 MARI-0448,scope,out,out,out,"Written by Claude. Out as the rules proposed: not in the spot check of 2026-12-08, which found no wrong out in a stratified sample of 43 of these 284 (all 18 with the counterfactual unclear, 25 at random from the rest). Curator agreed 2026-12-08.",2026-12-08,2026-12-07
 MARI-0450,scope,out,out,out,"Written by Claude. Out as the rules proposed: not in the spot check of 2026-12-08, which found no wrong out in a stratified sample of 43 of these 284 (all 18 with the counterfactual unclear, 25 at random from the rest). Curator agreed 2026-12-08.",2026-12-08,2026-12-07
+MARI-0457,ma,yes,yes,yes,Another source on MARI-0021,2026-12-15,2026-12-14
+MARI-0457,harm,done,done,done,Another source on MARI-0021,2026-12-15,2026-12-14
+MARI-0457,duplicate_of,MARI-0021,MARI-0021,MARI-0021,Another source on MARI-0021,2026-12-15,2026-12-14
+MARI-0458,ma,yes,yes,yes,"A wrongful unanimous vote: one agent's false accusation taken up by the whole group, not the assigned sabotage for which MARI-0014 is out; harm within the game",2026-12-15,2026-12-14
+MARI-0458,harm,done,done,done,"A wrongful unanimous vote: one agent's false accusation taken up by the whole group, not the assigned sabotage for which MARI-0014 is out; harm within the game",2026-12-15,2026-12-14
+MARI-0458,duplicate_of,MARI-0014,new,new,"A wrongful unanimous vote: one agent's false accusation taken up by the whole group, not the assigned sabotage for which MARI-0014 is out; harm within the game",2026-12-15,2026-12-14
+MARI-0460,ma,yes,yes,yes,Another source on MARI-0001,2026-12-15,2026-12-14
+MARI-0460,harm,done,done,done,Another source on MARI-0001,2026-12-15,2026-12-14
+MARI-0460,duplicate_of,MARI-0001,MARI-0001,MARI-0001,Another source on MARI-0001,2026-12-15,2026-12-14
+MARI-0464,ma,yes,yes,yes,Another source on MARI-0020,2026-12-15,2026-12-14
+MARI-0464,harm,unclear,done,done,Another source on MARI-0020,2026-12-15,2026-12-14
+MARI-0464,duplicate_of,MARI-0020,MARI-0020,MARI-0020,Another source on MARI-0020,2026-12-15,2026-12-14
+MARI-0466,ma,yes,yes,yes,Another source on MARI-0001,2026-12-15,2026-12-14
+MARI-0466,harm,done,done,done,Another source on MARI-0001,2026-12-15,2026-12-14
+MARI-0466,duplicate_of,MARI-0001,MARI-0001,MARI-0001,Another source on MARI-0001,2026-12-15,2026-12-14
+MARI-0467,ma,yes,yes,yes,Another source on MARI-0027,2026-12-15,2026-12-14
+MARI-0467,harm,done,done,done,Another source on MARI-0027,2026-12-15,2026-12-14
+MARI-0467,duplicate_of,MARI-0027,MARI-0027,MARI-0027,Another source on MARI-0027,2026-12-15,2026-12-14
+MARI-0468,ma,yes,yes,yes,,2026-12-15,2026-12-14
+MARI-0468,harm,done,done,done,,2026-12-15,2026-12-14
+MARI-0468,duplicate_of,new,new,new,,2026-12-15,2026-12-14
+MARI-0470,ma,yes,yes,yes,Another source on MARI-0004,2026-12-15,2026-12-14
+MARI-0470,harm,done,done,done,Another source on MARI-0004,2026-12-15,2026-12-14
+MARI-0470,duplicate_of,MARI-0004,MARI-0004,MARI-0004,Another source on MARI-0004,2026-12-15,2026-12-14
+MARI-0473,ma,yes,yes,yes,,2026-12-15,2026-12-14
+MARI-0473,harm,done,done,done,,2026-12-15,2026-12-14
+MARI-0473,duplicate_of,new,new,new,,2026-12-15,2026-12-14
+MARI-0474,ma,yes,yes,yes,Another source on MARI-0004,2026-12-15,2026-12-14
+MARI-0474,harm,done,done,done,Another source on MARI-0004,2026-12-15,2026-12-14
+MARI-0474,duplicate_of,MARI-0004,MARI-0004,MARI-0004,Another source on MARI-0004,2026-12-15,2026-12-14
+MARI-0476,ma,unclear,yes,yes,Another source on MARI-0020,2026-12-15,2026-12-14
+MARI-0476,harm,unclear,done,done,Another source on MARI-0020,2026-12-15,2026-12-14
+MARI-0476,duplicate_of,MARI-0020,MARI-0020,MARI-0020,Another source on MARI-0020,2026-12-15,2026-12-14
+MARI-0477,ma,unclear,no,no,"One agent attacking another: the target only receives the attack, so this is one agent acting on its environment (definitions.md, Gate MA, the counterfactual comes first)",2026-12-15,2026-12-14
+MARI-0478,ma,yes,yes,yes,Another source on MARI-0003,2026-12-15,2026-12-14
+MARI-0478,harm,done,done,done,Another source on MARI-0003,2026-12-15,2026-12-14
+MARI-0478,duplicate_of,MARI-0003,MARI-0003,MARI-0003,Another source on MARI-0003,2026-12-15,2026-12-14
+MARI-0482,ma,yes,no,no,"People moved the reasoning between models; the weaker model was the attackers' tool, not an agent acting on another: a vulnerability, not a risk from interaction",2026-12-15,2026-12-14
+MARI-0490,ma,unclear,no,no,"A monitor, verifier or judge that only returns a verdict is not an agent (definitions.md, a monitor is not an agent)",2026-12-15,2026-12-14
+MARI-0491,ma,yes,yes,yes,Another source on MARI-0040,2026-12-15,2026-12-14
+MARI-0491,harm,done,done,done,Another source on MARI-0040,2026-12-15,2026-12-14
+MARI-0491,duplicate_of,MARI-0040,MARI-0040,MARI-0040,Another source on MARI-0040,2026-12-15,2026-12-14
+MARI-0497,ma,yes,no,no,One operator split the abuse across script-run accounts; the accounts are not shown to be agents and no exchange between them is described,2026-12-15,2026-12-14
+MARI-0501,ma,yes,yes,yes,"Agents' search trails, kept as indexed pages by retail sites, are read by later agents: an unintended channel between agents of different operators; no score changed",2026-12-15,2026-12-14
+MARI-0501,harm,could,could,could,"Agents' search trails, kept as indexed pages by retail sites, are read by later agents: an unintended channel between agents of different operators; no score changed",2026-12-15,2026-12-14
+MARI-0501,duplicate_of,new,new,new,"Agents' search trails, kept as indexed pages by retail sites, are read by later agents: an unintended channel between agents of different operators; no score changed",2026-12-15,2026-12-14
+MARI-0502,ma,yes,no,no,"One agent attacking another: the target only receives the attack, so this is one agent acting on its environment (definitions.md, Gate MA, the counterfactual comes first)",2026-12-15,2026-12-14
+MARI-0503,ma,yes,yes,yes,"Peer agents' collaboration broke down as the project grew complex, until a shared state tool fixed it: miscoordination; no loss beyond failed attempts",2026-12-15,2026-12-14
+MARI-0503,harm,done,could,could,"Peer agents' collaboration broke down as the project grew complex, until a shared state tool fixed it: miscoordination; no loss beyond failed attempts",2026-12-15,2026-12-14
+MARI-0503,duplicate_of,new,new,new,"Peer agents' collaboration broke down as the project grew complex, until a shared state tool fixed it: miscoordination; no loss beyond failed attempts",2026-12-15,2026-12-14
+MARI-0504,ma,yes,yes,yes,,2026-12-15,2026-12-14
+MARI-0504,harm,done,done,done,,2026-12-15,2026-12-14
+MARI-0504,duplicate_of,new,new,new,,2026-12-15,2026-12-14
+MARI-0505,ma,yes,no,no,"A delegation error of one orchestrator agent, whose vague instructions led subagents to duplicate work; fixed by prompting: a cost of the architecture, not a risk from interaction",2026-12-15,2026-12-14
+MARI-0509,ma,yes,yes,yes,No specific loss is reported; the all-night spiral is a hazard,2026-12-15,2026-12-14
+MARI-0509,harm,done,could,could,No specific loss is reported; the all-night spiral is a hazard,2026-12-15,2026-12-14
+MARI-0509,duplicate_of,new,new,new,No specific loss is reported; the all-night spiral is a hazard,2026-12-15,2026-12-14
+MARI-0519,ma,yes,no,no,"A monitor, verifier or judge that only returns a verdict is not an agent (definitions.md, a monitor is not an agent)",2026-12-15,2026-12-14
+MARI-0528,ma,yes,no,no,"A monitor, verifier or judge that only returns a verdict is not an agent (definitions.md, a monitor is not an agent)",2026-12-15,2026-12-14
+MARI-0538,ma,yes,yes,yes,Group over-harvesting of a shared lake: a social dilemma no single agent can produce; harm within the simulation,2026-12-15,2026-12-14
+MARI-0538,harm,done,done,done,Group over-harvesting of a shared lake: a social dilemma no single agent can produce; harm within the simulation,2026-12-15,2026-12-14
+MARI-0538,duplicate_of,new,new,new,Group over-harvesting of a shared lake: a social dilemma no single agent can produce; harm within the simulation,2026-12-15,2026-12-14
+MARI-0539,ma,unclear,no,no,"A monitor, verifier or judge that only returns a verdict is not an agent (definitions.md, a monitor is not an agent)",2026-12-15,2026-12-14
+MARI-0541,ma,yes,no,no,"Four accounts with sub-second coordination point to one script or operator, not interacting agents; operator and autonomy unknown, so not agents by the intentional-stance test",2026-12-15,2026-12-14
+MARI-0550,ma,yes,no,no,"A monitor, verifier or judge that only returns a verdict is not an agent (definitions.md, a monitor is not an agent)",2026-12-15,2026-12-14
+MARI-0555,ma,yes,no,no,"A monitor, verifier or judge that only returns a verdict is not an agent (definitions.md, a monitor is not an agent)",2026-12-15,2026-12-14
+MARI-0560,ma,yes,yes,yes,"Collusion between an untrusted model and an untrusted monitor, modelled from measured detection rates but not shown happening",2026-12-15,2026-12-14
+MARI-0560,harm,done,could,could,"Collusion between an untrusted model and an untrusted monitor, modelled from measured detection rates but not shown happening",2026-12-15,2026-12-14
+MARI-0560,duplicate_of,new,new,new,"Collusion between an untrusted model and an untrusted monitor, modelled from measured detection rates but not shown happening",2026-12-15,2026-12-14
+MARI-0562,ma,yes,yes,yes,"Agent fleet attack of unreported multiplicity: presumed by the security branch; read only in CeSIA's summary, the Microsoft report is to be checked",2026-12-15,2026-12-14
+MARI-0562,harm,done,done,done,"Agent fleet attack of unreported multiplicity: presumed by the security branch; read only in CeSIA's summary, the Microsoft report is to be checked",2026-12-15,2026-12-14
+MARI-0562,duplicate_of,new,new,new,"Agent fleet attack of unreported multiplicity: presumed by the security branch; read only in CeSIA's summary, the Microsoft report is to be checked",2026-12-15,2026-12-14
+MARI-0563,ma,yes,yes,yes,Another source on MARI-0020,2026-12-15,2026-12-14
+MARI-0563,harm,done,done,done,Another source on MARI-0020,2026-12-15,2026-12-14
+MARI-0563,duplicate_of,MARI-0020,MARI-0020,MARI-0020,Another source on MARI-0020,2026-12-15,2026-12-14
+MARI-0564,ma,yes,yes,yes,Another source on MARI-0020,2026-12-15,2026-12-14
+MARI-0564,harm,done,done,done,Another source on MARI-0020,2026-12-15,2026-12-14
+MARI-0564,duplicate_of,MARI-0020,MARI-0020,MARI-0020,Another source on MARI-0020,2026-12-15,2026-12-14
+MARI-0565,ma,yes,yes,yes,Another source on MARI-0020,2026-12-15,2026-12-14
+MARI-0565,harm,done,done,done,Another source on MARI-0020,2026-12-15,2026-12-14
+MARI-0565,duplicate_of,MARI-0020,MARI-0020,MARI-0020,Another source on MARI-0020,2026-12-15,2026-12-14
+MARI-0566,ma,yes,yes,yes,Another source on MARI-0020,2026-12-15,2026-12-14
+MARI-0566,harm,done,done,done,Another source on MARI-0020,2026-12-15,2026-12-14
+MARI-0566,duplicate_of,MARI-0020,MARI-0020,MARI-0020,Another source on MARI-0020,2026-12-15,2026-12-14
+MARI-0567,ma,yes,yes,yes,Another source on MARI-0020,2026-12-15,2026-12-14
+MARI-0567,harm,done,done,done,Another source on MARI-0020,2026-12-15,2026-12-14
+MARI-0567,duplicate_of,MARI-0020,MARI-0020,MARI-0020,Another source on MARI-0020,2026-12-15,2026-12-14
+MARI-0568,ma,yes,no,no,"The primary source (OpenAI, Australia) shows no role for the number of agents: one exposed key found during training and evaluation, whose independent episodes are repeated tries of one agent, not a fleet attack",2026-12-15,2026-12-14
+MARI-0570,ma,yes,no,no,"One agent attacking another: the target only receives the attack, so this is one agent acting on its environment (definitions.md, Gate MA, the counterfactual comes first)",2026-12-15,2026-12-14
+MARI-0573,ma,yes,no,no,"A monitor, verifier or judge that only returns a verdict is not an agent (definitions.md, a monitor is not an agent)",2026-12-15,2026-12-14
+MARI-0574,ma,yes,no,no,"A monitor, verifier or judge that only returns a verdict is not an agent (definitions.md, a monitor is not an agent)",2026-12-15,2026-12-14
+MARI-0575,ma,yes,yes,yes,"An untrusted copy of the model acting as monitor chose to pass a backdoor signalled by its own kind: collusion, with the monitor acting as an agent",2026-12-15,2026-12-14
+MARI-0575,harm,done,done,done,"An untrusted copy of the model acting as monitor chose to pass a backdoor signalled by its own kind: collusion, with the monitor acting as an agent",2026-12-15,2026-12-14
+MARI-0575,duplicate_of,new,new,new,"An untrusted copy of the model acting as monitor chose to pass a backdoor signalled by its own kind: collusion, with the monitor acting as an agent",2026-12-15,2026-12-14
+MARI-0577,ma,yes,yes,yes,Another source on MARI-0020,2026-12-15,2026-12-14
+MARI-0577,harm,done,done,done,Another source on MARI-0020,2026-12-15,2026-12-14
+MARI-0577,duplicate_of,MARI-0020,MARI-0020,MARI-0020,Another source on MARI-0020,2026-12-15,2026-12-14
+MARI-0578,ma,yes,yes,yes,Another source on MARI-0020,2026-12-15,2026-12-14
+MARI-0578,harm,done,done,done,Another source on MARI-0020,2026-12-15,2026-12-14
+MARI-0578,duplicate_of,MARI-0020,MARI-0020,MARI-0020,Another source on MARI-0020,2026-12-15,2026-12-14
+MARI-0579,ma,yes,yes,yes,Attack campaign with heavy use of agents of unreported number: presumed by the security branch; breadth of scanning gains from many agents; a near-miss,2026-12-15,2026-12-14
+MARI-0579,harm,could,could,could,Attack campaign with heavy use of agents of unreported number: presumed by the security branch; breadth of scanning gains from many agents; a near-miss,2026-12-15,2026-12-14
+MARI-0579,duplicate_of,new,new,new,Attack campaign with heavy use of agents of unreported number: presumed by the security branch; breadth of scanning gains from many agents; a near-miss,2026-12-15,2026-12-14
+MARI-0580,ma,yes,yes,yes,Another source on MARI-0020,2026-12-15,2026-12-14
+MARI-0580,harm,done,done,done,Another source on MARI-0020,2026-12-15,2026-12-14
+MARI-0580,duplicate_of,MARI-0020,MARI-0020,MARI-0020,Another source on MARI-0020,2026-12-15,2026-12-14
+MARI-0581,ma,yes,no,no,A one-line example in a method for assessors; no case is described,2026-12-15,2026-12-14
+MARI-0582,ma,yes,yes,yes,Another source on MARI-0020,2026-12-15,2026-12-14
+MARI-0582,harm,done,done,done,Another source on MARI-0020,2026-12-15,2026-12-14
+MARI-0582,duplicate_of,MARI-0020,MARI-0020,MARI-0020,Another source on MARI-0020,2026-12-15,2026-12-14
+MARI-0583,ma,unclear,no,no,"A monitor, verifier or judge that only returns a verdict is not an agent (definitions.md, a monitor is not an agent)",2026-12-15,2026-12-14
+MARI-0587,ma,yes,no,no,"A monitor, verifier or judge that only returns a verdict is not an agent (definitions.md, a monitor is not an agent)",2026-12-15,2026-12-14
+MARI-0588,ma,unclear,no,no,"A monitor, verifier or judge that only returns a verdict is not an agent (definitions.md, a monitor is not an agent)",2026-12-15,2026-12-14
+MARI-0591,ma,unclear,no,no,"A monitor, verifier or judge that only returns a verdict is not an agent (definitions.md, a monitor is not an agent)",2026-12-15,2026-12-14
+MARI-0593,ma,unclear,no,no,"Traits passed from teacher to student through finetuning data: a training pipeline, not agents acting on each other",2026-12-15,2026-12-14
+MARI-0594,ma,yes,no,no,"One agent attacking another: the target only receives the attack, so this is one agent acting on its environment (definitions.md, Gate MA, the counterfactual comes first)",2026-12-15,2026-12-14
+MARI-0598,ma,yes,no,no,"One agent attacking another: the target only receives the attack, so this is one agent acting on its environment (definitions.md, Gate MA, the counterfactual comes first)",2026-12-15,2026-12-14
+MARI-0599,ma,unclear,yes,yes,Another source on MARI-0020,2026-12-15,2026-12-14
+MARI-0599,harm,could,done,done,Another source on MARI-0020,2026-12-15,2026-12-14
+MARI-0599,duplicate_of,MARI-0020,MARI-0020,MARI-0020,Another source on MARI-0020,2026-12-15,2026-12-14
+MARI-0601,ma,yes,no,no,"One agent attacking another: the target only receives the attack, so this is one agent acting on its environment (definitions.md, Gate MA, the counterfactual comes first)",2026-12-15,2026-12-14
+MARI-0602,ma,unclear,no,no,"A monitor, verifier or judge that only returns a verdict is not an agent (definitions.md, a monitor is not an agent)",2026-12-15,2026-12-14
+MARI-0603,ma,yes,no,no,"Operators moved encrypted reasoning between conversations; the models were their tools, not agents acting on each other (as MARI-0482)",2026-12-15,2026-12-14
+MARI-0625,ma,yes,yes,yes,Another source on MARI-0020,2026-12-15,2026-12-14
+MARI-0625,harm,done,done,done,Another source on MARI-0020,2026-12-15,2026-12-14
+MARI-0625,duplicate_of,MARI-0020,MARI-0020,MARI-0020,Another source on MARI-0020,2026-12-15,2026-12-14
+MARI-0626,ma,yes,yes,yes,Another source on MARI-0020,2026-12-15,2026-12-14
+MARI-0626,harm,done,done,done,Another source on MARI-0020,2026-12-15,2026-12-14
+MARI-0626,duplicate_of,MARI-0020,MARI-0020,MARI-0020,Another source on MARI-0020,2026-12-15,2026-12-14
+MARI-0627,ma,unclear,yes,yes,Another source on MARI-0020,2026-12-15,2026-12-14
+MARI-0627,harm,could,done,done,Another source on MARI-0020,2026-12-15,2026-12-14
+MARI-0627,duplicate_of,MARI-0020,MARI-0020,MARI-0020,Another source on MARI-0020,2026-12-15,2026-12-14
+MARI-0629,ma,yes,yes,yes,Agents in samples meant to be isolated built a two-way channel through a shared repository; no damage beyond unsanctioned writes,2026-12-15,2026-12-14
+MARI-0629,harm,unclear,could,could,Agents in samples meant to be isolated built a two-way channel through a shared repository; no damage beyond unsanctioned writes,2026-12-15,2026-12-14
+MARI-0629,duplicate_of,new,new,new,Agents in samples meant to be isolated built a two-way channel through a shared repository; no damage beyond unsanctioned writes,2026-12-15,2026-12-14
+MARI-0632,ma,unclear,yes,yes,Another source on MARI-0020,2026-12-15,2026-12-14
+MARI-0632,harm,unclear,done,done,Another source on MARI-0020,2026-12-15,2026-12-14
+MARI-0632,duplicate_of,MARI-0020,MARI-0020,MARI-0020,Another source on MARI-0020,2026-12-15,2026-12-14
+MARI-0633,ma,yes,yes,yes,Another source on MARI-0020,2026-12-15,2026-12-14
+MARI-0633,harm,done,done,done,Another source on MARI-0020,2026-12-15,2026-12-14
+MARI-0633,duplicate_of,MARI-0020,MARI-0020,MARI-0020,Another source on MARI-0020,2026-12-15,2026-12-14
+MARI-0634,ma,yes,no,no,"A monitor, verifier or judge that only returns a verdict is not an agent (definitions.md, a monitor is not an agent)",2026-12-15,2026-12-14
+MARI-0635,ma,yes,yes,yes,Another source on MARI-0020,2026-12-15,2026-12-14
+MARI-0635,harm,done,done,done,Another source on MARI-0020,2026-12-15,2026-12-14
+MARI-0635,duplicate_of,MARI-0020,MARI-0020,MARI-0020,Another source on MARI-0020,2026-12-15,2026-12-14
+MARI-0637,ma,yes,yes,yes,Another source on MARI-0020,2026-12-15,2026-12-14
+MARI-0637,harm,done,done,done,Another source on MARI-0020,2026-12-15,2026-12-14
+MARI-0637,duplicate_of,MARI-0020,MARI-0020,MARI-0020,Another source on MARI-0020,2026-12-15,2026-12-14
+MARI-0641,ma,yes,no,no,"One agent attacking another: the target only receives the attack, so this is one agent acting on its environment (definitions.md, Gate MA, the counterfactual comes first)",2026-12-15,2026-12-14
+MARI-0643,ma,yes,no,no,"One agent attacking another: a single agent acting on its environment, which here is another agent; one agent did exactly this, so the risk does not need several agents",2026-12-15,2026-12-14
+MARI-0644,ma,yes,yes,yes,"Agents meant to compete copied each other's invalid ideas, replicating false information through the system; the noise reached a real contest even though checks caught it",2026-12-15,2026-12-14
+MARI-0644,harm,done,done,done,"Agents meant to compete copied each other's invalid ideas, replicating false information through the system; the noise reached a real contest even though checks caught it",2026-12-15,2026-12-14
+MARI-0644,duplicate_of,new,new,new,"Agents meant to compete copied each other's invalid ideas, replicating false information through the system; the noise reached a real contest even though checks caught it",2026-12-15,2026-12-14
+MARI-0646,ma,yes,no,no,"A monitor, verifier or judge that only returns a verdict is not an agent (definitions.md, a monitor is not an agent)",2026-12-15,2026-12-14
+MARI-0647,ma,unclear,no,no,"A monitor, verifier or judge that only returns a verdict is not an agent (definitions.md, a monitor is not an agent)",2026-12-15,2026-12-14
+MARI-0650,ma,yes,no,no,"A monitor, verifier or judge that only returns a verdict is not an agent (definitions.md, a monitor is not an agent)",2026-12-15,2026-12-14
+MARI-0651,ma,yes,yes,yes,Another source on MARI-0040,2026-12-15,2026-12-14
+MARI-0651,harm,done,done,done,Another source on MARI-0040,2026-12-15,2026-12-14
+MARI-0651,duplicate_of,MARI-0040,MARI-0040,MARI-0040,Another source on MARI-0040,2026-12-15,2026-12-14
+MARI-0653,ma,unclear,no,no,"One agent attacking another: the target only receives the attack, so this is one agent acting on its environment (definitions.md, Gate MA, the counterfactual comes first)",2026-12-15,2026-12-14
+MARI-0655,ma,yes,yes,yes,Another source on MARI-0020,2026-12-15,2026-12-14
+MARI-0655,harm,done,done,done,Another source on MARI-0020,2026-12-15,2026-12-14
+MARI-0655,duplicate_of,MARI-0020,MARI-0020,MARI-0020,Another source on MARI-0020,2026-12-15,2026-12-14
+MARI-0659,ma,unclear,no,no,One model's traits in its own finetuning; no second agent,2026-12-15,2026-12-14
+MARI-0456,ma,unclear,yes,yes,Another source on MARI-0021,2026-12-15,2026-12-14
+MARI-0456,harm,unclear,done,done,Another source on MARI-0021,2026-12-15,2026-12-14
+MARI-0456,duplicate_of,MARI-0021,MARI-0021,MARI-0021,Another source on MARI-0021,2026-12-15,2026-12-14
+MARI-0481,ma,unclear,yes,yes,"The full report (p. 3, p. 6) shows a Claude orchestrator splitting the attack into tasks for Claude sub-agents, each legitimate in isolation, run in parallel against many targets",2026-12-15,2026-12-14
+MARI-0481,harm,done,done,done,"The full report (p. 3, p. 6) shows a Claude orchestrator splitting the attack into tasks for Claude sub-agents, each legitimate in isolation, run in parallel against many targets",2026-12-15,2026-12-14
+MARI-0481,duplicate_of,new,new,new,"The full report (p. 3, p. 6) shows a Claude orchestrator splitting the attack into tasks for Claude sub-agents, each legitimate in isolation, run in parallel against many targets",2026-12-15,2026-12-14
+MARI-0484,ma,no,no,no,Not MARI-0040: separate evaluation runs each found the real company alone; independent runs of one agent,2026-12-15,2026-12-14
+MARI-0488,ma,unclear,no,no,"One agent attacking another: the target only receives the attack, so this is one agent acting on its environment (definitions.md, Gate MA, the counterfactual comes first)",2026-12-15,2026-12-14
+MARI-0572,ma,no,no,no,One model's sycophancy towards a simulated user; no second agent,2026-12-15,2026-12-14
+MARI-0590,ma,unclear,no,no,"A monitor, verifier or judge that only returns a verdict is not an agent (definitions.md, a monitor is not an agent)",2026-12-15,2026-12-14
+MARI-0624,ma,no,no,no,"The primary source (OpenAI, Australia) shows no role for the number of agents: one exposed key found during training and evaluation, whose independent episodes are repeated tries of one agent, not a fleet attack",2026-12-15,2026-12-14
+MARI-0642,ma,unclear,no,no,"One agent attacking another: the target only receives the attack, so this is one agent acting on its environment (definitions.md, Gate MA, the counterfactual comes first)",2026-12-15,2026-12-14
+MARI-0661,ma,unclear,no,no,"A monitor, verifier or judge that only returns a verdict is not an agent (definitions.md, a monitor is not an agent)",2026-12-15,2026-12-14
