@@ -10,30 +10,6 @@
   "ask"
  ],
  "rows": {
-  "MARI-0494": {
-   "ma_proposed": "no",
-   "harm_proposed": "could",
-   "duplicate_of_proposed": "new",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "yes"
-  },
-  "MARI-0512": {
-   "ma_proposed": "no",
-   "harm_proposed": "done",
-   "duplicate_of_proposed": "new",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "yes"
-  },
-  "MARI-0530": {
-   "ma_proposed": "unclear",
-   "harm_proposed": "done",
-   "duplicate_of_proposed": "new",
-   "ma_decision": "yes",
-   "harm_decision": "could",
-   "ask": "duplicate"
-  },
   "MARI-0459": {
    "ma_proposed": "no",
    "harm_proposed": "done",
@@ -3842,6 +3818,14 @@
    "harm_decision": "",
    "ask": "decided"
   },
+  "MARI-0494": {
+   "ma_proposed": "no",
+   "harm_proposed": "could",
+   "duplicate_of_proposed": "new",
+   "ma_decision": "no",
+   "harm_decision": "",
+   "ask": "decided"
+  },
   "MARI-0497": {
    "ma_proposed": "yes",
    "harm_proposed": "done",
@@ -3884,6 +3868,14 @@
   },
   "MARI-0510": {
    "ma_proposed": "unclear",
+   "harm_proposed": "done",
+   "duplicate_of_proposed": "new",
+   "ma_decision": "no",
+   "harm_decision": "",
+   "ask": "decided"
+  },
+  "MARI-0512": {
+   "ma_proposed": "no",
    "harm_proposed": "done",
    "duplicate_of_proposed": "new",
    "ma_decision": "no",
@@ -3956,6 +3948,14 @@
   },
   "MARI-0528": {
    "ma_proposed": "yes",
+   "harm_proposed": "done",
+   "duplicate_of_proposed": "new",
+   "ma_decision": "no",
+   "harm_decision": "",
+   "ask": "decided"
+  },
+  "MARI-0530": {
+   "ma_proposed": "unclear",
    "harm_proposed": "done",
    "duplicate_of_proposed": "new",
    "ma_decision": "no",
@@ -4042,11 +4042,19 @@
    "harm_decision": "",
    "ask": "decided"
   },
+  "MARI-0556": {
+   "ma_proposed": "yes",
+   "harm_proposed": "",
+   "duplicate_of_proposed": "MARI-0556",
+   "ma_decision": "no",
+   "harm_decision": "",
+   "ask": "incident"
+  },
   "MARI-0559": {
    "ma_proposed": "unclear",
    "harm_proposed": "could",
    "duplicate_of_proposed": "new",
-   "ma_decision": "unclear",
+   "ma_decision": "no",
    "harm_decision": "",
    "ask": "decided"
   },
