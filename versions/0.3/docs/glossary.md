@@ -147,6 +147,8 @@ Gate H `could`. Classified like an incident, reported apart from incidents. From
 `versions/0.3/taxonomy/instances.csv`. Descriptive only: it never sets the failure mode. All of
 them with definitions: [taxonomy.md](taxonomy.md#instances).
 
+**Proposals-due.** `run.py proposals-due`: lists, per prompt, the admitted incidents that have no proposal yet for their instances, for their actor count and interaction kind, or for their risk factors. `review` prints the counts at its end.
+
 **Instances-due.** `run.py instances-due`: lists the records a person decided Gate MA yes that
 have no risk-instance proposal yet. A record the rules propose as yes alone is not listed. Writes `versions/0.3/state/instances_due.jsonl`.
 

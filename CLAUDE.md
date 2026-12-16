@@ -100,7 +100,9 @@ On the Raspberry Pi host, run every command below with `.venv/bin/python` instea
 2. Run `/classify-incidents` in Claude Code to read the sources and write proposals. It
    runs `python versions/0.3/pipeline/run.py derive`, which derives the labels by rule
    (`versions/0.3/pipeline/derive.py`) into the ledger, and assigns instances to the
-   records `python versions/0.3/pipeline/run.py instances-due` lists.
+   records `python versions/0.3/pipeline/run.py instances-due` lists. After step 3 admits new
+   incidents, run it again: `run.py proposals-due` lists those with no proposal for their
+   instances, their actor count and interaction kind, or their risk factors.
 3. Decide records on `versions/0.3/review/1_records.csv` (`python versions/0.3/pipeline/run.py review`
    writes it): Gate IN, `input_ma_decision` (yes, no, unclear: does the failure need more
    than one agent) and, where it is yes, `input_harm_decision` (done, could, none,

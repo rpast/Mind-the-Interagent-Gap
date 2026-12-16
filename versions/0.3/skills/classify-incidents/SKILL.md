@@ -156,6 +156,15 @@ derived is a review item too. So is one whose `n_ai_agents` contradicts its read
 `unknown`). A review reason sends the record to a person; it never changes the rules'
 answers.
 
+## Calls 2 to 4 — after a person has decided
+
+Calls 2, 3 and 4 run on the incidents a person has admitted. `python
+versions/0.3/pipeline/run.py proposals-due` lists, per prompt, the ones with no proposal
+yet; `run.py review` prints the same counts at its end. When a review has admitted new
+incidents, run all three calls before the curator starts on sheet 2, then run `review`
+again: it puts the proposals on the sheet. Call 4 comes after call 2, whose instances are
+its candidates.
+
 ## Call 2 — assign instances
 
 Only after a person has decided Gate IN, never before or beside it. Call 2 runs on every
@@ -197,6 +206,21 @@ record from `versions/0.3/records/<source_id>.jsonl` and its context row from
 `run.py review` puts `actor_count` and `interaction_kind` on sheet 2 as proposals; an
 incident with none falls back to extract_gate's `n_ai_agents` and `interaction_kind`.
 
+## Call 4 — risk factors
+
+For every incident `proposals-due` lists under `assess_risk_factors`: read the same record
+and context row, load `versions/0.3/taxonomy/risk_factor_properties.csv`, apply
+`versions/0.3/prompts/assess_risk_factors.v3.md`, and append to
+`versions/0.3/proposals/assess_risk_factors.<YYYY-MM-DD>.jsonl`. Rows are keyed by
+`mari_key`, not `record_key`, and carry `prompt_id`, `prompt_version`, `model`,
+`run_date`, `properties_rows` (the number of properties supplied) and `candidates_given`:
+one `{"risk_id", "instance", "kind"}` per instance filed under a risk factor, `quoted` for
+call 2's instances (or the decided ones) and `presumed` for `instances_presumed`. The next
+`run.py review` puts the factors that contributed or occurred on sheet 2.
+
+Check every quote of calls 2 to 4 against the record and its context row by script before
+appending.
+
 ## Reporting back
 
 When the run finishes, report:
@@ -209,8 +233,8 @@ When the run finishes, report:
 - every label that rests on a `provisional` reading, marked as such
 - the split: in scope / out of scope / review, as `run.py derive` printed it, and the
   outcomes: incident / hazard / out, kept / out / review
-- how many records `run.py instances-due` listed, and how many of them got an instance
-  proposal in this run
+- how many incidents `run.py proposals-due` listed for each of calls 2 to 4, and how many of
+  them got a proposal in this run
 - the Gate MA breakdown: `yes` / `no` / `unclear`, with `shown` and `presumed` apart; the
   Gate H breakdown: `done` / `could` / `none` / `unclear` / `not_ready`; how many records
   the harm pass read

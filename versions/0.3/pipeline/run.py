@@ -2082,6 +2082,40 @@ def stage_instances_due():
     return rows
 
 
+def proposals_due():
+    """What Claude still has to propose for the incidents a person admitted, per prompt:
+    {prompt: [the incident's MARI key, or the record's key where it has no dossier yet]}.
+    Instances are instances_due's list. The actor count and interaction kind
+    (describe_incident) and the risk factors (assess_risk_factors) are due for an incident
+    on sheet 2 that has no row of the prompt and whose labels nobody has decided."""
+    due = {"assign_instances": [r["dossier"] or r["record_key"] for r in instances_due()],
+           DESCRIBE_PROMPT: [], RISK_FACTOR_PROMPT: []}
+    described = set(proposal_rows(DESCRIBE_PROMPT))
+    assessed = {r.get("mari_key") for path in PROPOSALS.glob(f"{RISK_FACTOR_PROMPT}.*.jsonl")
+                for r in read_jsonl(path)} if PROPOSALS.exists() else set()
+    for inc, row in sorted(decide.canonical_rows(THIS).items()):
+        if decide.incident_left(row) or row["incident_ma_decision"] != "yes":
+            continue
+        if split_key(row["record_key"]) not in described and not (
+                row["actor_count_decision"] and row["interaction_kind_decision"]):
+            due[DESCRIBE_PROMPT].append(inc)
+        if inc not in assessed and not row["risk_factors_decision"]:
+            due[RISK_FACTOR_PROMPT].append(inc)
+    return due
+
+
+def stage_proposals_due(names=True):
+    """Say what proposals_due finds; with `names`, which incidents."""
+    due = proposals_due()
+    info("  ok    proposals-due: " + ", ".join(f"{k} {len(v)}" for k, v in due.items())
+         + (" (/classify-incidents, calls 2 to 4)" if any(due.values()) else ""))
+    if names:
+        for prompt, keys in due.items():
+            if keys:
+                info(f"          {prompt}: {'; '.join(keys)}")
+    return due
+
+
 # ------------------------------------------------------------------ promote
 
 class PromoteRefused(Exception):
@@ -2523,6 +2557,7 @@ def stage_review():
          f"{len(state):4d} (asking you {result['records']['asked']})   {where('records')}")
     info(f"  ok    incidents  decided this run {decided['incidents']:4d}   with labels to "
          f"decide {open_labels:4d} of {n}   {where('incidents')}")
+    stage_proposals_due(names=False)
     return result
 
 
@@ -5958,6 +5993,9 @@ def main():
                     help="report how the rules do on the incidents the curator merged")
     sub.add_parser("instances-due", help="list the records a person put in scope "
                                          "that have no risk-instance proposal")
+    sub.add_parser("proposals-due", help="list the admitted incidents with no proposal yet "
+                                         "for their instances, their actor count and "
+                                         "interaction kind, or their risk factors")
     sub.add_parser("review", help="read the filled review sheets in versions/0.3/review/, log the "
                                   "decisions, make the dossiers a person said yes to, and "
                                   "write both sheets again")
@@ -6015,6 +6053,8 @@ def main():
         stage_sheets(tuple(args.only) if args.only else ("records", "incidents"))
     elif args.cmd == "instances-due":
         stage_instances_due()
+    elif args.cmd == "proposals-due":
+        stage_proposals_due()
     elif args.cmd == "index":
         stage_index()
     elif args.cmd == "viz":
