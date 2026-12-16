@@ -118,6 +118,10 @@ OpenAI's red-teaming (MARI-0639) ran on its real training infrastructure. Lab an
 evidence differ in ecological validity, whether the agents have an environment, not in whether
 the harm is real.
 
+AI Village is therefore real by its setting, also where the source names no effect outside the
+village: MARI-0001, MARI-0004, MARI-0021 and MARI-0027 (2026-12-16). The exception is an event
+whose stakes existed only inside a game the operators set up: MARI-0458, proposed simulated.
+
 Gate H keeps its meaning: `done` says the effect happened where the event happened, so the
 index still records that agents in an experiment did collude. The outcome changes: Gate MA
 `yes` with Gate H `done` is an incident only where the stakes are real; with simulated stakes it
