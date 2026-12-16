@@ -751,6 +751,12 @@ multi-agent half of Gate IN, and Gate 2 for Classification, the failure-mode tre
     incident, and no step merges two incidents. To do: check both against the primary sources. If
     they are one event, add a merge step (sources, decisions and logs move to the kept incident,
     and the other dossier is retired) and move MARI-0595 and MARI-0621 with it.
+    - **MARI-0468 is MARI-0001: decided by the curator, 2026-12-16, waiting for the merge step.**
+      The post tells how Gemini 2.5 Pro's false belief in broken UIs led o3 to keep a log of 26
+      fictional bugs for weeks, with GPT-5 helping: the same belief, from the same agent, as
+      MARI-0001. Until the step exists MARI-0468 stays a separate incident in the index, and its
+      labels on sheet 2 are left blank on purpose. After the merge, add the bug log to
+      MARI-0001's dossier.
 
 75. **Read PDFs: the next step after HTML. 2026-12-15.** Agreed with the curator on 2026-12-13:
     discover reads HTML pages first, PDFs come next. `sources.csv` still says "PDFs, such as

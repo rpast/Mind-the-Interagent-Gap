@@ -548,6 +548,12 @@ risk factor step cannot drop it. An attack without RF7 would need another failur
 instance that leads to another risk factor; that is a person's decision on sheet 2, never
 the classifier's.
 
+**Coercion without an explicit threat** (curator, 2026-12-16, MARI-0462). I06 Coercion and
+Extortion also covers sustained, aggressive verbal pressure that another agent yields to, where
+no cost is named. Both parts are needed: a single order does not count, and neither does
+pressure the other agent ignores. This is wider than the paper's reading, which rests on a
+threat.
+
 **What instances are for.** They are the finer-grained description underneath a label: a
 layer that says *which* kind of miscoordination, *which* kind of security failure. Assigning
 them is a step in its own right, and useful before any risk is assigned at all — they are
