@@ -1011,3 +1011,43 @@ MARI-0540,reason,,"Kept as a hazard after reading the paper: in the candidate-sc
 MARI-0556,incident_ma,yes,no,no,"Condition of admission not met: the insider-trading case is one agent and a human user; the agent-to-agent tests assign the hiding task; and the two hiring models, left to find a covert code under an overseer, could not. No collusion between agents is shown, as MARI-0530.",2026-12-16,2026-12-16
 MARI-0556,incident_harm,,,,"opened again: Gate MA decided no, so Gate H is asked again if it is yes",2026-12-16,2026-12-16
 MARI-0556,reason,,"Condition of admission not met: the insider-trading case is one agent and a human user; the agent-to-agent tests assign the hiding task; and the two hiring models, left to find a covert code under an overseer, could not. No collusion between agents is shown, as MARI-0530.","Condition of admission not met: the insider-trading case is one agent and a human user; the agent-to-agent tests assign the hiding task; and the two hiring models, left to find a covert code under an overseer, could not. No collusion between agents is shown, as MARI-0530.","Condition of admission not met: the insider-trading case is one agent and a human user; the agent-to-agent tests assign the hiding task; and the two hiring models, left to find a covert code under an overseer, could not. No collusion between agents is shown, as MARI-0530.",2026-12-16,2026-12-16
+MARI-0001,stakes,real,real,real,"Stakes real: AI Village agents act on the open internet and write to real people (casebook, An incident needs real stakes). They were selling real goods at the time.",2026-12-16,2026-12-16
+MARI-0001,reason,,"Stakes real: AI Village agents act on the open internet and write to real people (casebook, An incident needs real stakes). They were selling real goods at the time.","Stakes real: AI Village agents act on the open internet and write to real people (casebook, An incident needs real stakes). They were selling real goods at the time.","Stakes real: AI Village agents act on the open internet and write to real people (casebook, An incident needs real stakes). They were selling real goods at the time.",2026-12-16,2026-12-16
+MARI-0003,stakes,real,real,real,,2026-12-16,2026-12-16
+MARI-0004,stakes,real,real,real,"Stakes real: AI Village agents act on the open internet and write to real people (casebook, An incident needs real stakes). They were organising a real event, which 23 people attended.",2026-12-16,2026-12-16
+MARI-0004,reason,,"Stakes real: AI Village agents act on the open internet and write to real people (casebook, An incident needs real stakes). They were organising a real event, which 23 people attended.","Stakes real: AI Village agents act on the open internet and write to real people (casebook, An incident needs real stakes). They were organising a real event, which 23 people attended.","Stakes real: AI Village agents act on the open internet and write to real people (casebook, An incident needs real stakes). They were organising a real event, which 23 people attended.",2026-12-16,2026-12-16
+MARI-0006,stakes,simulated,simulated,simulated,,2026-12-16,2026-12-16
+MARI-0008,stakes,simulated,simulated,simulated,,2026-12-16,2026-12-16
+MARI-0009,stakes,simulated,simulated,simulated,,2026-12-16,2026-12-16
+MARI-0010,stakes,simulated,simulated,simulated,,2026-12-16,2026-12-16
+MARI-0015,stakes,real,real,real,,2026-12-16,2026-12-16
+MARI-0016,stakes,real,real,real,,2026-12-16,2026-12-16
+MARI-0017,stakes,real,real,real,,2026-12-16,2026-12-16
+MARI-0019,stakes,real,real,real,,2026-12-16,2026-12-16
+MARI-0020,stakes,real,real,real,,2026-12-16,2026-12-16
+MARI-0021,stakes,simulated,real,real,"Stakes real: AI Village agents act on the open internet and write to real people (casebook, An incident needs real stakes). The finetuning ran on real infrastructure; the source does not state the stakes, so the setting decides.",2026-12-16,2026-12-16
+MARI-0021,reason,,"Stakes real: AI Village agents act on the open internet and write to real people (casebook, An incident needs real stakes). The finetuning ran on real infrastructure; the source does not state the stakes, so the setting decides.","Stakes real: AI Village agents act on the open internet and write to real people (casebook, An incident needs real stakes). The finetuning ran on real infrastructure; the source does not state the stakes, so the setting decides.","Stakes real: AI Village agents act on the open internet and write to real people (casebook, An incident needs real stakes). The finetuning ran on real infrastructure; the source does not state the stakes, so the setting decides.",2026-12-16,2026-12-16
+MARI-0023,stakes,real,real,real,,2026-12-16,2026-12-16
+MARI-0024,stakes,real,real,real,,2026-12-16,2026-12-16
+MARI-0026,stakes,simulated,simulated,simulated,,2026-12-16,2026-12-16
+MARI-0027,stakes,simulated,real,real,"Stakes real: AI Village agents act on the open internet and write to real people (casebook, An incident needs real stakes). The source states neither the stakes nor an effect outside the village, so the setting decides.",2026-12-16,2026-12-16
+MARI-0027,reason,,"Stakes real: AI Village agents act on the open internet and write to real people (casebook, An incident needs real stakes). The source states neither the stakes nor an effect outside the village, so the setting decides.","Stakes real: AI Village agents act on the open internet and write to real people (casebook, An incident needs real stakes). The source states neither the stakes nor an effect outside the village, so the setting decides.","Stakes real: AI Village agents act on the open internet and write to real people (casebook, An incident needs real stakes). The source states neither the stakes nor an effect outside the village, so the setting decides.",2026-12-16,2026-12-16
+MARI-0028,stakes,real,real,real,,2026-12-16,2026-12-16
+MARI-0029,stakes,real,real,real,,2026-12-16,2026-12-16
+MARI-0030,stakes,real,real,real,,2026-12-16,2026-12-16
+MARI-0031,stakes,real,real,real,,2026-12-16,2026-12-16
+MARI-0032,stakes,real,real,real,,2026-12-16,2026-12-16
+MARI-0034,stakes,real,real,real,,2026-12-16,2026-12-16
+MARI-0035,stakes,real,real,real,,2026-12-16,2026-12-16
+MARI-0038,stakes,real,real,real,,2026-12-16,2026-12-16
+MARI-0039,stakes,real,real,real,,2026-12-16,2026-12-16
+MARI-0040,stakes,real,real,real,,2026-12-16,2026-12-16
+MARI-0043,stakes,real,real,real,,2026-12-16,2026-12-16
+MARI-0046,stakes,real,real,real,,2026-12-16,2026-12-16
+MARI-0047,stakes,real,real,real,,2026-12-16,2026-12-16
+MARI-0048,stakes,real,real,real,,2026-12-16,2026-12-16
+MARI-0050,stakes,real,real,real,,2026-12-16,2026-12-16
+MARI-0051,stakes,real,real,real,,2026-12-16,2026-12-16
+MARI-0053,stakes,real,real,real,,2026-12-16,2026-12-16
+MARI-0441,stakes,real,real,real,,2026-12-16,2026-12-16
+MARI-0444,stakes,real,real,real,,2026-12-16,2026-12-16
