@@ -553,7 +553,8 @@ def read_dossier(path):
         die(f"{path}: no YAML frontmatter")
     _, fm, body = text.split("---\n", 2)
     try:
-        meta = yaml.safe_load(fm) or {}
+        # the C parser where PyYAML has it: the same safe loading, several times faster
+        meta = yaml.load(fm, Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)) or {}
     except yaml.YAMLError as e:
         die(f"{path}: frontmatter is not valid YAML: {e}")
     return meta, body

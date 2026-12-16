@@ -789,10 +789,12 @@ def records_rows(rm, state, records):
     out = []
     order = {"yes": 0, "duplicate": 0, "check": 1, "decided": 2, "incident": 2}
     inc_log = newest(read_log(rm, "incident"))
+    # built once: it reads every dossier, so one per row made a review take 20 minutes
+    index = rm.mari_index()
     for key in sorted(state, key=lambda k: (order[state[k]], rm.natural(k))):
         r, pair = rows[key], rm.split_key(key)
         row = dict(evidence.get(pair, {}))
-        row.update({**rm.key_fields(pair), "ask": state[key], "title": r["title"],
+        row.update({**rm.key_fields(pair, index), "ask": state[key], "title": r["title"],
                     "date": r["date"], "url": r["url"],
                     "ma_proposed": r["ma_proposed"], "ma_why": r["ma_why"],
                     "harm_proposed": r["harm_proposed"], "harm_why": r["harm_why"],
