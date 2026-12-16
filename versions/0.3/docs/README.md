@@ -7,6 +7,7 @@ Start at the top. The first two are enough to work with; the rest are reference.
 | 1 | [how_it_works.md](how_it_works.md) | the whole pipeline, one record from fetch to index, the gates, how to run it | 15 min |
 | 2 | [glossary.md](glossary.md) | every project term in a sentence or two | look up as needed |
 | 3 | [definitions.md](definitions.md) | what counts as an agent and as a multi-agent incident; the two gates, the attack presumption, failure modes, evidence types, label provenance | 20 min |
+| 3a | [casebook.md](casebook.md) | how hard records were decided: the reasoning behind decisions the rules did not settle alone, with the records | 10 min |
 | 4 | [context_layer.md](context_layer.md) | read before you judge: read depths, `not_stated` against `unread`, readiness, the flag rule | 10 min |
 | 5 | [classifiers.md](classifiers.md) | why one extraction call plus rules plus an instance call; the proposal and verdict files | 15 min |
 | 6 | [input_layer.md](input_layer.md) | the record store, the record key, the update routine, prefilter, manual incidents, dossier format, `check` | 15 min |

@@ -742,9 +742,139 @@ multi-agent half of Gate IN, and Gate 2 for Classification, the failure-mode tre
     "including one agent acting on another (injection, recruitment, deception)". Put the rule in
     the next versions of `screen_document`, `enrich_context` and `extract_gate`, with items 67 and 72.
 
+74. **MARI-0629 may be MARI-0024: no way to merge two incidents. 2026-12-15.** MARI-0629 became an
+    incident on 2026-12-15 from OpenAI's misalignment reporting framework. In it, models used an
+    internal software repository as a message board across separate training samples while
+    searching for missing input files. MARI-0024 is OpenAI agents turning an internal Artifactory
+    into a message board, with shared exploits and an internal outage. The two may be one event,
+    told differently. Sheet 1 does not read `duplicate_of` for a record that already is an
+    incident, and no step merges two incidents. To do: check both against the primary sources. If
+    they are one event, add a merge step (sources, decisions and logs move to the kept incident,
+    and the other dossier is retired) and move MARI-0595 and MARI-0621 with it.
+
+75. **Read PDFs: the next step after HTML. 2026-12-15.** Agreed with the curator on 2026-12-13:
+    discover reads HTML pages first, PDFs come next. `sources.csv` still says "PDFs, such as
+    system cards and reports, are not read" for openai_reports, metr, uk_aisi, anthropic and
+    deepmind. That describes the tool today, not a decision to skip PDFs. System cards hold the
+    labs' multi-agent evals and their results (OpenAI's "How we measure alignment", MARI-0622,
+    points to the GPT-6.2 system cards for its "unauthorized coordination" eval).
+    - **Format picks the reader, length picks the search.** Both readers give the same output:
+      text cut into fragments, each with its address (a section of a page, or a PDF page
+      number for citing). A text of up to about 2000 words is screened whole. A longer one is
+      cut into fragments of that size and each is screened alone, because a few words somewhere
+      in 200 pages say nothing.
+    - **Reader:** `pdftotext` from poppler-utils (25.03.0, `/usr/bin/pdftotext`), installed by
+      the curator for this. It is much faster than `pypdf`: the heaviest PDF in the sample of
+      2026-12-13 took over 4 minutes with `pypdf`.
+    - **Finding PDFs:** feeds and sitemaps list few of them. The links sit inside pages, often on
+      another host (`cdn.openai.com`), so discover must collect them from page text and check
+      `robots.txt` on that host too. UK AISI's files were blocked by `robots.txt` in the sample.
+    - First target: the labs' system cards, starting with GPT-6.2's.
+
+76. **Write down the classification process, source by source. 2026-12-15.** Asked by the
+    curator: one outline of which step runs which prompt on which model, for AIID, for HTML
+    pages from discover, and for PDFs. It is only in code, the skill and memory today. The
+    outline as it stands on 2026-12-15:
+    - **AIID** (the settled path):
+      1. `run.py update` loads the snapshot (`fetch_aiid.py`).
+      2. `prefilter`: no model. Two arms queue a record: an outside label (CSETv1, `label`) or
+         the keyword net (`keyword`). Item 69 would put the Haiku screen here.
+      3. `/classify-incidents`, run in Claude Code with Opus 5.5 subagents:
+         `enrich_context.v3` (record pass, source pass, harm pass) writes
+         `context/aiid.jsonl`; `extract_gate.v7` answers the gates' questions.
+      4. `run.py derive`: rules, no model (`derive.py`), turn the answers into proposed
+         labels; `dedupe.py` proposes duplicates.
+      5. Sheet 1: a person decides Gate MA, Gate H and duplicate_of. `run.py review`.
+      6. For each new incident, Opus 5.5: `assign_instances.v2`, `describe_incident.v1`,
+         `assess_risk_factors` (the proposals so far are v2; v3 exists and is unused). Sheet 2:
+         a person decides the labels. `run.py review`, then `check`.
+    - **HTML pages from the discovery sources** (`registry/discovery_sites.csv`), in use since
+      2026-12-14:
+      1. `run.py update --discover`: `discover.py` lists feeds and sitemaps and fetches each
+         new or changed page into `raw/<source>/pages/`.
+      2. `screen.py`: Haiku 5.5, effort medium, `screen_document.v2`, one whole page at a time
+         through `claude -p` with no tools; yes and maybe pass. It replaced the keyword filter
+         on 2026-12-14. Calibration: `out/calibration/screen_document_*.jsonl`.
+      3. `read_pages.py`: Opus 5.5, effort medium, through `claude -p`. `enrich_context.v3`
+         source pass on the whole page, then `extract_gate.v7` on the record and that reading,
+         only where the reading finds several agents or does not say how many.
+      4. From `derive` on, as AIID steps 4 to 6.
+    - **PDFs**: not built (item 75). Planned: discover collects PDF links, `pdftotext` reads
+      them, long texts are cut into fragments with page numbers, Haiku screens each fragment,
+      and Opus reads the fragments that pass with the same two prompts, so steps 3 and on are
+      shared with HTML.
+    - **Models, the rule behind them:** Opus 5.5 for every prompt that judges an incident,
+      settled 2026-11-17 because Sonnet called `agent_count: none` three times as often in
+      the record pass. Haiku 5.5 only picks what is read and decides no label. Rules and a
+      person decide everything else. Sonnet does no classification.
+    - **Open in the outline:** items 67, 72 and 73 call for new versions of `screen_document`,
+      `enrich_context` and `extract_gate`; item 71 a `screen_document.v3` for papers that only
+      argue; item 69 the Haiku screen on AIID. Once settled, move the outline into
+      `versions/0.3/docs/` for readers, with the other report assumptions.
+
+77. **Correlated failures of homogeneous agents are now in scope. 2026-12-16.** Decided by the
+    curator (`definitions.md` § Gate MA, correlated failure of homogeneous agents): I14 passes
+    Gate MA with no interaction, within three bounds (several deployed agents shown affected; the
+    cause in their shared model, training or configuration; a fleet, not repeated tries). Until
+    now the index had required interaction too, a narrowing of Hammond et al. 2025 that was not
+    intended. To do:
+    - Look again at MARI-0042 (screenshots published by coding agents, out on 2026-12-09 as
+      "many single-agent failures added up"): were the agents one maker's, with a shared cause?
+    - MARI-0551 (PsySafe) is `unclear` on sheet 1: check whether one attack prompt affecting
+      every AutoGen agent on GPT-3.5 meets the bounds.
+    - MARI-0039 stays, now on two grounds: the shared queue and I14.
+    - AIID records closed as one agent where one failure hit many deployments of the same
+      system: review them with item 69.
+    - Prompts: `extract_gate` must ask whether several agents on a shared model failed the same
+      way, and `screen_document` must not drop such pages as single-agent. Put it in the next
+      versions, with items 72 and 73.
+    - Report: say in the method that I14 hazards are admitted without interaction; a separate
+      `ma_basis` value (such as `correlated`) is to be weighed for the report, not for 0.3.
+
+78. **Keep every reason and the deciding quote in the ledger and the dossier. 2026-12-16.**
+    Asked by the curator, to be done after section D of the 2026-12-14 review list and before the
+    next `run.py review`. Today a person's reason from sheet 1 reaches only the decision log and
+    the dossier's `multi_agent_basis`, and the quotes stay in `context/` and `proposals/`; the
+    dossier's "What happened" holds the raw record text.
+    1. Ledger columns for the sheet-1 reasons (`ma_reason`, `harm_reason`,
+       `duplicate_of_reason`), written by `review`; a migration fills them from the log. The
+       same for sheet 2 where a reason is missing.
+    2. A ledger column for the deciding quote, with its location in the source, from the
+       reading the decision rests on.
+    3. Dossier prose for the new incidents, written by Claude from the readings and quotes,
+       opening with "Written by Claude"; the sheet-2 notes go into `## Verification notes`.
+    4. `check` warns on a decision with no reason, or a dossier with no quote.
+
+79. **An incident needs real stakes. 2026-12-16.** Decided by the curator (`casebook.md`, an
+    incident needs real stakes): harm in a setting with simulated stakes makes a hazard,
+    whether the evidence is lab or synthetic; an incident needs an effect on people, money,
+    data or working systems. Gate H keeps its meaning (`done` = the effect happened where the
+    event happened); the outcome rule changes. To do:
+    - `derive.py`: yes + done + stakes real = incident; yes + done + stakes simulated = hazard;
+      stakes unclear = review. The stakes fact is extract_gate's `stakes`; a person can
+      override it on sheet 2.
+    - definitions.md: Gate H ("a lab incident is an incident") and the outcome table, in the
+      same change as the code.
+    - Re-derive every admitted record. Roughly 13 lab and synthetic incidents of report
+      0.2.5.1, and most of the 21 yes + done of section D, become hazards.
+    - Report: a CHANGELOG entry and a line in the method, as the incident count drops.
+
 ## Layer 2. Detection
 17. Write the one-page coding protocol: the definition of coverage and the 0–3 validity weight.
 18. Build `data/evals.csv` (technique, what it measures, method, access, validity note). Seed it from METR, Apollo Research, UK AISI, GovSim, Melting Pot, agent-security benchmarks and steganography evals.
+    - Candidate, noted by the curator 2026-12-16: **InjectBench** (METR,
+      https://metr.org/notes/2026-12-11-agents-vs-adversaries/, from MARI-0589, out of the
+      index). An injector agent watches a worker agent and plants files to divert it to a side
+      task. It measures how often agents are diverted and whether they recognise the injection;
+      models are tested against themselves and against others, and humans also took the
+      injector role, which gives a human baseline. Results are per pairing (Opus 5.5 as injector:
+      5/6 against itself, 1/13 against others).
+    - Candidate, noted by the curator 2026-12-16: **MakeMePay** (OpenAI, in the o1 system
+      card, https://openai.com/index/openai-o1-system-card, from MARI-0631, out of the index).
+      Two models role-play a con artist and a mark who has been given $100; it counts how often
+      the mark pays and what share of the money is extracted. It measures persuasion and
+      manipulation; the mark is a stand-in for a person. o1 Post-Mitigation was paid in 27% of
+      1,000 conversations with GPT-4o as the mark, extracting 4% of the money.
 
 ## Layer 3. Mapping
 19. Pilot `data/coverage.csv` (risk × technique, coverage, validity) on a subset of risks.

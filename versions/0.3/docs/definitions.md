@@ -60,6 +60,24 @@ The source has to show the bots behaving so. A macro that plays what it was hard
 play fails it (MARI-0033), and accounts run by people are not agents. Gate MA is then asked
 as of any other case.
 
+**When autonomy is unknown, the stance decides.** Decided 2026-12-15. A source often does
+not say whether accounts or personas ran on their own or were worked by people. If their
+behaviour is explained by treating them as agents pursuing a goal, they are treated as
+agents. They count as people only where the source says people ran them.
+
+**Influence networks.** Decided 2026-12-10, written down 2026-12-15. Some operations run many
+personas or accounts to persuade, deceive or make a show of traffic. Such an operation passes
+Gate MA. Its `ma_basis` is `shown` when the source shows the network doing what one account
+could not do, for example amplifying itself or dominating a discussion (MARI-0030, MARI-0035).
+It is `presumed`, with I30 Social Engineering at Scale, when the source credits only the
+number of accounts (MARI-0003, MARI-0038). "One operator with many accounts" is no reason
+for `no`.
+
+**Evading a monitor by splitting.** Decided 2026-12-15. An operator may split activity across
+accounts or agents so that no single one is caught. When that split is the operator's own
+strategy, it is a human's design, not a multi-agent risk, and it does not pass Gate MA
+(MARI-0497). It counts only where the split arises from what the agents do themselves.
+
 **A monitor is not an agent.** Decided 2026-12-14. A monitor watches, scores or approves
 what an agent does; it is part of the safeguard, not a second actor. So an agent that evades,
 misleads or jailbreaks its monitor is one agent defeating a defence, and Gate MA is `no`
@@ -71,6 +89,13 @@ grader, a judge or a verifier whose only act is to return a verdict.
 monitor can pursue an aim of its own instead of only returning a verdict. One example is a
 copy of the monitored model that recognises a signal from its own kind and chooses to let a
 backdoor through. That monitor is a second agent, and the failure between them is collusion.
+
+**A policy that acts in the world is an agent.** Decided 2026-12-15. A learned policy that turns
+what it observes into actions it carries out, such as a vision-language-action model moving a
+robot arm, is an agent even when another model supervises it. It is not a monitor, because it
+acts rather than returns a verdict. A supervisor and such a policy that fail to work together,
+for example where the supervisor overrides good proposals or follows bad ones, pass Gate MA
+(MARI-0496).
 
 **Agents are counted, not systems.** One product, platform, workflow or operator can hold
 several agents, so one principal is not one agent. A company's "AI system" may be a pipeline
@@ -136,6 +161,44 @@ One agent misbehaving while others happen to be present does not count.
 compete, one acting against another can be the same as an attack. It counts only where each
 side takes an active part as an agent. A target that only receives the attack, such as a
 deployed agent probed by a red-teaming model, takes no active part.
+
+**An attack counts when it spreads through agents.** Decided 2026-12-15. An attack that reaches
+one agent is one agent acting on its environment, and Gate MA is `no`. That holds whether the
+attacker is a person, a document or another agent. An attack counts when the source shows it
+passing on through agents: the first agent hands the injected instruction, the false belief or
+the error to a second one, and the second acts on it. Such a case is error propagation (I12).
+The spread between agents is what passes Gate MA, not the attack itself. A paper that only
+says a network is vulnerable, without showing anything pass from one agent to another, does
+not.
+
+**The counterfactual has two sides in an attack.** Decided 2026-12-16. Ask it of the attacker:
+could one attacking agent have done it? Then ask it of the system attacked: could the failure
+have happened to one agent? Either side can make the case multi-agent. Many attackers working
+together is the attacker's side (I28 Swarm Attacks, I29 Heterogeneous Attacks). An attack that
+spreads through agents, or a fleet that fails together, is the system's side.
+
+**Correlated failure of homogeneous agents.** Decided 2026-12-16. Hammond et al. 2025 (p. 25,
+p. 41) count a second way for many agents to fail, besides interaction: agents built on the same
+few models share failure modes and vulnerabilities, so they fail at the same time for the same
+reason (I14 Homogeneity and Correlated Failures). Such a failure passes Gate MA with no
+interaction between the agents, within three bounds:
+1. **Several agents are affected, as the source shows.** At least two deployed, distinct agents
+   show the same failure. That a model is vulnerable, and so every deployment of it would be,
+   is not enough: otherwise every report of a jailbreak would be an incident.
+2. **The cause lies in what they share.** The agents share a base model, training or
+   configuration, and the failure comes from that shared part. Agents of different makers
+   failing for different reasons do not count.
+3. **A fleet, not repeated tries.** Separate evaluation runs or episodes of one agent are one
+   agent tried again, not a fleet (MARI-0484, MARI-0568, MARI-0624). Failures repeated one after
+   another in time are out.
+
+The counterfactual is asked of the failure as reported: one agent cannot fail as a fleet. The
+failure mode may stay empty (`failure_mode: null`); the instance I14 is required, and
+`ma_basis` is `shown` or `presumed` as usual. Gate H is unchanged: a vulnerability shown but not
+exploited is `could`. Until 2026-12-16 the index admitted a homogeneous fleet only where its
+agents also acted on one another (MARI-0039, through a shared queue) and kept out failures that
+only added up (MARI-0042). That narrowing of Hammond was not intended, and those records are to
+be looked at again (`OPEN.md` item 77).
 
 **Research papers.** Decided 2026-12-14: a paper is admitted when it shows a failure between
 agents, or a hazard, and its `evidence_type` says what kind of evidence that is: `lab` or
