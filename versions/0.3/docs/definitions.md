@@ -383,8 +383,8 @@ A missing harm reading, or a read status of `not_applicable`, counts as unread a
 | `unclear` | the source does not say | a news summary silent on effects |
 
 - **Harm counts where the event happened.** An experiment whose agents colluded is `done` in
-  the experiment, and a lab incident is an incident. The evidence type says where it
-  happened; Gate H does not weigh it.
+  the experiment. Gate H does not weigh the setting; the stakes do, in the outcome (below).
+  Until 2026-12-16 a `done` in a lab was an incident; it is now a hazard.
 - **`none` needs a source that says so.** A source that was read and is silent is `unclear`,
   never `none`. A source nobody read for harm (`harm` unread in the context row) yields no
   Gate H at all.
@@ -396,18 +396,27 @@ A missing harm reading, or a read status of `not_applicable`, counts as unread a
 
 | Gate MA \ Gate H | done | could | none | unclear |
 |---|---|---|---|---|
-| **yes** | incident | hazard | out, kept | review |
+| **yes** | incident on real stakes; hazard on simulated stakes or none | hazard | out, kept | review |
 | **no** | out | out | out | out |
 | **unclear** | review | review | review | review |
 
-- **Incident** — a multi-agent failure that did harm where it happened. Follows the OECD's
-  split between an AI incident and an AI hazard.
-- **Hazard** — a multi-agent failure that could have done harm and did not. Hazards get the
+- **An incident needs real stakes.** Decided 2026-12-16. A `done` is an incident only where
+  the effect reached real stakes: people, money, data or working systems. Harm in a setting
+  whose stakes are simulated, or where nothing was at stake, makes a hazard, whether the
+  evidence is lab or synthetic. The line is drawn at the stakes, not at the evidence type: a
+  researcher-built world where agents move real money or touch live systems has real stakes.
+  The stakes are extract_gate's `stakes` (real, simulated, none); a person may change them on
+  sheet 2. Where nobody knows them, a `done` is a review item. The reasoning, with the
+  records, is in `casebook.md` (An incident needs real stakes).
+- **Incident** — a multi-agent failure that did harm, on real stakes, where it happened.
+  Follows the OECD's split between an AI incident and an AI hazard.
+- **Hazard** — a multi-agent failure that could have done harm and did not, or did it only
+  where the stakes were simulated. Hazards get the
   full classification and are reported apart from incidents, never counted with them.
 - **Out, kept** — a multi-agent event that did no harm and could not have. It stays out of
   the report; the ledger keeps both decisions for later analysis.
-- A person decides Gate MA and Gate H; the outcome follows from the two by rule and is never
-  typed by hand.
+- A person decides Gate MA and Gate H; the outcome follows from the two and the stakes by
+  rule and is never typed by hand.
 
 ### Classification: the failure mode
 

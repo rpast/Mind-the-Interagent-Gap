@@ -31,7 +31,11 @@ import sys
 # when they give none; a review reason routes the record to a person and no longer
 # overwrites the answer with unclear. ma_basis is proposed for every record; Gate H is
 # the model's harm_status wherever extract_gate v7 gave one, whatever Gate MA says.
-RULES_VERSION = "2026-12-09"
+# 2026-12-16: an incident needs real stakes (docs/casebook.md, An incident needs real
+# stakes). Gate MA yes and Gate H done is an incident only where the stakes are real;
+# simulated or no stakes make it a hazard; stakes not known make it a review item. Gate H
+# keeps its meaning.
+RULES_VERSION = "2026-12-16"
 
 UNCLEAR = ("unclear", None)
 NOT_SECURITY = ("not_applicable", None)
@@ -49,6 +53,11 @@ OUTCOMES = ("incident", "hazard", "out_kept", "out", "review")
 # review whatever Gate H says, Gate MA no is out
 MATRIX = {"done": "incident", "could": "hazard", "none": "out_kept",
           "unclear": "review", "not_ready": "review"}
+# the stakes of the setting the event happened in (extract_gate `stakes`; a person may
+# override it on sheet 2). A done on real stakes is an incident; on simulated stakes or
+# none it is a hazard (2026-12-16)
+STAKES = ("real", "simulated", "none")
+STAKES_HAZARD = ("simulated", "none")
 # the outcomes that put an event in the index; Classification runs on them
 ADMITTED = ("incident", "hazard")
 
@@ -198,11 +207,12 @@ def classification_unclear(row):
 
 
 def reason_gate(reason):
-    """Which proposal a review reason belongs to: `h` (Gate H: harm_status, harm unread),
+    """Which proposal a review reason belongs to: `h` (Gate H: harm_status, harm unread;
+    stakes, which decides whether a done is an incident),
     `classification` (the failure-mode and evidence-type reasons), else `ma` (confidence,
     interaction_present, single_agent_counterfactual, an agent-count contradiction).
     The reasons route a record to a person; each is shown beside its own proposal."""
-    if reason in ("harm_status", "harm unread"):
+    if reason in ("harm_status", "harm unread", "stakes"):
         return "h"
     if reason in ("cooperation_occurred", "cooperation_expected", "objective_relation",
                   "evidence type not derivable"):
@@ -261,13 +271,18 @@ def gate_h(row, gate_ma, et, harm_read=None, manual=False):
     return (h if h in ("done", "could", "none") else "unclear"), "model"
 
 
-def outcome(gate_ma, h):
-    """The outcome matrix. A curator's manual record counts as Gate MA yes."""
+def outcome(gate_ma, h, stakes=None):
+    """The outcome matrix. A curator's manual record counts as Gate MA yes. A done is an
+    incident only on real stakes: simulated or none give a hazard, anything else (not
+    read, unknown) review (2026-12-16)."""
     if gate_ma == "no":
         return "out"
     if gate_ma == "unclear":
         return "review"
-    return MATRIX.get(h, "review")
+    result = MATRIX.get(h, "review")
+    if result == "incident" and stakes != "real":
+        return "hazard" if stakes in STAKES_HAZARD else "review"
+    return result
 
 
 # --------------------------------------------------------------------- derive
@@ -326,12 +341,14 @@ def derive(row, manual=None, reading=None, harm_read=None):
 
     et = evidence_type(row)
     h, h_basis = gate_h(row, gma, et, harm_read, manual)
-    oc = outcome(gma, h)
+    oc = outcome(gma, h, row.get("stakes"))
     if gma in ("yes", "curator"):
         if h == "unclear":
             why.append("harm_status")
         elif h == "not_ready":
             why.append("harm unread")
+        elif h == "done" and row.get("stakes") not in STAKES:
+            why.append("stakes")
     fm = None
     if in_scope:
         fm = failure_mode(row)
@@ -527,6 +544,26 @@ def selftest():
     case("an unknown harm_status is unclear", _row(harm_status="maybe"),
          gate_h="unclear", outcome="review")
     case("harm_status null is unclear", _row(harm_status=None), gate_h="unclear")
+
+    # an incident needs real stakes (2026-12-16); Gate H keeps its answer
+    case("done on simulated stakes is a hazard",
+         _row(harm_status="done", stakes="simulated", setting="researcher_built"),
+         gate_h="done", outcome="hazard", status="in_scope", evidence_type="synthetic")
+    case("done on no stakes is a hazard", _row(harm_status="done", stakes="none",
+                                               setting="narrow_probe"),
+         gate_h="done", outcome="hazard", status="in_scope")
+    case("done with the stakes unknown is review", _row(harm_status="done", stakes=None),
+         gate_h="done", outcome="review", status="review",
+         review_why=["stakes", "evidence type not derivable"])
+    case("could on simulated stakes stays a hazard",
+         _row(harm_status="could", stakes="simulated", setting="researcher_built"),
+         outcome="hazard")
+    case("none on simulated stakes stays out, kept",
+         _row(harm_status="none", stakes="simulated", setting="researcher_built"),
+         outcome="out_kept")
+    case("Gate MA no on simulated stakes stays out",
+         _row(harm_status="done", stakes="simulated", single_agent_counterfactual="could"),
+         outcome="out")
 
     # Gate H: the theoretical rule, the reading, the pre-v7 rows
     case("theoretical is could by rule, whatever the model said",

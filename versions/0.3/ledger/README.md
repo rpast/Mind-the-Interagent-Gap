@@ -32,6 +32,8 @@ and writes it is `../pipeline/ledger.py`.
 | readiness | `read_depth` | how far the source was read: `record` … `primary_full`, `curator`, `unreadable` |
 | | `read_agent_count` | `none`, `one`, `several`, `unknown` |
 | | `read_<fact>_status` | for each of the eight facts (`harm` since 0.2.5): `stated`, `not_stated`, `not_applicable`, `unread` |
+| | `read_<fact>_quote` | for the five facts a Gate IN decision rests on (interaction, multiplicity, mechanism, harm, setting), the reading's quote, on one line (since 2026-12-16); the other quotes stay in `context/` |
+| | `read_url` | the address read deepest, where the quotes come from |
 | | `read_ref` | the context file holding the reading and its quotes |
 | derive | `gate_prompt`, `gate_run_date`, `gate_ref` | which extract_gate proposal the answers come from |
 | | `gate_n_ai_agents` … `gate_confidence` | the model's extract_gate answers (quotes stay in `gate_ref`). `gate_confidence` is the model's confidence in what the source says: `high` only when it states the facts rather than implies them; not a measure of the evidence |
@@ -45,9 +47,9 @@ and writes it is `../pipeline/ledger.py`.
 | | `ma_proposed`, `ma_why`, `harm_proposed`, `harm_why` | what sheet 1 proposes for Gate MA and Gate H, and why |
 | dedupe (`review`, `dedupe`) | `duplicate_of_proposed` | for every record sheet 1 can show (judged by the rules, or added by hand; one the rules put out too, since a person may decide it in) that is in no incident yet: the existing incident it most likely reports, or `new` (`pipeline/dedupe.py`) |
 | | `duplicate_of_why` | the evidence: same url, or how close the text is and how far apart the dates |
-| decisions (`review`) | `ma_decision`, `_decided_on` | a person's newest Gate MA decision on sheet 1, the value decided (the log keeps what was written, such as `ok`) |
-| | `harm_decision`, `_decided_on` | a person's newest Gate H decision on sheet 1 |
-| | `duplicate_of_decision`, `_decided_on` | for a record admitted (an incident or a hazard): `new`, or the incident it already is |
+| decisions (`review`) | `ma_decision`, `_decided_on`, `_reason` | a person's newest Gate MA decision on sheet 1, the value decided (the log keeps what was written, such as `ok`), and the reason given with it (since 2026-12-16; a reason written later is added) |
+| | `harm_decision`, `_decided_on`, `_reason` | a person's newest Gate H decision on sheet 1 |
+| | `duplicate_of_decision`, `_decided_on`, `_reason` | for a record admitted (an incident or a hazard): `new`, or the incident it already is |
 | | `dossier_decision`, `_decided_on` | `no` where a person said the record gets no dossier (0.1's promote `no`) |
 | outcome (`index`) | `in_index` | `true` if the record's incident is in the index (admitted: an incident or a hazard) |
 | | `outcome` | the Gate IN outcome of a person's decisions on sheet 1: `incident`, `hazard`, `out_kept`, `out`, `review`; blank where nobody decided |
@@ -57,7 +59,7 @@ and writes it is `../pipeline/ledger.py`.
 | | `incident_key` | the incident (dossier) the record belongs to; one incident, many records |
 | | `canonical` | `true` on the one record that carries the incident's columns |
 | *incident level, canonical row only* | `incident_title`, `occurrence_date`, `occurrence_date_precision`, `systems`, `primary_url`, `primary_source_kind`, `external_record_check`, `external_record_departure` | the incident's facts |
-| | `<label>_proposed`, `_why`, `_decision` | for `incident_ma`, `incident_ma_basis`, `incident_harm`, `failure_mode`, `instances`, `evidence_type`, `attack_kind`, `actor_count`, `interaction_kind`, `risk_factors`: the proposal and its reason, and the value a person decided. A Gate IN label with no proposal says why |
+| | `<label>_proposed`, `_why`, `_decision` | for `incident_ma`, `incident_ma_basis`, `incident_harm`, `stakes` (since 2026-12-16: `real`, `simulated`, `none`; a done is an incident only on real stakes), `failure_mode`, `instances`, `evidence_type`, `attack_kind`, `actor_count`, `interaction_kind`, `risk_factors`: the proposal and its reason, and the value a person decided. `incident_reason` holds the newest reason a person gave for the incident on sheet 2 (one per row there; from the incident log, since 2026-12-16). A Gate IN label with no proposal says why |
 | | `incident_outcome` | the outcome matrix over the incident's Gate MA and Gate H as a person decided them; blank where Gate MA is not decided, `review` where Gate H is not |
 | | `instances_presumed`, `checked_against`, `check_note`, `last_verified` | as in the dossier |
 

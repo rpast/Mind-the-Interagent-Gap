@@ -7,8 +7,11 @@ replaces them on every row (a row the step did not produce gets its columns blan
 Only the `load` step adds rows. Writes are atomic and one at a time.
 
 Values are short strings: no newlines, lists `;`-separated, booleans `true` / `false`,
-missing as empty. Long text (quotes, reasons, readings) stays in the evidence files the
-`*_ref` columns name.
+missing as empty. Long text (whole readings, model answers) stays in the evidence files
+the `*_ref` columns name. Since 2026-12-16 a person's reason for each record decision
+(`*_reason`) and each fact's quote from the reading (`read_*_quote`, with `read_url`) are
+kept here too, on one line, so a decision and what it rests on can be read from the
+ledger alone.
 """
 from __future__ import annotations
 
@@ -32,6 +35,12 @@ GATE_FIELDS = ["n_ai_agents", "agent_names", "interaction_present", "interaction
 # A column's prefix says who produced it: read_ the reading (context layer), gate_ the
 # model (extract_gate), rules_ the rules (derive.py). Since 2026-12-03 (0.2.3).
 READ_STATUS = {f: f"read_{f}_status" for f in CONTEXT_FACTS}
+# each fact's quote, and read_url, the address read deepest, where the quotes come from;
+# a decision's quote is kept here since 2026-12-16 (OPEN.md 78)
+# only the facts a Gate IN decision rests on: Gate MA (interaction, multiplicity,
+# mechanism), Gate H (harm), the stakes (setting). The others stay in context/
+QUOTED_FACTS = ["interaction", "multiplicity", "mechanism", "harm", "setting"]
+READ_QUOTE = {f: f"read_{f}_quote" for f in QUOTED_FACTS}
 GATE = {f: f"gate_{f}" for f in GATE_FIELDS}
 # Gate IN since 0.2.5 (derive.py): Gate MA and its basis, Gate H and its basis, the
 # outcome of the matrix.
@@ -43,9 +52,9 @@ RULES = ["rules_version", "rules_is_attack", "rules_presumption_fires",
 
 # the labels a person decides on sheet 2, each with proposed, why and decision columns
 # Gate IN since 0.2.5: incident_ma (Gate MA), incident_ma_basis, incident_harm (Gate H);
-# incident_scope before
-INCIDENT_LABELS = ["incident_ma", "incident_ma_basis", "incident_harm", "failure_mode",
-                   "instances", "evidence_type", "attack_kind", "actor_count",
+# incident_scope before; stakes since 2026-12-16 (a done is an incident only on real stakes)
+INCIDENT_LABELS = ["incident_ma", "incident_ma_basis", "incident_harm", "stakes",
+                   "failure_mode", "instances", "evidence_type", "attack_kind", "actor_count",
                    "interaction_kind", "risk_factors"]
 
 # owner -> its columns, in pipeline order. The file's columns are these, in this order.
@@ -56,15 +65,17 @@ OWNERS = {
              "loaded_on", "content_hash", "external_ma_label"],
     "prefilter": ["queued", "queue_basis", "flags", "keyword_terms", "label_values"],
     "readiness": ["read_depth", "read_agent_count"] + list(READ_STATUS.values())
-                 + ["read_ref"],
+                 + list(READ_QUOTE.values()) + ["read_url", "read_ref"],
     "derive": ["gate_prompt", "gate_run_date"] + list(GATE.values()) + ["gate_ref"]
               + RULES + ["ma_proposed", "ma_why", "harm_proposed", "harm_why"],
     # whether the record reports an incident the index already holds (dedupe.py)
     "dedupe": ["duplicate_of_proposed", "duplicate_of_why"],
     # a person's newest decision on the records sheet, per label (decide.py); the full
     # history is review/record_decisions_log.csv. ma is Gate MA, harm Gate H (0.2.5)
+    # and the reason the person gave with it (`*_reason`, since 2026-12-16)
     "decisions": [f"{label}_{part}" for label in ("ma", "harm", "duplicate_of", "dossier")
-                  for part in ("decision", "decided_on")],
+                  for part in ("decision", "decided_on")]
+                 + [f"{label}_reason" for label in ("ma", "harm", "duplicate_of")],
     # mari_key: the record's own key (as the sheets show it); incident_key: the incident
     # (dossier) the record belongs to; canonical: the record that carries the incident's
     # columns. The rest are incident level, on the canonical row only.
@@ -74,7 +85,9 @@ OWNERS = {
                   "external_record_departure"]
                  + [f"{label}_{part}" for label in INCIDENT_LABELS
                     for part in ("proposed", "why", "decision")]
-                 + ["incident_outcome", "instances_presumed", "risk_factors_presumed",
+                 # the newest reason a person gave for the incident's labels: sheet 2 has
+                 # one input_reason per row (since 2026-12-16)
+                 + ["incident_reason", "incident_outcome", "instances_presumed", "risk_factors_presumed",
                     "checked_against", "check_note", "last_verified"],
     # where every record ended, and why (run.py ledger_outcome, at index); outcome is
     # the Gate IN outcome of the person's decisions (incident, hazard, out_kept, out,
@@ -86,7 +99,12 @@ OWNERS = {
 # columns gave way to Gate IN in 0.2.5 (pipeline/migrate_gate_in_20261208.py moves them).
 RETIRED_COLUMNS = ("actor_count", "scope_proposed", "scope_why", "scope_decision",
                    "scope_decided_on", "incident_scope_proposed", "incident_scope_why",
-                   "incident_scope_decision", "rules_gate1")
+                   "incident_scope_decision", "rules_gate1",
+                   # written by one review run on 2026-12-16, then cut back: one reason per
+                   # incident, quotes only for the facts a decision rests on
+                   "dossier_reason",
+                   *[f"{label}_reason" for label in INCIDENT_LABELS],
+                   *[f"read_{f}_quote" for f in CONTEXT_FACTS if f not in QUOTED_FACTS])
 INCIDENT_COLUMNS = [c for c in OWNERS["incidents"]
                     if c not in ("mari_key", "incident_key", "canonical")]
 COLUMNS = [c for cols in OWNERS.values() for c in cols]

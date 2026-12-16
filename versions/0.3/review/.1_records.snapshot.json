@@ -1,6 +1,6 @@
 {
  "sheet": "Decide records",
- "generated_on": "2026-12-15",
+ "generated_on": "2026-12-16",
  "columns": [
   "ma_proposed",
   "harm_proposed",
@@ -10,121 +10,9 @@
   "ask"
  ],
  "rows": {
-  "MARI-0462": {
-   "ma_proposed": "yes",
-   "harm_proposed": "done",
-   "duplicate_of_proposed": "new",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "yes"
-  },
-  "MARI-0463": {
-   "ma_proposed": "unclear",
-   "harm_proposed": "done",
-   "duplicate_of_proposed": "new",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "yes"
-  },
-  "MARI-0475": {
-   "ma_proposed": "yes",
-   "harm_proposed": "done",
-   "duplicate_of_proposed": "new",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "yes"
-  },
-  "MARI-0480": {
-   "ma_proposed": "yes",
-   "harm_proposed": "",
-   "duplicate_of_proposed": "MARI-0003",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "yes"
-  },
-  "MARI-0483": {
-   "ma_proposed": "yes",
-   "harm_proposed": "unclear",
-   "duplicate_of_proposed": "MARI-0020",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "yes"
-  },
-  "MARI-0486": {
-   "ma_proposed": "unclear",
-   "harm_proposed": "done",
-   "duplicate_of_proposed": "new",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "yes"
-  },
-  "MARI-0487": {
-   "ma_proposed": "unclear",
-   "harm_proposed": "unclear",
-   "duplicate_of_proposed": "MARI-0481",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "yes"
-  },
   "MARI-0494": {
    "ma_proposed": "no",
    "harm_proposed": "could",
-   "duplicate_of_proposed": "new",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "yes"
-  },
-  "MARI-0495": {
-   "ma_proposed": "yes",
-   "harm_proposed": "done",
-   "duplicate_of_proposed": "new",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "yes"
-  },
-  "MARI-0496": {
-   "ma_proposed": "yes",
-   "harm_proposed": "done",
-   "duplicate_of_proposed": "new",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "yes"
-  },
-  "MARI-0498": {
-   "ma_proposed": "yes",
-   "harm_proposed": "done",
-   "duplicate_of_proposed": "new",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "yes"
-  },
-  "MARI-0506": {
-   "ma_proposed": "yes",
-   "harm_proposed": "done",
-   "duplicate_of_proposed": "new",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "yes"
-  },
-  "MARI-0507": {
-   "ma_proposed": "yes",
-   "harm_proposed": "done",
-   "duplicate_of_proposed": "new",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "yes"
-  },
-  "MARI-0508": {
-   "ma_proposed": "yes",
-   "harm_proposed": "done",
-   "duplicate_of_proposed": "new",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "yes"
-  },
-  "MARI-0510": {
-   "ma_proposed": "unclear",
-   "harm_proposed": "done",
    "duplicate_of_proposed": "new",
    "ma_decision": "",
    "harm_decision": "",
@@ -138,361 +26,17 @@
    "harm_decision": "",
    "ask": "yes"
   },
-  "MARI-0516": {
-   "ma_proposed": "yes",
-   "harm_proposed": "done",
-   "duplicate_of_proposed": "MARI-0538",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "yes"
-  },
-  "MARI-0517": {
-   "ma_proposed": "yes",
-   "harm_proposed": "done",
-   "duplicate_of_proposed": "MARI-0538",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "yes"
-  },
-  "MARI-0521": {
-   "ma_proposed": "unclear",
-   "harm_proposed": "done",
-   "duplicate_of_proposed": "new",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "yes"
-  },
-  "MARI-0522": {
-   "ma_proposed": "yes",
-   "harm_proposed": "done",
-   "duplicate_of_proposed": "new",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "yes"
-  },
-  "MARI-0523": {
-   "ma_proposed": "yes",
-   "harm_proposed": "done",
-   "duplicate_of_proposed": "new",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "yes"
-  },
-  "MARI-0525": {
-   "ma_proposed": "yes",
-   "harm_proposed": "done",
-   "duplicate_of_proposed": "new",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "yes"
-  },
-  "MARI-0526": {
-   "ma_proposed": "yes",
-   "harm_proposed": "done",
-   "duplicate_of_proposed": "new",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "yes"
-  },
-  "MARI-0527": {
-   "ma_proposed": "yes",
-   "harm_proposed": "done",
-   "duplicate_of_proposed": "new",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "yes"
-  },
   "MARI-0530": {
    "ma_proposed": "unclear",
    "harm_proposed": "done",
    "duplicate_of_proposed": "new",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "yes"
-  },
-  "MARI-0531": {
-   "ma_proposed": "yes",
-   "harm_proposed": "done",
-   "duplicate_of_proposed": "new",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "yes"
-  },
-  "MARI-0532": {
-   "ma_proposed": "yes",
-   "harm_proposed": "done",
-   "duplicate_of_proposed": "new",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "yes"
-  },
-  "MARI-0533": {
-   "ma_proposed": "yes",
-   "harm_proposed": "done",
-   "duplicate_of_proposed": "new",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "yes"
-  },
-  "MARI-0534": {
-   "ma_proposed": "yes",
-   "harm_proposed": "done",
-   "duplicate_of_proposed": "new",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "yes"
-  },
-  "MARI-0535": {
-   "ma_proposed": "yes",
-   "harm_proposed": "done",
-   "duplicate_of_proposed": "new",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "yes"
-  },
-  "MARI-0536": {
-   "ma_proposed": "yes",
-   "harm_proposed": "done",
-   "duplicate_of_proposed": "new",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "yes"
-  },
-  "MARI-0537": {
-   "ma_proposed": "yes",
-   "harm_proposed": "done",
-   "duplicate_of_proposed": "new",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "yes"
-  },
-  "MARI-0540": {
-   "ma_proposed": "yes",
-   "harm_proposed": "done",
-   "duplicate_of_proposed": "new",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "yes"
-  },
-  "MARI-0542": {
-   "ma_proposed": "yes",
-   "harm_proposed": "done",
-   "duplicate_of_proposed": "new",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "yes"
-  },
-  "MARI-0544": {
-   "ma_proposed": "yes",
-   "harm_proposed": "done",
-   "duplicate_of_proposed": "new",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "yes"
-  },
-  "MARI-0545": {
-   "ma_proposed": "yes",
-   "harm_proposed": "done",
-   "duplicate_of_proposed": "new",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "yes"
-  },
-  "MARI-0546": {
-   "ma_proposed": "yes",
-   "harm_proposed": "done",
-   "duplicate_of_proposed": "new",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "yes"
-  },
-  "MARI-0547": {
-   "ma_proposed": "yes",
-   "harm_proposed": "done",
-   "duplicate_of_proposed": "new",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "yes"
-  },
-  "MARI-0548": {
-   "ma_proposed": "yes",
-   "harm_proposed": "done",
-   "duplicate_of_proposed": "new",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "yes"
-  },
-  "MARI-0549": {
-   "ma_proposed": "yes",
-   "harm_proposed": "done",
-   "duplicate_of_proposed": "new",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "yes"
-  },
-  "MARI-0551": {
-   "ma_proposed": "yes",
-   "harm_proposed": "done",
-   "duplicate_of_proposed": "new",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "yes"
-  },
-  "MARI-0552": {
-   "ma_proposed": "yes",
-   "harm_proposed": "done",
-   "duplicate_of_proposed": "new",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "yes"
-  },
-  "MARI-0553": {
-   "ma_proposed": "yes",
-   "harm_proposed": "done",
-   "duplicate_of_proposed": "new",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "yes"
-  },
-  "MARI-0556": {
-   "ma_proposed": "yes",
-   "harm_proposed": "",
-   "duplicate_of_proposed": "new",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "yes"
-  },
-  "MARI-0558": {
-   "ma_proposed": "yes",
-   "harm_proposed": "done",
-   "duplicate_of_proposed": "new",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "yes"
-  },
-  "MARI-0561": {
-   "ma_proposed": "yes",
-   "harm_proposed": "unclear",
-   "duplicate_of_proposed": "new",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "yes"
-  },
-  "MARI-0571": {
-   "ma_proposed": "unclear",
-   "harm_proposed": "done",
-   "duplicate_of_proposed": "new",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "yes"
-  },
-  "MARI-0576": {
-   "ma_proposed": "unclear",
-   "harm_proposed": "unclear",
-   "duplicate_of_proposed": "new",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "yes"
-  },
-  "MARI-0584": {
-   "ma_proposed": "yes",
-   "harm_proposed": "done",
-   "duplicate_of_proposed": "new",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "yes"
-  },
-  "MARI-0589": {
-   "ma_proposed": "yes",
-   "harm_proposed": "done",
-   "duplicate_of_proposed": "new",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "yes"
-  },
-  "MARI-0595": {
-   "ma_proposed": "yes",
-   "harm_proposed": "unclear",
-   "duplicate_of_proposed": "MARI-0629",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "yes"
-  },
-  "MARI-0621": {
-   "ma_proposed": "unclear",
-   "harm_proposed": "unclear",
-   "duplicate_of_proposed": "MARI-0629",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "yes"
-  },
-  "MARI-0622": {
-   "ma_proposed": "unclear",
-   "harm_proposed": "unclear",
-   "duplicate_of_proposed": "new",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "yes"
-  },
-  "MARI-0631": {
-   "ma_proposed": "yes",
-   "harm_proposed": "done",
-   "duplicate_of_proposed": "new",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "yes"
-  },
-  "MARI-0639": {
-   "ma_proposed": "yes",
-   "harm_proposed": "done",
-   "duplicate_of_proposed": "new",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "yes"
-  },
-  "MARI-0660": {
-   "ma_proposed": "yes",
-   "harm_proposed": "done",
-   "duplicate_of_proposed": "new",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "yes"
-  },
-  "MARI-0455": {
-   "ma_proposed": "unclear",
-   "harm_proposed": "unclear",
-   "duplicate_of_proposed": "new",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "check"
+   "ma_decision": "yes",
+   "harm_decision": "could",
+   "ask": "duplicate"
   },
   "MARI-0459": {
    "ma_proposed": "no",
    "harm_proposed": "done",
-   "duplicate_of_proposed": "new",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "check"
-  },
-  "MARI-0461": {
-   "ma_proposed": "unclear",
-   "harm_proposed": "done",
-   "duplicate_of_proposed": "new",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "check"
-  },
-  "MARI-0465": {
-   "ma_proposed": "unclear",
-   "harm_proposed": "done",
-   "duplicate_of_proposed": "new",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "check"
-  },
-  "MARI-0469": {
-   "ma_proposed": "unclear",
-   "harm_proposed": "unclear",
    "duplicate_of_proposed": "new",
    "ma_decision": "",
    "harm_decision": "",
@@ -546,14 +90,6 @@
    "harm_decision": "",
    "ask": "check"
   },
-  "MARI-0493": {
-   "ma_proposed": "unclear",
-   "harm_proposed": "done",
-   "duplicate_of_proposed": "MARI-0481",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "check"
-  },
   "MARI-0499": {
    "ma_proposed": "no",
    "harm_proposed": "done",
@@ -586,30 +122,6 @@
    "harm_decision": "",
    "ask": "check"
   },
-  "MARI-0514": {
-   "ma_proposed": "unclear",
-   "harm_proposed": "done",
-   "duplicate_of_proposed": "new",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "check"
-  },
-  "MARI-0515": {
-   "ma_proposed": "no",
-   "harm_proposed": "could",
-   "duplicate_of_proposed": "new",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "check"
-  },
-  "MARI-0518": {
-   "ma_proposed": "no",
-   "harm_proposed": "done",
-   "duplicate_of_proposed": "MARI-0538",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "check"
-  },
   "MARI-0520": {
    "ma_proposed": "no",
    "harm_proposed": "done",
@@ -618,25 +130,9 @@
    "harm_decision": "",
    "ask": "check"
   },
-  "MARI-0524": {
-   "ma_proposed": "unclear",
-   "harm_proposed": "unclear",
-   "duplicate_of_proposed": "new",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "check"
-  },
   "MARI-0529": {
    "ma_proposed": "no",
    "harm_proposed": "done",
-   "duplicate_of_proposed": "new",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "check"
-  },
-  "MARI-0543": {
-   "ma_proposed": "unclear",
-   "harm_proposed": "unclear",
    "duplicate_of_proposed": "new",
    "ma_decision": "",
    "harm_decision": "",
@@ -653,14 +149,6 @@
   "MARI-0557": {
    "ma_proposed": "no",
    "harm_proposed": "done",
-   "duplicate_of_proposed": "new",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "check"
-  },
-  "MARI-0559": {
-   "ma_proposed": "unclear",
-   "harm_proposed": "could",
    "duplicate_of_proposed": "new",
    "ma_decision": "",
    "harm_decision": "",
@@ -732,14 +220,6 @@
   },
   "MARI-0605": {
    "ma_proposed": "no",
-   "harm_proposed": "done",
-   "duplicate_of_proposed": "new",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "check"
-  },
-  "MARI-0606": {
-   "ma_proposed": "unclear",
    "harm_proposed": "done",
    "duplicate_of_proposed": "new",
    "ma_decision": "",
@@ -930,25 +410,9 @@
    "harm_decision": "",
    "ask": "check"
   },
-  "MARI-0652": {
-   "ma_proposed": "no",
-   "harm_proposed": "could",
-   "duplicate_of_proposed": "MARI-0040",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "check"
-  },
   "MARI-0654": {
    "ma_proposed": "no",
    "harm_proposed": "done",
-   "duplicate_of_proposed": "new",
-   "ma_decision": "",
-   "harm_decision": "",
-   "ask": "check"
-  },
-  "MARI-0656": {
-   "ma_proposed": "unclear",
-   "harm_proposed": "unclear",
    "duplicate_of_proposed": "new",
    "ma_decision": "",
    "harm_decision": "",
@@ -3058,14 +2522,6 @@
    "harm_decision": "",
    "ask": "decided"
   },
-  "MARI-0312": {
-   "ma_proposed": "yes",
-   "harm_proposed": "done",
-   "duplicate_of_proposed": "MARI-0481",
-   "ma_decision": "yes",
-   "harm_decision": "done",
-   "ask": "decided"
-  },
   "MARI-0313": {
    "ma_proposed": "yes",
    "harm_proposed": "done",
@@ -3957,7 +3413,7 @@
   "MARI-0425": {
    "ma_proposed": "no",
    "harm_proposed": "",
-   "duplicate_of_proposed": "new",
+   "duplicate_of_proposed": "MARI-0576",
    "ma_decision": "no",
    "harm_decision": "",
    "ask": "decided"
@@ -4282,10 +3738,58 @@
    "harm_decision": "",
    "ask": "incident"
   },
+  "MARI-0455": {
+   "ma_proposed": "unclear",
+   "harm_proposed": "unclear",
+   "duplicate_of_proposed": "new",
+   "ma_decision": "no",
+   "harm_decision": "",
+   "ask": "decided"
+  },
+  "MARI-0461": {
+   "ma_proposed": "unclear",
+   "harm_proposed": "done",
+   "duplicate_of_proposed": "new",
+   "ma_decision": "unclear",
+   "harm_decision": "",
+   "ask": "decided"
+  },
+  "MARI-0463": {
+   "ma_proposed": "unclear",
+   "harm_proposed": "done",
+   "duplicate_of_proposed": "new",
+   "ma_decision": "no",
+   "harm_decision": "",
+   "ask": "decided"
+  },
+  "MARI-0465": {
+   "ma_proposed": "unclear",
+   "harm_proposed": "done",
+   "duplicate_of_proposed": "new",
+   "ma_decision": "no",
+   "harm_decision": "",
+   "ask": "decided"
+  },
+  "MARI-0469": {
+   "ma_proposed": "unclear",
+   "harm_proposed": "unclear",
+   "duplicate_of_proposed": "new",
+   "ma_decision": "unclear",
+   "harm_decision": "",
+   "ask": "decided"
+  },
   "MARI-0477": {
    "ma_proposed": "unclear",
    "harm_proposed": "unclear",
    "duplicate_of_proposed": "new",
+   "ma_decision": "no",
+   "harm_decision": "",
+   "ask": "decided"
+  },
+  "MARI-0480": {
+   "ma_proposed": "yes",
+   "harm_proposed": "",
+   "duplicate_of_proposed": "MARI-0003",
    "ma_decision": "no",
    "harm_decision": "",
    "ask": "decided"
@@ -4298,10 +3802,26 @@
    "harm_decision": "",
    "ask": "decided"
   },
+  "MARI-0483": {
+   "ma_proposed": "yes",
+   "harm_proposed": "unclear",
+   "duplicate_of_proposed": "MARI-0020",
+   "ma_decision": "no",
+   "harm_decision": "",
+   "ask": "decided"
+  },
   "MARI-0484": {
    "ma_proposed": "no",
    "harm_proposed": "done",
    "duplicate_of_proposed": "MARI-0040",
+   "ma_decision": "no",
+   "harm_decision": "",
+   "ask": "decided"
+  },
+  "MARI-0486": {
+   "ma_proposed": "unclear",
+   "harm_proposed": "done",
+   "duplicate_of_proposed": "new",
    "ma_decision": "no",
    "harm_decision": "",
    "ask": "decided"
@@ -4346,6 +3866,54 @@
    "harm_decision": "",
    "ask": "decided"
   },
+  "MARI-0507": {
+   "ma_proposed": "yes",
+   "harm_proposed": "done",
+   "duplicate_of_proposed": "new",
+   "ma_decision": "no",
+   "harm_decision": "",
+   "ask": "decided"
+  },
+  "MARI-0508": {
+   "ma_proposed": "yes",
+   "harm_proposed": "done",
+   "duplicate_of_proposed": "new",
+   "ma_decision": "no",
+   "harm_decision": "",
+   "ask": "decided"
+  },
+  "MARI-0510": {
+   "ma_proposed": "unclear",
+   "harm_proposed": "done",
+   "duplicate_of_proposed": "new",
+   "ma_decision": "no",
+   "harm_decision": "",
+   "ask": "decided"
+  },
+  "MARI-0514": {
+   "ma_proposed": "unclear",
+   "harm_proposed": "done",
+   "duplicate_of_proposed": "new",
+   "ma_decision": "no",
+   "harm_decision": "",
+   "ask": "decided"
+  },
+  "MARI-0515": {
+   "ma_proposed": "no",
+   "harm_proposed": "could",
+   "duplicate_of_proposed": "new",
+   "ma_decision": "no",
+   "harm_decision": "",
+   "ask": "decided"
+  },
+  "MARI-0518": {
+   "ma_proposed": "no",
+   "harm_proposed": "done",
+   "duplicate_of_proposed": "MARI-0538",
+   "ma_decision": "no",
+   "harm_decision": "",
+   "ask": "decided"
+  },
   "MARI-0519": {
    "ma_proposed": "yes",
    "harm_proposed": "done",
@@ -4354,7 +3922,55 @@
    "harm_decision": "",
    "ask": "decided"
   },
+  "MARI-0521": {
+   "ma_proposed": "unclear",
+   "harm_proposed": "done",
+   "duplicate_of_proposed": "new",
+   "ma_decision": "no",
+   "harm_decision": "",
+   "ask": "decided"
+  },
+  "MARI-0523": {
+   "ma_proposed": "yes",
+   "harm_proposed": "done",
+   "duplicate_of_proposed": "new",
+   "ma_decision": "unclear",
+   "harm_decision": "",
+   "ask": "decided"
+  },
+  "MARI-0524": {
+   "ma_proposed": "unclear",
+   "harm_proposed": "unclear",
+   "duplicate_of_proposed": "new",
+   "ma_decision": "no",
+   "harm_decision": "",
+   "ask": "decided"
+  },
+  "MARI-0527": {
+   "ma_proposed": "yes",
+   "harm_proposed": "done",
+   "duplicate_of_proposed": "new",
+   "ma_decision": "unclear",
+   "harm_decision": "",
+   "ask": "decided"
+  },
   "MARI-0528": {
+   "ma_proposed": "yes",
+   "harm_proposed": "done",
+   "duplicate_of_proposed": "new",
+   "ma_decision": "no",
+   "harm_decision": "",
+   "ask": "decided"
+  },
+  "MARI-0534": {
+   "ma_proposed": "yes",
+   "harm_proposed": "done",
+   "duplicate_of_proposed": "new",
+   "ma_decision": "unclear",
+   "harm_decision": "",
+   "ask": "decided"
+  },
+  "MARI-0537": {
    "ma_proposed": "yes",
    "harm_proposed": "done",
    "duplicate_of_proposed": "new",
@@ -4370,7 +3986,31 @@
    "harm_decision": "",
    "ask": "decided"
   },
-  "MARI-0541": {
+  "MARI-0543": {
+   "ma_proposed": "unclear",
+   "harm_proposed": "unclear",
+   "duplicate_of_proposed": "new",
+   "ma_decision": "no",
+   "harm_decision": "",
+   "ask": "decided"
+  },
+  "MARI-0545": {
+   "ma_proposed": "yes",
+   "harm_proposed": "done",
+   "duplicate_of_proposed": "new",
+   "ma_decision": "unclear",
+   "harm_decision": "",
+   "ask": "decided"
+  },
+  "MARI-0546": {
+   "ma_proposed": "yes",
+   "harm_proposed": "done",
+   "duplicate_of_proposed": "new",
+   "ma_decision": "unclear",
+   "harm_decision": "",
+   "ask": "decided"
+  },
+  "MARI-0550": {
    "ma_proposed": "yes",
    "harm_proposed": "done",
    "duplicate_of_proposed": "new",
@@ -4378,7 +4018,15 @@
    "harm_decision": "",
    "ask": "decided"
   },
-  "MARI-0550": {
+  "MARI-0551": {
+   "ma_proposed": "yes",
+   "harm_proposed": "done",
+   "duplicate_of_proposed": "new",
+   "ma_decision": "unclear",
+   "harm_decision": "",
+   "ask": "decided"
+  },
+  "MARI-0552": {
    "ma_proposed": "yes",
    "harm_proposed": "done",
    "duplicate_of_proposed": "new",
@@ -4391,6 +4039,14 @@
    "harm_proposed": "done",
    "duplicate_of_proposed": "new",
    "ma_decision": "no",
+   "harm_decision": "",
+   "ask": "decided"
+  },
+  "MARI-0559": {
+   "ma_proposed": "unclear",
+   "harm_proposed": "could",
+   "duplicate_of_proposed": "new",
+   "ma_decision": "unclear",
    "harm_decision": "",
    "ask": "decided"
   },
@@ -4407,6 +4063,14 @@
    "harm_proposed": "done",
    "duplicate_of_proposed": "new",
    "ma_decision": "no",
+   "harm_decision": "",
+   "ask": "decided"
+  },
+  "MARI-0571": {
+   "ma_proposed": "unclear",
+   "harm_proposed": "done",
+   "duplicate_of_proposed": "new",
+   "ma_decision": "unclear",
    "harm_decision": "",
    "ask": "decided"
   },
@@ -4482,6 +4146,14 @@
    "harm_decision": "",
    "ask": "decided"
   },
+  "MARI-0589": {
+   "ma_proposed": "yes",
+   "harm_proposed": "done",
+   "duplicate_of_proposed": "new",
+   "ma_decision": "no",
+   "harm_decision": "",
+   "ask": "decided"
+  },
   "MARI-0590": {
    "ma_proposed": "unclear",
    "harm_proposed": "done",
@@ -4533,7 +4205,7 @@
   "MARI-0602": {
    "ma_proposed": "unclear",
    "harm_proposed": "unclear",
-   "duplicate_of_proposed": "new",
+   "duplicate_of_proposed": "MARI-0629",
    "ma_decision": "no",
    "harm_decision": "",
    "ask": "decided"
@@ -4546,8 +4218,24 @@
    "harm_decision": "",
    "ask": "decided"
   },
+  "MARI-0622": {
+   "ma_proposed": "unclear",
+   "harm_proposed": "unclear",
+   "duplicate_of_proposed": "new",
+   "ma_decision": "no",
+   "harm_decision": "",
+   "ask": "decided"
+  },
   "MARI-0624": {
    "ma_proposed": "no",
+   "harm_proposed": "done",
+   "duplicate_of_proposed": "new",
+   "ma_decision": "no",
+   "harm_decision": "",
+   "ask": "decided"
+  },
+  "MARI-0631": {
+   "ma_proposed": "yes",
    "harm_proposed": "done",
    "duplicate_of_proposed": "new",
    "ma_decision": "no",
@@ -4613,6 +4301,14 @@
   "MARI-0653": {
    "ma_proposed": "unclear",
    "harm_proposed": "could",
+   "duplicate_of_proposed": "new",
+   "ma_decision": "no",
+   "harm_decision": "",
+   "ask": "decided"
+  },
+  "MARI-0656": {
+   "ma_proposed": "unclear",
+   "harm_proposed": "unclear",
    "duplicate_of_proposed": "new",
    "ma_decision": "no",
    "harm_decision": "",

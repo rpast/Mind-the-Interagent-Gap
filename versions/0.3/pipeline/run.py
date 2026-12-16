@@ -157,6 +157,9 @@ SECTIONS = ["Context", "What happened", "Mechanism", "Agents and interaction",
 # the last section, made when it is first needed: notes and scope bases no longer in force,
 # word for word. ## Verification notes says only what holds now.
 HISTORY = "Notes history"
+# a dossier quotes its source: a block quote, or a quoted passage of a few words
+# (check warns where none is found; OPEN.md 78, 2026-12-16)
+QUOTED = re.compile(r'^> \S|“[^”\n]{12,}”|"[^"\n]{12,}"', re.M)
 
 REQUIRED_KEYS = [
     "mari_key", "source_key", "title", "canonical_source", "sources", "occurrence_date",
@@ -742,12 +745,25 @@ def read_queue():
     return rows
 
 
+def best_read_url(ctx):
+    """The address read at the deepest depth: where the reading's quotes come from."""
+    reads = [r for r in (ctx or {}).get("read") or [] if r.get("depth") in READ_DEPTH]
+    if not reads:
+        return ""
+    return max(reads, key=lambda r: READ_DEPTH.index(r["depth"])).get("url", "")
+
+
 def reading_columns(pair, ctx):
-    """A context row as the ledger's reading columns: depth, count, each fact's status."""
+    """A context row as the ledger's reading columns: depth, count, each fact's status,
+    each fact's quote and the address it was read at (OPEN.md 78, 2026-12-16: the quote a
+    decision rests on is kept in the ledger, not only in context/)."""
     facts = ctx.get("facts") or {}
     return {"read_depth": best_depth(ctx), "read_agent_count": ctx.get("agent_count", ""),
             **{ledger.READ_STATUS[f]: (facts.get(f) or {}).get("status", "unread")
                for f in CONTEXT_FACTS},
+            **{col: (facts.get(f) or {}).get("quote") or ""
+               for f, col in ledger.READ_QUOTE.items()},
+            "read_url": best_read_url(ctx),
             "read_ref": f"context/{pair[0]}.jsonl"}
 
 
@@ -821,6 +837,17 @@ def classification_why(row, label):
         row.get("rules_why_a_person"))) if (r == "evidence type not derivable")
         == (label == "evidence_type")]
     return f"{why}; {MA_WHY_CHECK}{'; '.join(reasons)}" if reasons else why
+
+
+def stakes_why(row):
+    """Why sheet 2 proposes the stakes: extract_gate's answer, with the setting it sits in.
+    A done is an incident only on real stakes (derive.outcome, 2026-12-16)."""
+    if not row.get("gate_stakes"):
+        return "extract_gate gave no stakes: a done is review until a person decides them"
+    return (f"extract_gate {row.get('gate_prompt') or ''} stakes {row['gate_stakes']}, setting "
+            f"{row.get('gate_setting') or 'not given'}, environment controlled by "
+            f"{row.get('gate_environment_controlled_by') or 'not given'}; a done is an "
+            f"incident only on real stakes").replace("  ", " ")
 
 
 def rules_say_ma(verdict):
@@ -2180,11 +2207,13 @@ def read_log(kind):
     _, by_key = mari_index()
     out = []
     if kind == "scope":
+        stakes = ledger.read(LEDGER)
         for key, labels in decide.record_decisions(THIS).items():
             if "ma" not in labels:
                 continue
             said = labels["ma"]
-            result = decide.record_outcome(THIS, labels)
+            result = decide.record_outcome(THIS, labels,
+                                           stakes.get(key, {}).get("gate_stakes", ""))
             decision = ("in" if result in rules.ADMITTED else
                         "out" if result in ("out", "out_kept") else "unclear")
             out.append({**said, "decision": decision, "outcome": result,
@@ -2778,7 +2807,7 @@ def ledger_outcome(write=True):
         rec = records.get(pair, {})
         # a person's decision comes first: it holds wherever the prefilter or the
         # reading would now leave the record
-        result = decide.outcome(THIS, r["ma_decision"], r["harm_decision"])
+        result = decide.outcome(THIS, r["ma_decision"], r["harm_decision"], r["gate_stakes"])
         person = {
             "out": ("4 Person: decided out",
                     "A person decided Gate MA no: not a multi-agent failure."),
@@ -4247,7 +4276,8 @@ def check_sheet_guard(rows, problems):
                 bad.append(f"{key} incident_outcome {r['incident_outcome']!r}, decisions give "
                            f"{want!r}")
         elif not r["incident_key"] and r["outcome"]:
-            want = decide.outcome(THIS, r["ma_decision"], r["harm_decision"]) or ""
+            want = decide.outcome(THIS, r["ma_decision"], r["harm_decision"],
+                                  r["gate_stakes"]) or ""
             if r["outcome"] != want:
                 bad.append(f"{key} outcome {r['outcome']!r}, decisions give {want!r}")
     for b in bad[:5]:
@@ -4426,6 +4456,7 @@ def check_ledger(records, problems, warnings):
     # frontmatter a copy written by review. A copy that differs was edited by hand.
     canon = decide.canonical_rows(THIS)
     inc_log = decide.read_log(THIS, "incident")
+    unquoted = []
     for path in all_dossiers():
         meta, body = read_dossier(path)
         inc = meta.get("mari_key")
@@ -4445,11 +4476,30 @@ def check_ledger(records, problems, warnings):
                             f"ledger. Labels and facts are changed on sheet 2 "
                             f"({decide.INCIDENTS['file']}), not in the dossier; run review "
                             f"to write the dossier from the ledger again")
+        if not QUOTED.search(body):
+            unquoted.append(inc)
     for k, r in rows.items():
         if r["canonical"] != "true" and any(r[c] for c in ledger.INCIDENT_COLUMNS):
             problems.append(f"{rel}: {k} holds incident columns but is not a canonical "
                             f"record")
             break
+    # every decision keeps its reason and every dossier a quote (OPEN.md 78, 2026-12-16):
+    # warnings, since decisions made before then often have none
+    bare = sorted(((r["mari_key"] or k) for k, r in rows.items()
+                   for label in ("ma", "harm", "duplicate_of")
+                   if r[f"{label}_decision"] and not r[f"{label}_reason"]), key=natural)
+    if bare:
+        warnings.append(f"{rel}: {len(bare)} record decision(s) carry no reason, e.g. "
+                        f"{bare[0]}; write one in input_reason on sheet 1")
+    bare = sorted((r["incident_key"] for r in rows.values() if r["canonical"] == "true"
+                   and r["incident_ma_decision"] and not r["incident_reason"]), key=natural)
+    if bare:
+        warnings.append(f"{rel}: {len(bare)} decided incident(s) carry no reason, e.g. "
+                        f"{bare[0]}; write one in input_reason on sheet 2")
+    if unquoted:
+        unquoted.sort(key=natural)
+        warnings.append(f"incidents/: {len(unquoted)} dossier(s) quote no source, e.g. "
+                        f"{unquoted[0]}; the prose should quote what the decision rests on")
     decide.check_logs(THIS, problems)
 
 
@@ -4550,6 +4600,9 @@ def check_dossier(path, meta, body, env):
     elif rec_check != "departs" and meta.get("external_record_departure"):
         problems.append(f"{rel}: external_record_departure is filled, but "
                         f"external_record_check is {rec_check or 'not_checked'}, not departs")
+    if str(meta.get("stakes") or "") not in ["", *rules.STAKES]:
+        problems.append(f"{rel}: stakes {meta.get('stakes')!r} is not one of "
+                        f"{', '.join(rules.STAKES)}")
     if str(meta.get("attack_kind") or "") not in ["", *ATTACK_KINDS]:
         problems.append(f"{rel}: attack_kind {meta.get('attack_kind')!r} is not one of "
                         f"{', '.join(ATTACK_KINDS)}")
@@ -4573,10 +4626,15 @@ def check_dossier(path, meta, body, env):
     elif ma != "yes" and harm:
         problems.append(f"{rel}: harm {harm!r} is set, but Gate MA is {ma}: Gate H is asked "
                         f"only where Gate MA is yes")
-    want = rules.outcome(ma, harm if ma == "yes" else "")
+    stakes = str(meta.get("stakes") or "")
+    # a dossier written before the stakes rule (2026-12-16) has no stakes field: its outcome
+    # is checked as it was made; the ledger check flags it until review writes it again
+    want = rules.outcome(ma, harm if ma == "yes" else "",
+                         stakes if "stakes" in meta else "real")
     if "outcome" in meta and meta.get("outcome") != want:
-        problems.append(f"{rel}: outcome {meta.get('outcome')!r}, but Gate MA {ma} and Gate H "
-                        f"{harm or 'none decided'} give {want!r}")
+        problems.append(f"{rel}: outcome {meta.get('outcome')!r}, but Gate MA {ma}, Gate H "
+                        f"{harm or 'none decided'} and stakes {stakes or 'not decided'} give "
+                        f"{want!r}")
     label_source = meta.get("multi_agent_label_source") or ""
     if meta.get("multi_agent") is True and label_source != "ours":
         problems.append(f"{rel}: multi_agent is true but multi_agent_label_source is "

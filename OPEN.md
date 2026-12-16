@@ -845,6 +845,12 @@ multi-agent half of Gate IN, and Gate 2 for Classification, the failure-mode tre
        opening with "Written by Claude"; the sheet-2 notes go into `## Verification notes`.
     4. `check` warns on a decision with no reason, or a dossier with no quote.
 
+    Done in code 2026-12-16: 1 (`ma_reason`, `harm_reason`, `duplicate_of_reason`, and one
+    `incident_reason` for sheet 2, which has one input_reason per row; written from the logs
+    on every run, so no separate migration), 2 (the reading's quote for the five facts a
+    decision rests on, `read_<fact>_quote`, with `read_url`, written by `readiness`) and 4.
+    Cut back the same day at the curator's request, from 149 columns to 135. Left: 3.
+
 79. **An incident needs real stakes. 2026-12-16.** Decided by the curator (`casebook.md`, an
     incident needs real stakes): harm in a setting with simulated stakes makes a hazard,
     whether the evidence is lab or synthetic; an incident needs an effect on people, money,
@@ -858,6 +864,12 @@ multi-agent half of Gate IN, and Gate 2 for Classification, the failure-mode tre
     - Re-derive every admitted record. Roughly 13 lab and synthetic incidents of report
       0.2.5.1, and most of the 21 yes + done of section D, become hazards.
     - Report: a CHANGELOG entry and a line in the method, as the incident count drops.
+
+    Done in code 2026-12-16 (rules 2026-12-16): `derive.outcome` takes the stakes;
+    sheet 2 has a new label `stakes` (real, simulated, none), proposed from extract_gate;
+    the dossier carries `stakes`; definitions.md's Gate H and outcome table changed with it.
+    In effect since the `review` of 2026-12-16: 37 incidents, 44 hazards,
+    4 to review, 17 out; ten that were incidents became hazards. Left: the report lines.
 
 ## Layer 2. Detection
 17. Write the one-page coding protocol: the definition of coverage and the 0–3 validity weight.

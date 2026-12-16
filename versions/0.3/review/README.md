@@ -119,13 +119,14 @@ canonical record shows on sheet 1 with `ask` `incident` and its decisions; chang
 to an incident or a hazard puts it back on sheet 2 (the decision goes into the incident
 log).
 
-Ten labels, each with its proposal, the proposal's reason, and your decision:
+Eleven labels, each with its proposal, the proposal's reason, and your decision:
 
 | label | values | proposed by |
 |---|---|---|
 | `incident_ma` | yes, no, unclear (Gate MA) | the rules (derive.py) |
 | `incident_ma_basis` | shown, presumed: what a yes rests on | the rules; for a hand-added incident, nobody: you decide |
 | `incident_harm` | done, could, none, unclear (Gate H) | the rules, from extract_gate's `harm_status` |
+| `stakes` | real, simulated, none: what the setting put at stake. A done is an incident only on real stakes (people, money, data or working systems); on simulated stakes or none it is a hazard (2026-12-16) | extract_gate's `stakes` |
 | `failure_mode` | FM1, FM2, FM3, none | the rules, from the Classification tree |
 | `instances` | ids separated by `;`, or none | the `assign_instances` prompt |
 | `evidence_type` | real_world, synthetic, lab, theoretical | the rules |

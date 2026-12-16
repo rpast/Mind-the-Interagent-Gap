@@ -60,12 +60,13 @@ GATE_H = ("done", "could", "none", "unclear")
 MA_BASIS = ("shown", "presumed")
 # how a scope decision made before 0.2.5 reads: (Gate MA, Gate H)
 SCOPE_AS_GATES = {"in": ("yes", "done"), "out": ("no", ""), "unclear": ("unclear", "")}
-LABELS = ["incident_ma", "incident_ma_basis", "incident_harm", "failure_mode", "instances",
-          "evidence_type", "attack_kind", "actor_count", "interaction_kind", "risk_factors"]
+LABELS = ["incident_ma", "incident_ma_basis", "incident_harm", "stakes", "failure_mode",
+          "instances", "evidence_type", "attack_kind", "actor_count", "interaction_kind",
+          "risk_factors"]
 # labels added after sheets were in use: a sheet written before them lacks their columns,
-# and is read without them
-LATER_LABELS = ("incident_ma", "incident_ma_basis", "incident_harm", "attack_kind",
-                "actor_count", "interaction_kind", "risk_factors")
+# and is read without them. stakes since 2026-12-16 (an incident needs real stakes)
+LATER_LABELS = ("incident_ma", "incident_ma_basis", "incident_harm", "stakes",
+                "attack_kind", "actor_count", "interaction_kind", "risk_factors")
 # the attack kinds that make an incident a multi-agent attack: it keeps RF7, presumed
 # where no RF7 property is decided (definitions.md, An attack keeps RF7; 2026-12-05)
 ATTACKS = ("cyberattack", "social_engineering")
@@ -126,18 +127,18 @@ RECORD_LABELS = {"ma": GATE_MA, "harm": GATE_H, "scope": SCOPES, "duplicate_of":
                  "dossier": ("no",), "reason": None}
 
 
-def outcome(rm, ma, harm):
-    """The Gate IN outcome of two decisions (derive.outcome): incident, hazard, out_kept,
-    out or review. None where Gate MA is not decided. Gate H counts only where Gate MA
-    is yes."""
+def outcome(rm, ma, harm, stakes=""):
+    """The Gate IN outcome of two decisions and the stakes (derive.outcome): incident,
+    hazard, out_kept, out or review. None where Gate MA is not decided. Gate H counts
+    only where Gate MA is yes; a done is an incident only on real stakes (2026-12-16)."""
     if not ma:
         return None
-    return rm.rules.outcome(ma, harm if ma == "yes" else "")
+    return rm.rules.outcome(ma, harm if ma == "yes" else "", stakes)
 
 
-def admitted(rm, ma, harm):
+def admitted(rm, ma, harm, stakes=""):
     """The two decisions put the event in the index: an incident or a hazard."""
-    return outcome(rm, ma, harm) in rm.rules.ADMITTED
+    return outcome(rm, ma, harm, stakes) in rm.rules.ADMITTED
 
 
 def check_logs(rm, problems):
@@ -260,14 +261,18 @@ def record_decisions(rm):
     return out
 
 
-def record_outcome(rm, labels):
-    """The outcome of a record's newest decisions (outcome), None if undecided."""
+def record_outcome(rm, labels, stakes=""):
+    """The outcome of a record's newest decisions (outcome), None if undecided. `stakes`
+    is the record's (ledger gate_stakes) until it is an incident."""
     return outcome(rm, (labels.get("ma") or {}).get("final", ""),
-                   (labels.get("harm") or {}).get("final", ""))
+                   (labels.get("harm") or {}).get("final", ""), stakes)
 
 
 def write_decision_columns(rm):
-    """The ledger's record decision columns, from the newest row of each label."""
+    """The ledger's record decision columns, from the newest row of each label: the value,
+    the date and the reason given with it. A reason written later on a decided record,
+    its decisions kept (label `reason`), is added to the Gate MA reason, as sheet 1 shows
+    it in scope_basis."""
     dec = record_decisions(rm)
     rows = ledger.read(rm.LEDGER)
     updates = {}
@@ -280,6 +285,14 @@ def write_decision_columns(rm):
             if r:
                 u[f"{label}_decision"] = r["final"]
                 u[f"{label}_decided_on"] = r["decided_on"]
+                if label != "dossier":
+                    u[f"{label}_reason"] = (r.get("reason") or "").strip()
+        note = labels.get("reason")
+        if note and labels.get("ma") and note.get("reason") \
+                and note["decided_on"] >= (labels["ma"].get("decided_on") or ""):
+            said = u.get("ma_reason", "")
+            u["ma_reason"] = (f"{said.rstrip(' .')}. Then on {note['decided_on']}: "
+                              if said else f"On {note['decided_on']}: ") + note["reason"].strip()
         updates[key] = u
     ledger.write(rm.LEDGER, "decisions", updates)
 
@@ -302,6 +315,7 @@ def pipeline_proposals(rm, row, inst_prop):
         out["incident_ma"] = (row.get("ma_proposed", ""), row.get("ma_why", ""))
         out["incident_ma_basis"] = (row.get("rules_ma_basis", ""), rm.ma_basis_why(row))
         out["incident_harm"] = (row.get("harm_proposed", ""), row.get("harm_why", ""))
+        out["stakes"] = (row.get("gate_stakes", ""), rm.stakes_why(row))
         out["failure_mode"] = (row.get("rules_failure_mode") or "none",
                                rm.classification_why(row, "failure_mode"))
         out["evidence_type"] = (row.get("rules_evidence_type", ""),
@@ -415,6 +429,11 @@ def restore_decisions(inc, values, logged):
         r = logged.get((inc, label))
         if r and r["decision"] and not values.get(f"{label}_decision"):
             values[f"{label}_decision"] = r["final"]
+    # the newest reason a person gave for the incident (2026-12-16, OPEN.md 78), read from
+    # the log on every run, so decisions made before the column have theirs too
+    said = [r for (i, _), r in logged.items() if i == inc and (r.get("reason") or "").strip()]
+    values["incident_reason"] = max(said, key=lambda r: r.get("decided_on") or "")[
+        "reason"].strip() if said else ""
 
 
 def drop_retired(rm, inc, values, retired):
@@ -456,6 +475,7 @@ def frontmatter_from(rm, meta, row):
     new["multi_agent_label_source"] = "ours" if row.get("incident_ma_decision") else ""
     new["ma_basis"] = effective(row, "incident_ma_basis") if ma == "yes" else ""
     new["harm"] = (row.get("incident_harm_decision") or "unclear") if ma == "yes" else ""
+    new["stakes"] = effective(row, "stakes")
     new["outcome"] = incident_outcome(rm, row) or "review"
     fm = effective(row, "failure_mode")
     new["failure_mode"] = None if fm in ("", "none") else fm
@@ -508,7 +528,7 @@ def frontmatter_from(rm, meta, row):
 
 RENDERED = ["title", "occurrence_date", "occurrence_date_precision", "actor_count",
             "interaction_kind", "systems", "evidence_type", "multi_agent",
-            "multi_agent_label_source", "ma_basis", "harm", "outcome", "failure_mode", "failure_mode_source", "instances",
+            "multi_agent_label_source", "ma_basis", "harm", "stakes", "outcome", "failure_mode", "failure_mode_source", "instances",
             "instances_presumed", "checked_against", "check_note", "last_verified",
             "attack_kind", "primary_url",
             "primary_source_kind", "external_record_check", "external_record_departure",
@@ -715,8 +735,10 @@ RECORDS_HELP = [
 
 def incident_outcome(rm, row):
     """The outcome of an incident's decided gates (its canonical ledger row), None where
-    Gate MA is not decided. Gate MA yes with Gate H undecided is review."""
-    return outcome(rm, row.get("incident_ma_decision", ""), row.get("incident_harm_decision", ""))
+    Gate MA is not decided. Gate MA yes with Gate H undecided is review. The stakes are
+    the person's on sheet 2, else extract_gate's proposal."""
+    return outcome(rm, row.get("incident_ma_decision", ""), row.get("incident_harm_decision", ""),
+                   effective(row, "stakes"))
 
 
 def incident_left(row):
@@ -750,7 +772,8 @@ def records_state(rm, records=None):
             say = r["ma_proposed"]
             conf = (gates.get(rm.split_key(key)) or {}).get("confidence")
             out[key] = "yes" if say == "yes" or conf == "low" else "check"
-        elif record_outcome(rm, d) in rm.rules.ADMITTED and "duplicate_of" not in d \
+        elif record_outcome(rm, d, r["gate_stakes"]) in rm.rules.ADMITTED \
+                and "duplicate_of" not in d \
                 and "dossier" not in d:
             out[key] = "duplicate"
         else:
@@ -778,7 +801,7 @@ def records_rows(rm, state, records):
         if state[key] in ("duplicate", "decided"):
             row["ma_decision"] = dec[key]["ma"]["final"]
             row["harm_decision"] = (dec[key].get("harm") or {}).get("final", "")
-            row["outcome"] = record_outcome(rm, dec[key]) or ""
+            row["outcome"] = record_outcome(rm, dec[key], r["gate_stakes"]) or ""
             said = dec[key]["ma"]
             # only Gate H is flagged: a Gate MA from an old scope row was the curator's
             # own judgement; the harm `done` was inferred from scope `in`
@@ -925,7 +948,7 @@ def read_records_sheet(rm, records):
         try:
             ma, ma_dec, harm, harm_dec = read_gates(ma_cell, ma_then, harm_cell, harm_then,
                                                     lr, snap)
-            result = outcome(rm, ma, harm)
+            result = outcome(rm, ma, harm, lr["gate_stakes"])
             in_index = result in rm.rules.ADMITTED
             if not (ma_dec or harm_dec) and not in_index:
                 raise ValueError(f"duplicate_of is only for a record whose decisions make it "
@@ -1119,7 +1142,7 @@ def decide_incident_gates(rm, lr, ma_cell, harm_cell, snap, c, generated, where)
     base = {"mari_key": inc, "reason": reason, "decided_on": rm.TODAY,
             "sheet_generated_on": generated}
     rows = []
-    result = outcome(rm, ma, harm)
+    result = outcome(rm, ma, harm, effective(lr, "stakes"))
     if changed:
         values = {col: lr[col] for col in ledger.INCIDENT_COLUMNS}
         values.update(incident_ma_decision=ma, incident_harm_decision=harm)
@@ -1218,7 +1241,7 @@ INCIDENT_HELP = [
     "presumed on an attack is the rule's answer and asks nothing by itself. A blank needs_you means every open proposal can be agreed as "
     "it stands: write ok, or the proposed value, in its decision cell.",
     "Fill in only the columns whose name starts with input_; every other column is for "
-    "reading. For each label - incident_ma, incident_ma_basis, incident_harm, "
+    "reading. For each label - incident_ma, incident_ma_basis, incident_harm, stakes, "
     "failure_mode, instances, evidence_type, "
     "attack_kind, actor_count, interaction_kind - the proposal (`*_proposed`), its "
     "reason (`*_why`), and your decision (`input_*_decision`). Write the proposed value "
@@ -1227,7 +1250,10 @@ INCIDENT_HELP = [
     "incident_ma (Gate MA): yes, no or unclear. incident_ma_basis: shown (the source "
     "shows the agents needed) or presumed (the multiplicity rule on an attack whose "
     "multiplicity is unreported). incident_harm (Gate H): done, could, none or unclear. "
-    "The outcome follows by rule: yes and done an incident, yes and could a hazard. "
+    "stakes: real, simulated or none - what the setting put at stake (people, money, "
+    "data or working systems are real stakes); proposed from extract_gate. "
+    "The outcome follows by rule: yes and done on real stakes an incident, yes and done on "
+    "simulated stakes or none a hazard, yes and could a hazard (2026-12-16). "
     "failure_mode: FM1, FM2, FM3, or none. "
     "instances: ids separated by ';' (versions/0.3/taxonomy/instances.csv), or none. "
     "evidence_type: real_world, synthetic, lab, theoretical.",
@@ -1398,6 +1424,7 @@ def write_incidents_sheet(rm, typed=None):
          {"incident_ma_decision": list(GATE_MA),
           "incident_ma_basis_decision": list(MA_BASIS),
           "incident_harm_decision": list(GATE_H),
+          "stakes_decision": list(rm.rules.STAKES),
           "failure_mode_decision": [*fms, "none"],
           "evidence_type_decision": list(rm.EVIDENCE_TYPES),
           "attack_kind_decision": list(rm.ATTACK_KINDS),
@@ -1442,6 +1469,10 @@ def label_value(rm, label, text, insts, fms):
             raise ValueError(f"risk_factors {t!r}: not risk factor ids "
                              f"({', '.join(bad) or 'empty'})")
         return "; ".join(sorted(set(ids), key=ids.index))
+    if label == "stakes":
+        if t.lower() not in rm.rules.STAKES:
+            raise ValueError(f"stakes {t!r} is not one of {', '.join(rm.rules.STAKES)}")
+        return t.lower()
     if label == "attack_kind":
         if t.lower() not in rm.ATTACK_KINDS:
             raise ValueError(f"attack_kind {t!r} is not one of "
