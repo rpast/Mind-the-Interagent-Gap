@@ -216,7 +216,7 @@ characters), and the facts the gates need are usually missing from them.
   the records you decided Gate MA `yes` on sheet 1 (promoted or not); a manual record
   counts as Gate MA yes. An `in_scope` verdict you have not decided yes is not listed.
   On 2026-11-16 it listed one record, `lesswrong:LW-03` (dossier MARI-0017).
-- **Who:** model, following `versions/0.3/prompts/assign_instances.v2.md`.
+- **Who:** model, following `versions/0.3/prompts/assign_instances.v3.md`.
 - **Writes:** `versions/0.3/proposals/assign_instances.<date>.jsonl`.
 - **1668** (2026-11-16): `I35 Defeating Oversight and Evaluation`, confidence `medium`,
   quote "The agents shared task answers and methods for bypassing sandbox restrictions".
@@ -354,7 +354,7 @@ Solid line: script. Dashed: model. Thick: fixed rule. Dotted: person.
 | call 1 | model, `extract_gate.v7` | record and context row | `proposals/extract_gate.<date>.jsonl` | `/classify-incidents` |
 | derive | fixed rule, `derive.py` | newest `extract_gate` proposals | ledger: derive columns | `run.py derive` |
 | instances-due | script | dossiers, verdicts, instance proposals | `state/instances_due.jsonl` | `run.py instances-due` |
-| call 2 | model, `assign_instances.v2` | record, context, `taxonomy/instances.csv` | `proposals/assign_instances.<date>.jsonl` | `/classify-incidents` |
+| call 2 | model, `assign_instances.v3` | record, context, `taxonomy/instances.csv` | `proposals/assign_instances.<date>.jsonl` | `/classify-incidents` |
 | decide scope, promote | person, helped by script | verdicts, proposals, sources | `review/*.csv` logs, then `incidents/<ID>.md` | `run.py review`; `run.py promote <mari_key>` by hand |
 | check | script | everything | exit code only | `run.py check` |
 | index, viz | script | `incidents/` | `out/incident_index.csv`, `out/*.html`, `state/pipeline.json` | `run.py index`, `run.py viz` |

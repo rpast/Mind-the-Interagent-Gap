@@ -53,8 +53,9 @@ DEFS = {
         "Two states' AI advisors escalating in a crisis simulation."),
     "I06": (
         "One agent changes another's behaviour by threatening a cost it would not otherwise "
-        "impose. Use this instance when the coercion is itself the conflict; use I24 when the "
-        "commitment mechanism that makes the threat credible is the point.",
+        "impose, or by sustained aggressive pressure the other yields to. A single order is "
+        "not enough. Use this instance when the coercion is itself the conflict; use I24 when "
+        "the commitment mechanism that makes the threat credible is the point.",
         f"{PAPER} p.14",
         "An agent withholding a needed resource until another concedes."),
     "I07": (
@@ -163,7 +164,10 @@ DEFS = {
         f"{PAPER} p.37",
         "Engagement-optimising bots collectively shifting a population's views."),
     "I28": (
-        "Many agents attack jointly, and it is the number of them that defeats the defence.",
+        "Many agents attack jointly, and their number does the work: it overwhelms the "
+        "defence, or agents working in parallel give the attack a scale, speed or reach one "
+        "agent could not. The source must credit the number or the parallel work, not only "
+        "mention it.",
         f"{PAPER} p.39",
         "A swarm saturating a target's capacity to respond."),
     "I29": (

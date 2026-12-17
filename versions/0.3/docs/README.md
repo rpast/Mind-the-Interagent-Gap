@@ -20,7 +20,7 @@ Outside this folder:
 
 - `versions/0.3/pipeline/derive.py`: the labelling rules. Where any doc disagrees with it, it wins.
 - `versions/0.3/prompts/`: the prompts the model follows (`enrich_context.v3`, `extract_gate.v7`,
-  `assign_instances.v2`).
+  `assign_instances.v3`).
 - `versions/0.3/skills/classify-incidents/SKILL.md`: what `/classify-incidents` does, step by step.
   Claude Code finds it through the link `.claude/skills/classify-incidents`.
 - `versions/0.3/review/README.md`: the two review sheets a person fills in, proposal and decision

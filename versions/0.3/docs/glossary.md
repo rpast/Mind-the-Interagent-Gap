@@ -27,7 +27,7 @@ record dated 2024-01-01 or later), `frozen` (on the frozen list), `manual` (adde
 **Call 1.** The first model call, prompt `extract_gate.v7`: it extracts the gate facts from
 a record and its context row. It does not decide labels.
 
-**Call 2.** The second model call, prompt `assign_instances.v2`: it assigns instances, with
+**Call 2.** The second model call, prompt `assign_instances.v3`: it assigns instances, with
 a quote for each, to records with Gate MA yes.
 
 **Candidate.** A record worth a look. An outside label or a model may mark a candidate; only

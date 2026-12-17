@@ -1952,8 +1952,34 @@ def proposal_rows(prompt_id):
     out = {}
     for path in sorted(PROPOSALS.glob(f"{prompt_id}.*.jsonl")) if PROPOSALS.exists() else []:
         for row in read_jsonl(path):
+            if prompt_id == "assign_instances" and instance_row_problems(row):
+                continue        # still due; `check` says what is wrong with it
             if row.get("record_key") or row.get("source_id") is not None:
                 out[row_pair(row)] = row
+    return out
+
+
+def instance_row_problems(row):
+    """What is wrong with an assign_instances row, as a list of short texts. From v3 on,
+    every instance in the taxonomy is answered exactly once:
+    it fits (`instances`), was close (`considered_and_rejected`) or is `not_shown`. v1 and
+    v2 asked only for the close calls, so their rows are not checked."""
+    if row.get("prompt_version") in ("v1", "v2", None, ""):
+        return []
+    named = ([i.get("instance_id") for i in row.get("instances") or []]
+             + [i.get("instance_id") for i in row.get("considered_and_rejected") or []]
+             + list(row.get("not_shown") or {}))
+    live = {r["instance_id"] for r in read_csv(TAXONOMY / "instances.csv")}
+    allowed = live | set(retired_instances())
+    out = []
+    if missing := sorted(live - set(named)):
+        out.append(f"no answer for {', '.join(missing)}")
+    if twice := sorted({i for i in named if i and named.count(i) > 1}):
+        out.append(f"answered more than once: {', '.join(twice)}")
+    if unknown := sorted({str(i) for i in named if i not in allowed}):
+        out.append(f"not in the taxonomy: {', '.join(unknown)}")
+    if bare := [i.get("instance_id") for i in row.get("instances") or [] if not i.get("quote")]:
+        out.append(f"no quote for {', '.join(map(str, bare))}")
     return out
 
 
@@ -3104,7 +3130,7 @@ MAP_ARTIFACTS = {
                ("The rule in code", "pipeline/derive.py"),
                ("Where its answers are saved", "ledger/ledger.csv")],
     "instances": [("The named patterns", "taxonomy/instances.csv"),
-                  ("The instructions the model follows", "prompts/assign_instances.v2.md"),
+                  ("The instructions the model follows", "prompts/assign_instances.v3.md"),
                   ("Where its output will be saved", "proposals/"),
                   ("Records in scope still without one", "state/instances_due.jsonl")],
     "proposals": [("The suggestions", "proposals/")],
@@ -4207,6 +4233,10 @@ def stage_check():
         problems.append(f"{(TAXONOMY / 'interaction_kinds.csv').relative_to(ROOT)}: lists "
                         f"{', '.join(kinds)}; the pipeline allows "
                         f"{', '.join(INTERACTION_KINDS)}")
+    for path in sorted(PROPOSALS.glob("assign_instances.*.jsonl")) if PROPOSALS.exists() else []:
+        for row in read_jsonl(path):
+            for p in instance_row_problems(row):
+                problems.append(f"{path.relative_to(ROOT)}: {row.get('record_key')}: {p}")
     live = {r["instance_id"] for r in read_csv(TAXONOMY / "instances.csv")}
     for iid in sorted(set(retired_instances()) & live):
         problems.append(f"{(TAXONOMY / 'instances_retired.csv').relative_to(ROOT)}: {iid} is "

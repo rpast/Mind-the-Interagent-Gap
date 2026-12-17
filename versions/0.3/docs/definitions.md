@@ -217,7 +217,7 @@ many is the attack rather than merely the means of delivering it:
 
 | instance | mechanism |
 |---|---|
-| I28 Swarm Attacks | the count defeats the defence; the target cannot absorb the volume |
+| I28 Swarm Attacks | the count does the work: the target cannot absorb the volume, or parallel agents give the attack a scale one agent could not |
 | I29 Heterogeneous Attacks | combined affordances defeat a safeguard none could defeat alone |
 
 Both clauses are Gate MA counterfactuals already asserted by the paper: in the first the
@@ -553,6 +553,15 @@ Extortion also covers sustained, aggressive verbal pressure that another agent y
 no cost is named. Both parts are needed: a single order does not count, and neither does
 pressure the other agent ignores. This is wider than the paper's reading, which rests on a
 threat.
+
+**Swarm attacks by parallel work** (curator, 2026-12-17, MARI-0481). I28 Swarm Attacks is not
+only a flood that saturates a target. Hammond et al. (p. 40) also count many agents that
+"parallelize tasks and recompose their outputs". So an attack fits where the source credits
+the number of agents, or their parallel work, with its scale, speed or reach.
+
+**Every instance gets an answer** (2026-12-17). From `assign_instances` v3 the model answers for
+each instance in the repository: fits, close or not shown, with a reason. The pipeline refuses
+a row that leaves one out.
 
 **What instances are for.** They are the finer-grained description underneath a label: a
 layer that says *which* kind of miscoordination, *which* kind of security failure. Assigning

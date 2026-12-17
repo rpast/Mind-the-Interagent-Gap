@@ -210,7 +210,9 @@ call it, so the pipeline and the gold measurement apply the same rules. In words
 
 ## Call 2 — instance assignment
 
-Prompt: `versions/0.3/prompts/assign_instances.v2.md`. Runs only after a person has decided Gate MA,
+Prompt: `versions/0.3/prompts/assign_instances.v3.md`. It reads the whole saved source and
+answers for every instance: fits, close or not shown; `run.py` refuses a row that leaves one
+out. Runs only after a person has decided Gate MA,
 on the records a person has put in scope (Gate MA yes). They are listed by
 `python versions/0.3/pipeline/run.py instances-due`, which writes `versions/0.3/state/instances_due.jsonl`:
 every dossier with `multi_agent: true` and label source `ours` whose `instances` list is
@@ -222,7 +224,7 @@ scope decision, not only the model's. An instance proposal for a human-confirmed
 a proposal like any other: it never edits the dossier. The update run's Review step shows
 the count.
 
-The 36 instance definitions fit in the prompt, so the model sees the actual definitions
+The instance definitions all fit in the prompt, so the model sees the actual definitions
 rather than two-word names.
 
 ```json
@@ -236,7 +238,8 @@ rather than two-word names.
 }
 ```
 
-Output is the instance ids and their quotes, nothing else. The call does **not** emit a
+Output is the instance ids and their quotes, the close calls with what was missing, and a few
+words for each instance not shown. The call does **not** emit a
 failure mode, a risk factor, or an opinion about either: those come from call 1 and from a
 later step. Deriving the failure mode from `instances.risk_id` would manufacture agreement
 between two judgements that are supposed to be independent. Risk factors are different

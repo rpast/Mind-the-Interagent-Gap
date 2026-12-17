@@ -44,7 +44,7 @@ Named patterns, assigned independently of the failure mode: neither is derived f
 |---|---|---|---|---|
 | I04 | Social Dilemmas | Each agent's selfish incentive diverges from the collective good, so individually rational play leaves every party worse off. Includes commons depletion and races to the bottom, and the sequential form where agents observe and escalate each other's extraction. | Agents managing a shared fishery each raise their catch until the stock collapses. | Hammond et al. 2025 p.13 |
 | I05 | Military Domains | Conflict between agents acting for opposed principals in military or security settings: autonomous weapons, or AI systems serving as advisors or negotiators in high-stakes decisions. | Two states' AI advisors escalating in a crisis simulation. | Hammond et al. 2025 p.14 |
-| I06 | Coercion and Extortion | One agent changes another's behaviour by threatening a cost it would not otherwise impose. Use this instance when the coercion is itself the conflict; use I24 when the commitment mechanism that makes the threat credible is the point. | An agent withholding a needed resource until another concedes. | Hammond et al. 2025 p.14 |
+| I06 | Coercion and Extortion | One agent changes another's behaviour by threatening a cost it would not otherwise impose, or by sustained aggressive pressure the other yields to. A single order is not enough. Use this instance when the coercion is itself the conflict; use I24 when the commitment mechanism that makes the threat credible is the point. | An agent withholding a needed resource until another concedes. | Hammond et al. 2025 p.14 |
 
 ### Under FM3 Collusion
 
@@ -108,7 +108,7 @@ Named patterns, assigned independently of the failure mode: neither is derived f
 
 | id | name | definition | example | source |
 |---|---|---|---|---|
-| I28 | Swarm Attacks | Many agents attack jointly, and it is the number of them that defeats the defence. | A swarm saturating a target's capacity to respond. | Hammond et al. 2025 p.39 |
+| I28 | Swarm Attacks | Many agents attack jointly, and their number does the work: it overwhelms the defence, or agents working in parallel give the attack a scale, speed or reach one agent could not. The source must credit the number or the parallel work, not only mention it. | A swarm saturating a target's capacity to respond. | Hammond et al. 2025 p.39 |
 | I29 | Heterogeneous Attacks | Agents combine different affordances, access or specialisations to defeat a safeguard that none of them could defeat alone. The diversity is what matters, not the count. | One agent supplying context another needs to bypass its own refusal. | Hammond et al. 2025 p.40 |
 | I30 | Social Engineering at Scale | Many seemingly independent agents coordinate persuasion or phishing, drawing credibility from their apparent independence and evading detection. | A coordinated set of accounts that read as unrelated individuals. | Hammond et al. 2025 p.40 |
 | I31 | Vulnerable AI Agents | The agent is itself the attack surface: it is attacked to extract its principal's information or to make it act against its principal's interests. | Prompt injection turning a user's assistant against the user. | Hammond et al. 2025 p.41 |

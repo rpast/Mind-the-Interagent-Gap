@@ -181,7 +181,11 @@ does not touch the dossier; a person copies what passes into it.
 1. Load `versions/0.3/taxonomy/instances.csv` in full — every row with its definition — into the
    prompt context. `versions/0.3/taxonomy/instances_retired.csv` lists ids taken out of it; never
    assign one.
-2. Apply `versions/0.3/prompts/assign_instances.v2.md`.
+2. Read the record, its context row and the whole saved source: the page in
+   `versions/0.3/raw/<source_id>/pages/` with the record's url, or the primary report where one
+   was saved. Load `versions/0.3/review/cards/instances.md`, the curator's rulings. Apply
+   `versions/0.3/prompts/assign_instances.v3.md`: every instance gets an answer.
+   `run.py` ignores a row that leaves one out, and `check` reports it.
 3. Append to `versions/0.3/proposals/assign_instances.<YYYY-MM-DD>.jsonl`, each row with
    `record_key`, `prompt_id`, `prompt_version`, `model` and `run_date`.
 4. If call 2 returns a quoted I28 or I29 on a record whose verdict carries the presumed
