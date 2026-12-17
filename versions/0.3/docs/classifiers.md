@@ -245,6 +245,8 @@ later step. Deriving the failure mode from `instances.risk_id` would manufacture
 between two judgements that are supposed to be independent. Risk factors are different
 (curator, 2026-12-05): the risk factor step takes the factors of an incident's instances as
 candidates and tests each for contribution (`versions/0.3/docs/definitions.md` § Instances).
+From v4 on it answers for every property in `risk_factor_properties.csv` (found, close or not
+shown) and reads the whole saved source, as the instance step does from v3.
 
 An empty instance list is a legitimate answer. So is a list of instances on a record whose
 failure mode is null.

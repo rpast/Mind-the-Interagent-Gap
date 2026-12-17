@@ -2,8 +2,9 @@
 
 For `input_risk_factors_decision` on sheet 2. Read `common.md` first. Properties and their
 `not_this` lines: `../../taxonomy/risk_factor_properties.csv`; the rules behind them:
-`resources/classifier-design-notes.md`. The proposal comes from `assess_risk_factors` (v3:
-`contributed` and `occurred` are proposed, `possible` is not).
+`resources/classifier-design-notes.md`. The proposal comes from `assess_risk_factors`:
+`contributed` and `occurred` are proposed, `possible` is not. From v4 on the classifier
+reads this card too and answers for every property.
 
 ## Before agreeing
 

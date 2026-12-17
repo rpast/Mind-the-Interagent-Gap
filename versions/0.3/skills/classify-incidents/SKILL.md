@@ -212,9 +212,12 @@ incident with none falls back to extract_gate's `n_ai_agents` and `interaction_k
 
 ## Call 4 — risk factors
 
-For every incident `proposals-due` lists under `assess_risk_factors`: read the same record
-and context row, load `versions/0.3/taxonomy/risk_factor_properties.csv`, apply
-`versions/0.3/prompts/assess_risk_factors.v3.md`, and append to
+For every incident `proposals-due` lists under `assess_risk_factors`: read the same record,
+context row and whole saved source as in call 2, load
+`versions/0.3/taxonomy/risk_factor_properties.csv` and the curator's rulings in
+`versions/0.3/review/cards/risk_factors.md`, apply
+`versions/0.3/prompts/assess_risk_factors.v4.md` (every property gets an answer; `run.py`
+ignores a row that leaves one out, and `check` reports it), and append to
 `versions/0.3/proposals/assess_risk_factors.<YYYY-MM-DD>.jsonl`. Rows are keyed by
 `mari_key`, not `record_key`, and carry `prompt_id`, `prompt_version`, `model`,
 `run_date`, `properties_rows` (the number of properties supplied) and `candidates_given`:
@@ -222,7 +225,7 @@ one `{"risk_id", "instance", "kind"}` per instance filed under a risk factor, `q
 call 2's instances (or the decided ones) and `presumed` for `instances_presumed`. The next
 `run.py review` puts the factors that contributed or occurred on sheet 2.
 
-Check every quote of calls 2 to 4 against the record and its context row by script before
+Check every quote of calls 2 to 4 against the record, its context row and the source by script before
 appending.
 
 ## Reporting back

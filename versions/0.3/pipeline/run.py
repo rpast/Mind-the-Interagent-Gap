@@ -1180,9 +1180,47 @@ def risk_factor_row(incident_key):
     row = None
     for path in sorted(PROPOSALS.glob(f"{RISK_FACTOR_PROMPT}.*.jsonl")) if PROPOSALS.exists() else []:
         for r in read_jsonl(path):
-            if r.get("mari_key") == incident_key:
+            if r.get("mari_key") == incident_key and not risk_factor_row_problems(r):
                 row = r
     return row
+
+
+def risk_factor_row_problems(row):
+    """What is wrong with an assess_risk_factors row, as a list of short texts. From v4 on,
+    every property in the taxonomy is answered exactly once: in `findings`, in
+    `considered_and_rejected` (close) or in `not_shown`. v1 to v3 asked only for the close
+    calls, so their rows are not checked. A row with a problem is not proposed."""
+    if row.get("prompt_version") in ("v1", "v2", "v3", None, ""):
+        return []
+    live = {r["property_id"] for r in read_csv(TAXONOMY / "risk_factor_properties.csv")}
+    findings = row.get("findings") or []
+    out = answer_problems([f.get("property_id") for f in findings], row, "property_id",
+                          live, live)
+    for f in findings:
+        if f.get("verdict") not in ("contributed", "occurred", "possible"):
+            out.append(f"{f.get('property_id')}: verdict {f.get('verdict')!r} is not one")
+        if not f.get("quote"):
+            out.append(f"no quote for {f.get('property_id')}")
+    answered = row.get("candidates_answered") or {}
+    given = {c.get("risk_id") for c in row.get("candidates_given") or []}
+    if unanswered := sorted(given - set(answered)):
+        out.append(f"candidate not answered: {', '.join(unanswered)}")
+    return out
+
+
+def answer_problems(found, row, id_field, live, allowed):
+    """Shared by the two prompts that answer for a whole list: is every id in `live`
+    answered exactly once, among `found`, `considered_and_rejected` and `not_shown`?"""
+    named = (list(found) + [i.get(id_field) for i in row.get("considered_and_rejected") or []]
+             + list(row.get("not_shown") or {}))
+    out = []
+    if missing := sorted(live - set(named)):
+        out.append(f"no answer for {', '.join(missing)}")
+    if twice := sorted({i for i in named if i and named.count(i) > 1}):
+        out.append(f"answered more than once: {', '.join(twice)}")
+    if unknown := sorted({str(i) for i in named if i not in allowed}):
+        out.append(f"not in the taxonomy: {', '.join(unknown)}")
+    return out
 
 
 def risk_factor_findings(row):
@@ -1966,18 +2004,9 @@ def instance_row_problems(row):
     v2 asked only for the close calls, so their rows are not checked."""
     if row.get("prompt_version") in ("v1", "v2", None, ""):
         return []
-    named = ([i.get("instance_id") for i in row.get("instances") or []]
-             + [i.get("instance_id") for i in row.get("considered_and_rejected") or []]
-             + list(row.get("not_shown") or {}))
     live = {r["instance_id"] for r in read_csv(TAXONOMY / "instances.csv")}
-    allowed = live | set(retired_instances())
-    out = []
-    if missing := sorted(live - set(named)):
-        out.append(f"no answer for {', '.join(missing)}")
-    if twice := sorted({i for i in named if i and named.count(i) > 1}):
-        out.append(f"answered more than once: {', '.join(twice)}")
-    if unknown := sorted({str(i) for i in named if i not in allowed}):
-        out.append(f"not in the taxonomy: {', '.join(unknown)}")
+    out = answer_problems([i.get("instance_id") for i in row.get("instances") or []], row,
+                          "instance_id", live, live | set(retired_instances()))
     if bare := [i.get("instance_id") for i in row.get("instances") or [] if not i.get("quote")]:
         out.append(f"no quote for {', '.join(map(str, bare))}")
     return out
@@ -2118,7 +2147,8 @@ def proposals_due():
            DESCRIBE_PROMPT: [], RISK_FACTOR_PROMPT: []}
     described = set(proposal_rows(DESCRIBE_PROMPT))
     assessed = {r.get("mari_key") for path in PROPOSALS.glob(f"{RISK_FACTOR_PROMPT}.*.jsonl")
-                for r in read_jsonl(path)} if PROPOSALS.exists() else set()
+                for r in read_jsonl(path)
+                if not risk_factor_row_problems(r)} if PROPOSALS.exists() else set()
     for inc, row in sorted(decide.canonical_rows(THIS).items()):
         if decide.incident_left(row) or row["incident_ma_decision"] != "yes":
             continue
@@ -4237,6 +4267,10 @@ def stage_check():
         for row in read_jsonl(path):
             for p in instance_row_problems(row):
                 problems.append(f"{path.relative_to(ROOT)}: {row.get('record_key')}: {p}")
+    for path in sorted(PROPOSALS.glob(f"{RISK_FACTOR_PROMPT}.*.jsonl")) if PROPOSALS.exists() else []:
+        for row in read_jsonl(path):
+            for p in risk_factor_row_problems(row):
+                problems.append(f"{path.relative_to(ROOT)}: {row.get('mari_key')}: {p}")
     live = {r["instance_id"] for r in read_csv(TAXONOMY / "instances.csv")}
     for iid in sorted(set(retired_instances()) & live):
         problems.append(f"{(TAXONOMY / 'instances_retired.csv').relative_to(ROOT)}: {iid} is "
