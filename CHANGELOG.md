@@ -62,7 +62,10 @@ the method, the page. The commit history holds the detail.
 - The choice between incidents and hazards, now called Outcome type and first in Filters,
   changes the charts, not only the table. Each chart says which it counts. It shows one or
   the other: the choice of both is gone. Beside the Filters button the top bar says which is
-  chosen and how many of it the filters leave.
+  chosen and how many of it the filters leave, in a tag coloured by the kind.
+- The headline figures always show the whole index: the filters no longer change them.
+- Incidents by source has moved from the headline to §7 Sources, as Fig. 7.
+- On a phone, the folded top bar keeps the report's name in view.
 - The headline figures show incidents and hazards in two rows. In each, the total branches
   into failure modes, risk factors and attacks.
 - The column filters take several values at once, any of which passes. Agents is a slider

@@ -62,7 +62,14 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .fbtn.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .fbtn .fn { font-weight: 600; margin-left: 4px; }
 /* beside Filters: the outcome type chosen and how many match */
-.fsel { margin-block: 8px 4px; align-self: center; font: 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); white-space: nowrap; }
+.fsel { margin-block: 8px 4px; align-self: center; display: inline-flex; align-items: baseline; gap: 6px; padding: 3px 9px; border: 1px solid var(--accent); border-left-width: 4px; border-radius: 3px; background: var(--wash-2); font: 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); white-space: nowrap; }
+.fsel b { font: 600 15px/1 var(--mono); letter-spacing: 0; color: var(--accent); }
+.fsel .fo { color: var(--ink-2); text-transform: none; letter-spacing: 0; }
+/* hazards in the other blue, so a switch of the outcome type shows at a glance */
+.fsel[data-o="hazard"] { border-color: var(--tone); background: var(--gap); }
+.fsel[data-o="hazard"] b { color: var(--ink); }
+/* folded on a narrow screen: the title keeps a line of its own, Filters and the selection below */
+@media (max-width: 640px) { .bar.min .wrap { flex-wrap: wrap; row-gap: 6px; } .bar.min b { flex: 1 1 100%; } }
 .bar.min .fsel { margin-block: 0; flex: none; }
 .fmenu { position: absolute; top: 100%; left: max(16px, env(safe-area-inset-left, 0px), calc(50% - 424px)); z-index: 30; width: min(640px, calc(100vw - 32px));
   max-height: calc(100dvh - var(--barh, 40px) - 16px); overflow: auto; overscroll-behavior: contain; background: var(--paper); border: 1px solid var(--ink);
@@ -120,6 +127,7 @@ header.hero { padding-block: 48px 0; }
 a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
 .srcfig { margin-top: 32px; }
+.srcfig.first { margin-top: 8px; margin-bottom: 28px; }
 .srcs { display: grid; grid-template-columns: minmax(0, 290px) minmax(0, 1fr) 64px; gap: 0 14px; align-items: stretch; }
 .srcs > * { padding-block: 7px; border-top: 1px solid var(--rule); }
 .srcs .track { display: flex; gap: 2px; height: 38px; align-items: center; }
@@ -550,7 +558,7 @@ footer { margin-top: 64px; padding-top: 12px; border-top: 1px solid var(--ink); 
 
 <div class="wrap">
   <p class="wip" role="note"><b>Work in progress.</b> This report is still being built. The incidents, their labels and every count shown here can change from one version to the next, as sources are added, records are re-read and the method is refined. Each version's changes are in the <a href="https://github.com/rpast/Mind-the-Interagent-Gap/blob/main/CHANGELOG.md">changelog</a>.</p>
-  <p class="proposal">Click any label, number, bar, quarter or year to filter. Filters apply to every chart and to the table; set them in Filters in the top bar. Each chart and the table has a switch to set them aside for itself.</p>
+  <p class="proposal">Click any label, number, bar, quarter or year to filter. Filters apply to every chart and to the table, not to the headline results, which always show the whole index; set them in Filters in the top bar. Each chart and the table has a switch to set them aside for itself.</p>
 
   <header class="hero">
     <span class="lab"><span id="dates"></span></span>
@@ -569,17 +577,9 @@ footer { margin-top: 64px; padding-top: 12px; border-top: 1px solid var(--ink); 
   <section id="results" class="results">
     <details class="fold" open><summary><span class="lab">Headline results</span></summary>
     <p class="lede" id="lede"></p>
-    <div class="gt" data-g="figs"></div>
     <div class="figs" id="figs"></div>
     <ul class="findings" id="findings"></ul>
     <p class="cap quality" id="quality"></p>
-    <div class="srcfig">
-      <span class="lab oc">Incidents by source</span>
-      <div class="key" id="srckey"></div>
-      <div class="gt" data-g="src"></div>
-      <div class="srcs" id="srcs"></div>
-      <p class="cap oc"><b>Fig. 0</b> The solid part counts incidents whose canonical source this is. The outlined part counts incidents this source also reports.<span class="inconly"> AIID also shows its incidents of either kind against the records screened from it. The other sources show no such share: they were chosen because they report on agents or AI safety, so it would measure the choice, not how often incidents are multi-agent.</span></p>
-    </div>
   </details></section>
 
   <section id="fms">
@@ -665,6 +665,13 @@ footer { margin-top: 64px; padding-top: 12px; border-top: 1px solid var(--ink); 
   <section id="sources">
     <details class="fold" open><summary><span class="lab">§7 · Sources</span>
     <h2>Where the incidents and the taxonomy come from, and how they are cited.</h2></summary>
+    <div class="srcfig first">
+      <span class="lab oc">Incidents by source</span>
+      <div class="key" id="srckey"></div>
+      <div class="gt" data-g="src"></div>
+      <div class="srcs" id="srcs"></div>
+      <p class="cap oc"><b>Fig. 7</b> The solid part counts incidents whose canonical source this is. The outlined part counts incidents this source also reports.<span class="inconly"> AIID also shows its incidents of either kind against the records screened from it. The other sources show no such share: they were chosen because they report on agents or AI safety, so it would measure the choice, not how often incidents are multi-agent.</span></p>
+    </div>
     <div class="cites">
       <p><b>Hammond et al. 2025.</b> Lewis Hammond et al., <i>Multi-Agent Risks from Advanced AI</i>, Cooperative AI Foundation, arXiv:2502.14143, 2025. <a href="https://arxiv.org/abs/2502.14143">https://arxiv.org/abs/2502.14143</a>. The taxonomy every incident is mapped onto.</p>
       <p><b>AI Incident Database.</b> Each incident from it links to its record, <code>incidentdatabase.ai/cite/&lt;id&gt;</code>, in the Source column. <a href="https://incidentdatabase.ai/">https://incidentdatabase.ai/</a>.</p>
@@ -844,11 +851,11 @@ const ticked = new Set();
 let onlyTicked = false, mxSort = 0;
 const matches = x => (!ticked.size || x.i.some(i => ticked.has(i))) && (!sel || parts(sel).every(([k, v]) => PRED[k](v)(x))) && (tierChip === "all" || x.e === tierChip) && colTest(x);
 const nActive = () => (sel ? parts(sel).length : 0) + (tierChip === "all" ? 0 : 1) + (ticked.size ? 1 : 0) + COLS.filter(c => colq[c.id]).length;
-const USE = {figs: true, src: true, fm: true, rf: true, fr: true, mx: true, time: true, tbl: true};
+const USE = {src: true, fm: true, rf: true, fr: true, mx: true, time: true, tbl: true};
 const view = o => { const p = charted(); return USE[o] ? p.filter(matches) : p; };
 const hit = (key, inner, cls = "") => `<span class="hit ${cls}" data-f="${key}" tabindex="0" role="button">${inner}</span>`;
 
-// Fig. 0 sources
+// Fig. 7 sources, in §7
 const srcIds = () => [...new Set(charted().flatMap(x => x.s))];
 document.getElementById("ver").textContent = `v${D.version}`;
 document.getElementById("footver").textContent = D.version;
@@ -884,11 +891,11 @@ document.getElementById("lede").innerHTML = `Of ${num(F.screened)} screened reco
 [["nold", F.old_read], ["nunread", F.old_unread], ["nfrom", F.old_from]].forEach(([c, v]) =>
   document.querySelectorAll("." + c).forEach(el => el.textContent = typeof v === "number" ? num(v) : v));
 // the result figures: a row for incidents and a row for hazards, whatever the outcome type, each a
-// total that branches into failure modes, risk factors and attacks. Over what the global filters
-// leave, or all when they are off
+// total that branches into failure modes, risk factors and attacks. Always over the whole index:
+// the global filters never change them
 const drawFigs = () => { document.getElementById("figs").innerHTML = figRow("incident", inc) + figRow("hazard", haz); };
 function figRow(kind, P) {
-const cut = USE.figs && nActive() > 0, L = cut ? P.filter(matches) : P;
+const L = P;
 const n = f => L.filter(f).length;
 const withFm = n(x => x.fm), nRf = n(x => x.rf.length);
 const nAtk = n(x => ATTACK.includes(x.a)), atkNoFm = n(x => ATTACK.includes(x.a) && !x.fm);
@@ -898,7 +905,7 @@ const fmSub = FMs.map(f => [f.id, n(x => x.fm === f.id)]).sort((a, b) => b[1] - 
 const rfSub = [...new Set(L.flatMap(x => x.rf))].map(id => [id, n(x => x.rf.includes(id))])
   .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([id, k]) => `${hit("rf:" + id, id)} ${k}`).join(" · ");
 return `<div class="figrow" data-o="${kind}">` +
-  fig("", L.length, cut ? P.length : num(F.screened), `Multi-agent ${kind}s${cut ? ", filtered" : ""}`, `${TIERS.map(([t, l]) => `${hit("tier:" + t, n(x => x.e === t))} ${t === "real_world" ? "real world" : l.toLowerCase()}`).join(" · ")} · multi-agent ${hit("mb:shown", nMb("shown"))} shown, ${hit("mb:presumed", nMb("presumed"))} presumed${pn(L, "mb")}${pn(L, "e", "evidence type")}`) +
+  fig("", L.length, num(F.screened), `Multi-agent ${kind}s`, `${TIERS.map(([t, l]) => `${hit("tier:" + t, n(x => x.e === t))} ${t === "real_world" ? "real world" : l.toLowerCase()}`).join(" · ")} · multi-agent ${hit("mb:shown", nMb("shown"))} shown, ${hit("mb:presumed", nMb("presumed"))} presumed${pn(L, "mb")}${pn(L, "e", "evidence type")}`) +
   fig("hasfm:1", withFm, L.length, "Have a failure mode", fmSub + pn(L.filter(x => x.fm), "fm", "failure mode")) +
   fig("rf:any", nRf, L.length, "Have a risk factor", rfSub + pn(L.filter(x => x.rf.length), "rf", "risk factors")) +
   fig("atk:any", nAtk, L.length, "Attacks", `${hit("atk:cyberattack", n(x => x.a === "cyberattack"))} cyber · ${hit("atk:social_engineering", n(x => x.a === "social_engineering"))} social engineering · ${hit("atk:any;fm:none", atkNoFm)} with no failure mode${pn(L.filter(x => ATTACK.includes(x.a)), "a", "attack kind")}`) + `</div>`;
@@ -1314,13 +1321,15 @@ document.getElementById("f-cols").innerHTML = COLS.filter(c => c.filter).map(c =
       <input type="range" min="0" max="${AV.length - 1}" step="1" value="${AV.length - 1}" data-end="1" aria-label="${esc(c.label)}, at most"></div></div>`
   : `<details class="fq ms" data-q="${c.id}"><summary><span class="fl">${esc(c.flabel || c.label)}</span><span class="mv" id="mv-${c.id}">all</span></summary>
       <div class="mo">${c.opts.map(([v, l]) => `<label><input type="checkbox" value="${esc(v)}"> ${esc(l)}</label>`).join("")}</div></details>`).join("");
-const OBJ = {figs: "the result figures", src: "Fig. 0", fm: "Fig. 1", rf: "Fig. 1b", fr: "Fig. 1c", mx: "Fig. 2", time: "Fig. 3", tbl: "the table"};
+const OBJ = {src: "Fig. 7", fm: "Fig. 1", rf: "Fig. 1b", fr: "Fig. 1c", mx: "Fig. 2", time: "Fig. 3", tbl: "the table"};
 function menuSync() {
   const k = nActive();
   fbtn.innerHTML = `Filters${k ? ` <span class="fn">${k}</span>` : ""}`;
   fbtn.classList.toggle("on", k > 0);
   // beside the button: the kind chosen and how many of it the global filters leave
-  document.getElementById("fsel").textContent = `Selected ${ocChip === "hazard" ? "hazards" : "incidents"}: ${pool().filter(matches).length}`;
+  const nSel = pool().filter(matches).length, fsel = document.getElementById("fsel");
+  fsel.dataset.o = chartedKind();
+  fsel.innerHTML = `<span class="fk">Selected ${chartedKind()}s</span> <b>${nSel}</b>${nSel < pool().length ? `<span class="fo"> of ${pool().length}</span>` : ""}`;
   fmenu.querySelectorAll("button[data-t]").forEach(b => { b.setAttribute("aria-pressed", b.dataset.t === tierChip);
     b.querySelector(".tn").textContent = ` · ${b.dataset.t === "all" ? pool().length : pool().filter(x => x.e === b.dataset.t).length}`; });
   fmenu.querySelectorAll("button[data-o]").forEach(b => b.setAttribute("aria-pressed", b.dataset.o === ocChip));
@@ -1339,7 +1348,7 @@ function menuSync() {
   // each chart's and the table's own switch
   document.querySelectorAll(".gt").forEach(el => { const g = el.dataset.g, on = USE[g];
     // what the chart counts, said on each; the result figures show both kinds
-    const what = g === "tbl" || g === "figs" ? "" : ocChip === "all" ? "Counts incidents only: the two are never added up" : say("Counts incidents");
+    const what = g === "tbl" ? "" : ocChip === "all" ? "Counts incidents only: the two are never added up" : say("Counts incidents");
     el.innerHTML = `${what ? `<span class="gcount">${what}</span>` : ""}<button type="button" class="gtog${k ? "" : " idle"}" data-g="${g}" aria-pressed="${on}" title="${on ? `Set the global filters aside for ${OBJ[g]} only` : `Apply the global filters to ${OBJ[g]} again`}">Global filters ${on ? "on" : "off"}${on && k ? ` · ${k}` : ""}</button>`; });
 }
 const setMenu = open => { fmenu.hidden = !open; fbtn.setAttribute("aria-expanded", open); };

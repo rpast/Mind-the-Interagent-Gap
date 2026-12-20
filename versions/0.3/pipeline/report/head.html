@@ -62,7 +62,14 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .fbtn.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .fbtn .fn { font-weight: 600; margin-left: 4px; }
 /* beside Filters: the outcome type chosen and how many match */
-.fsel { margin-block: 8px 4px; align-self: center; font: 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); white-space: nowrap; }
+.fsel { margin-block: 8px 4px; align-self: center; display: inline-flex; align-items: baseline; gap: 6px; padding: 3px 9px; border: 1px solid var(--accent); border-left-width: 4px; border-radius: 3px; background: var(--wash-2); font: 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); white-space: nowrap; }
+.fsel b { font: 600 15px/1 var(--mono); letter-spacing: 0; color: var(--accent); }
+.fsel .fo { color: var(--ink-2); text-transform: none; letter-spacing: 0; }
+/* hazards in the other blue, so a switch of the outcome type shows at a glance */
+.fsel[data-o="hazard"] { border-color: var(--tone); background: var(--gap); }
+.fsel[data-o="hazard"] b { color: var(--ink); }
+/* folded on a narrow screen: the title keeps a line of its own, Filters and the selection below */
+@media (max-width: 640px) { .bar.min .wrap { flex-wrap: wrap; row-gap: 6px; } .bar.min b { flex: 1 1 100%; } }
 .bar.min .fsel { margin-block: 0; flex: none; }
 .fmenu { position: absolute; top: 100%; left: max(16px, env(safe-area-inset-left, 0px), calc(50% - 424px)); z-index: 30; width: min(640px, calc(100vw - 32px));
   max-height: calc(100dvh - var(--barh, 40px) - 16px); overflow: auto; overscroll-behavior: contain; background: var(--paper); border: 1px solid var(--ink);
@@ -120,6 +127,7 @@ header.hero { padding-block: 48px 0; }
 a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
 .srcfig { margin-top: 32px; }
+.srcfig.first { margin-top: 8px; margin-bottom: 28px; }
 .srcs { display: grid; grid-template-columns: minmax(0, 290px) minmax(0, 1fr) 64px; gap: 0 14px; align-items: stretch; }
 .srcs > * { padding-block: 7px; border-top: 1px solid var(--rule); }
 .srcs .track { display: flex; gap: 2px; height: 38px; align-items: center; }

@@ -77,6 +77,12 @@ report too.
   their own below the failure modes; an incident with several counts in each.
 - The result figures sit in two rows, incidents and hazards; in each the total branches into
   failure modes, risk factors and attacks. Below 860px each row stands as a vertical tree.
+  They always count the whole index: the global filters never change them, though a click on
+  one of their labels still sets a filter for the rest of the page.
+- Incidents by source, Fig. 7, opens §7 Sources; until 0.3 it was Fig. 0 under the headline.
+- Beside the Filters button the bar names the outcome type chosen and how many of it the
+  filters leave, in a tag: Baltic Blue for incidents, Pacific Blue for hazards. Folded below
+  640px the bar keeps the title on a line of its own.
 - One set of filters for the whole page, the global filters: the evidence type, a label picked
   by a click on any label, number, bar, quarter, month or year, and column filters. Every column but the key, the title, the
   date and the outcome has one: a list where any number of values can be ticked, any of which
@@ -88,8 +94,8 @@ report too.
   Each chart and the table has its own switch that sets them aside for it alone. The table's
   outcome switch (incidents or hazards) and the presumed-instances switch live in the
   same menu; the outcome switch sets what the table and the charts count.
-  The table itself carries no filters. The lede, the findings and the check line describe the
-  whole index and are not filtered.
+  The table itself carries no filters. The headline figures, the lede, the findings and the
+  check line describe the whole index and are not filtered.
 - The instance matrix (§2) lists instances flat, in id order, against two groups of columns
   ruled apart: failure modes, then risk factors, each with its own None. An incident has at
   most one failure mode and can have several risk factors, so the groups are counted apart

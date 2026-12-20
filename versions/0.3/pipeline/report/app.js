@@ -161,11 +161,11 @@ const ticked = new Set();
 let onlyTicked = false, mxSort = 0;
 const matches = x => (!ticked.size || x.i.some(i => ticked.has(i))) && (!sel || parts(sel).every(([k, v]) => PRED[k](v)(x))) && (tierChip === "all" || x.e === tierChip) && colTest(x);
 const nActive = () => (sel ? parts(sel).length : 0) + (tierChip === "all" ? 0 : 1) + (ticked.size ? 1 : 0) + COLS.filter(c => colq[c.id]).length;
-const USE = {figs: true, src: true, fm: true, rf: true, fr: true, mx: true, time: true, tbl: true};
+const USE = {src: true, fm: true, rf: true, fr: true, mx: true, time: true, tbl: true};
 const view = o => { const p = charted(); return USE[o] ? p.filter(matches) : p; };
 const hit = (key, inner, cls = "") => `<span class="hit ${cls}" data-f="${key}" tabindex="0" role="button">${inner}</span>`;
 
-// Fig. 0 sources
+// Fig. 7 sources, in §7
 const srcIds = () => [...new Set(charted().flatMap(x => x.s))];
 document.getElementById("ver").textContent = `v${D.version}`;
 document.getElementById("footver").textContent = D.version;
@@ -201,11 +201,11 @@ document.getElementById("lede").innerHTML = `Of ${num(F.screened)} screened reco
 [["nold", F.old_read], ["nunread", F.old_unread], ["nfrom", F.old_from]].forEach(([c, v]) =>
   document.querySelectorAll("." + c).forEach(el => el.textContent = typeof v === "number" ? num(v) : v));
 // the result figures: a row for incidents and a row for hazards, whatever the outcome type, each a
-// total that branches into failure modes, risk factors and attacks. Over what the global filters
-// leave, or all when they are off
+// total that branches into failure modes, risk factors and attacks. Always over the whole index:
+// the global filters never change them
 const drawFigs = () => { document.getElementById("figs").innerHTML = figRow("incident", inc) + figRow("hazard", haz); };
 function figRow(kind, P) {
-const cut = USE.figs && nActive() > 0, L = cut ? P.filter(matches) : P;
+const L = P;
 const n = f => L.filter(f).length;
 const withFm = n(x => x.fm), nRf = n(x => x.rf.length);
 const nAtk = n(x => ATTACK.includes(x.a)), atkNoFm = n(x => ATTACK.includes(x.a) && !x.fm);
@@ -215,7 +215,7 @@ const fmSub = FMs.map(f => [f.id, n(x => x.fm === f.id)]).sort((a, b) => b[1] - 
 const rfSub = [...new Set(L.flatMap(x => x.rf))].map(id => [id, n(x => x.rf.includes(id))])
   .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([id, k]) => `${hit("rf:" + id, id)} ${k}`).join(" · ");
 return `<div class="figrow" data-o="${kind}">` +
-  fig("", L.length, cut ? P.length : num(F.screened), `Multi-agent ${kind}s${cut ? ", filtered" : ""}`, `${TIERS.map(([t, l]) => `${hit("tier:" + t, n(x => x.e === t))} ${t === "real_world" ? "real world" : l.toLowerCase()}`).join(" · ")} · multi-agent ${hit("mb:shown", nMb("shown"))} shown, ${hit("mb:presumed", nMb("presumed"))} presumed${pn(L, "mb")}${pn(L, "e", "evidence type")}`) +
+  fig("", L.length, num(F.screened), `Multi-agent ${kind}s`, `${TIERS.map(([t, l]) => `${hit("tier:" + t, n(x => x.e === t))} ${t === "real_world" ? "real world" : l.toLowerCase()}`).join(" · ")} · multi-agent ${hit("mb:shown", nMb("shown"))} shown, ${hit("mb:presumed", nMb("presumed"))} presumed${pn(L, "mb")}${pn(L, "e", "evidence type")}`) +
   fig("hasfm:1", withFm, L.length, "Have a failure mode", fmSub + pn(L.filter(x => x.fm), "fm", "failure mode")) +
   fig("rf:any", nRf, L.length, "Have a risk factor", rfSub + pn(L.filter(x => x.rf.length), "rf", "risk factors")) +
   fig("atk:any", nAtk, L.length, "Attacks", `${hit("atk:cyberattack", n(x => x.a === "cyberattack"))} cyber · ${hit("atk:social_engineering", n(x => x.a === "social_engineering"))} social engineering · ${hit("atk:any;fm:none", atkNoFm)} with no failure mode${pn(L.filter(x => ATTACK.includes(x.a)), "a", "attack kind")}`) + `</div>`;
@@ -631,13 +631,15 @@ document.getElementById("f-cols").innerHTML = COLS.filter(c => c.filter).map(c =
       <input type="range" min="0" max="${AV.length - 1}" step="1" value="${AV.length - 1}" data-end="1" aria-label="${esc(c.label)}, at most"></div></div>`
   : `<details class="fq ms" data-q="${c.id}"><summary><span class="fl">${esc(c.flabel || c.label)}</span><span class="mv" id="mv-${c.id}">all</span></summary>
       <div class="mo">${c.opts.map(([v, l]) => `<label><input type="checkbox" value="${esc(v)}"> ${esc(l)}</label>`).join("")}</div></details>`).join("");
-const OBJ = {figs: "the result figures", src: "Fig. 0", fm: "Fig. 1", rf: "Fig. 1b", fr: "Fig. 1c", mx: "Fig. 2", time: "Fig. 3", tbl: "the table"};
+const OBJ = {src: "Fig. 7", fm: "Fig. 1", rf: "Fig. 1b", fr: "Fig. 1c", mx: "Fig. 2", time: "Fig. 3", tbl: "the table"};
 function menuSync() {
   const k = nActive();
   fbtn.innerHTML = `Filters${k ? ` <span class="fn">${k}</span>` : ""}`;
   fbtn.classList.toggle("on", k > 0);
   // beside the button: the kind chosen and how many of it the global filters leave
-  document.getElementById("fsel").textContent = `Selected ${ocChip === "hazard" ? "hazards" : "incidents"}: ${pool().filter(matches).length}`;
+  const nSel = pool().filter(matches).length, fsel = document.getElementById("fsel");
+  fsel.dataset.o = chartedKind();
+  fsel.innerHTML = `<span class="fk">Selected ${chartedKind()}s</span> <b>${nSel}</b>${nSel < pool().length ? `<span class="fo"> of ${pool().length}</span>` : ""}`;
   fmenu.querySelectorAll("button[data-t]").forEach(b => { b.setAttribute("aria-pressed", b.dataset.t === tierChip);
     b.querySelector(".tn").textContent = ` · ${b.dataset.t === "all" ? pool().length : pool().filter(x => x.e === b.dataset.t).length}`; });
   fmenu.querySelectorAll("button[data-o]").forEach(b => b.setAttribute("aria-pressed", b.dataset.o === ocChip));
@@ -656,7 +658,7 @@ function menuSync() {
   // each chart's and the table's own switch
   document.querySelectorAll(".gt").forEach(el => { const g = el.dataset.g, on = USE[g];
     // what the chart counts, said on each; the result figures show both kinds
-    const what = g === "tbl" || g === "figs" ? "" : ocChip === "all" ? "Counts incidents only: the two are never added up" : say("Counts incidents");
+    const what = g === "tbl" ? "" : ocChip === "all" ? "Counts incidents only: the two are never added up" : say("Counts incidents");
     el.innerHTML = `${what ? `<span class="gcount">${what}</span>` : ""}<button type="button" class="gtog${k ? "" : " idle"}" data-g="${g}" aria-pressed="${on}" title="${on ? `Set the global filters aside for ${OBJ[g]} only` : `Apply the global filters to ${OBJ[g]} again`}">Global filters ${on ? "on" : "off"}${on && k ? ` · ${k}` : ""}</button>`; });
 }
 const setMenu = open => { fmenu.hidden = !open; fbtn.setAttribute("aria-expanded", open); };
