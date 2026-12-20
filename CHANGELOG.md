@@ -60,8 +60,9 @@ the method, the page. The commit history holds the detail.
 - In Fig. 2 a reader can tick several instances, which filters the whole report to incidents
   with any of them, show only the ticked rows, and sort the rows by the All column.
 - The choice between incidents and hazards, now called Outcome type and first in Filters,
-  changes the charts, not only the table. Each chart says which it counts. The two are never
-  added up.
+  changes the charts, not only the table. Each chart says which it counts. It shows one or
+  the other: the choice of both is gone. Beside the Filters button the top bar says which is
+  chosen and how many of it the filters leave.
 - The headline figures show incidents and hazards in two rows. In each, the total branches
   into failure modes, risk factors and attacks.
 - The column filters take several values at once, any of which passes. Agents is a slider

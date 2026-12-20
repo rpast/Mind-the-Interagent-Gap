@@ -618,7 +618,8 @@ function render() {
 // type, the counting method (presumed instances), the picked key and the column filters. Built once; menuSync shows the state.
 const fbtn = document.getElementById("fbtn"), fmenu = document.getElementById("fmenu");
 document.getElementById("f-tier").innerHTML = [["all", "All"], ...TIERS].map(([t, l]) => `<button class="chip" type="button" data-t="${t}">${l}<span class="tn"></span></button>`).join("");
-const OCCHIPS = [["incident", "Incidents", inc.length], ["hazard", "Hazards", haz.length], ["all", "Both", ALL.length]];
+// one kind at a time: the two are never shown or counted together
+const OCCHIPS = [["incident", "Incidents", inc.length], ["hazard", "Hazards", haz.length]];
 document.getElementById("f-oc").innerHTML = OCCHIPS.map(([o, l, n]) => n || o === "incident"
   ? `<button class="chip" type="button" data-o="${o}" aria-pressed="${o === ocChip}">${l} · ${n}</button>`
   : o === "hazard" ? `<button class="chip" type="button" data-o="${o}" aria-pressed="false" disabled>${l} · none yet</button>` : "").join("");
@@ -633,8 +634,10 @@ document.getElementById("f-cols").innerHTML = COLS.filter(c => c.filter).map(c =
 const OBJ = {figs: "the result figures", src: "Fig. 0", fm: "Fig. 1", rf: "Fig. 1b", fr: "Fig. 1c", mx: "Fig. 2", time: "Fig. 3", tbl: "the table"};
 function menuSync() {
   const k = nActive();
-  fbtn.innerHTML = `Filters${ocChip === "hazard" ? " · hazards" : ""}${k ? ` <span class="fn">${k}</span>` : ""}`;
-  fbtn.classList.toggle("on", k > 0 || ocChip === "hazard");
+  fbtn.innerHTML = `Filters${k ? ` <span class="fn">${k}</span>` : ""}`;
+  fbtn.classList.toggle("on", k > 0);
+  // beside the button: the kind chosen and how many of it the global filters leave
+  document.getElementById("fsel").textContent = `Selected ${ocChip === "hazard" ? "hazards" : "incidents"}: ${pool().filter(matches).length}`;
   fmenu.querySelectorAll("button[data-t]").forEach(b => { b.setAttribute("aria-pressed", b.dataset.t === tierChip);
     b.querySelector(".tn").textContent = ` · ${b.dataset.t === "all" ? pool().length : pool().filter(x => x.e === b.dataset.t).length}`; });
   fmenu.querySelectorAll("button[data-o]").forEach(b => b.setAttribute("aria-pressed", b.dataset.o === ocChip));

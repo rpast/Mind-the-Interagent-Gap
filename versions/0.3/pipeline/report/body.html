@@ -2,11 +2,12 @@
   <b>Multi-Agent Risk Index <span class="ver" id="ver"></span></b>
   <nav id="barnav" aria-label="Sections"><a href="#results">Results</a><a href="#fms">§1 Failure modes</a><a href="#matrix">§2 Instances</a><a href="#time">§3 Time</a><a href="#incidents">§4 All incidents</a><a href="#method">§5 Method</a><a href="#dictionary">§6 Data dictionary</a><a href="#sources">§7 Sources</a></nav>
   <button type="button" class="fbtn" id="fbtn" aria-expanded="false" aria-controls="fmenu">Filters</button>
+  <span class="fsel" id="fsel" aria-live="polite"></span>
   <button type="button" class="bmin" id="barmin" aria-controls="barnav"></button>
 </div>
   <div class="fmenu" id="fmenu" hidden role="dialog" aria-label="Filters">
     <p class="fm-note">These filters apply to every chart and to the table. Each chart, and the table, has its own switch to set them aside. <span id="f-n"></span></p>
-    <div class="fm-sec"><span class="lab">Outcome type</span><div class="chips" id="f-oc"></div><p class="fm-note">The charts and the table follow this choice. Both lists the two in the table; the charts then count incidents, since the two are never added up. The headline figures show both, each in its own row.</p></div>
+    <div class="fm-sec"><span class="lab">Outcome type</span><div class="chips" id="f-oc"></div><p class="fm-note">The charts and the table show one or the other, never the two together. The headline figures show both, each in its own row.</p></div>
     <div class="fm-sec"><span class="lab">Evidence type</span><div class="chips" id="f-tier"></div></div>
     <div class="fm-sec"><span class="lab">Counting method</span><div class="chips"><button type="button" class="chip" id="presumed" aria-pressed="true" title="I28 or I29, presumed by rule for an attack whose mechanism the source does not state: counted once, as its own row, or not at all">Presumed instances: counted</button></div></div>
     <div class="fm-sec"><span class="lab">Picked label</span><div id="f-sel"></div></div>

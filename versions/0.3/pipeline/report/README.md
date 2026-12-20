@@ -29,8 +29,9 @@ and Gate H make them admitted (`in_index`). Those decided out, out kept or uncle
 out of it entirely; they stay in `versions/0.3/out/incident_index.csv` with their outcome,
 and in their dossiers. The headline figures show both, each in its
 own row; the findings are over incidents. The outcome switch
-in Filters sets what the charts and the table count: incidents or hazards. The two are never
-added up in a chart: on "both" the table lists them all and the charts count incidents. With no
+in Filters sets what the charts and the table count: incidents or hazards, one at a time; the
+two are never shown together. Beside the Filters button the bar says which, and how many of
+it the global filters leave ("Selected hazards: 14"). With no
 hazard yet, the chip says "none yet" and cannot be clicked into an empty table.
 
 **The report always shows the labels, and never lets a proposal pass for a decision.**
@@ -85,7 +86,7 @@ report too.
   with no entry, theoretical in 0.3, is left out of the report: chips, legends and §6. They are set
   in the Filters menu under the top bar's button and apply to every chart and to the table.
   Each chart and the table has its own switch that sets them aside for it alone. The table's
-  outcome switch (incidents, hazards or both) and the presumed-instances switch live in the
+  outcome switch (incidents or hazards) and the presumed-instances switch live in the
   same menu; the outcome switch sets what the table and the charts count.
   The table itself carries no filters. The lede, the findings and the check line describe the
   whole index and are not filtered.
