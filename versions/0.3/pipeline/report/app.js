@@ -242,7 +242,7 @@ const L = view("rf");
 const rfRows = [...RFs.map(f => ({id: f.id, key: "rf:" + f.id, n: f.n, u: L.filter(x => x.rf.includes(f.id))})), {id: "none", key: "rf:none", n: "No risk factor", u: L.filter(x => !x.rf.length)}];
 document.getElementById("rfrows").innerHTML = barRows(rfRows, Math.max(1, ...rfRows.map(r => r.u.length)));
 const nRf = L.filter(x => x.rf.length).length;
-document.getElementById("rfcap").innerHTML = say(`<b>Fig. 1b</b> A count of incidents, not a score. ${nRf} of ${L.length} incidents have a risk factor, ${L.filter(x => x.rf.length > 1).length} of them more than one, so the rows add up to more than ${nRf}. Red marks a risk factor with no incident.${atkNote(L)}${pn(L, "rf") ? ` Risk factors${pn(L, "rf")}.` : ""}`);
+document.getElementById("rfcap").innerHTML = say(`<b>Fig. 1b</b> A count of incidents, not a score. ${nRf} of ${L.length} incidents have a risk factor, ${L.filter(x => x.rf.length > 1).length} of them more than one, so the rows add up to more than ${nRf}. A teal tag marks a risk factor with no incident.${atkNote(L)}${pn(L, "rf") ? ` Risk factors${pn(L, "rf")}.` : ""}`);
 }
 
 // §1 risk factor x failure mode. Each side has its None, or the incidents that carry one label
@@ -424,7 +424,7 @@ chartEl.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" rol
   ${bands}
   ${early ? `<line class="mark" x1="${xF}" x2="${xF}" y1="${T - 14}" y2="${H - B}"/>
   <text class="marktx" x="${xF - 6}" y="${T - 4}" text-anchor="end">${xF > 200 ? `Full AIID sourcing from ${FULL}` : `AIID from ${FULL}`}</text>` : ""}
-  <circle cx="${X(S)}" cy="${Y(cum)}" r="3.5" fill="var(--ink)"/>
+  <circle cx="${X(S)}" cy="${Y(cum)}" r="3.5" fill="var(--accent)"/>
   <text x="${X(S)}" y="${Y(cum) - 8}" text-anchor="end" style="fill:var(--ink)">${cum}</text></svg>`;
 chartEl.querySelectorAll("[data-f]").forEach(el => el.classList.toggle("sel", el.dataset.f === sel));
 document.getElementById("timecap").innerHTML = say(TIMECAP(before, slots));

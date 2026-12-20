@@ -61,6 +61,8 @@ the method, the page. The commit history holds the detail.
   added up, and the headline results always count incidents.
 - The dossiers of the older incidents now tell the context, the mechanism and the response,
   which many of them left empty.
+- New colours: black, white and three blues. A teal tag, not red, marks a risk or an instance
+  with no incident.
 - The page is always light, on a white background; it no longer turns dark with the
   reader's system.
 
