@@ -99,13 +99,15 @@ report too.
   most cases in view and the rest together), Attack kind or Agents (bins: 2, 3 to 5, 6 to 20,
   21 or more, unclear). The years before 2024 stay folded behind a link-like button; opened,
   one slot a year, faded behind a mark at 2024. Per quarter leaves them out while folded and
-  says so. The hatch is a dark and a light stripe, so it shows on every fill. It is not a group,
-  so it stays out of the legend, which holds only the split's groups; its swatch stands in the
-  caption's note on undated cases. The partial quarter is a dashed outline.
+  says so. Evidence types keep their fills from the other charts; every other split is a ramp
+  of the one blue, darkest first, so the agents' bins read in order, with unclear in grey and
+  the fourth step a pale fill, never white. Teal is never a group: it means the gap. A group
+  keeps its fill when another is absent. The partial quarter is a dashed outline.
 - A case dated to the year alone carries `pm`, the month the charts place it at, and `pb`,
   why: `period`, from `registry/date_placements.csv` (kept by hand, with the quote), or
-  `publication`, its canonical record's date. `PRED.q` counts it in that quarter; it is drawn
-  hatched in its group's segment and the table shows "placed". Rule:
+  `publication`, its canonical record's date. `PRED.q` counts it in that quarter. It is drawn
+  like any other case, since being placed is not a group: Fig. 4's caption names each one with
+  its month, and the table shows "placed". Rule:
   `versions/0.3/docs/definitions.md` § Dates.
 - A click on a label that a column filter can hold (failure mode, risk factor, instance,
   canonical source, check, record, source type, multi-agent basis, attack kind, or the

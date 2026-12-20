@@ -76,7 +76,8 @@ the method, the page. The commit history holds the detail.
   from reading more sources.
 - A case whose sources give no month keeps its year as its date, and the trend chart places
   it at the last month of the period its source gives, or else at the month the source was
-  published. It is drawn hatched, the table shows the month, and the method states the rule.
+  published. The chart's caption names each such case with its month, the table shows the
+  month, and the method states the rule.
   Four cases are placed so.
 - A label clicked anywhere in the report now shows ticked in its list in Filters, such as
   FM2 under Failure mode; clicks on different labels add up as filters.
@@ -125,9 +126,9 @@ the method, the page. The commit history holds the detail.
   kind, and Source kind is Source type. The method figure is Fig. 5.
 - The instance matrix folds away the instances no case carries, says how many there are, and
   shows them on request.
-- Trends labels its switches, Count and Split by, and joins each into one control. The hatch
-  for undated cases shows on every fill, and its swatch stands in the caption's note. The
-  partial quarter is a dashed outline.
+- Trends labels its switches, Count and Split by, and joins each into one control. Splits
+  other than evidence type are shades of one blue, darkest first, with unclear in grey; teal,
+  which marks a gap, no longer fills a group. The partial quarter is a dashed outline.
 - On a phone the table becomes one card per case, sorted by a select.
 - Small text is at least 11px, zero cells and dark-mode fills and rules have more contrast,
   and a keyboard user keeps focus on the item they picked.

@@ -452,9 +452,12 @@ const groupsOf = V => {
     if (Object.keys(by).length > 3) g.push({id: "other", name: "Other sources", cls: "sf-3", test: x => !top.includes(x.c)});
     return g;
   }
-  if (tSplit === "kind") return Object.keys(KIND).filter(k => V.some(x => x.a === k))
-    .map((k, i) => ({id: k, name: KIND[k][0], cls: `sf-${i}`, test: x => x.a === k}));
-  if (tSplit === "agents") return AGBINS.filter(b => V.some(b.test)).map((b, i) => ({...b, cls: `sf-${i}`}));
+  // the ramp's step by place in the full list, so a group keeps its fill when another is absent;
+  // unclear is grey
+  const rampOf = (id, i) => id === "unclear" ? "sf-u" : `sf-${Math.min(i, 3)}`;
+  if (tSplit === "kind") return Object.keys(KIND).map((k, i) => ({id: k, name: KIND[k][0], cls: rampOf(k, i), test: x => x.a === k}))
+    .filter(g => V.some(g.test));
+  if (tSplit === "agents") return AGBINS.map((b, i) => ({...b, cls: rampOf(b.id, i)})).filter(b => V.some(b.test));
   return [{id: "all", name: "", cls: "tf-total", test: () => true}];
 };
 // the agent counts in bins, n+ read as n; an unclear count in a bin of its own
@@ -469,7 +472,7 @@ const TIMECAP = (before, slots, pl, V) => {
   return `<b>Fig. 4</b> ${tMode === "bars" ? "Incidents each quarter" : "The running total of incidents"}${{tier: ", by evidence type", src: ", by canonical source; the three that give the most, then the rest together", kind: ", by attack kind", agents: ", by the number of agents, n+ counted as n"}[tSplit] || ""}. Click a quarter or a year to filter.<ul class="capnotes">` +
     (inYl.length * 3 > V.length && V.length > 4 ? li(`The latest year`, `${inYl.length} of ${V.length} incidents are dated ${yl}, ${inYl.filter(x => x.c === "aiid").length} of them from AIID. The sources read change over time, so a cluster in the latest year is not by itself a trend.`) : "") +
     (y0 < FULL ? li(`Before ${FULL}`, `${nOf(before, "incident")} predate${before === 1 ? "s" : ""} ${FULL}, when full AIID sourcing begins. Each was flagged or found by hand, so the years before ${FULL} are sampled, not screened. ${early ? "They are drawn faded, one slot a year." : tMode === "bars" ? "They are not drawn; the button shows them." : "The line starts at their count."}`) : "") +
-    (pl.length ? li("No month", `${nOf(pl.length, "incident")} ${pl.length === 1 ? "has" : "have"} no month in any source. Each is placed at the last month of the period its source gives, or else at the month the source was published${tMode === "bars" ? `, and drawn hatched <i class="sw plsw" aria-hidden="true"></i> within its group` : ""}: ${pl.map(x => `${x.k}, ${x.pm}`).join("; ")}. See <a href="#undated">Undated events</a> in §6.`) : "") +
+    (pl.length ? li("No month", `${nOf(pl.length, "incident")} ${pl.length === 1 ? "has" : "have"} no month in any source. Each is placed at the last month of the period its source gives, or else at the month the source was published: ${pl.map(x => `${x.k}, ${x.pm}`).join("; ")}. See <a href="#undated">Undated events</a> in §6.`) : "") +
     (un.length ? li("The ? slot", `It holds the incidents whose source gives the year only, in ${un.map(s => s.y).join(", ")}. It stands after the year's last quarter, not at a date.`) : "") +
     li("The last quarter", `The index runs to ${D.asof}, so the last quarter is partial${ocChip === "hazard" ? `. Most hazards are studies, placed at their publication date: the bars show when they were published, not how often such failures happen.` : `. AIID adds incidents some time after they happen, so the latest ones are undercounted.`}`) +
     li("Reading the counts", `With a few incidents a quarter, one quarter says little. The counts are frequencies among reported events, not rates. The number of multi-agent deployments is unknown, and the sources do not hold every report. Part of any rise may come from this index reading more sources, not from more failures.`) + `</ul>`;
@@ -485,7 +488,7 @@ earlyBtn.textContent = early ? `Hide the years ${y0}–${FULL - 1}` : say(`Show 
 document.querySelectorAll("#timemode button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === tMode));
 document.querySelectorAll("#timesplit button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === tSplit));
 // each slot's count per group
-slots.forEach(s => { const [k, v] = parts(s.key)[0]; const l = V.filter(PRED[k](v)); s.n = l.length; s.g = G.map(g => l.filter(g.test).length); s.pg = G.map(g => l.filter(x => x.pm && g.test(x)).length); s.pl = l.filter(x => x.pm).length; });
+slots.forEach(s => { const [k, v] = parts(s.key)[0]; const l = V.filter(PRED[k](v)); s.n = l.length; s.g = G.map(g => l.filter(g.test).length); s.pl = l.filter(x => x.pm).length; });
 const cum0 = early || tMode === "bars" ? 0 : before;
 const g0 = G.map(g => early || tMode === "bars" ? 0 : V.filter(x => +x.d.slice(0, 4) < FULL && g.test(x)).length);
 const N = Math.max(1, tMode === "bars" ? Math.max(...slots.map(s => s.n)) : cum0 + slots.reduce((a, s) => a + s.n, 0));
@@ -499,10 +502,7 @@ if (tMode === "bars") {
   const bw = Math.max(2, Math.min(w - Math.min(8, w * .3), 44)), off = (w - bw) / 2;
   marks = slots.map((s, i) => { let acc = 0;
     return s.g.map((k, j) => { if (!k) return ""; const y1 = Y(acc + k), y2 = Y(acc); acc += k;
-      // the cases placed without a month, hatched at the top of their own group's segment
-      const p = s.pg[j], yp = Y(acc - k + (k - p));
-      return `<rect class="tb ${G[j].cls}" x="${(X(i) + off).toFixed(1)}" y="${y1}" width="${bw.toFixed(1)}" height="${(y2 - y1).toFixed(1)}"/>` +
-        (p ? `<rect class="plc" x="${(X(i) + off).toFixed(1)}" y="${y1}" width="${bw.toFixed(1)}" height="${(yp - y1).toFixed(1)}"/>` : ""); }).join("") +
+      return `<rect class="tb ${G[j].cls}" x="${(X(i) + off).toFixed(1)}" y="${y1}" width="${bw.toFixed(1)}" height="${(y2 - y1).toFixed(1)}"/>`; }).join("") +
       (s.n && w >= 12 ? `<text class="tv" x="${X(i + 0.5)}" y="${Y(s.n) - 4}" text-anchor="middle">${s.n}</text>` : ""); }).join("");
   total = V.length;
 } else {
@@ -518,7 +518,8 @@ if (tMode === "bars") {
   if (G.length === 1) marks = `<path class="ar" d="M${X(0)} ${Y(0)}L${d.slice(1)}L${X(S)} ${Y(0)}Z"/>`;
   total = stackAt(G.length - 1, S);
   marks += `<path class="ln" d="${d}"/>` + `<circle cx="${X(S)}" cy="${Y(total)}" r="3.5" fill="var(--accent)"/><text x="${X(S)}" y="${Y(total) - 8}" text-anchor="end" style="fill:var(--ink)">${total}</text>` +
-    (cum0 ? `<text x="${X(0) + 4}" y="${Y(cum0) - 6}">${cum0} earlier</text>` : "");
+    // above the first two steps, which the label spans, clear of the line
+    (cum0 ? `<text x="${X(0) + 4}" y="${Y(stackAt(G.length - 1, Math.min(2, S))) - 6}">${cum0} earlier</text>` : "");
 }
 // slot labels only where they fit; year labels below, the early ones thinned so they never touch
 const bands = slots.map((s, i) => `<g class="band${s.n ? "" : " empty"}"${s.n ? ` data-f="${s.key}" tabindex="0" role="button" aria-label="${s.name}: ${say(nOf(s.n, "incident"))}"` : ""}><rect x="${X(i)}" y="${T}" width="${w.toFixed(1)}" height="${H - T - B}"/><title>${s.name}: ${say(nOf(s.n, "incident"))}${s.pl ? `, ${s.pl} placed without a month` : ""}${G.length > 1 && s.n ? " · " + G.map((g, j) => s.g[j] ? `${g.name} ${s.g[j]}` : "").filter(Boolean).join(", ") : ""}</title>${s.lab === "?" || s.lab && w >= s.lab.length * 7 + 2 ? `<text x="${X(i + 0.5)}" y="${H - B + 15}" text-anchor="middle">${s.lab}</text>` : ""}</g>`).join("");
@@ -530,7 +531,6 @@ const years = [...new Set(slots.map(s => s.y))].map(y => {
     (y > FULL ? `<line class="ax" x1="${X(a)}" x2="${X(a)}" y1="${T}" y2="${H - B + 18}"/>` : ""); }).join("");
 const iPart = slots.findIndex(s => s.key === `q:${qOf(D.asof)}`);
 chartEl.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="group" aria-label="${tMode === "bars" ? say("Incidents") + " each quarter" : "Cumulative " + say("incidents")}, ${slots[0].name} to ${slots[S - 1].name}">
-  <defs><pattern id="plh" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0.6" y1="0" x2="0.6" y2="5" class="plh"/><line x1="1.8" y1="0" x2="1.8" y2="5" class="plh2"/></pattern></defs>
   ${ticksY.map(n => `<line class="ax" x1="${L}" x2="${W - R}" y1="${Y(n)}" y2="${Y(n)}"/><text x="${L - 8}" y="${Y(n) + 4}" text-anchor="end">${n}</text>`).join("")}
   ${iPart >= 0 ? `<rect class="part" x="${X(iPart)}" y="${T}" width="${w.toFixed(1)}" height="${H - T - B}"/><text x="${X(iPart + 1)}" y="${T - 22}" text-anchor="end">partial</text>` : ""}
   ${years}
@@ -541,7 +541,6 @@ chartEl.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" rol
   <text class="marktx" x="${xF - 6}" y="${T - 4}" text-anchor="end">${xF > 200 ? `Full AIID sourcing from ${FULL}` : `AIID from ${FULL}`}</text>` : ""}
   ${tMode === "bars" && !early && before ? `<text x="${L + 4}" y="${T - 4}">${before} earlier, not drawn</text>` : ""}</svg>`;
 chartEl.querySelectorAll("[data-f]").forEach(el => el.classList.toggle("sel", keyActive(el.dataset.f)));
-// the legend holds the split's groups only; the hatch is not a group, its swatch is in the caption's note
 document.getElementById("timekey").innerHTML = G.length > 1 ? G.map(g => `<span class="keyitem"><i class="sw ${g.cls}"></i>${esc(g.name)}</span>`).join("") : "";
 document.getElementById("timecap").innerHTML = say(TIMECAP(before, slots, V.filter(x => x.pm), V));
 }

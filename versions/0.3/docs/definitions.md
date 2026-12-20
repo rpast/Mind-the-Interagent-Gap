@@ -606,8 +606,10 @@ sources give no month is placed at a month, without changing its date:
 2. otherwise, the month its canonical record was published, which can only be later than the
    event.
 
-The report draws a placed incident hatched, shows the month it is placed at beside its date,
-and says so in its method. The CSV carries the month as `date_placed`, and the rule as
+The report names each placed incident, with its month, in the trend chart's caption, shows
+the month it is placed at beside its date in the table, and says so in its method. It is
+drawn like any other incident: no hatch, since being placed is not one of the chart's groups
+(changed 2026-12-20). The CSV carries the month as `date_placed`, and the rule as
 `date_placed_basis` (`period` or `publication`). First applied to MARI-0048 and MARI-0441
 (publication) and MARI-0051 and MARI-0504 (period).
 
