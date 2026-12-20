@@ -10,6 +10,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<script>try { if (localStorage.getItem("mari-theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}</script>
 <style>
 /* Layout: one narrow column of numbered sections (§), each a window with its label on a title
    tab, and in it a short declarative headline, one figure, one caption. Five colours, one role each
@@ -29,8 +30,16 @@
   --sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
   --mono: "IBM Plex Mono", Menlo, "DejaVu Sans Mono", monospace;
 }
-/* always light: the page has no dark theme, whatever the reader's system or the host page asks for */
+/* light by default, whatever the reader's system or the host page asks for; dark only when the
+   reader picks it with the switch in the top bar (kept in the browser). The dark theme keeps the
+   five roles: Carbon Black the page, near white the text, a lighter Baltic Blue for what a reader
+   acts on, a deep Powder Blue the middle fill, Pacific Blue the gap and dashed lines */
 html { color-scheme: only light !important; background: var(--paper); }
+:root[data-theme="dark"] {
+  --paper: #1b1b1b; --ink: #ececec; --ink-2: #a9adb2; --rule: #3a4b60; --tone: #639fab;
+  --gap: #2b4a50; --accent: #79a9dc; --on-accent: #10161d;
+  --wash: #34506f; --wash-2: #232c36; }
+:root[data-theme="dark"] { color-scheme: only dark !important; }
 
 * { box-sizing: border-box; }
 body { background: var(--paper); color: var(--ink); font: 15px/1.55 var(--sans); }
@@ -52,7 +61,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 /* the bar folds to one line, its title and Filters, by the button at its right end */
 .bmin { position: absolute; bottom: 13px; right: max(16px, env(safe-area-inset-right, 0px)); width: 32px; height: 28px; padding: 0; font: 13px/1 var(--mono); background: var(--paper); color: var(--ink); border: 1px solid var(--ink); border-radius: 3px; cursor: pointer; }
 .bmin:hover, .bmin:focus-visible { border-color: var(--accent); color: var(--accent); }
-.bar.min .wrap { flex-wrap: nowrap; align-items: center; gap: 12px; padding-block: 6px; padding-right: calc(max(16px, env(safe-area-inset-right, 0px)) + 44px); }
+.bar.min .wrap { flex-wrap: nowrap; align-items: center; gap: 12px; padding-block: 6px; padding-right: calc(max(16px, env(safe-area-inset-right, 0px)) + 84px); }
 .bar.min nav, .bar.min b .ver { display: none; }
 .bar.min b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bar.min .fbtn { margin-block: 0; flex: none; }
@@ -62,14 +71,13 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .fbtn.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .fbtn .fn { font-weight: 600; margin-left: 4px; }
 /* beside Filters: the outcome type chosen and how many match */
-.fsel { margin-block: 8px 4px; align-self: center; display: inline-flex; align-items: baseline; gap: 6px; padding: 3px 9px; border: 1px solid var(--accent); border-left-width: 4px; border-radius: 3px; background: var(--wash-2); font: 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); white-space: nowrap; }
-.fsel b { font: 600 15px/1 var(--mono); letter-spacing: 0; color: var(--accent); }
-.fsel .fo { color: var(--ink-2); text-transform: none; letter-spacing: 0; }
-/* hazards in the other blue, so a switch of the outcome type shows at a glance */
-.fsel[data-o="hazard"] { border-color: var(--tone); background: var(--gap); }
-.fsel[data-o="hazard"] b { color: var(--ink); }
+.fsel { margin-block: 8px 4px; align-self: center; font: 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); white-space: nowrap; }
+/* the light and dark switch, left of the fold button */
+.btheme { position: absolute; bottom: 13px; right: calc(max(16px, env(safe-area-inset-right, 0px)) + 40px); width: 32px; height: 28px; padding: 0; font: 14px/1 var(--mono); background: var(--paper); color: var(--ink); border: 1px solid var(--ink); border-radius: 3px; cursor: pointer; }
+.btheme:hover, .btheme:focus-visible { border-color: var(--accent); color: var(--accent); }
+.bar.min .btheme { bottom: 6px; }
 /* folded on a narrow screen: the title keeps a line of its own, Filters and the selection below */
-@media (max-width: 640px) { .bar.min .wrap { flex-wrap: wrap; row-gap: 6px; } .bar.min b { flex: 1 1 100%; } }
+@media (max-width: 640px) { .bar.min .wrap { flex-wrap: wrap; row-gap: 6px; padding-right: max(16px, env(safe-area-inset-right, 0px)); } .bar.min b { flex: 1 1 100%; padding-right: 84px; } .bar.min .btheme, .bar.min .bmin { top: 6px; bottom: auto; } }
 .bar.min .fsel { margin-block: 0; flex: none; }
 .fmenu { position: absolute; top: 100%; left: max(16px, env(safe-area-inset-left, 0px), calc(50% - 424px)); z-index: 30; width: min(640px, calc(100vw - 32px));
   max-height: calc(100dvh - var(--barh, 40px) - 16px); overflow: auto; overscroll-behavior: contain; background: var(--paper); border: 1px solid var(--ink);
@@ -103,9 +111,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .rr input[type=range] { position: absolute; left: 0; top: 0; width: 100%; height: 22px; margin: 0; padding: 0; border: 0; background: none; pointer-events: none; -webkit-appearance: none; appearance: none; }
 .rr input[type=range]::-webkit-slider-runnable-track { background: none; height: 22px; }
 .rr input[type=range]::-moz-range-track { background: none; }
-.rr input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; pointer-events: auto; width: 16px; height: 16px; margin-top: 3px; border-radius: 50%; background: var(--accent); border: 2px solid #fff; box-shadow: 0 0 0 1px var(--accent); cursor: pointer; }
-.rr input[type=range]::-moz-range-thumb { pointer-events: auto; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 2px solid #fff; box-shadow: 0 0 0 1px var(--accent); cursor: pointer; }
-.rr input[type=range]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 2px #222222; }
+.rr input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; pointer-events: auto; width: 16px; height: 16px; margin-top: 3px; border-radius: 50%; background: var(--accent); border: 2px solid var(--paper); box-shadow: 0 0 0 1px var(--accent); cursor: pointer; }
+.rr input[type=range]::-moz-range-thumb { pointer-events: auto; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 2px solid var(--paper); box-shadow: 0 0 0 1px var(--accent); cursor: pointer; }
+.rr input[type=range]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 2px var(--ink); }
 .fm-act { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
 /* each chart's and the table's own switch for the global filters */
 .gt { display: flex; justify-content: flex-end; margin: 8px 0 4px; }
@@ -323,7 +331,7 @@ table.mx2.fr { max-width: 720px; }
 .inc tr.fr input:focus, .inc tr.fr select:focus { border-color: var(--ink); outline: none; }
 .inc tr.fr th:nth-child(2) input { max-width: 260px; }
 
-/* §5 method flowchart. Actor is the encoding: script outline, model dashed, rule grey, person ink. */
+/* §6 method flowchart. Actor is the encoding: script outline, model dashed, rule grey, person ink. */
 .flow { margin: 8px 0 0; }
 .flow svg.fc { display: block; width: 100%; max-width: 640px; height: auto; }
 /* shrunk to a phone its text cannot be read: there it keeps its size and scrolls sideways */

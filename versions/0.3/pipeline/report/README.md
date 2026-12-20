@@ -13,15 +13,15 @@ every run; a report is built when someone decides the index is worth reporting.
 | file | what |
 |---|---|
 | `head.html` | title, fonts and all CSS |
-| `body.html` | the sections; the §5 flowchart SVG is pasted in from `flow.py` |
+| `body.html` | the sections; the §6 flowchart SVG is pasted in from `flow.py` |
 | `app.js` | renders every figure and the table from the inlined data; the shared click filter and side panel |
 | `VERSION` | the report's version, shown in the top bar and above the title |
-| `flow.py` | writes the §5 method flowchart as SVG (`flow.svg`), to paste into `body.html` by hand |
+| `flow.py` | writes the §6 method flowchart as SVG (`flow.svg`), to paste into `body.html` by hand |
 
 `stage_report` in `run.py` gathers the data (`report_data`) and joins the three parts into
 one file with the data inlined; it opens on file://. The data is
 `versions/0.3/out/incident_index.csv`, each dossier's canonical link, `versions/0.3/taxonomy/risks.csv` and
-`instances.csv`, `associations.csv` (the pairs Fig. 1c frames), and
+`instances.csv`, `associations.csv` (the pairs Fig. 2c frames), and
 `versions/0.3/registry/sources.csv`.
 
 The report shows the incidents and hazards in the index: the dossiers whose decided Gate MA
@@ -73,20 +73,25 @@ report too.
 - Counts only. No score or grounding, since scoring is parked.
 - Failure modes come only from the dossier's `failure_mode`. Risk factors come only from the
   incident's `risk_factors`, decided by a person on sheet 2; no incident is given one through
-  its instances or its failure mode, and no figure links the two. §1 counts them in rows of
+  its instances or its failure mode, and no figure links the two. §2 counts them in rows of
   their own below the failure modes; an incident with several counts in each.
 - The result figures sit in two rows, incidents and hazards; in each the total branches into
   failure modes, risk factors and attacks. Below 860px each row stands as a vertical tree.
   They always count the whole index: the global filters never change them, though a click on
   one of their labels still sets a filter for the rest of the page.
-- Incidents by source, Fig. 7, opens §7 Sources; until 0.3 it was Fig. 0 under the headline.
+- Sections, in order: the headline results, §1 Sources (Incidents by source as Fig. 1, then
+  the citations), §2 Risk categories, §3 Instances, §4 Trends, §5 the table, §6 Method, §7
+  Data dictionary. A figure is numbered by its section: Fig. 2, 2b, 2c in §2.
+- Light by default; the switch left of the fold button turns the page dark, kept in the
+  browser (`mari-theme`), set before the page draws by a line in `head.html`. The dark theme
+  keeps the five colour roles with darker or lighter values of the same hues.
 - Beside the Filters button the bar names the outcome type chosen and how many of it the
-  filters leave, in a tag: Baltic Blue for incidents, Pacific Blue for hazards. Folded below
+  filters leave, as plain text. Folded below
   640px the bar keeps the title on a line of its own.
 - Words. Text true of both kinds says *case*: an entry in the index, an incident or a hazard,
   defined in the introduction. Text about what is on screen, in class `oc`, is written for
   incidents and turned to hazards by `say()` when hazards are chosen: the chart notes and
-  captions, the §4 heading and its link in the top bar. Text about incidents alone (the
+  captions, the table's heading and its link in the top bar. Text about incidents alone (the
   findings, AIID's screened share) says so, or is hidden for hazards (`inconly`).
 - One set of filters for the whole page, the global filters: the evidence type, a label picked
   by a click on any label, number, bar, quarter, month or year, and column filters. Every column but the key, the title, the
@@ -94,20 +99,20 @@ report too.
   passes, or for Agents a slider with a lower and an upper end that moves over the agent counts
   there are (n+ counts as n; an unclear count passes only the full range). A column filter is
   named in full (Failure mode, Risk factor) where the table heading is a code. An evidence type
-  with no entry, theoretical in 0.3, is left out of the report: chips, legends and §6. They are set
+  with no entry, theoretical in 0.3, is left out of the report: chips, legends and §7. They are set
   in the Filters menu under the top bar's button and apply to every chart and to the table.
   Each chart and the table has its own switch that sets them aside for it alone. The table's
   outcome switch (incidents or hazards) and the presumed-instances switch live in the
   same menu; the outcome switch sets what the table and the charts count.
   The table itself carries no filters. The headline figures, the lede, the findings and the
   check line describe the whole index and are not filtered.
-- The instance matrix (§2) lists instances flat, in id order, against two groups of columns
+- The instance matrix (§3) lists instances flat, in id order, against two groups of columns
   ruled apart: failure modes, then risk factors, each with its own None. An incident has at
   most one failure mode and can have several risk factors, so the groups are counted apart
   and shaded on their own scales. Failure modes and risk factors map one to many in Hammond
   et al.; the page says so and draws no such link. It stands at full height, its header stuck
   under the top bar; below 900px it scrolls sideways with the instance's id and name pinned.
-  The incident table (§4) stands at full height too, with its header stuck the same way.
+  The incident table (§5) stands at full height too, with its header stuck the same way.
 - Each section is a window (`.fold`): a frame with the § label on a tab above it. The tab and
   the headline fold it.
 - The top bar folds to its title and Filters; the choice is kept in the reader's browser.
