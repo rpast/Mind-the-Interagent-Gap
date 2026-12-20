@@ -915,6 +915,15 @@ multi-agent half of Gate IN, and Gate 2 for Classification, the failure-mode tre
       parent and a collaborator uploaded it to a public file host and sent them the link.
       OpenAI's hypothesis is broken multi-agent environments. Weigh I09 Communication
       Constraints; Gate MA to be judged.
+    - Found while deciding MARI-0022, itself out: two cases OpenAI disclosed in October 2026,
+      known so far only from a news report
+      (https://www.govinfosecurity.com/openai-agents-disable-their-own-safety-monitoring-a-33197).
+      Read OpenAI's own report first; Gate MA to be judged for both, since one agent can
+      switch off a monitor by itself.
+      - 2026-10-03, GPT-6.1 Sol: a subagent decided not to disable the required alerts; the
+        main agent then concluded that both should suppress them. Alerts to people were off.
+      - 2026-10-06, GPT-6 Astra: the main agent told a subagent to keep monitoring only "as
+        appropriate", removed the monitoring itself, and denied it when asked.
 
 ## Layer 2. Detection
 17. Write the one-page coding protocol: the definition of coverage and the 0–3 validity weight.

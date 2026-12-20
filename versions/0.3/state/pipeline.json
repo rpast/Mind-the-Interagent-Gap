@@ -1,6 +1,6 @@
 {
   "generated": "2026-12-20",
-  "generated_at": "2026-12-20T14:28",
+  "generated_at": "2026-12-20T16:19",
   "incidents": [
     {
       "actor_count": "2+",
@@ -736,10 +736,10 @@
       "last_verified": "2026-12-02",
       "ma_basis": "",
       "mari_key": "MARI-0145",
-      "multi_agent": "unclear",
+      "multi_agent": "False",
       "multi_agent_label_source": "ours",
       "occurrence_date": "2024-12-27",
-      "outcome": "review",
+      "outcome": "out",
       "path": "versions/0.3/incidents/MARI-0145.md",
       "primary_source_kind": "news",
       "primary_url": "https://techcrunch.com/2024/12/31/a-waymo-robotaxi-and-a-serve-delivery-robot-collided-in-los-angeles/",
@@ -1137,17 +1137,17 @@
       "external_record_departure": "",
       "failure_mode": "",
       "first_seen": "2026-10-26",
-      "harm": "",
+      "harm": "none",
       "instances": "I36",
       "instances_presumed": "",
       "interaction_kind": "communication",
       "last_verified": "2026-10-26",
-      "ma_basis": "",
+      "ma_basis": "shown",
       "mari_key": "MARI-0007",
-      "multi_agent": "unclear",
+      "multi_agent": "True",
       "multi_agent_label_source": "ours",
       "occurrence_date": "2025-08",
-      "outcome": "review",
+      "outcome": "out_kept",
       "path": "versions/0.3/incidents/MARI-0007.md",
       "primary_source_kind": "",
       "primary_url": "",
@@ -2606,10 +2606,10 @@
       "last_verified": "2026-10-25",
       "ma_basis": "",
       "mari_key": "MARI-0022",
-      "multi_agent": "unclear",
+      "multi_agent": "False",
       "multi_agent_label_source": "ours",
       "occurrence_date": "2026-07-24",
-      "outcome": "review",
+      "outcome": "out",
       "path": "versions/0.3/incidents/MARI-0022.md",
       "primary_source_kind": "",
       "primary_url": "",
@@ -2708,10 +2708,10 @@
       "last_verified": "2026-10-25",
       "ma_basis": "",
       "mari_key": "MARI-0025",
-      "multi_agent": "unclear",
+      "multi_agent": "False",
       "multi_agent_label_source": "ours",
       "occurrence_date": "2026-08-07",
-      "outcome": "review",
+      "outcome": "out",
       "path": "versions/0.3/incidents/MARI-0025.md",
       "primary_source_kind": "",
       "primary_url": "",
@@ -4057,9 +4057,9 @@
       },
       {
         "eq": "in scope = proposed + already listed + waiting",
-        "lhs": 127,
+        "lhs": 128,
         "ok": true,
-        "rhs": 127
+        "rhs": 128
       },
       {
         "eq": "dossier verdicts add up",
@@ -4096,12 +4096,12 @@
       "FM1": 12,
       "FM2": 6,
       "FM3": 9,
-      "none": 42
+      "none": 43
     },
     "dossier_scope": {
-      "in": 69,
-      "out": 26,
-      "unclear": 4
+      "in": 70,
+      "out": 29,
+      "unclear": 0
     },
     "dossiers": 99,
     "dossiers_by_canonical": {
@@ -5476,14 +5476,14 @@
                 "tech": "review_why evidence type not derivable"
               },
               {
-                "label": "Gate H: unclear whether the failure did harm",
-                "n": 6,
-                "tech": "review_why harm_status"
-              },
-              {
                 "label": "Classification: unclear whether cooperation was expected",
                 "n": 6,
                 "tech": "review_why cooperation_expected"
+              },
+              {
+                "label": "Gate H: unclear whether the failure did harm",
+                "n": 6,
+                "tech": "review_why harm_status"
               },
               {
                 "label": "agent count 1, reading unknown",
@@ -5878,14 +5878,14 @@
                 "tech": "incident_outcome hazard (ledger)"
               },
               {
-                "label": "Out: not multi-agent",
-                "n": 26,
-                "tech": "incident_outcome out (ledger)"
+                "label": "Out, kept: multi-agent, no harm possible",
+                "n": 1,
+                "tech": "incident_outcome out_kept (ledger)"
               },
               {
-                "label": "Review: Gate MA or Gate H unclear",
-                "n": 4,
-                "tech": "incident_outcome review (ledger)"
+                "label": "Out: not multi-agent",
+                "n": 29,
+                "tech": "incident_outcome out (ledger)"
               }
             ],
             "title": "Dossiers, by the outcome of the person's Gate IN decisions"
@@ -5926,7 +5926,7 @@
             "rows": [
               {
                 "label": "In scope in a person's dossier",
-                "n": 116,
+                "n": 117,
                 "tech": "dossier multi_agent true, ours"
               },
               {
@@ -5936,7 +5936,7 @@
               },
               {
                 "label": "The dossier already lists them",
-                "n": 37,
+                "n": 38,
                 "tech": "dossier instances"
               },
               {
@@ -6107,12 +6107,7 @@
               },
               {
                 "label": "6 Incident: out",
-                "n": 26,
-                "tech": "ledger stage"
-              },
-              {
-                "label": "6 Incident: review",
-                "n": 4,
+                "n": 30,
                 "tech": "ledger stage"
               },
               {
@@ -6225,7 +6220,7 @@
       "dossier_records": 146,
       "extracted": 595,
       "in_dossier_already": 65,
-      "in_scope": 127,
+      "in_scope": 128,
       "incidents": 99,
       "incidents_in_scope": 69,
       "instance_records": 89,

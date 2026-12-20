@@ -1150,7 +1150,7 @@
    "ma_proposed": "unclear",
    "harm_proposed": "done",
    "duplicate_of_proposed": "MARI-0145",
-   "ma_decision": "unclear",
+   "ma_decision": "no",
    "harm_decision": "",
    "ask": "incident"
   },
@@ -3686,7 +3686,7 @@
    "ma_proposed": "yes",
    "harm_proposed": "unclear",
    "duplicate_of_proposed": "MARI-0025",
-   "ma_decision": "unclear",
+   "ma_decision": "no",
    "harm_decision": "",
    "ask": "incident"
   },
@@ -3694,8 +3694,8 @@
    "ma_proposed": "yes",
    "harm_proposed": "unclear",
    "duplicate_of_proposed": "MARI-0007",
-   "ma_decision": "unclear",
-   "harm_decision": "",
+   "ma_decision": "yes",
+   "harm_decision": "none",
    "ask": "incident"
   },
   "MARI-0011": {
@@ -4132,9 +4132,9 @@
   },
   "MARI-0022": {
    "ma_proposed": "unclear",
-   "harm_proposed": "",
+   "harm_proposed": "unclear",
    "duplicate_of_proposed": "MARI-0022",
-   "ma_decision": "unclear",
+   "ma_decision": "no",
    "harm_decision": "",
    "ask": "incident"
   },
