@@ -8,7 +8,7 @@ instances.
 ## Read the report: the Multi-Agent Risk Index
 
 **[Latest report, version 0.3](https://rpast.github.io/Mind-the-Interagent-Gap/)** ·
-[changelog](CHANGELOG.md) · [also on claude.ai](https://claude.ai/artifact/G3KdUPig9twkMrjEjBtdD8)
+[changelog](CHANGELOG.md)
 
 > **Work in progress.** The report is still being built. Its incidents, labels and counts
 > can change from one version to the next.
