@@ -242,6 +242,13 @@ table.mx2 { border-collapse: collapse; width: 100%; font-size: 13.5px; table-lay
 .mx2 td.num .d3 { background: var(--ink); color: var(--paper); }
 .mx2 td.num.zero { color: var(--rule); }
 .mx2 td.tot { border-left: 1px solid var(--rule); }
+/* Fig. 1c, risk factor x failure mode: a dashed frame is a pair the paper links */
+table.mx2.fr { max-width: 720px; }
+.fr thead th.num, .fr td.num { width: 88px; }
+.fr thead th.num small { display: block; font: 400 10px/1.3 var(--mono); letter-spacing: 0; text-transform: none; }
+.fr td.num div { display: inline-block; padding: 3px 5px; border: 1px dashed transparent; }
+.fr td.num .lk { border-color: var(--tone); }
+.fr tr.last td { border-top: 1px solid var(--rule); }
 .mx2 tr.z td.nm { color: var(--ink-2); }
 .mx2 tr.z td.tot span { color: var(--gap); }
 .mx2 .ours { font: 10px var(--mono); letter-spacing: .08em; color: var(--ink-2); margin-left: 6px; }
@@ -388,6 +395,8 @@ table.inc thead { position: sticky; top: var(--headtop, 0px); z-index: 2; }
   .mx2 thead th.num, .mx2 td.num { width: 34px; }
   .mx2 td.id { width: 30px; padding-left: 0; font-size: 11px; }
   .mx2 td.num span, .mx2 td.num .hit { min-width: 22px; }
+  .fr thead th.num, .fr td.num { width: 52px; }
+  .fr thead th.num small { display: none; }
   .mx2 .ours { display: block; margin-left: 0; }
 }
 .mx2 thead th, table.inc thead th { background: var(--paper); box-shadow: inset 0 -1px 0 var(--ink); }

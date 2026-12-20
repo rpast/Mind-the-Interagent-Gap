@@ -21,7 +21,8 @@ every run; a report is built when someone decides the index is worth reporting.
 `stage_report` in `run.py` gathers the data (`report_data`) and joins the three parts into
 one file with the data inlined; it opens on file://. The data is
 `versions/0.3/out/incident_index.csv`, each dossier's canonical link, `versions/0.3/taxonomy/risks.csv` and
-`instances.csv`, and `versions/0.3/registry/sources.csv`.
+`instances.csv`, `associations.csv` (the pairs Fig. 1c frames), and
+`versions/0.3/registry/sources.csv`.
 
 The report shows the incidents and hazards in the index: the dossiers whose decided Gate MA
 and Gate H make them admitted (`in_index`). Those decided out, out kept or unclear are left

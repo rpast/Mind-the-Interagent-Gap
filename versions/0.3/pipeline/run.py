@@ -5279,6 +5279,9 @@ def report_data():
     inst = [dict(id=r["instance_id"], n=r["instance"], r=r["risk_id"], p=r["provenance"],
                  d=r["definition"]) for r in read_csv(TAXONOMY / "instances.csv")]
     src = {r["source_id"]: dict(n=r["name"], u=r["url"]) for r in read_csv(REGISTRY)}
+    # the failure mode and risk factor pairs Hammond et al. link, marked in Fig. 1c: from the
+    # paper only, never from two labels on one incident
+    links = [[r["fm_id"], r["rf_id"]] for r in read_csv(TAXONOMY / "associations.csv")]
     # the kinds of source an incident may rest on, in the vocabulary's order
     kinds = [dict(id=r["source_kind"], n=r["display_name"], d=r["definition"])
              for r in read_csv(TAXONOMY / "source_kinds.csv")]
@@ -5298,7 +5301,7 @@ def report_data():
                 report_md.without_paragraphs(body, "**Classifier answers**"))
     state = json.loads(state_path.read_text(encoding="utf-8"))
     aiid_raw = RAW / "aiid"
-    return dict(inc=inc, risks=risks, inst=inst, src=src, kinds=kinds, funnel=funnel,
+    return dict(inc=inc, risks=risks, inst=inst, links=links, src=src, kinds=kinds, funnel=funnel,
                 dossiers=dossiers,
                 version=(REPORT_PARTS / "VERSION").read_text(encoding="utf-8").strip(),
                 asof=str(state.get("generated_at", ""))[:10],

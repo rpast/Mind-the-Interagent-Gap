@@ -139,7 +139,7 @@ const pool = () => ocChip === "all" ? ALL : ocChip === "hazard" ? haz : inc;
 const colTest = x => COLS.every(c => !colq[c.id] || c.test(x, c.filter === "text" ? colq[c.id].toLowerCase() : colq[c.id]));
 const matches = x => (!sel || parts(sel).every(([k, v]) => PRED[k](v)(x))) && (tierChip === "all" || x.e === tierChip) && colTest(x);
 const nActive = () => (sel ? parts(sel).length : 0) + (tierChip === "all" ? 0 : 1) + COLS.filter(c => colq[c.id]).length;
-const USE = {figs: true, src: true, fm: true, rf: true, mx: true, time: true, tbl: true};
+const USE = {figs: true, src: true, fm: true, rf: true, fr: true, mx: true, time: true, tbl: true};
 const view = o => USE[o] ? inc.filter(matches) : inc;
 const hit = (key, inner, cls = "") => `<span class="hit ${cls}" data-f="${key}" tabindex="0" role="button">${inner}</span>`;
 
@@ -234,6 +234,30 @@ const rfRows = [...RFs.map(f => ({id: f.id, key: "rf:" + f.id, n: f.n, u: L.filt
 document.getElementById("rfrows").innerHTML = barRows(rfRows, Math.max(1, ...rfRows.map(r => r.u.length)));
 const nRf = L.filter(x => x.rf.length).length;
 document.getElementById("rfcap").innerHTML = `<b>Fig. 1b</b> A count of incidents, not a score. ${nRf} of ${L.length} incidents have a risk factor, ${L.filter(x => x.rf.length > 1).length} of them more than one, so the rows add up to more than ${nRf}. Red marks a risk factor with no incident.${atkNote(L)}${pn(L, "rf") ? ` Risk factors${pn(L, "rf")}.` : ""}`;
+}
+
+// §1 risk factor x failure mode. Each side has its None, or the incidents that carry one label
+// only would vanish. The frame is the paper's link (taxonomy/associations.csv), never the count
+const LINKED = new Set(D.links.map(([f, r]) => `${f} ${r}`));
+function drawFr() {
+const L = view("fr"), none = n => ({id: "none", n});
+const C = [...FMs, none("No failure mode")], Rw = [...RFs, none("No risk factor")];
+const at = (r, c) => L.filter(x => (r.id === "none" ? !x.rf.length : x.rf.includes(r.id)) && (c.id === "none" ? !x.fm : x.fm === c.id)).length;
+const top = Math.max(1, ...Rw.flatMap(r => C.map(c => at(r, c))));
+const dens = n => n >= Math.ceil(top * 2 / 3) ? "d3" : n >= Math.ceil(top / 3) ? "d2" : "d1";
+const inFm = c => L.filter(x => c.id === "none" ? !x.fm : x.fm === c.id).length;
+const inRf = r => L.filter(x => r.id === "none" ? !x.rf.length : x.rf.includes(r.id)).length;
+const tot = (key, n) => `<td class="num tot g0">${n ? hit(key, n) : "<span>0</span>"}</td>`;
+document.getElementById("fr").innerHTML = `<thead><tr><th colspan="2">Risk factor</th>${C.map(c => `<th class="num${c.id === "none" ? " g0" : ""}">${hit("fm:" + c.id, c.id === "none" ? "None" : c.id)}<small>${c.id === "none" ? "no failure mode" : esc(c.n)}</small></th>`).join("")}<th class="num g0">All</th></tr></thead><tbody>` +
+  Rw.map(r => { const n = inRf(r);
+    return `<tr class="${n ? "" : "z"}${r.id === "none" ? " last" : ""}"><td class="id">${r.id === "none" ? "·" : r.id}</td><td class="nm">${n ? hit("rf:" + r.id, esc(r.n)) : esc(r.n)}</td>` +
+      C.map(c => { const k = at(r, c), link = LINKED.has(`${c.id} ${r.id}`);
+        return `<td class="num${k ? "" : " zero"}${c.id === "none" ? " g0" : ""}"${link ? ` title="Hammond et al. link ${c.id} and ${r.id}"` : ""}><div class="${link ? "lk" : "nl"}">${k ? hit(`rf:${r.id};fm:${c.id}`, k, dens(k)) : "<span>·</span>"}</div></td>`; }).join("") +
+      tot("rf:" + r.id, n) + `</tr>`; }).join("") +
+  `<tr class="last"><td class="id"></td><td class="nm">All incidents</td>${C.map(c => `<td class="num${c.id === "none" ? " g0" : ""}">${inFm(c) ? hit("fm:" + c.id, inFm(c)) : "<span>0</span>"}</td>`).join("")}<td class="num tot g0"><span>${L.length}</span></td></tr></tbody>`;
+const pairs = RFs.flatMap(r => FMs.map(c => [r, c])).filter(([r, c]) => at(r, c));
+const seen = pairs.filter(([r, c]) => LINKED.has(`${c.id} ${r.id}`)), extra = pairs.filter(p => !seen.includes(p));
+document.getElementById("frcap").innerHTML = `<b>Fig. 1c</b> Two labels on one incident are a count, not a link: they do not show that the risk factor led to the failure mode. ${L.filter(x => x.fm && x.rf.length).length} of ${L.length} incidents carry both. An incident with several risk factors counts in several rows, so a column can add up to more than its last row. Of the ${LINKED.size} pairs the paper links, ${seen.length} have an incident here.${extra.length ? ` Incidents also fall in ${extra.length} pair${extra.length === 1 ? "" : "s"} it does not link: ${extra.map(([r, c]) => `${c.id} with ${r.id} (${at(r, c)})`).join(", ")}.` : ""}${pn(L, "rf") ? ` Risk factors${pn(L, "rf")}.` : ""}${pn(L, "fm") ? ` Failure modes${pn(L, "fm")}.` : ""}`;
 }
 
 // the top bar's height, for what sticks under it and the jumps to a section (head.html: --barh)
@@ -541,7 +565,7 @@ sb.addEventListener("pointermove", e => { if (sb.hasPointerCapture(e.pointerId))
 
 // every chart and the table, redrawn from the global filters
 function render() {
-  drawFigs(); drawSrc(); drawFm(); drawRf(); drawMatrix(); drawTime(); rows();
+  drawFigs(); drawSrc(); drawFm(); drawRf(); drawFr(); drawMatrix(); drawTime(); rows();
   document.querySelectorAll("[data-f]").forEach(el => el.classList.toggle("sel", el.dataset.f === sel));
   menuSync();
 }
@@ -556,7 +580,7 @@ document.getElementById("f-oc").innerHTML = OCCHIPS.map(([o, l, n]) => n || o ==
 document.getElementById("f-cols").innerHTML = COLS.map(c => `<label>${esc(c.label)}${c.filter === "text"
   ? `<input type="search" id="q-${c.id}" data-q="${c.id}" placeholder="${c.id === "d" ? "2025" : "type to filter"}">`
   : `<select id="q-${c.id}" data-q="${c.id}"><option value="">all</option>${c.opts.map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join("")}</select>`}</label>`).join("");
-const OBJ = {figs: "the result figures", src: "Fig. 0", fm: "Fig. 1", rf: "Fig. 1b", mx: "Fig. 2", time: "Fig. 3", tbl: "the table"};
+const OBJ = {figs: "the result figures", src: "Fig. 0", fm: "Fig. 1", rf: "Fig. 1b", fr: "Fig. 1c", mx: "Fig. 2", time: "Fig. 3", tbl: "the table"};
 function menuSync() {
   const k = nActive();
   fbtn.innerHTML = `Filters${k ? ` <span class="fn">${k}</span>` : ""}`;

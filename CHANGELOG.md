@@ -52,6 +52,8 @@ the method, the page. The commit history holds the detail.
 - §5 Method now gives the rules: what enters the index, what counts as multi-agent and the
   kinds of evidence. The introduction keeps a short definition of an incident and a hazard,
   and names the sources read. The method figure and the list of sources follow.
+- A new figure in §1, Fig. 1c, sets risk factors against failure modes and marks the pairs
+  that Hammond et al. link.
 - The dossiers of the older incidents now tell the context, the mechanism and the response,
   which many of them left empty.
 - The page is always light; it no longer turns dark with the reader's system.
