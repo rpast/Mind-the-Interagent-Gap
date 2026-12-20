@@ -34,6 +34,9 @@ the method, the page. The commit history holds the detail.
   researchers ordered is out.
 - I28 Swarm Attacks now covers parallel work that gives an attack its scale, and I06 Coercion
   covers sustained pressure without a spoken threat.
+- A paragraph in the method names a known gap: AIID records dated before 2024 are read
+  only when a hand-kept list holds them, so 685 older records have not been screened and the
+  true incidents among them are unknown. Closing it is a goal for later updates.
 
 **Counts**
 - 36 incidents and 33 hazards, from 35 incidents and 1 hazard.

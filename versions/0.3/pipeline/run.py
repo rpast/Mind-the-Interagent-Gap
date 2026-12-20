@@ -5274,6 +5274,13 @@ def report_data():
                   screened=sum(1 for s, _ in stages if not s.startswith("1 ")),
                   rules_out=sum(1 for s, o in stages if o == "out" and s[:2] in ("3 ", "4 ")),
                   by_src=by_src)
+    # the known gap: AIID records dated before 2024, read only when the frozen list holds
+    # them; the rest never reach the reading (stage 1, not screened)
+    old = [r for r in rows.values() if r["source_id"] == "aiid" and r["date"][:4] < "2024"]
+    gap = [r for r in old if r["stage"] == "1 Prefilter: not screened"]
+    funnel.update(old_read=sum(1 for r in old if not r["stage"].startswith("1 ")),
+                  old_unread=len(gap),
+                  old_from=min((r["date"][:4] for r in gap), default=""))
     risks = [dict(id=r["risk_id"], n=r["risk"], k=r["risk_type"], d=r["definition"])
              for r in read_csv(TAXONOMY / "risks.csv")]
     inst = [dict(id=r["instance_id"], n=r["instance"], r=r["risk_id"], p=r["provenance"],

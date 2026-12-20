@@ -185,7 +185,10 @@ const SEC = ["I28", "I29", PRES.id, "I30", "I31", "I32", "I33"];
 const fig = (key, v, of, l, sub) => `<div class="${key ? "br" : "tot"}"><span class="v">${key ? hit(key, v) : v}${of ? `<small> / ${of}</small>` : ""}</span><span class="lab">${l}</span><span class="sub">${sub}</span></div>`;
 document.querySelectorAll(".nscreened").forEach(el => el.textContent = num(F.screened));
 document.querySelectorAll(".nrulesout").forEach(el => el.textContent = num(F.rules_out));
-document.getElementById("lede").innerHTML = `Of ${num(F.screened)} records, ${inc.length} fell into the index as multi-agent incidents, and ${haz.length} as ${haz.length === 1 ? "a hazard" : "hazards"}.`;
+document.getElementById("lede").innerHTML = `Of ${num(F.screened)} screened records, ${inc.length} entered the index as multi-agent incidents and ${haz.length} as ${haz.length === 1 ? "a multi-agent hazard" : "multi-agent hazards"}.`;
+// the known gap in §5 Method: AIID records before 2024, read and not read
+[["nold", F.old_read], ["nunread", F.old_unread], ["nfrom", F.old_from]].forEach(([c, v]) =>
+  document.querySelectorAll("." + c).forEach(el => el.textContent = typeof v === "number" ? num(v) : v));
 // the result figures: a row for incidents and a row for hazards, whatever the outcome type, each a
 // total that branches into failure modes, risk factors and attacks. Over what the global filters
 // leave, or all when they are off
