@@ -60,7 +60,7 @@ the method, the page. The commit history holds the detail.
 - In the instance matrix, Fig. 3, a reader can tick several instances, which filters the whole report to incidents
   with any of them, show only the ticked rows, and sort the rows by the All column.
 - The choice between incidents and hazards, now called Outcome type and first in Filters,
-  changes the charts, not only the table. Each chart says which it counts. It shows one or
+  changes the charts, not only the table. It shows one or
   the other: the choice of both is gone. Beside the Filters button the top bar says which is
   chosen and how many of it the filters leave.
 - The headline figures always show the whole index: the filters no longer change them.
@@ -80,7 +80,8 @@ the method, the page. The commit history holds the detail.
   Four cases are placed so.
 - A label clicked anywhere in the report now shows ticked in its list in Filters, such as
   FM2 under Failure mode; clicks on different labels add up as filters.
-- The global filters switch on each chart sits level with what the chart counts.
+- Each section has one switch for the global filters, a tab on the top right of its frame,
+  across from the section's name; in §2 it covers all three charts.
 - Text that holds for both kinds says *case*, defined in the introduction as an entry in the
   index, an incident or a hazard: the method, the sources, the table's title column and the
   definitions. The table's heading and its link in the top bar follow the outcome type, so a

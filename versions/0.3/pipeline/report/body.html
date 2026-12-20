@@ -7,7 +7,7 @@
   <button type="button" class="bmin" id="barmin" aria-controls="barnav"></button>
 </div>
   <div class="fmenu" id="fmenu" hidden role="dialog" aria-label="Filters">
-    <p class="fm-note">These filters apply to every chart and to the table. Each chart, and the table, has its own switch to set them aside. <span id="f-n"></span></p>
+    <p class="fm-note">These filters apply to every chart and to the table. Each section has its own switch, at the top right of its frame, to set them aside. <span id="f-n"></span></p>
     <div class="fm-sec"><span class="lab">Outcome type</span><div class="chips" id="f-oc"></div><p class="fm-note">The charts and the table show one or the other, never the two together. The headline figures show both, each in its own row.</p></div>
     <div class="fm-sec"><span class="lab">Evidence type</span><div class="chips" id="f-tier"></div></div>
     <div class="fm-sec"><span class="lab">Counting method</span><div class="chips"><button type="button" class="chip" id="presumed" aria-pressed="true" title="I28 or I29, presumed by rule for an attack whose mechanism the source does not state: counted once, as its own row, or not at all">Presumed instances: counted</button></div></div>
@@ -19,7 +19,7 @@
 
 <div class="wrap">
   <p class="wip" role="note"><b>Work in progress.</b> This report is still being built. The cases, their labels and every count shown here can change from one version to the next, as sources are added, records are re-read and the method is refined. Each version's changes are in the <a href="https://github.com/rpast/Mind-the-Interagent-Gap/blob/main/CHANGELOG.md">changelog</a>.</p>
-  <p class="proposal">Click any label, number, bar, quarter or year to filter. Filters apply to every chart and to the table, not to the headline results, which always show the whole index; set them in Filters in the top bar. Each chart and the table has a switch to set them aside for itself.</p>
+  <p class="proposal">Click any label, number, bar, quarter or year to filter. Filters apply to every chart and to the table, not to the headline results, which always show the whole index; set them in Filters in the top bar. Each section has a switch at the top right of its frame to set them aside for itself.</p>
 
   <header class="hero">
     <span class="lab"><span id="dates"></span></span>
@@ -47,10 +47,10 @@
   <section id="sources">
     <details class="fold" open><summary><span class="lab">§1 · Sources</span>
     <h2>Where the cases and the taxonomy come from, and how they are cited.</h2></summary>
+    <div class="gt" data-g="src"></div>
     <div class="srcfig first">
       <span class="lab oc">Incidents by source</span>
       <div class="key" id="srckey"></div>
-      <div class="gt" data-g="src"></div>
       <div class="srcs" id="srcs"></div>
       <p class="cap oc"><b>Fig. 1</b> The solid part counts incidents whose canonical source this is. The outlined part counts incidents this source also reports.<span class="inconly"> AIID also shows its incidents of either kind against the records screened from it. The other sources show no such share: they were chosen because they report on agents or AI safety, so it would measure the choice, not how often incidents are multi-agent.</span></p>
     </div>
@@ -68,20 +68,18 @@
   <section id="fms">
     <details class="fold" open><summary><span class="lab">§2 · Risk categories: failure modes and risk factors</span>
     <h2 class="oc">Where the incidents land.</h2></summary>
+    <div class="gt" data-g="fm,rf,fr"></div>
     <p class="note oc">Incidents per failure mode, split by evidence type. The failure mode is derived by rule from the facts read in each source, and each incident has at most one. Incidents whose facts do not settle it are counted apart, not forced into a mode.</p>
     <div class="key" id="key"></div>
-    <div class="gt" data-g="fm"></div>
     <div class="risks" id="riskrows"></div>
     <p class="cap" id="fmcap"></p>
     <h3 class="subhead">Risk factors</h3>
     <p class="note oc">Incidents per risk factor of Hammond et al. 2025, split by evidence type. A person decides an incident's risk factors on their own: they are not derived from the failure mode or the instances, and an incident can carry several or none.</p>
     <div class="key" id="rfkey"></div>
-    <div class="gt" data-g="rf"></div>
     <div class="risks" id="rfrows"></div>
     <p class="cap" id="rfcap"></p>
     <h3 class="subhead">Failure modes by risk factor</h3>
     <p class="note oc">The two labels of Figs. 2 and 2b set against each other. A cell counts incidents that carry both. A dashed frame marks a pair that Hammond et al. 2025 link in the paper, whether or not this index has an incident there.</p>
-    <div class="gt" data-g="fr"></div>
     <div class="mxw"><table class="mx2 fr" id="fr"></table></div>
     <p class="cap" id="frcap"></p>
   </details></section>
@@ -89,8 +87,8 @@
   <section id="matrix">
     <details class="fold" open><summary><span class="lab">§3 · Instances</span>
     <h2>Which mechanisms show up, by risk.</h2></summary>
-    <p class="note oc">Rows are the <span id="ninst"></span> instances, in id order unless you sort them by All. Tick the ones that interest you: the report then counts only incidents that carry at least one of them. Columns come in two groups, counted apart: the incident's failure mode, of which it has at most one, and its risk factors, of which it can have several, so an incident counts in each of its risk-factor columns. A cell counts incidents that carry both the instance and the column's label. All counts every incident that carries the instance once, with or without a failure mode or a risk factor. The failure-mode columns, None included, add up to it; the risk-factor columns can add up to more. Instances are assigned on their own and give an incident no failure mode or risk factor. An attack whose source does not state its mechanism is presumed I28 or I29, not known which: it is counted once, in its own row after I29, never under either, unless switched off in the Filters menu. <a href="#dictionary">§7</a> lists the risk under which the paper discusses each instance.</p>
     <div class="gt" data-g="mx"></div>
+    <p class="note oc">Rows are the <span id="ninst"></span> instances, in id order unless you sort them by All. Tick the ones that interest you: the report then counts only incidents that carry at least one of them. Columns come in two groups, counted apart: the incident's failure mode, of which it has at most one, and its risk factors, of which it can have several, so an incident counts in each of its risk-factor columns. A cell counts incidents that carry both the instance and the column's label. All counts every incident that carries the instance once, with or without a failure mode or a risk factor. The failure-mode columns, None included, add up to it; the risk-factor columns can add up to more. Instances are assigned on their own and give an incident no failure mode or risk factor. An attack whose source does not state its mechanism is presumed I28 or I29, not known which: it is counted once, in its own row after I29, never under either, unless switched off in the Filters menu. <a href="#dictionary">§7</a> lists the risk under which the paper discusses each instance.</p>
     <div class="mxtick" id="mxtick"></div>
     <div class="mxw"><table class="mx2" id="mx2"></table></div>
     <p class="cap oc"><b>Fig. 3</b> Two labels on one incident are a count, not a link. Failure modes and risk factors map one to many: Hammond et al. associate each failure mode with several risk factors, and a risk factor can recur under more than one mode. The columns follow no such link, and rows are not grouped by failure mode or risk factor. A teal tag marks an instance with no incident. Instances marked <span class="mono">proposed</span> are not in the paper. This index added them because reported failures showed behaviour the paper's Table 1 does not name.<span id="mxnote"></span></p>
@@ -99,8 +97,8 @@
   <section id="time">
     <details class="fold" open><summary><span class="lab">§4 · Trends</span>
     <h2>When they happened.</h2></summary>
-    <p class="note oc">Incidents in the index by event date: how many each quarter, or the running total, in all or split by evidence type, source, kind of attack or number of agents. Studies are placed at their publication date.</p>
     <div class="gt" data-g="time"></div>
+    <p class="note oc">Incidents in the index by event date: how many each quarter, or the running total, in all or split by evidence type, source, kind of attack or number of agents. Studies are placed at their publication date.</p>
     <div class="timebtns"><span class="chips" id="timemode" role="group" aria-label="Count"><button type="button" class="chip" data-v="bars">Per quarter</button><button type="button" class="chip" data-v="cum">Cumulative</button></span>
     <span class="chips" id="timesplit" role="group" aria-label="Split"><button type="button" class="chip" data-v="total">Total</button><button type="button" class="chip" data-v="tier">Evidence type</button><button type="button" class="chip" data-v="src">Source</button><button type="button" class="chip" data-v="kind">Kind</button><button type="button" class="chip" data-v="agents">Agents</button></span>
     <button type="button" class="chip" id="timeearly" aria-controls="chart" aria-expanded="false"></button></div>
@@ -112,8 +110,8 @@
   <section id="incidents">
     <details class="fold" open><summary><span class="lab oc">§5 · All incidents</span>
     <h2 class="oc">All incidents.</h2></summary>
-    <p class="note">One row per dossier. A label a person has not yet decided shows the pipeline's proposal, marked <span class="prop">proposed</span>; an unmarked label is decided. Click a key to open its dossier. Click a column heading to sort. Filter the rows, and choose incidents or hazards, in Filters in the top bar. Hover a code for its name. Codes are listed in <a href="#dictionary">§7</a>. Download CSV saves the rows shown, with the codes as in §7.</p>
     <div class="gt" data-g="tbl"></div>
+    <p class="note">One row per dossier. A label a person has not yet decided shows the pipeline's proposal, marked <span class="prop">proposed</span>; an unmarked label is decided. Click a key to open its dossier. Click a column heading to sort. Filter the rows, and choose incidents or hazards, in Filters in the top bar. Hover a code for its name. Codes are listed in <a href="#dictionary">§7</a>. Download CSV saves the rows shown, with the codes as in §7.</p>
     <p class="tblstate cap" id="tblstate" aria-live="polite"></p>
     <div class="sbar" id="sbar" hidden aria-hidden="true"><i></i></div>
     <div class="tbl-wrap" id="tblwrap"><table class="inc"><thead id="thead"></thead><tbody id="rows"></tbody></table></div>

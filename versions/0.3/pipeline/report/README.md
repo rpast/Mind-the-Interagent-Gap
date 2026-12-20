@@ -117,7 +117,8 @@ report too.
   named in full (Failure mode, Risk factor) where the table heading is a code. An evidence type
   with no entry, theoretical in 0.3, is left out of the report: chips, legends and §7. They are set
   in the Filters menu under the top bar's button and apply to every chart and to the table.
-  Each chart and the table has its own switch that sets them aside for it alone. The table's
+  Each section with a chart or the table has one switch that sets them aside for all of it, a
+  tab on the top right of its frame (inside the frame below 620px). The table's
   outcome switch (incidents or hazards) and the presumed-instances switch live in the
   same menu; the outcome switch sets what the table and the charts count.
   The table itself carries no filters. The headline figures, the lede, the findings and the

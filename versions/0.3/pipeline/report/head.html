@@ -117,8 +117,12 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .rr input[type=range]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 2px var(--ink); }
 .fm-act { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
 /* each chart's and the table's own switch for the global filters */
-.gt { display: flex; justify-content: flex-end; align-items: center; gap: 10px; margin: 8px 0 6px; min-height: 24px; }
-.gcount { font: 10.5px/1 var(--mono); letter-spacing: .06em; color: var(--ink-2); }
+/* a section's global filters switch: a tab on the top right of its frame, across from the
+   section's label on the left */
+.gt { position: absolute; right: -1px; bottom: 100%; display: flex; }
+.gt .gtog { border-radius: 3px 3px 0 0; border-color: var(--ink); border-bottom: 0; height: 26px; }
+/* on a narrow screen the section label can take the whole top edge: the switch moves inside the frame, top right */
+@media (max-width: 620px) { .gt { position: static; justify-content: flex-end; margin: 0 0 8px; } .gt .gtog { border-radius: 3px; border-bottom: 1px solid; height: 24px; } }
 .gtog { display: inline-flex; align-items: center; gap: 6px; height: 24px; box-sizing: border-box; font: 10.5px/1 var(--mono); letter-spacing: .06em; background: var(--paper); color: var(--ink-2); border: 1px solid var(--rule); border-radius: 3px; padding: 0 8px; cursor: pointer; white-space: nowrap; }
 .gtog[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
 .gtog[aria-pressed="false"] { color: var(--ink); border-color: var(--ink); background: var(--wash-2); }

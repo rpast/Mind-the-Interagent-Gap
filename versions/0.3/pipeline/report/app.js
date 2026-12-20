@@ -716,11 +716,10 @@ function menuSync() {
   if (ticked.size) document.getElementById("f-sel").insertAdjacentHTML("beforeend",
     `<p><b>Ticked instances</b> <span>Any of: ${[...ticked].map(i => esc(i === PRES.id ? "I28 or I29, presumed" : `${i} ${instOf[i].n}`)).join(", ")}</span></p><button type="button" class="chip" data-untick>Untick all</button>`);
   document.getElementById("f-n").textContent = `${pool().filter(matches).length} of ${pool().length} ${ocChip === "all" ? "incidents and hazards" : say("incidents")} match.`;
-  // each chart's and the table's own switch
-  document.querySelectorAll(".gt").forEach(el => { const g = el.dataset.g, on = USE[g];
-    // what the chart counts, said on each; the result figures show both kinds
-    const what = g === "tbl" ? "" : ocChip === "all" ? "Counts incidents only: the two are never added up" : say("Counts incidents");
-    el.innerHTML = `${what ? `<span class="gcount">${what}</span>` : ""}<button type="button" class="gtog${k ? "" : " idle"}" data-g="${g}" aria-pressed="${on}" title="${on ? `Set the global filters aside for ${OBJ[g]} only` : `Apply the global filters to ${OBJ[g]} again`}">Global filters ${on ? "on" : "off"}${on && k ? ` · ${k}` : ""}</button>`; });
+  // each section's own switch, at the top right of its frame, for every chart in it
+  document.querySelectorAll(".gt").forEach(el => { const gs = el.dataset.g.split(","), on = gs.every(g => USE[g]);
+    const what = gs.map(g => OBJ[g]).join(", ").replace(/, ([^,]*)$/, " and $1");
+    el.innerHTML = `<button type="button" class="gtog${k ? "" : " idle"}" data-g="${el.dataset.g}" aria-pressed="${on}" title="${on ? `Set the global filters aside for ${what} only` : `Apply the global filters to ${what} again`}">Global filters ${on ? "on" : "off"}${on && k ? ` · ${k}` : ""}</button>`; });
 }
 const setMenu = open => { fmenu.hidden = !open; fbtn.setAttribute("aria-expanded", open); };
 const clearAll = () => { sel = null; ticked.clear(); onlyTicked = false; tierChip = "all"; for (const c in colq) delete colq[c]; render(); };
@@ -795,7 +794,7 @@ document.addEventListener("click", e => {
   if (e.target.closest("#fbtn")) { setMenu(fmenu.hidden); return; }
   if (!fmenu.hidden && !e.target.closest("#fmenu")) setMenu(false);
   const g = e.target.closest(".gtog");
-  if (g) { USE[g.dataset.g] = !USE[g.dataset.g]; render(); return; }
+  if (g) { const gs = g.dataset.g.split(","), on = gs.every(x => USE[x]); gs.forEach(x => USE[x] = !on); render(); return; }
   const tb = e.target.closest("#fmenu button[data-t]");
   if (tb) { tierChip = tb.dataset.t; render(); return; }
   const ob = e.target.closest("#fmenu button[data-o]");
