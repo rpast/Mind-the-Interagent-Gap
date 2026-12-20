@@ -64,6 +64,11 @@ the method, the page. The commit history holds the detail.
   added up.
 - The headline figures show incidents and hazards in two rows. In each, the total branches
   into failure modes, risk factors and attacks.
+- The column filters take several values at once, any of which passes. Agents is a slider
+  with a lower and an upper end. Key, title, date and outcome no longer have a filter, and FM
+  and RF are named in full there: failure mode, risk factor.
+- The theoretical evidence type is left out of the charts, filters and definitions while no
+  entry is theoretical.
 - The dossiers of the older incidents now tell the context, the mechanism and the response,
   which many of them left empty.
 - New colours: black, white and three blues. A teal tag, not red, marks a risk or an instance

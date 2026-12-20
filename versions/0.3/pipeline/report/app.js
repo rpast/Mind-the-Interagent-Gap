@@ -35,7 +35,8 @@ const BASIS = {quoted: ["from source", "Every instance is quoted from the source
   both: ["both", "Some instances quoted from the source, others presumed by rule."],
   none: ["none", "No instance assigned."]};
 const basisOf = x => x.q.length && x.ip.length ? "both" : x.q.length ? "quoted" : x.ip.length ? "presumed" : "none";
-const TIERS = [["real_world", "Observed in real world"], ["synthetic", "Synthetic"], ["lab", "Lab"], ["theoretical", "Theoretical"]];
+const TIERS = [["real_world", "Observed in real world"], ["synthetic", "Synthetic"], ["lab", "Lab"], ["theoretical", "Theoretical"]]
+  .filter(([t]) => ALL.some(x => x.e === t));   // a type with no entry yet stays out of the report
 const TIERDEF = {real_world: "Deployed systems acting on real stakes, outside experimenter control.",
   synthetic: "Agents interacting in a simulated or researcher-built environment.",
   lab: "A controlled experiment on real models in a narrow task probe, with no environment.",
@@ -58,7 +59,7 @@ const RECORD = {matches: ["matches", "The external record the incident came from
   not_checked: ["not checked", "The external record was not compared with the primary source."]};
 // the gate facts shown as columns: [field, heading, what it says]; values are shown as read
 const GATE = [
-  ["ac", "Agents", "How many AI agents the incident involves, as decided on the incidents sheet. n+ means at least n."],
+  ["ac", "Agents", "How many AI agents the incident involves, as decided on the incidents sheet. n+ means at least n. In the Filters menu a slider sets the lowest and the highest count; n+ counts as n there, and an incident whose count is unclear drops out once either end moves."],
   ["ik", "Interaction", "How the agents interact: communication, one acting on another, orchestration, a shared environment, none or unclear. As decided on the incidents sheet."],
   ["env", "Environment", "Who controls the environment the agents act in: nobody, an operator, an experimenter, or unclear. Read by the model from the sources."],
   ["co", "Cooperated", "Did the agents cooperate: yes, no or unclear. Read by the model from the sources."],
@@ -130,6 +131,10 @@ const parts = key => key.split(";").map(p => { const k = p.indexOf(":"); return 
 let sel = null;   // the key picked by a click on a label, number, bar, quarter, month or year, or null
 let tierChip = "all";
 const colq = {};  // the column filters, set in the Filters menu
+// the number of agents, n+ read as n; null when unclear
+const agentsN = x => /^\d+/.test(x.ac || "") ? parseInt(x.ac, 10) : null;
+// the agent counts there are, in order: the Agents slider moves over these
+const AV = [...new Set(ALL.map(agentsN).filter(n => n !== null))].sort((a, b) => a - b);
 // the outcome switch: incidents (the default), hazards, or both. The table shows what it says. The
 // charts count one kind at a time: hazards when they are picked, incidents otherwise.
 let ocChip = "incident";
@@ -143,7 +148,11 @@ const pool = () => ocChip === "all" ? ALL : ocChip === "hazard" ? haz : inc;
 // The global filters: the picked key, the evidence type and the column filters, set from the
 // Filters menu in the top bar. They apply to every chart and to the table; each of those has a
 // switch (USE) that sets them aside for it alone.
-const colTest = x => COLS.every(c => !colq[c.id] || c.test(x, c.filter === "text" ? colq[c.id].toLowerCase() : colq[c.id]));
+// a column filter holds the values ticked, any of which passes; Agents holds a range [lo, hi]
+// of AV indexes, and an incident with no agent count passes only the full range
+const colTest = x => COLS.every(c => !colq[c.id] || (c.filter === "range"
+  ? (n => n !== null && n >= AV[colq[c.id][0]] && n <= AV[colq[c.id][1]])(agentsN(x))
+  : colq[c.id].some(v => c.test(x, v))));
 // the instances ticked in Fig. 2: a global filter like the others, an incident passes with any one
 // of them. onlyTicked and mxSort shape Fig. 2's rows alone: 0 id order, -1 most first, 1 fewest first
 const ticked = new Set();
@@ -447,16 +456,15 @@ const dash = `<span style="color:var(--ink-2)">·</span>`;
 // sortable, filterable columns
 const VRANK = Object.fromEntries(Object.keys(CHECK).map((k, i) => [k, i]));
 const COLS = [
-  {id: "k", label: "Key", sort: x => x.k, filter: "text", test: (x, q) => x.k.toLowerCase().includes(q)},
-  {id: "t", label: "Incident", sort: x => x.t.toLowerCase(), filter: "text", test: (x, q) => x.t.toLowerCase().includes(q)},
-  {id: "d", label: "Date", sort: x => x.d, filter: "text", test: (x, q) => x.d.startsWith(q)},
-  {id: "o", label: "Outcome", sort: x => x.o, filter: "select",
-    opts: Object.keys(OUTCOME).map(k => [k, OUTCOME[k][0]]), test: (x, q) => x.o === q},
+  {id: "k", label: "Key", sort: x => x.k},
+  {id: "t", label: "Incident", sort: x => x.t.toLowerCase()},
+  {id: "d", label: "Date", sort: x => x.d},
+  {id: "o", label: "Outcome", sort: x => x.o},
   {id: "mb", label: "Multi-agent", sort: x => x.mb || "~", filter: "select",
     opts: Object.keys(MB).map(k => [k, MB[k][0]]), test: (x, q) => x.mb === q},
-  {id: "fm", label: "FM", sort: x => x.fm || "~", filter: "select",
+  {id: "fm", label: "FM", flabel: "Failure mode", sort: x => x.fm || "~", filter: "select",
     opts: [["any", "any failure mode"], ...FMs.map(f => [f.id, `${f.id} ${f.n}`]), ["none", "none"]], test: (x, q) => q === "any" ? !!x.fm : q === "none" ? !x.fm : x.fm === q},
-  {id: "rf", label: "RF", sort: x => x.rf.length ? x.rf.join(" ") : "~", filter: "select",
+  {id: "rf", label: "RF", flabel: "Risk factor", sort: x => x.rf.length ? x.rf.join(" ") : "~", filter: "select",
     opts: [["any", "any risk factor"], ...RFs.map(f => [f.id, `${f.id} ${f.n}`]), ["none", "none"]], test: (x, q) => PRED.rf(q)(x)},
   {id: "i", label: "Instances", sort: x => x.i.length ? x.i.join(" ") : "~", filter: "select",
     opts: inst.filter(i => ALL.some(x => x.q.includes(i.id))).map(i => [i.id, `${i.id} ${i.n}`]).concat([[PRES.id, `I28 or I29, presumed`], ["none", "none"]]), test: (x, q) => q === "none" ? !x.i.length : x.i.includes(q)},
@@ -464,7 +472,7 @@ const COLS = [
     opts: Object.keys(BASIS).filter(k => ALL.some(x => basisOf(x) === k)).map(k => [k, BASIS[k][0]]), test: (x, q) => basisOf(x) === q},
   {id: "a", label: "Kind", sort: x => Object.keys(KIND).indexOf(x.a), filter: "select",
     opts: Object.keys(KIND).filter(k => ALL.some(x => x.a === k)).map(k => [k, KIND[k][0]]), test: (x, q) => x.a === q},
-  ...GATE.map(([f, label]) => ({id: f, label, wrap: true, sort: x => x[f] || "~", filter: "select",
+  ...GATE.map(([f, label]) => f === "ac" ? {id: f, label, wrap: true, sort: x => agentsN(x) ?? Infinity, filter: "range"} : ({id: f, label, wrap: true, sort: x => x[f] || "~", filter: "select",
     opts: [...new Set(ALL.map(x => x[f]).filter(Boolean))].sort((a, b) => a.localeCompare(b, "en", {numeric: true})).map(v => [v, gv(v)]),
     test: (x, q) => x[f] === q})),
   {id: "c", label: "Source", sort: x => SHORT[x.c] || x.c, filter: "select",
@@ -493,6 +501,9 @@ const thead = document.getElementById("thead");
 thead.addEventListener("click", e => { const b = e.target.closest("button.sort"); if (!b) return;
   if (sortBy === b.dataset.s) sortDir = -sortDir; else { sortBy = b.dataset.s; sortDir = 1; } rows(); });
 const colsActive = () => COLS.filter(c => colq[c.id]);
+// a column filter in words: the range, or the values ticked
+const qText = c => c.filter === "range" ? `${num(AV[colq[c.id][0]])} to ${num(AV[colq[c.id][1]])}`
+  : colq[c.id].map(v => (c.opts.find(o => o[0] === v) || [v, v])[1]).join(" or ");
 // the rows the table shows, for the CSV download
 let shown = [];
 // the CSV: one row per incident shown, one fact per column, codes as in §6
@@ -565,7 +576,7 @@ function rows() {
   if (USE.tbl && sel) bits.push(esc(parts(sel).map(([k, v]) => DESC[k](v)[0]).join(" × ")));
   if (USE.tbl && tierChip !== "all") bits.push(tierName(tierChip));
   if (USE.tbl && ticked.size) bits.push(`any of ${[...ticked].map(instLabel).join(", ")}`);
-  if (USE.tbl && colsActive().length) bits.push(colsActive().map(c => `${c.label}: ${esc(colq[c.id])}`).join(", "));
+  if (USE.tbl && colsActive().length) bits.push(colsActive().map(c => `${c.flabel || c.label}: ${esc(qText(c))}`).join(", "));
   requestAnimationFrame(syncBar);
   document.getElementById("tblstate").innerHTML = `Showing ${list.length} of ${pool().length} ${ocChip === "hazard" ? "hazards" : ocChip === "all" ? "incidents and hazards" : "incidents"}${bits.length ? " · " + bits.join(" · ") : ""}` +
     (USE.tbl && nActive() ? ` <button type="button" class="chip" id="clear-all">Clear filters</button>` : "") +
@@ -609,9 +620,14 @@ const OCCHIPS = [["incident", "Incidents", inc.length], ["hazard", "Hazards", ha
 document.getElementById("f-oc").innerHTML = OCCHIPS.map(([o, l, n]) => n || o === "incident"
   ? `<button class="chip" type="button" data-o="${o}" aria-pressed="${o === ocChip}">${l} · ${n}</button>`
   : o === "hazard" ? `<button class="chip" type="button" data-o="${o}" aria-pressed="false" disabled>${l} · none yet</button>` : "").join("");
-document.getElementById("f-cols").innerHTML = COLS.map(c => `<label>${esc(c.label)}${c.filter === "text"
-  ? `<input type="search" id="q-${c.id}" data-q="${c.id}" placeholder="${c.id === "d" ? "2025" : "type to filter"}">`
-  : `<select id="q-${c.id}" data-q="${c.id}"><option value="">all</option>${c.opts.map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join("")}</select>`}</label>`).join("");
+// each column filter: a list to tick any number of values from, or for Agents a slider with a
+// lower and an upper end
+document.getElementById("f-cols").innerHTML = COLS.filter(c => c.filter).map(c => c.filter === "range"
+  ? `<div class="fq rq" data-q="${c.id}"><span class="fl">${esc(c.flabel || c.label)}</span><span class="rv" id="rv-${c.id}"></span>
+      <div class="rr"><input type="range" min="0" max="${AV.length - 1}" step="1" value="0" data-end="0" aria-label="${esc(c.label)}, at least">
+      <input type="range" min="0" max="${AV.length - 1}" step="1" value="${AV.length - 1}" data-end="1" aria-label="${esc(c.label)}, at most"></div></div>`
+  : `<details class="fq ms" data-q="${c.id}"><summary><span class="fl">${esc(c.flabel || c.label)}</span><span class="mv" id="mv-${c.id}">all</span></summary>
+      <div class="mo">${c.opts.map(([v, l]) => `<label><input type="checkbox" value="${esc(v)}"> ${esc(l)}</label>`).join("")}</div></details>`).join("");
 const OBJ = {figs: "the result figures", src: "Fig. 0", fm: "Fig. 1", rf: "Fig. 1b", fr: "Fig. 1c", mx: "Fig. 2", time: "Fig. 3", tbl: "the table"};
 function menuSync() {
   const k = nActive();
@@ -620,7 +636,12 @@ function menuSync() {
   fmenu.querySelectorAll("button[data-t]").forEach(b => { b.setAttribute("aria-pressed", b.dataset.t === tierChip);
     b.querySelector(".tn").textContent = ` · ${b.dataset.t === "all" ? pool().length : pool().filter(x => x.e === b.dataset.t).length}`; });
   fmenu.querySelectorAll("button[data-o]").forEach(b => b.setAttribute("aria-pressed", b.dataset.o === ocChip));
-  fmenu.querySelectorAll("[data-q]").forEach(el => { if (el.value !== (colq[el.dataset.q] || "")) el.value = colq[el.dataset.q] || ""; });
+  fmenu.querySelectorAll(".fq").forEach(el => { const c = COLS.find(z => z.id === el.dataset.q), q = colq[c.id];
+    if (c.filter === "range") { const [lo, hi] = q || [0, AV.length - 1];
+      el.querySelectorAll("input").forEach(i => i.value = i.dataset.end === "0" ? lo : hi);
+      el.querySelector(".rv").textContent = q ? qText(c) : "all"; return; }
+    el.querySelectorAll("input").forEach(i => i.checked = !!q && q.includes(i.value));
+    el.querySelector(".mv").textContent = q ? (q.length === 1 ? qText(c) : `${q.length} chosen`) : "all"; });
   document.getElementById("f-sel").innerHTML = sel
     ? parts(sel).map(([kk, v]) => DESC[kk](v)).map(([tt, d]) => `<p><b>${esc(tt)}</b> <span>${esc(say(d))}</span></p>`).join("") + `<button type="button" class="chip" id="f-sel-x">Clear the picked label</button>`
     : `<p class="quiet">None. Click a label, number, bar, quarter or year anywhere in the report to pick one.</p>`;
@@ -635,7 +656,14 @@ function menuSync() {
 }
 const setMenu = open => { fmenu.hidden = !open; fbtn.setAttribute("aria-expanded", open); };
 const clearAll = () => { sel = null; ticked.clear(); onlyTicked = false; tierChip = "all"; for (const c in colq) delete colq[c]; render(); };
-fmenu.addEventListener("input", e => { const el = e.target.closest("[data-q]"); if (!el) return; colq[el.dataset.q] = el.value.trim(); render(); });
+fmenu.addEventListener("input", e => { const el = e.target.closest(".fq"); if (!el) return; const id = el.dataset.q;
+  if (el.classList.contains("rq")) {
+    // the two ends never cross: the one moved stops at the other
+    const [a, b] = el.querySelectorAll("input"); let lo = +a.value, hi = +b.value;
+    if (lo > hi) { if (e.target === a) lo = hi; else hi = lo; }
+    if (lo === 0 && hi === AV.length - 1) delete colq[id]; else colq[id] = [lo, hi];
+  } else { const v = [...el.querySelectorAll("input:checked")].map(i => i.value); if (v.length) colq[id] = v; else delete colq[id]; }
+  render(); });
 // a label picked from a figure filters what that figure counts: a row of result
 // figures its own kind, the findings incidents, a chart the kind it shows
 function pick(key, el) {
@@ -716,8 +744,8 @@ document.getElementById("defs").innerHTML =
     dd("Outcome", "Incident: a multi-agent failure that did harm on real stakes: people, money, data or working systems. Hazard: one that could have done harm and did not, or did harm only where the stakes were not real, as in an experiment or a simulation; counted apart from incidents and never added to them: a chart counts one or the other. A person decides two questions, Gate MA, did the failure need several agents, and Gate H, did it do harm, and the stakes; the outcome follows by rule."),
     dd("Multi-agent", "What the multi-agent answer rests on: shown, the source shows the agents acting on each other; presumed, an attack run by several agents whose source does not say what their number added."),
     dd("Key", "MARI-nnnn, the index's own incident key. Given once, never reused. Until version 0.2.5.1 it was written MIG-nnnn, with the same number. Click it to open the incident's dossier: what happened, the mechanism, the agents and the sources."),
-    dd("FM", "The incident's failure mode, derived by rule. Blank when the facts read do not settle it."),
-    dd("RF", "The incident's risk factors, decided by a person on their own, not derived from the failure mode or the instances. An incident can have several or none."),
+    dd("FM · Failure mode", "The incident's failure mode, derived by rule. Blank when the facts read do not settle it."),
+    dd("RF · Risk factor", "The incident's risk factors, decided by a person on their own, not derived from the failure mode or the instances. An incident can have several or none."),
     dd("Instances", "The mechanisms assigned to the incident, each quoted from the source. Each instance sits under the risk where the paper discusses it; that placement gives the incident no label. Includes the instances presumed by rule unless they are switched off in the Filters menu."),
     dd("Instance basis", "Where the incident's instances come from: from source, each quoted from the source; presumed, by rule, for an attack run by a fleet of agents whose mechanism the source does not state, I28 or I29, not known which; both; or none."),
     dd("Kind", "Whether an adversary used the agents, or attacked them, and to what end: cyberattack, social engineering, or no attack. Set apart from Gate MA, Gate H and the failure mode, which it does not change."),

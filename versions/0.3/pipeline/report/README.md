@@ -77,7 +77,12 @@ report too.
 - The result figures sit in two rows, incidents and hazards; in each the total branches into
   failure modes, risk factors and attacks. Below 860px each row stands as a vertical tree.
 - One set of filters for the whole page, the global filters: the evidence type, a label picked
-  by a click on any label, number, bar, quarter, month or year, and one filter per table column. They are set
+  by a click on any label, number, bar, quarter, month or year, and column filters. Every column but the key, the title, the
+  date and the outcome has one: a list where any number of values can be ticked, any of which
+  passes, or for Agents a slider with a lower and an upper end that moves over the agent counts
+  there are (n+ counts as n; an unclear count passes only the full range). A column filter is
+  named in full (Failure mode, Risk factor) where the table heading is a code. An evidence type
+  with no entry, theoretical in 0.3, is left out of the report: chips, legends and §6. They are set
   in the Filters menu under the top bar's button and apply to every chart and to the table.
   Each chart and the table has its own switch that sets them aside for it alone. The table's
   outcome switch (incidents, hazards or both) and the presumed-instances switch live in the
