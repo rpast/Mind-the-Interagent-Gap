@@ -56,6 +56,9 @@ the method, the page. The commit history holds the detail.
   that Hammond et al. link.
 - In Fig. 2 a reader can tick several instances, which filters the whole report to incidents
   with any of them, show only the ticked rows, and sort the rows by the All column.
+- The choice between incidents and hazards in Filters now changes the charts, not only the
+  table. Each chart says which it counts. The two are never added up, and the headline
+  results always count incidents.
 - The dossiers of the older incidents now tell the context, the mechanism and the response,
   which many of them left empty.
 - The page is always light; it no longer turns dark with the reader's system.

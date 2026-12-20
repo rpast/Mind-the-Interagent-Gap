@@ -9,7 +9,7 @@
     <div class="fm-sec"><span class="lab">Evidence type</span><div class="chips" id="f-tier"></div></div>
     <div class="fm-sec"><span class="lab">Picked label</span><div id="f-sel"></div></div>
     <div class="fm-sec"><span class="lab">Columns</span><div class="fm-cols" id="f-cols"></div></div>
-    <div class="fm-sec"><span class="lab">The table shows</span><div class="chips" id="f-oc"></div><p class="fm-note">Hazards are listed in the table only: every chart counts incidents.</p></div>
+    <div class="fm-sec"><span class="lab">Count</span><div class="chips" id="f-oc"></div><p class="fm-note">The charts and the table follow this choice. Both lists the two in the table; the charts then count incidents, since the two are never added up. The headline results always count incidents.</p></div>
     <div class="fm-sec"><span class="lab">Counting</span><div class="chips"><button type="button" class="chip" id="presumed" aria-pressed="true" title="I28 or I29, presumed by rule for an attack whose mechanism the source does not state: counted once, as its own row, or not at all">Presumed instances: counted</button></div></div>
     <div class="fm-act"><button type="button" class="chip" id="f-clear">Clear all filters</button><button type="button" class="chip" id="f-close">Close</button></div>
   </div>
@@ -41,30 +41,30 @@
     <ul class="findings" id="findings"></ul>
     <p class="cap quality" id="quality"></p>
     <div class="srcfig">
-      <span class="lab">Incidents by source</span>
+      <span class="lab oc">Incidents by source</span>
       <div class="key" id="srckey"></div>
       <div class="gt" data-g="src"></div>
       <div class="srcs" id="srcs"></div>
-      <p class="cap"><b>Fig. 0</b> The solid part counts incidents whose canonical source this is. The outlined part counts incidents this source also reports. AIID also shows its incidents of either kind against the records screened from it. The other sources show no such share: they were chosen because they report on agents or AI safety, so it would measure the choice, not how often incidents are multi-agent.</p>
+      <p class="cap oc"><b>Fig. 0</b> The solid part counts incidents whose canonical source this is. The outlined part counts incidents this source also reports.<span class="inconly"> AIID also shows its incidents of either kind against the records screened from it. The other sources show no such share: they were chosen because they report on agents or AI safety, so it would measure the choice, not how often incidents are multi-agent.</span></p>
     </div>
   </details></section>
 
   <section id="fms">
     <details class="fold" open><summary><span class="lab">§1 · Failure modes and risk factors</span>
-    <h2>Where the incidents land.</h2></summary>
-    <p class="note">Incidents per failure mode, split by evidence type. The failure mode is derived by rule from the facts read in each source, and each incident has at most one. Incidents whose facts do not settle it are counted apart, not forced into a mode.</p>
+    <h2 class="oc">Where the incidents land.</h2></summary>
+    <p class="note oc">Incidents per failure mode, split by evidence type. The failure mode is derived by rule from the facts read in each source, and each incident has at most one. Incidents whose facts do not settle it are counted apart, not forced into a mode.</p>
     <div class="key" id="key"></div>
     <div class="gt" data-g="fm"></div>
     <div class="risks" id="riskrows"></div>
     <p class="cap" id="fmcap"></p>
     <h3 class="subhead">Risk factors</h3>
-    <p class="note">Incidents per risk factor of Hammond et al. 2025, split by evidence type. A person decides an incident's risk factors on their own: they are not derived from the failure mode or the instances, and an incident can carry several or none.</p>
+    <p class="note oc">Incidents per risk factor of Hammond et al. 2025, split by evidence type. A person decides an incident's risk factors on their own: they are not derived from the failure mode or the instances, and an incident can carry several or none.</p>
     <div class="key" id="rfkey"></div>
     <div class="gt" data-g="rf"></div>
     <div class="risks" id="rfrows"></div>
     <p class="cap" id="rfcap"></p>
     <h3 class="subhead">Failure modes by risk factor</h3>
-    <p class="note">The two labels of Figs. 1 and 1b set against each other. A cell counts incidents that carry both. A dashed frame marks a pair that Hammond et al. 2025 link in the paper, whether or not this index has an incident there.</p>
+    <p class="note oc">The two labels of Figs. 1 and 1b set against each other. A cell counts incidents that carry both. A dashed frame marks a pair that Hammond et al. 2025 link in the paper, whether or not this index has an incident there.</p>
     <div class="gt" data-g="fr"></div>
     <div class="mxw"><table class="mx2 fr" id="fr"></table></div>
     <p class="cap" id="frcap"></p>
@@ -73,17 +73,17 @@
   <section id="matrix">
     <details class="fold" open><summary><span class="lab">§2 · Instances</span>
     <h2>Which mechanisms show up, by risk.</h2></summary>
-    <p class="note">Rows are the <span id="ninst"></span> instances, in id order unless you sort them by All. Tick the ones that interest you: the report then counts only incidents that carry at least one of them. Columns come in two groups, counted apart: the incident's failure mode, of which it has at most one, and its risk factors, of which it can have several, so an incident counts in each of its risk-factor columns. A cell counts incidents that carry both the instance and the column's label. All counts every incident that carries the instance once, with or without a failure mode or a risk factor. The failure-mode columns, None included, add up to it; the risk-factor columns can add up to more. Instances are assigned on their own and give an incident no failure mode or risk factor. An attack whose source does not state its mechanism is presumed I28 or I29, not known which: it is counted once, in its own row after I29, never under either, unless switched off in the Filters menu. <a href="#dictionary">§6</a> lists the risk under which the paper discusses each instance.</p>
+    <p class="note oc">Rows are the <span id="ninst"></span> instances, in id order unless you sort them by All. Tick the ones that interest you: the report then counts only incidents that carry at least one of them. Columns come in two groups, counted apart: the incident's failure mode, of which it has at most one, and its risk factors, of which it can have several, so an incident counts in each of its risk-factor columns. A cell counts incidents that carry both the instance and the column's label. All counts every incident that carries the instance once, with or without a failure mode or a risk factor. The failure-mode columns, None included, add up to it; the risk-factor columns can add up to more. Instances are assigned on their own and give an incident no failure mode or risk factor. An attack whose source does not state its mechanism is presumed I28 or I29, not known which: it is counted once, in its own row after I29, never under either, unless switched off in the Filters menu. <a href="#dictionary">§6</a> lists the risk under which the paper discusses each instance.</p>
     <div class="gt" data-g="mx"></div>
     <div class="mxtick" id="mxtick"></div>
     <div class="mxw"><table class="mx2" id="mx2"></table></div>
-    <p class="cap"><b>Fig. 2</b> Two labels on one incident are a count, not a link. Failure modes and risk factors map one to many: Hammond et al. associate each failure mode with several risk factors, and a risk factor can recur under more than one mode. The columns follow no such link, and rows are not grouped by failure mode or risk factor. Red marks an instance with no incident. Instances marked <span class="mono">proposed</span> are not in the paper. This index added them because incidents showed behaviour the paper's Table 1 does not name.<span id="mxnote"></span></p>
+    <p class="cap oc"><b>Fig. 2</b> Two labels on one incident are a count, not a link. Failure modes and risk factors map one to many: Hammond et al. associate each failure mode with several risk factors, and a risk factor can recur under more than one mode. The columns follow no such link, and rows are not grouped by failure mode or risk factor. Red marks an instance with no incident. Instances marked <span class="mono">proposed</span> are not in the paper. This index added them because reported failures showed behaviour the paper's Table 1 does not name.<span id="mxnote"></span></p>
   </details></section>
 
   <section id="time">
     <details class="fold" open><summary><span class="lab">§3 · Time</span>
     <h2>When they happened.</h2></summary>
-    <p class="note">Incidents in the index by event date, cumulative, by quarter or by month. Studies are placed at their publication date.</p>
+    <p class="note oc">Incidents in the index by event date, cumulative, by quarter or by month. Studies are placed at their publication date.</p>
     <div class="gt" data-g="time"></div>
     <div class="timebtns"><button type="button" class="chip" id="timeearly" aria-controls="chart" aria-expanded="false"></button>
     <button type="button" class="chip" id="timestep" aria-controls="chart"></button></div>
@@ -106,7 +106,7 @@
     <h2>How an incident gets here.</h2></summary>
     <p class="note">Every record takes the same path. Scripts move and count data, a model reads sources and writes down facts with quotes, fixed rules turn those facts into labels, and a human analyst makes every decision that puts an incident in the index.</p>
     <div class="intro rules">
-      <p><b>What enters the index.</b> A record is admitted if it meets two criteria: the failure needed several agents, and it caused harm or could have caused it. It is an <b>incident</b> if it did harm on real stakes: people, money, data or working systems. It is a <b>hazard</b> if it could have done harm and did not, or did harm only where the stakes were not real, as in an experiment or a simulation. Hazards are counted separately and appear in no incident count or chart. An incident reported by more than one source is counted once.</p>
+      <p><b>What enters the index.</b> A record is admitted if it meets two criteria: the failure needed several agents, and it caused harm or could have caused it. It is an <b>incident</b> if it did harm on real stakes: people, money, data or working systems. It is a <b>hazard</b> if it could have done harm and did not, or did harm only where the stakes were not real, as in an experiment or a simulation. Hazards are counted separately and never added to incidents: the headline results count incidents, and each chart counts one or the other, as you choose in Filters. An incident reported by more than one source is counted once.</p>
       <p><b>What counts as multi-agent.</b> We first ask whether one agent acting on its surroundings could have caused the failure. If it could, the record is out, even when its target was another agent.</p>
       <ul>
         <li><b>Attacks on agents</b> count when the attack passes on from one agent to another, not when it only reaches one, or many one by one.</li>

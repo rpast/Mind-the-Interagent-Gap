@@ -27,8 +27,9 @@ one file with the data inlined; it opens on file://. The data is
 The report shows the incidents and hazards in the index: the dossiers whose decided Gate MA
 and Gate H make them admitted (`in_index`). Those decided out, out kept or unclear are left
 out of it entirely; they stay in `versions/0.3/out/incident_index.csv` with their outcome,
-and in their dossiers. Every count, figure and chart is over incidents; hazards are counted
-apart: the lede names their number, and the table's outcome switch shows them. With no
+and in their dossiers. The headline results are over incidents. The outcome switch
+in Filters sets what the charts and the table count: incidents or hazards. The two are never
+added up in a chart: on "both" the table lists them all and the charts count incidents. With no
 hazard yet, the chip says "none yet" and cannot be clicked into an empty table.
 
 **The report always shows the labels, and never lets a proposal pass for a decision.**
