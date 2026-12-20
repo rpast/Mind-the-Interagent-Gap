@@ -59,7 +59,7 @@ the method, the page. The commit history holds the detail.
   that Hammond et al. link.
 - In the instance matrix, Fig. 3, a reader can tick several instances, which filters the whole report to incidents
   with any of them, show only the ticked rows, and sort the rows by the All column.
-- The choice between incidents and hazards, now called Outcome type and first in Filters,
+- The choice between incidents and hazards, now a switch in the top bar,
   changes the charts, not only the table. It shows one or
   the other: the choice of both is gone. Beside the Filters button the top bar says which is
   chosen and how many of it the filters leave.
@@ -85,7 +85,8 @@ the method, the page. The commit history holds the detail.
 - Text that holds for both kinds says *case*, defined in the introduction as an entry in the
   index, an incident or a hazard: the method, the sources, the table's title column and the
   definitions. The table's heading and its link in the top bar follow the outcome type, so a
-  reader viewing hazards reads "All hazards". The findings say they count incidents only.
+  reader viewing hazards reads "All hazards". The findings say they count incidents, unless
+  one names hazards.
 - The headline figures show incidents and hazards in two rows. In each, the total branches
   into failure modes, risk factors and attacks.
 - The column filters take several values at once, any of which passes. Agents is a slider
@@ -101,6 +102,34 @@ the method, the page. The commit history holds the detail.
   with no incident.
 - The page is light, on a white background, whatever the reader's system asks for. A switch
   in the top bar turns it dark; the choice is kept in the browser.
+- The findings open with what most shapes the index: attacks are 22 of the 36 incidents, 18
+  of them with no failure mode, and every incident with a presumed multi-agent basis or with
+  RF7 is an attack. A second finding sets incidents, mostly from deployed systems, against
+  hazards, mostly from experiments. The captions now say what each figure shows: the share of
+  the two largest sources, the attacks among the incidents with no failure mode, the two
+  largest risk factors, the largest cell outside the three failure modes, and the cluster of
+  incidents in 2026. A line under the headline states that AIID before 2024 is not screened.
+- The top bar is two rows, not three or four: the title with Incidents | Hazards, now a
+  switch in the bar rather than in Filters, Filters, the selection, the theme switch and a
+  sections button (≡); then the section links, the one in view underlined. On a phone the
+  links start hidden behind ≡.
+- The filters in force are named under the top bar, each with its own × to remove it.
+- The global filters switch reads clearly: solid with a filled dot when on, dashed and grey
+  when off.
+- Captions are set in the prose face, and the long ones (Fig. 4, the method figure, the
+  instance matrix's how-to-read) are split into a first line and short notes. The
+  introduction defines incident, hazard and case first, and names the codes FM1 to FM3 and
+  RF1 to RF7.
+- Words that meant two things are split: an instance this index added to the paper's is
+  marked *added*, and *proposed* means only an undecided label; the Kind column is Attack
+  kind, and Source kind is Source type. The method figure is Fig. 5.
+- The instance matrix folds away the instances no case carries, says how many there are, and
+  shows them on request.
+- Trends labels its switches, Count and Split by, joins each into one control, and gives the
+  hatch for undated cases a legend entry. The partial quarter is a dashed outline.
+- On a phone the table becomes one card per case, sorted by a select.
+- Small text is at least 11px, zero cells and dark-mode fills and rules have more contrast,
+  and a keyboard user keeps focus on the item they picked.
 
 ## 0.2.5.1 — 2026-12-13
 
