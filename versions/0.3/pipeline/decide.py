@@ -144,7 +144,7 @@ def admitted(rm, ma, harm, stakes=""):
 def check_logs(rm, problems):
     """Both logs: header, labels, keys, values, dates."""
     _, by_key = rm.mari_index()
-    incidents = {p.stem for p in rm.all_dossiers()}
+    incidents = {p.stem for p in rm.all_dossiers()} | merged_incidents(rm)
     vocab = ({r["instance_id"] for r in rm.read_csv(rm.TAXONOMY / "instances.csv")}
              | set(rm.retired_instances()),
              [r["risk_id"] for r in rm.read_csv(rm.TAXONOMY / "risks.csv")
@@ -1227,6 +1227,67 @@ def join_incident(rm, inc, pair, rec):
     rm.info(f"  ok    {rm.record_key(*pair)} joins {inc} as a further source")
 
 
+def merge_incidents(rm, gone, kept, reason):
+    """Make the incident `gone` part of the incident `kept`: one event, two dossiers. A
+    person decides it (`run.py merge`); this step only carries it out.
+
+    - every source of `gone` joins `kept`, with its first_seen;
+    - each of those records gets a `duplicate_of` row naming `kept` in the record log,
+      with the reason, so the decision is replayed like one made on sheet 1;
+    - `gone`'s dossier moves, word for word, to incidents/merged/, with the merge noted in
+      its ## Notes history. Its key is never used again.
+
+    `kept` keeps its labels, facts and prose. Raises ValueError and writes nothing where
+    the two cannot be merged."""
+    if gone == kept:
+        raise ValueError(f"{gone} cannot be merged into itself")
+    if not (reason or "").strip():
+        raise ValueError("a merge needs a reason")
+    gone_path, kept_path = rm.dossier_path(gone), rm.dossier_path(kept)
+    for inc, path in ((gone, gone_path), (kept, kept_path)):
+        if not path.exists():
+            raise ValueError(f"{inc} has no dossier in {path.parent.name}/")
+    g_meta, g_body = rm.read_dossier(gone_path)
+    k_meta, k_body = rm.read_dossier(kept_path)
+    pair_of = lambda s: (s.get("source_id"), str(s.get("record_id")))
+    moving = list(g_meta.get("sources") or [])
+    if any(s.get("source_id") == rm.MA_SOURCE for s in moving) \
+            and k_meta.get("canonical_source") != rm.MA_SOURCE:
+        raise ValueError(f"{gone} has an AIID record and {kept} has none: merge {kept} into "
+                         f"{gone} instead, so the AIID record stays canonical")
+    keys = {(r["source_id"], str(r["source_record_id"])): r["mari_key"]
+            for r in rm.read_mari_registry()}
+    unknown = [pair_of(s) for s in moving if pair_of(s) not in keys]
+    if unknown:
+        raise ValueError(f"{gone}: no MARI key for {unknown[0]}")
+    has = {pair_of(s) for s in k_meta.get("sources") or []}
+    new = [s for s in moving if pair_of(s) not in has]
+    k_meta["sources"] = list(k_meta.get("sources") or []) + new
+    for s in new:
+        k_body = rm.add_to_section(k_body, "Sources",
+                                   f"- {s['source_id']}: {s.get('url', '')}") or k_body
+    said = sentence(reason)
+    g_body = rm.add_to_section(g_body, rm.HISTORY, f"**Merged into {kept}, {rm.TODAY}.** {said}") \
+        or g_body.rstrip() + f"\n\n## {rm.HISTORY}\n\n**Merged into {kept}, {rm.TODAY}.** {said}\n"
+    merged = gone_path.parent / "merged" / gone_path.name
+    merged.parent.mkdir(exist_ok=True)
+    rm.write_dossier_body(kept_path, k_meta, k_body)
+    rm.write_dossier_body(merged, g_meta, g_body)
+    gone_path.unlink()
+    append_log(rm, "record", [
+        {"mari_key": keys[pair_of(s)], "label": "duplicate_of", "proposed": "",
+         "decision": kept, "final": kept, "reason": reason.strip(), "decided_on": rm.TODAY}
+        for s in moving])
+    rm.info(f"  ok    {gone} merged into {kept}: {len(new)} source(s) joined; its dossier is "
+            f"kept in {merged.parent.relative_to(rm.ROOT)}/")
+
+
+def merged_incidents(rm):
+    """The keys of the incidents merged into another one: their log rows stay valid."""
+    folder = rm.INCIDENTS / "merged"
+    return {p.stem for p in folder.glob("*.md")} if folder.exists() else set()
+
+
 # ----------------------------------------------------------- sheet 2: incidents
 
 INCIDENT_HELP = [
@@ -1542,7 +1603,9 @@ def read_incidents_sheet(rm):
                 # a migrated Gate IN decision left as it shows, with a reason on the row,
                 # is the person's decision: logged, so it is no longer migrated
                 keep = (c.get("reason") or "").strip()
+                # (not Gate H where this row's Gate MA is no or unclear: it is taken away below)
                 if keep and text and label in ("incident_ma", "incident_harm") \
+                        and (label == "incident_ma" or new["incident_ma_decision"] == "yes") \
                         and now[f"{label}_decision"] == text \
                         and migrated_gate_disagreements([(label, text, now[f"{label}_proposed"],
                                                           (inc, label) in own_rows)]):
@@ -1699,6 +1762,7 @@ def selftest():
     """The Gate H clearing rule on the real functions, with a stand-in `rm`:
     `python decide.py --selftest`. A Gate MA decision other than yes takes the Gate H
     decision away (a replayed log pops it), and a later yes asks Gate H afresh."""
+    import copy
     import tempfile
     from types import SimpleNamespace
     import derive as rules
@@ -1719,7 +1783,7 @@ def selftest():
                                                     "MARI-0002": ("aiid", "2"),
                                                     "MARI-0004": ("aiid", "4")}),
             record_key=lambda s, r: f"{s}:{r}", latest_records=lambda: [],
-            info=lambda *_: None, ROOT=tmp, TAXONOMY=tmp, MARI_PATTERN=r"MARI-\d{4}",
+            info=lambda *_: None, ROOT=tmp, TAXONOMY=tmp, INCIDENTS=tmp / "incidents", MARI_PATTERN=r"MARI-\d{4}",
             all_dossiers=lambda: [], retired_instances=lambda: {},
             edit_choices=lambda: {}, parse_iso=lambda t: (t, "day"))
         (tmp / "instances.csv").write_text("instance_id\nI01\n")
@@ -1766,6 +1830,7 @@ def selftest():
         rm.dossier_path = lambda inc: tmp / f"{inc}.md"
         rm.read_dossier = lambda path: ({}, "")
         rm.write_dossier_body = lambda *a: None
+        rm.to_history = lambda body, *_: body
         lr = ledger.read(rm.LEDGER)["aiid:1"]
         snap = {"ma_decision": "yes", "harm_decision": "done"}
         decide_incident_gates(rm, lr, "no", "done", snap, {}, "2026-12-09", "t")
@@ -1840,6 +1905,45 @@ def selftest():
               [(r["label"], r["final"], r["proposed"]) for r in read_log(rm, "incident")
                if r["mari_key"] == "MARI-0003" and r["label"] != "reason"],
               [("incident_harm", "done", "could")])
+
+        # merging two incidents: sources and decisions move, the dossier is kept aside
+        store, inc_dir = {}, tmp / "incidents"
+        inc_dir.mkdir()
+        rm.MA_SOURCE, rm.HISTORY = "aiid", "Notes history"
+        rm.read_mari_registry = lambda: [
+            {"source_id": "blog", "source_record_id": n, "mari_key": k}
+            for n, k in (("a", "MARI-0005"), ("b", "MARI-0006"), ("c", "MARI-0007"))]
+        rm.dossier_path = lambda inc: inc_dir / f"{inc}.md"
+        rm.read_dossier = lambda path: copy.deepcopy(store[path])
+        rm.add_to_section = lambda body, name, text: body + f"|{name}: {text}"
+
+        def put(path, meta, body):
+            store[path] = (meta, body)
+            path.write_text("x")
+        rm.write_dossier_body = put
+        src = lambda n: {"source_id": "blog", "record_id": n, "url": f"u/{n}"}
+        put(rm.dossier_path("MARI-0005"), {"canonical_source": "blog", "sources": [src("a")]}, "")
+        put(rm.dossier_path("MARI-0006"), {"canonical_source": "blog",
+                                           "sources": [src("b"), src("c")]}, "")
+        n_before = len(read_log(rm, "record"))
+        try:
+            merge_incidents(rm, "MARI-0006", "MARI-0005", " ")
+            refused = False
+        except ValueError:
+            refused = True
+        check("merge: refused without a reason, nothing written",
+              (refused, len(read_log(rm, "record"))), (True, n_before))
+        merge_incidents(rm, "MARI-0006", "MARI-0005", "one event")
+        check("merge: the kept incident has every source, its own first",
+              [s["record_id"] for s in store[rm.dossier_path("MARI-0005")][0]["sources"]],
+              ["a", "b", "c"])
+        check("merge: every moved record is logged as a duplicate of it",
+              [(r["mari_key"], r["label"], r["final"], r["reason"])
+               for r in read_log(rm, "record")[n_before:]],
+              [(k, "duplicate_of", "MARI-0005", "one event") for k in ("MARI-0006", "MARI-0007")])
+        check("merge: the other dossier is kept in merged/, no longer an incident",
+              (rm.dossier_path("MARI-0006").exists(), merged_incidents(rm)),
+              (False, {"MARI-0006"}))
 
     # needs_you: a migrated decision that differs from its proposal
     check("migrated disagreement named",

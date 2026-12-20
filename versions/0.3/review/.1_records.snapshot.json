@@ -1,6 +1,6 @@
 {
  "sheet": "Decide records",
- "generated_on": "2026-12-16",
+ "generated_on": "2026-12-20",
  "columns": [
   "ma_proposed",
   "harm_proposed",
@@ -3834,6 +3834,14 @@
    "harm_decision": "",
    "ask": "decided"
   },
+  "MARI-0501": {
+   "ma_proposed": "yes",
+   "harm_proposed": "could",
+   "duplicate_of_proposed": "MARI-0501",
+   "ma_decision": "no",
+   "harm_decision": "",
+   "ask": "incident"
+  },
   "MARI-0502": {
    "ma_proposed": "yes",
    "harm_proposed": "unclear",
@@ -3938,6 +3946,14 @@
    "harm_decision": "",
    "ask": "decided"
   },
+  "MARI-0526": {
+   "ma_proposed": "yes",
+   "harm_proposed": "done",
+   "duplicate_of_proposed": "MARI-0526",
+   "ma_decision": "no",
+   "harm_decision": "",
+   "ask": "incident"
+  },
   "MARI-0527": {
    "ma_proposed": "yes",
    "harm_proposed": "done",
@@ -3985,6 +4001,14 @@
    "ma_decision": "no",
    "harm_decision": "",
    "ask": "decided"
+  },
+  "MARI-0541": {
+   "ma_proposed": "yes",
+   "harm_proposed": "done",
+   "duplicate_of_proposed": "MARI-0541",
+   "ma_decision": "no",
+   "harm_decision": "",
+   "ask": "incident"
   },
   "MARI-0543": {
    "ma_proposed": "unclear",
@@ -4050,6 +4074,14 @@
    "harm_decision": "",
    "ask": "incident"
   },
+  "MARI-0558": {
+   "ma_proposed": "yes",
+   "harm_proposed": "done",
+   "duplicate_of_proposed": "MARI-0558",
+   "ma_decision": "no",
+   "harm_decision": "",
+   "ask": "incident"
+  },
   "MARI-0559": {
    "ma_proposed": "unclear",
    "harm_proposed": "could",
@@ -4057,6 +4089,14 @@
    "ma_decision": "no",
    "harm_decision": "",
    "ask": "decided"
+  },
+  "MARI-0560": {
+   "ma_proposed": "yes",
+   "harm_proposed": "done",
+   "duplicate_of_proposed": "MARI-0560",
+   "ma_decision": "no",
+   "harm_decision": "",
+   "ask": "incident"
   },
   "MARI-0568": {
    "ma_proposed": "yes",
@@ -4121,6 +4161,22 @@
    "ma_decision": "no",
    "harm_decision": "",
    "ask": "decided"
+  },
+  "MARI-0575": {
+   "ma_proposed": "yes",
+   "harm_proposed": "done",
+   "duplicate_of_proposed": "MARI-0575",
+   "ma_decision": "no",
+   "harm_decision": "",
+   "ask": "incident"
+  },
+  "MARI-0576": {
+   "ma_proposed": "unclear",
+   "harm_proposed": "unclear",
+   "duplicate_of_proposed": "MARI-0576",
+   "ma_decision": "no",
+   "harm_decision": "",
+   "ask": "incident"
   },
   "MARI-0581": {
    "ma_proposed": "yes",
@@ -4213,7 +4269,7 @@
   "MARI-0602": {
    "ma_proposed": "unclear",
    "harm_proposed": "unclear",
-   "duplicate_of_proposed": "MARI-0629",
+   "duplicate_of_proposed": "MARI-0024",
    "ma_decision": "no",
    "harm_decision": "",
    "ask": "decided"
@@ -4257,6 +4313,14 @@
    "ma_decision": "no",
    "harm_decision": "",
    "ask": "decided"
+  },
+  "MARI-0639": {
+   "ma_proposed": "yes",
+   "harm_proposed": "done",
+   "duplicate_of_proposed": "MARI-0639",
+   "ma_decision": "no",
+   "harm_decision": "",
+   "ask": "incident"
   },
   "MARI-0641": {
    "ma_proposed": "yes",

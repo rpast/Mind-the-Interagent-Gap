@@ -35,6 +35,9 @@ Stages, in the order an update runs them:
     testrun [--refetch] [--manual] [--discover] [--skip STEP ...]
                              the same steps on made-up incidents in a scratch folder
                              (see versions/0.3/testenv/README.md); never touches the real tree
+    merge GONE KEPT --reason WHY
+                             two incidents turn out to be one event: the first one's
+                             sources and decisions move to the second
     runs [RUN]               the retained logs of real runs, newest first; with RUN, its trace:
                              how the map's numbers changed, step by step
 
@@ -2551,6 +2554,24 @@ def stage_sheets(which=("records", "incidents")):
             decide.write_incidents_sheet(THIS, typed)
         kept = f", keeping what you typed on {len(typed)} row(s)" if typed else ""
         info(f"  ok    {cfg['file']} written again from the ledger{kept}")
+
+
+def stage_merge(gone, kept, reason):
+    """Merge one incident into another on a person's word (decide.merge_incidents), then
+    set the ledger and write both sheets again. What was typed on the sheets and not read
+    yet is kept, except on the row of the incident that is gone."""
+    for cfg in (decide.RECORDS, decide.INCIDENTS):
+        if decide.sheet_is_open(THIS, cfg):
+            die(f"{cfg['file']} is open; close it and run merge again")
+    try:
+        decide.merge_incidents(THIS, gone, kept, reason)
+    except ValueError as e:
+        die(f"not merged: {e}")
+    decide.place_incidents(THIS)
+    decide.write_decision_columns(THIS)
+    decide.render(THIS)
+    ledger_outcome()
+    stage_sheets()
 
 
 def stage_review():
@@ -6068,6 +6089,11 @@ def main():
                         "without reading them; what you typed and no review read is kept")
     sh.add_argument("--only", action="append", choices=["records", "incidents"],
                     help="only this sheet (records is sheet 1, incidents sheet 2)")
+    mg = sub.add_parser("merge", help="one event became two incidents: move the first one's "
+                                      "sources and decisions to the second")
+    mg.add_argument("gone", help="the MARI key of the incident that goes")
+    mg.add_argument("kept", help="the MARI key of the incident that stays")
+    mg.add_argument("--reason", required=True, help="why they are one event; it is logged")
     sub.add_parser("index")
     sub.add_parser("viz")
     sub.add_parser("report", help="build the published report from the last index; "
@@ -6113,6 +6139,8 @@ def main():
         stage_review()
     elif args.cmd == "review":
         stage_review()
+    elif args.cmd == "merge":
+        stage_merge(args.gone.upper(), args.kept.upper(), args.reason)
     elif args.cmd == "sheets":
         stage_sheets(tuple(args.only) if args.only else ("records", "incidents"))
     elif args.cmd == "instances-due":

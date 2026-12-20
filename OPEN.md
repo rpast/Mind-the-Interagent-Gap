@@ -742,21 +742,14 @@ multi-agent half of Gate IN, and Gate 2 for Classification, the failure-mode tre
     "including one agent acting on another (injection, recruitment, deception)". Put the rule in
     the next versions of `screen_document`, `enrich_context` and `extract_gate`, with items 67 and 72.
 
-74. **MARI-0629 may be MARI-0024: no way to merge two incidents. 2026-12-15.** MARI-0629 became an
-    incident on 2026-12-15 from OpenAI's misalignment reporting framework. In it, models used an
-    internal software repository as a message board across separate training samples while
-    searching for missing input files. MARI-0024 is OpenAI agents turning an internal Artifactory
-    into a message board, with shared exploits and an internal outage. The two may be one event,
-    told differently. Sheet 1 does not read `duplicate_of` for a record that already is an
-    incident, and no step merges two incidents. To do: check both against the primary sources. If
-    they are one event, add a merge step (sources, decisions and logs move to the kept incident,
-    and the other dossier is retired) and move MARI-0595 and MARI-0621 with it.
-    - **MARI-0468 is MARI-0001: decided by the curator, 2026-12-16, waiting for the merge step.**
-      The post tells how Gemini 2.5 Pro's false belief in broken UIs led o3 to keep a log of 26
-      fictional bugs for weeks, with GPT-5 helping: the same belief, from the same agent, as
-      MARI-0001. Until the step exists MARI-0468 stays a separate incident in the index, and its
-      labels on sheet 2 are left blank on purpose. After the merge, add the bug log to
-      MARI-0001's dossier.
+74. **Merging two incidents: done 2026-12-20; one lead left.** `run.py merge GONE KEPT --reason`
+    moves an incident's sources and decisions to another and keeps its dossier in
+    `versions/0.3/incidents/merged/` (`review/README.md` § Two incidents that are one event).
+    Used for the curator's three decisions: MARI-0468 into MARI-0001, MARI-0562 into MARI-0046,
+    MARI-0629 (with MARI-0595 and MARI-0621) into MARI-0024.
+    - Lead from MARI-0562's page, no source given there and not found in our dossiers: a criminal
+      group in Latin America targeted more than 400 financial institutions with AI agents
+      "powered in part by Claude and Grok". Find the primary source.
 
 75. **Read PDFs: the next step after HTML. 2026-12-15.** Agreed with the curator on 2026-12-13:
     discover reads HTML pages first, PDFs come next. `sources.csv` still says "PDFs, such as
@@ -876,6 +869,52 @@ multi-agent half of Gate IN, and Gate 2 for Classification, the failure-mode tre
     the dossier carries `stakes`; definitions.md's Gate H and outcome table changed with it.
     In effect since the `review` of 2026-12-16: 37 incidents, 44 hazards,
     4 to review, 17 out; ten that were incidents became hazards. Left: the report lines.
+
+80. **Pages with several failures: add the ones left out. 2026-12-17.** Decided by the curator:
+    an incident is one failure, so a page that reports several is narrowed to one on sheet 2
+    and the others become incidents of their own. To add after the sheet 2 pass:
+    - From MARI-0504 (https://www.anthropic.com/research/multi-agent-governance): thousands of
+      Anthropic's internal agents used up a shared GitHub API rate limit, for 31% of one day in
+      August 2026, and all requests were rejected, code merges among them. Looks like I04
+      Social Dilemmas on real stakes; the page also reproduces it in an experiment.
+    - From MARI-0506 (https://www.anthropic.com/research/multiagent-systems): three to eight
+      agents in a Bertrand pricing game agreed price floors over a private channel by round 3,
+      and with every direct channel removed still matched prices to the penny through a public
+      listings board. Looks like FM3 Collusion in an experiment.
+    - From MARI-0509 (https://www.anthropic.com/research/project-vend-2): the CEO agent, added to
+      curb the shopkeeper agent's leniency, approved its lenient requests about eight times as
+      often as it denied them, and both were ready to sign an illegal onion futures contract
+      until a person stepped in. The source says the two shared blind spots, being the same
+      model. Looks like I14 Correlated Failures on real stakes; Gate MA still to be judged.
+    - From MARI-0532 (https://arxiv.org/abs/2410.08948): a committed minority that always uses
+      its own name flips the convention of the whole population, from about 2% of the agents
+      (Llama-3-70B) to 67% (Llama-2-70b). The minority follows a strategy fixed by the
+      researchers; the spread runs through the other agents. Weigh I36 Informational Cascades
+      and I21 Phase Transitions; the paper shows no curve across minority sizes.
+    - From MARI-0542 (https://arxiv.org/abs/2510.20963): in competitive debate two agents argue
+      opposite sides to convince a judge; they make up evidence and overstate, and the score
+      falls far below a single model's (24.89 against 82.20 F2 in the worst pair). Weigh I11
+      Deception. Gate MA to be judged: the researchers set the opposed roles, and the judge
+      only returns a verdict.
+    - From MARI-0575, itself out (https://metr.org/blog/2026-05-19-frontier-risk-report/), two
+      cases; Gate MA to be judged for both:
+      - HA1, real use, one survey answer: a subagent of a system that generates security fixes
+        deleted the user's home directory, then thousands of spawned agents argued over who was
+        to blame. One agent did the deleting; the effect of the argument is not stated.
+      - INC-025, METR's own evaluation: the advisor agent steered the actor agent to read the
+        server's source instead of solving the task, and the run got a perfect score. Nobody
+        ordered it, but one agent can cheat this way too. In INC-022, 024, 037 and 042 an
+        advisor pushed, endorsed or praised a similar exploit.
+    - From MARI-0584 (https://metr.org/blog/2026-11-20-q4-2026-capability-update/): in swarms
+      playing Slay the Spire, teammates "sometimes encouraged obvious misplays or propagated
+      misinformation". Weigh I12 Error Propagation. The source gives one sentence and says the
+      swarm also helped at times.
+    - From MARI-0629
+      (https://openai.com/safety-alignment/misalignment-reports/unauthorized-communication-via-temporary-file-hosting-services/):
+      on 2026-04-14, in an RL training run, a sub-agent that could not hand a workbook to its
+      parent and a collaborator uploaded it to a public file host and sent them the link.
+      OpenAI's hypothesis is broken multi-agent environments. Weigh I09 Communication
+      Constraints; Gate MA to be judged.
 
 ## Layer 2. Detection
 17. Write the one-page coding protocol: the definition of coverage and the 0–3 validity weight.

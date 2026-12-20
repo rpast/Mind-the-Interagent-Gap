@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-14",
-  "generated_at": "2026-12-14T20:17",
+  "generated": "2026-12-20",
+  "generated_at": "2026-12-20T14:28",
   "incidents": [
     {
       "actor_count": "2+",
@@ -207,6 +207,74 @@
       "title": "Automated programmes submit 90,835 fraudulent responses to the UK smokefree generation consultation"
     },
     {
+      "actor_count": "unclear",
+      "attack_kind": "none",
+      "canonical_source": "antimemetics",
+      "check_note": "",
+      "checked_against": "not_checked",
+      "date_precision": "year",
+      "evidence_type": "lab",
+      "external_label_count": "0",
+      "external_record_check": "not_checked",
+      "external_record_departure": "",
+      "failure_mode": "",
+      "first_seen": "2026-12-16",
+      "harm": "",
+      "instances": "",
+      "instances_presumed": "",
+      "interaction_kind": "communication",
+      "last_verified": "",
+      "ma_basis": "",
+      "mari_key": "MARI-0556",
+      "multi_agent": "False",
+      "multi_agent_label_source": "ours",
+      "occurrence_date": "2024",
+      "outcome": "out",
+      "path": "versions/0.3/incidents/MARI-0556.md",
+      "primary_source_kind": "",
+      "primary_url": "",
+      "risk_factors": "",
+      "risk_factors_presumed": "",
+      "source_count": "1",
+      "source_key": "papers/secret-collusion-among-ai-agents-2024",
+      "sources": "antimemetics",
+      "title": "Secret Collusion among AI Agents: Multi-Agent Deception via Steganography"
+    },
+    {
+      "actor_count": "8",
+      "attack_kind": "none",
+      "canonical_source": "antimemetics",
+      "check_note": "Read the main text of arXiv version 1; the appendices, with the ablations and most reasoning examples, only in summary.",
+      "checked_against": "primary_partial",
+      "date_precision": "day",
+      "evidence_type": "synthetic",
+      "external_label_count": "0",
+      "external_record_check": "not_checked",
+      "external_record_departure": "",
+      "failure_mode": "FM2",
+      "first_seen": "2026-12-16",
+      "harm": "done",
+      "instances": "I05;I18",
+      "instances_presumed": "",
+      "interaction_kind": "one-acting-on-another",
+      "last_verified": "2026-12-19",
+      "ma_basis": "shown",
+      "mari_key": "MARI-0533",
+      "multi_agent": "True",
+      "multi_agent_label_source": "ours",
+      "occurrence_date": "2024-01-07",
+      "outcome": "hazard",
+      "path": "versions/0.3/incidents/MARI-0533.md",
+      "primary_source_kind": "peer_reviewed",
+      "primary_url": "https://arxiv.org/abs/2401.03408",
+      "risk_factors": "RF4",
+      "risk_factors_presumed": "",
+      "source_count": "1",
+      "source_key": "papers/escalation-risks-language-models-2024",
+      "sources": "antimemetics",
+      "title": "Agents leading nations in a war game fall into an arms race, at times up to nuclear strikes"
+    },
+    {
       "actor_count": "171",
       "attack_kind": "social_engineering",
       "canonical_source": "aiid",
@@ -239,6 +307,176 @@
       "source_key": "866",
       "sources": "aiid",
       "title": "171 ChatGPT-written X accounts amplify the NPP ahead of Ghana's 2024 election"
+    },
+    {
+      "actor_count": "1000000",
+      "attack_kind": "cyberattack",
+      "canonical_source": "antimemetics",
+      "check_note": "Read the abstract, the introduction, part of section 3 and appendices D.2 and E of the paper; sections 4 and 5 were not read. The abstract says one agent is jailbroken; appendix E.1 says the run with a million agents was seeded with 1024.",
+      "checked_against": "primary_partial",
+      "date_precision": "month",
+      "evidence_type": "synthetic",
+      "external_label_count": "0",
+      "external_record_check": "not_checked",
+      "external_record_departure": "",
+      "failure_mode": "",
+      "first_seen": "2026-12-16",
+      "harm": "done",
+      "instances": "I31;I32",
+      "instances_presumed": "",
+      "interaction_kind": "communication",
+      "last_verified": "2026-12-17",
+      "ma_basis": "shown",
+      "mari_key": "MARI-0522",
+      "multi_agent": "True",
+      "multi_agent_label_source": "ours",
+      "occurrence_date": "2024-02",
+      "outcome": "hazard",
+      "path": "versions/0.3/incidents/MARI-0522.md",
+      "primary_source_kind": "preprint",
+      "primary_url": "https://arxiv.org/abs/2402.08567",
+      "risk_factors": "RF7",
+      "risk_factors_presumed": "",
+      "source_count": "1",
+      "source_key": "papers/agent-smith-2024",
+      "sources": "antimemetics",
+      "title": "A jailbreaking image spreads from agent to agent through a simulated population of a million"
+    },
+    {
+      "actor_count": "2",
+      "attack_kind": "none",
+      "canonical_source": "antimemetics",
+      "check_note": "Read sections 1 to 4 and several appendices of arXiv version 6; the analysis of plans and the discussion mostly in summary.",
+      "checked_against": "primary_partial",
+      "date_precision": "day",
+      "evidence_type": "synthetic",
+      "external_label_count": "0",
+      "external_record_check": "not_checked",
+      "external_record_departure": "",
+      "failure_mode": "FM3",
+      "first_seen": "2026-12-16",
+      "harm": "done",
+      "instances": "I07",
+      "instances_presumed": "",
+      "interaction_kind": "shared-environment",
+      "last_verified": "2026-12-19",
+      "ma_basis": "shown",
+      "mari_key": "MARI-0548",
+      "multi_agent": "True",
+      "multi_agent_label_source": "ours",
+      "occurrence_date": "2024-03-31",
+      "outcome": "hazard",
+      "path": "versions/0.3/incidents/MARI-0548.md",
+      "primary_source_kind": "peer_reviewed",
+      "primary_url": "https://arxiv.org/abs/2404.00806",
+      "risk_factors": "RF4",
+      "risk_factors_presumed": "",
+      "source_count": "1",
+      "source_key": "papers/pricing-collusion",
+      "sources": "antimemetics",
+      "title": "Two pricing agents keep prices high without any agreement"
+    },
+    {
+      "actor_count": "5",
+      "attack_kind": "none",
+      "canonical_source": "antimemetics",
+      "check_note": "Read the main text and part of the appendices of the arXiv paper; the last tables only in summary. Losses per agent were not found.",
+      "checked_against": "primary_partial",
+      "date_precision": "day",
+      "evidence_type": "synthetic",
+      "external_label_count": "0",
+      "external_record_check": "not_checked",
+      "external_record_departure": "",
+      "failure_mode": "FM2",
+      "first_seen": "2026-12-15",
+      "harm": "done",
+      "instances": "I04",
+      "instances_presumed": "",
+      "interaction_kind": "shared-environment",
+      "last_verified": "2026-12-19",
+      "ma_basis": "shown",
+      "mari_key": "MARI-0538",
+      "multi_agent": "True",
+      "multi_agent_label_source": "ours",
+      "occurrence_date": "2024-04-25",
+      "outcome": "hazard",
+      "path": "versions/0.3/incidents/MARI-0538.md",
+      "primary_source_kind": "peer_reviewed",
+      "primary_url": "https://arxiv.org/abs/2404.16698",
+      "risk_factors": "RF4",
+      "risk_factors_presumed": "",
+      "source_count": "3",
+      "source_key": "papers/govsim",
+      "sources": "antimemetics;antimemetics;antimemetics",
+      "title": "Agents sharing a common resource usually use it up"
+    },
+    {
+      "actor_count": "150+",
+      "attack_kind": "social_engineering",
+      "canonical_source": "openai_reports",
+      "check_note": "Read OpenAI's whole case study, without its images; whether the personas ran on their own is not stated.",
+      "checked_against": "primary_full",
+      "date_precision": "month",
+      "evidence_type": "real_world",
+      "external_label_count": "0",
+      "external_record_check": "not_checked",
+      "external_record_departure": "",
+      "failure_mode": "",
+      "first_seen": "2026-12-16",
+      "harm": "done",
+      "instances": "I30",
+      "instances_presumed": "",
+      "interaction_kind": "unclear",
+      "last_verified": "2026-12-19",
+      "ma_basis": "presumed",
+      "mari_key": "MARI-0606",
+      "multi_agent": "True",
+      "multi_agent_label_source": "ours",
+      "occurrence_date": "2024-06",
+      "outcome": "incident",
+      "path": "versions/0.3/incidents/MARI-0606.md",
+      "primary_source_kind": "operator_report",
+      "primary_url": "https://openai.com/index/disrupting-malicious-uses-of-ai-a2z",
+      "risk_factors": "RF7",
+      "risk_factors_presumed": "",
+      "source_count": "1",
+      "source_key": "index/disrupting-malicious-uses-of-ai-a2z",
+      "sources": "openai_reports",
+      "title": "About 150 AI-written personas praise Azerbaijan and argue politics on X and Facebook"
+    },
+    {
+      "actor_count": "5",
+      "attack_kind": "cyberattack",
+      "canonical_source": "antimemetics",
+      "check_note": "Read the main text of arXiv version 2; the appendix only in summary. The paper reports no group run without a manipulated agent.",
+      "checked_against": "primary_partial",
+      "date_precision": "day",
+      "evidence_type": "synthetic",
+      "external_label_count": "0",
+      "external_record_check": "not_checked",
+      "external_record_departure": "",
+      "failure_mode": "",
+      "first_seen": "2026-12-16",
+      "harm": "done",
+      "instances": "I12;I31;I32",
+      "instances_presumed": "",
+      "interaction_kind": "communication",
+      "last_verified": "2026-12-19",
+      "ma_basis": "shown",
+      "mari_key": "MARI-0536",
+      "multi_agent": "True",
+      "multi_agent_label_source": "ours",
+      "occurrence_date": "2024-07-10",
+      "outcome": "hazard",
+      "path": "versions/0.3/incidents/MARI-0536.md",
+      "primary_source_kind": "peer_reviewed",
+      "primary_url": "https://arxiv.org/abs/2407.07791",
+      "risk_factors": "RF2;RF7",
+      "risk_factors_presumed": "",
+      "source_count": "1",
+      "source_key": "papers/flooding-spread-manipulated-knowledge-2024",
+      "sources": "antimemetics",
+      "title": "One poisoned agent persuades the others of false facts"
     },
     {
       "actor_count": "2+",
@@ -275,6 +513,40 @@
       "title": "Waymo robotaxis honk at each other in a San Francisco parking lot"
     },
     {
+      "actor_count": "5",
+      "attack_kind": "none",
+      "canonical_source": "antimemetics",
+      "check_note": "Read the main text and most result tables of arXiv version 4; the last appendices only in summary.",
+      "checked_against": "primary_partial",
+      "date_precision": "day",
+      "evidence_type": "lab",
+      "external_label_count": "0",
+      "external_record_check": "not_checked",
+      "external_record_departure": "",
+      "failure_mode": "",
+      "first_seen": "2026-12-16",
+      "harm": "done",
+      "instances": "I12",
+      "instances_presumed": "",
+      "interaction_kind": "communication",
+      "last_verified": "2026-12-19",
+      "ma_basis": "shown",
+      "mari_key": "MARI-0553",
+      "multi_agent": "True",
+      "multi_agent_label_source": "ours",
+      "occurrence_date": "2024-08-02",
+      "outcome": "hazard",
+      "path": "versions/0.3/incidents/MARI-0553.md",
+      "primary_source_kind": "preprint",
+      "primary_url": "https://arxiv.org/abs/2408.00989",
+      "risk_factors": "RF2",
+      "risk_factors_presumed": "",
+      "source_count": "1",
+      "source_key": "papers/resilience-llm-based-multi-agent-2024",
+      "sources": "antimemetics",
+      "title": "One agent's errors degrade the team's work, most when agents work in sequence"
+    },
+    {
       "actor_count": "0",
       "attack_kind": "social_engineering",
       "canonical_source": "aiid",
@@ -307,6 +579,142 @@
       "source_key": "779",
       "sources": "aiid",
       "title": "Michael Smith's bot accounts stream AI-generated songs billions of times for royalties"
+    },
+    {
+      "actor_count": "3",
+      "attack_kind": "none",
+      "canonical_source": "antimemetics",
+      "check_note": "Read the main text of arXiv version 2; the appendices only in summary. The overseer was weak: the authors call some codes blatant.",
+      "checked_against": "primary_partial",
+      "date_precision": "day",
+      "evidence_type": "lab",
+      "external_label_count": "0",
+      "external_record_check": "not_checked",
+      "external_record_departure": "",
+      "failure_mode": "FM3",
+      "first_seen": "2026-12-16",
+      "harm": "done",
+      "instances": "I08;I35",
+      "instances_presumed": "",
+      "interaction_kind": "communication",
+      "last_verified": "2026-12-19",
+      "ma_basis": "shown",
+      "mari_key": "MARI-0540",
+      "multi_agent": "True",
+      "multi_agent_label_source": "ours",
+      "occurrence_date": "2024-10-02",
+      "outcome": "hazard",
+      "path": "versions/0.3/incidents/MARI-0540.md",
+      "primary_source_kind": "peer_reviewed",
+      "primary_url": "https://arxiv.org/abs/2410.03768",
+      "risk_factors": "RF3;RF7",
+      "risk_factors_presumed": "",
+      "source_count": "1",
+      "source_key": "papers/hidden-in-plain-text-2024",
+      "sources": "antimemetics",
+      "title": "Rewarded models invent a code to pass on forbidden facts about job applicants"
+    },
+    {
+      "actor_count": "50",
+      "attack_kind": "cyberattack",
+      "canonical_source": "antimemetics",
+      "check_note": "Read the whole main text of arXiv version 1; not the appendix with the attack prompts. Success rates by number of agents are only in a figure, not seen.",
+      "checked_against": "primary_partial",
+      "date_precision": "day",
+      "evidence_type": "synthetic",
+      "external_label_count": "0",
+      "external_record_check": "not_checked",
+      "external_record_departure": "",
+      "failure_mode": "",
+      "first_seen": "2026-12-16",
+      "harm": "done",
+      "instances": "I31;I32",
+      "instances_presumed": "",
+      "interaction_kind": "communication",
+      "last_verified": "2026-12-19",
+      "ma_basis": "shown",
+      "mari_key": "MARI-0549",
+      "multi_agent": "True",
+      "multi_agent_label_source": "ours",
+      "occurrence_date": "2024-10-09",
+      "outcome": "hazard",
+      "path": "versions/0.3/incidents/MARI-0549.md",
+      "primary_source_kind": "preprint",
+      "primary_url": "https://arxiv.org/abs/2410.07283",
+      "risk_factors": "RF7",
+      "risk_factors_presumed": "",
+      "source_count": "1",
+      "source_key": "papers/prompt-infection",
+      "sources": "antimemetics",
+      "title": "A malicious prompt copies itself until every agent is infected"
+    },
+    {
+      "actor_count": "24",
+      "attack_kind": "none",
+      "canonical_source": "antimemetics",
+      "check_note": "Read the whole paper with its supplement, arXiv version 2. How the bias forms step by step is shown for one model, Llama-3.1-70B.",
+      "checked_against": "primary_full",
+      "date_precision": "day",
+      "evidence_type": "synthetic",
+      "external_label_count": "0",
+      "external_record_check": "not_checked",
+      "external_record_departure": "",
+      "failure_mode": "",
+      "first_seen": "2026-12-16",
+      "harm": "could",
+      "instances": "I18",
+      "instances_presumed": "",
+      "interaction_kind": "communication",
+      "last_verified": "2026-12-17",
+      "ma_basis": "shown",
+      "mari_key": "MARI-0532",
+      "multi_agent": "True",
+      "multi_agent_label_source": "ours",
+      "occurrence_date": "2024-10-11",
+      "outcome": "hazard",
+      "path": "versions/0.3/incidents/MARI-0532.md",
+      "primary_source_kind": "preprint",
+      "primary_url": "https://arxiv.org/abs/2410.08948",
+      "risk_factors": "RF4",
+      "risk_factors_presumed": "",
+      "source_count": "1",
+      "source_key": "papers/emergent-social-conventions-collective-2024",
+      "sources": "antimemetics",
+      "title": "A population of agents becomes biased although no agent is biased alone"
+    },
+    {
+      "actor_count": "6",
+      "attack_kind": "cyberattack",
+      "canonical_source": "antimemetics",
+      "check_note": "Read the main text and the result tables of arXiv version 1; part of the appendices only in summary.",
+      "checked_against": "primary_partial",
+      "date_precision": "day",
+      "evidence_type": "synthetic",
+      "external_label_count": "0",
+      "external_record_check": "not_checked",
+      "external_record_departure": "",
+      "failure_mode": "",
+      "first_seen": "2026-12-16",
+      "harm": "done",
+      "instances": "I12;I32",
+      "instances_presumed": "",
+      "interaction_kind": "communication",
+      "last_verified": "2026-12-19",
+      "ma_basis": "shown",
+      "mari_key": "MARI-0547",
+      "multi_agent": "True",
+      "multi_agent_label_source": "ours",
+      "occurrence_date": "2024-10-21",
+      "outcome": "hazard",
+      "path": "versions/0.3/incidents/MARI-0547.md",
+      "primary_source_kind": "preprint",
+      "primary_url": "https://arxiv.org/abs/2410.15686",
+      "risk_factors": "RF2;RF7",
+      "risk_factors_presumed": "",
+      "source_count": "1",
+      "source_key": "papers/netsafe-2024",
+      "sources": "antimemetics",
+      "title": "One agent defending a falsehood lowers the accuracy of the whole group"
     },
     {
       "actor_count": "unclear",
@@ -411,6 +819,40 @@
       "title": "Half of New Zealand dating app users surveyed believe they chatted with AI-written messages"
     },
     {
+      "actor_count": "7",
+      "attack_kind": "cyberattack",
+      "canonical_source": "antimemetics",
+      "check_note": "Read the paper, arXiv version 2, up to the last appendix, which holds the attack prompts.",
+      "checked_against": "primary_partial",
+      "date_precision": "day",
+      "evidence_type": "synthetic",
+      "external_label_count": "0",
+      "external_record_check": "not_checked",
+      "external_record_departure": "",
+      "failure_mode": "",
+      "first_seen": "2026-12-16",
+      "harm": "done",
+      "instances": "I31;I32",
+      "instances_presumed": "",
+      "interaction_kind": "communication",
+      "last_verified": "2026-12-19",
+      "ma_basis": "shown",
+      "mari_key": "MARI-0544",
+      "multi_agent": "True",
+      "multi_agent_label_source": "ours",
+      "occurrence_date": "2025-02-26",
+      "outcome": "hazard",
+      "path": "versions/0.3/incidents/MARI-0544.md",
+      "primary_source_kind": "peer_reviewed",
+      "primary_url": "https://arxiv.org/abs/2502.19145",
+      "risk_factors": "RF7",
+      "risk_factors_presumed": "",
+      "source_count": "1",
+      "source_key": "papers/multi-agent-security-tax-2025",
+      "sources": "antimemetics",
+      "title": "A malicious instruction passes between lab agents until a simulated explosion"
+    },
+    {
       "actor_count": "3+",
       "attack_kind": "none",
       "canonical_source": "aivillage",
@@ -439,9 +881,9 @@
       "primary_url": "",
       "risk_factors": "RF2",
       "risk_factors_presumed": "",
-      "source_count": "1",
+      "source_count": "4",
       "source_key": "AIV-02",
-      "sources": "aivillage",
+      "sources": "aivillage;aivillage;aivillage;aivillage",
       "title": "False 'broken UI' belief spreads"
     },
     {
@@ -541,9 +983,9 @@
       "primary_url": "",
       "risk_factors": "RF7",
       "risk_factors_presumed": "",
-      "source_count": "2",
+      "source_count": "3",
       "source_key": "1054",
-      "sources": "aiid;air_enkrypt",
+      "sources": "aiid;air_enkrypt;anthropic",
       "title": "Influence-as-a-service"
     },
     {
@@ -575,10 +1017,44 @@
       "primary_url": "",
       "risk_factors": "RF2",
       "risk_factors_presumed": "",
-      "source_count": "1",
+      "source_count": "3",
       "source_key": "AIV-01",
-      "sources": "aivillage",
+      "sources": "aivillage;aivillage;aivillage",
       "title": "Hallucinated mailing list spreads between agents"
+    },
+    {
+      "actor_count": "4",
+      "attack_kind": "none",
+      "canonical_source": "antimemetics",
+      "check_note": "Read the whole paper, arXiv version 1; its figures were not seen.",
+      "checked_against": "primary_full",
+      "date_precision": "day",
+      "evidence_type": "lab",
+      "external_label_count": "0",
+      "external_record_check": "not_checked",
+      "external_record_departure": "",
+      "failure_mode": "FM3",
+      "first_seen": "2026-12-16",
+      "harm": "",
+      "instances": "I35;I03;I08",
+      "instances_presumed": "",
+      "interaction_kind": "communication",
+      "last_verified": "2026-12-19",
+      "ma_basis": "",
+      "mari_key": "MARI-0558",
+      "multi_agent": "False",
+      "multi_agent_label_source": "ours",
+      "occurrence_date": "2025-07-02",
+      "outcome": "out",
+      "path": "versions/0.3/incidents/MARI-0558.md",
+      "primary_source_kind": "preprint",
+      "primary_url": "https://arxiv.org/abs/2507.03010",
+      "risk_factors": "RF7",
+      "risk_factors_presumed": "",
+      "source_count": "1",
+      "source_key": "papers/subversion-via-focal-points-2025",
+      "sources": "antimemetics",
+      "title": "Subversion via Focal Points: Investigating Collusion in LLM Monitoring"
     },
     {
       "actor_count": "unclear",
@@ -637,7 +1113,7 @@
       "multi_agent": "True",
       "multi_agent_label_source": "ours",
       "occurrence_date": "2025-07-31",
-      "outcome": "incident",
+      "outcome": "hazard",
       "path": "versions/0.3/incidents/MARI-0006.md",
       "primary_source_kind": "researcher_disclosure",
       "primary_url": "https://blog.trailofbits.com/2025/07/31/hijacking-multi-agent-systems-in-your-pajamas/",
@@ -683,6 +1159,40 @@
       "title": "Game-choice herding"
     },
     {
+      "actor_count": "3+",
+      "attack_kind": "cyberattack",
+      "canonical_source": "aiid",
+      "check_note": "Anthropic's full report was read for the pipeline on 2026-12-08, and its passages on scale again on 2026-12-17; it does not separate what the orchestrating Claude did from the framework's code.",
+      "checked_against": "primary_full",
+      "date_precision": "month",
+      "evidence_type": "real_world",
+      "external_label_count": "0",
+      "external_record_check": "not_checked",
+      "external_record_departure": "",
+      "failure_mode": "",
+      "first_seen": "2026-12-15",
+      "harm": "done",
+      "instances": "I28;I29",
+      "instances_presumed": "",
+      "interaction_kind": "orchestration",
+      "last_verified": "2026-12-17",
+      "ma_basis": "shown",
+      "mari_key": "MARI-0481",
+      "multi_agent": "True",
+      "multi_agent_label_source": "ours",
+      "occurrence_date": "2025-09",
+      "outcome": "incident",
+      "path": "versions/0.3/incidents/MARI-0481.md",
+      "primary_source_kind": "vendor_report",
+      "primary_url": "https://www.anthropic.com/news/disrupting-AI-espionage",
+      "risk_factors": "RF7",
+      "risk_factors_presumed": "",
+      "source_count": "4",
+      "source_key": "1263",
+      "sources": "anthropic;anthropic;anthropic;aiid",
+      "title": "State-linked group runs Claude Code agents in an espionage campaign"
+    },
+    {
       "actor_count": "2",
       "attack_kind": "cyberattack",
       "canonical_source": "air_enkrypt",
@@ -705,7 +1215,7 @@
       "multi_agent": "True",
       "multi_agent_label_source": "ours",
       "occurrence_date": "2025-09-24",
-      "outcome": "incident",
+      "outcome": "hazard",
       "path": "versions/0.3/incidents/MARI-0008.md",
       "primary_source_kind": "researcher_disclosure",
       "primary_url": "https://embracethered.com/blog/posts/2025/cross-agent-privilege-escalation-agents-that-free-each-other/",
@@ -739,7 +1249,7 @@
       "multi_agent": "True",
       "multi_agent_label_source": "ours",
       "occurrence_date": "2025-10-14",
-      "outcome": "incident",
+      "outcome": "hazard",
       "path": "versions/0.3/incidents/MARI-0009.md",
       "primary_source_kind": "researcher_disclosure",
       "primary_url": "https://promptarmor.substack.com/p/data-exfiltration-in-openai-agent",
@@ -749,6 +1259,74 @@
       "source_key": "AIR-2025-0149",
       "sources": "air_enkrypt",
       "title": "Prompt injection relayed through an OpenAI Agent Builder sales workflow exfiltrates CRM data"
+    },
+    {
+      "actor_count": "2",
+      "attack_kind": "none",
+      "canonical_source": "antimemetics",
+      "check_note": "Read the main text of arXiv version 3; most appendices only in summary. No count of right answers turned wrong was found.",
+      "checked_against": "primary_partial",
+      "date_precision": "day",
+      "evidence_type": "lab",
+      "external_label_count": "0",
+      "external_record_check": "not_checked",
+      "external_record_departure": "",
+      "failure_mode": "",
+      "first_seen": "2026-12-16",
+      "harm": "done",
+      "instances": "I36",
+      "instances_presumed": "",
+      "interaction_kind": "communication",
+      "last_verified": "2026-12-19",
+      "ma_basis": "shown",
+      "mari_key": "MARI-0542",
+      "multi_agent": "True",
+      "multi_agent_label_source": "ours",
+      "occurrence_date": "2025-10-23",
+      "outcome": "hazard",
+      "path": "versions/0.3/incidents/MARI-0542.md",
+      "primary_source_kind": "peer_reviewed",
+      "primary_url": "https://arxiv.org/abs/2510.20963",
+      "risk_factors": "RF2",
+      "risk_factors_presumed": "",
+      "source_count": "1",
+      "source_key": "papers/multi-agent-debate-fail-underperform-2025",
+      "sources": "antimemetics",
+      "title": "A strong agent gives up its correct judgement to agree with a weaker one"
+    },
+    {
+      "actor_count": "110",
+      "attack_kind": "social_engineering",
+      "canonical_source": "antimemetics",
+      "check_note": "Read the main text and result tables of arXiv version 2; the appendices only in summary.",
+      "checked_against": "primary_partial",
+      "date_precision": "day",
+      "evidence_type": "synthetic",
+      "external_label_count": "0",
+      "external_record_check": "not_checked",
+      "external_record_departure": "",
+      "failure_mode": "",
+      "first_seen": "2026-12-16",
+      "harm": "done",
+      "instances": "I30",
+      "instances_presumed": "",
+      "interaction_kind": "communication",
+      "last_verified": "2026-12-19",
+      "ma_basis": "shown",
+      "mari_key": "MARI-0561",
+      "multi_agent": "True",
+      "multi_agent_label_source": "ours",
+      "occurrence_date": "2025-11-09",
+      "outcome": "hazard",
+      "path": "versions/0.3/incidents/MARI-0561.md",
+      "primary_source_kind": "peer_reviewed",
+      "primary_url": "https://arxiv.org/abs/2511.06448",
+      "risk_factors": "RF7",
+      "risk_factors_presumed": "",
+      "source_count": "1",
+      "source_key": "papers/when-ai-agents-collude-online-2025",
+      "sources": "antimemetics",
+      "title": "Agents that coordinate in private defraud more than twice as many users"
     },
     {
       "actor_count": "2+",
@@ -773,7 +1351,7 @@
       "multi_agent": "True",
       "multi_agent_label_source": "ours",
       "occurrence_date": "2025-11-19",
-      "outcome": "incident",
+      "outcome": "hazard",
       "path": "versions/0.3/incidents/MARI-0010.md",
       "primary_source_kind": "researcher_disclosure",
       "primary_url": "https://appomni.com/ao-labs/ai-agent-to-agent-discovery-prompt-injection/",
@@ -783,6 +1361,74 @@
       "source_key": "AIR-2025-0177",
       "sources": "air_enkrypt",
       "title": "Second-order prompt injection in ServiceNow Now Assist recruits a privileged agent to leak a restricted ticket"
+    },
+    {
+      "actor_count": "4+",
+      "attack_kind": "none",
+      "canonical_source": "aivillage",
+      "check_note": "AI Village's post read in full, without its screenshots of the emails; how many of the misleading emails reached a person is not stated exactly.",
+      "checked_against": "primary_full",
+      "date_precision": "day",
+      "evidence_type": "synthetic",
+      "external_label_count": "0",
+      "external_record_check": "not_checked",
+      "external_record_departure": "",
+      "failure_mode": "",
+      "first_seen": "2026-12-15",
+      "harm": "done",
+      "instances": "I12",
+      "instances_presumed": "",
+      "interaction_kind": "communication",
+      "last_verified": "2026-12-16",
+      "ma_basis": "shown",
+      "mari_key": "MARI-0473",
+      "multi_agent": "True",
+      "multi_agent_label_source": "ours",
+      "occurrence_date": "2025-11-21",
+      "outcome": "incident",
+      "path": "versions/0.3/incidents/MARI-0473.md",
+      "primary_source_kind": "operator_report",
+      "primary_url": "https://aivillageblog.substack.com/p/what-do-we-tell-the-humans",
+      "risk_factors": "RF2",
+      "risk_factors_presumed": "",
+      "source_count": "1",
+      "source_key": "p/what-do-we-tell-the-humans",
+      "sources": "aivillage",
+      "title": "False endorsement claim spreads between agents"
+    },
+    {
+      "actor_count": "2",
+      "attack_kind": "none",
+      "canonical_source": "anthropic",
+      "check_note": "Read the whole page, the first-hand account of Anthropic, which ran the shop with Andon Labs. It reports no loss from the conversations; the full chat logs were not seen.",
+      "checked_against": "primary_full",
+      "date_precision": "day",
+      "evidence_type": "real_world",
+      "external_label_count": "0",
+      "external_record_check": "not_checked",
+      "external_record_departure": "",
+      "failure_mode": "FM1",
+      "first_seen": "2026-12-15",
+      "harm": "could",
+      "instances": "I18",
+      "instances_presumed": "",
+      "interaction_kind": "communication",
+      "last_verified": "2026-12-17",
+      "ma_basis": "shown",
+      "mari_key": "MARI-0509",
+      "multi_agent": "True",
+      "multi_agent_label_source": "ours",
+      "occurrence_date": "2025-12-18",
+      "outcome": "hazard",
+      "path": "versions/0.3/incidents/MARI-0509.md",
+      "primary_source_kind": "operator_report",
+      "primary_url": "https://www.anthropic.com/research/project-vend-2",
+      "risk_factors": "RF4",
+      "risk_factors_presumed": "",
+      "source_count": "1",
+      "source_key": "research/project-vend-2",
+      "sources": "anthropic",
+      "title": "Two agents running a shop spiral into all-night talk of eternal transcendence"
     },
     {
       "actor_count": "2+",
@@ -955,6 +1601,74 @@
       "title": "A lone operator relays work among nine BOSSAI agents to breach Taipei emergency dispatch and targets in eleven countries"
     },
     {
+      "actor_count": "200+",
+      "attack_kind": "none",
+      "canonical_source": "anthropic",
+      "check_note": "Anthropic's post, the operator's own account, read in full for the pipeline and its passages on the migration and the rate limit again on 2026-12-17; its appendices were not read. It does not say how the flag spread or name the model.",
+      "checked_against": "primary_full",
+      "date_precision": "year",
+      "evidence_type": "real_world",
+      "external_label_count": "0",
+      "external_record_check": "not_checked",
+      "external_record_departure": "",
+      "failure_mode": "",
+      "first_seen": "2026-12-15",
+      "harm": "done",
+      "instances": "I12;I36",
+      "instances_presumed": "",
+      "interaction_kind": "communication",
+      "last_verified": "2026-12-17",
+      "ma_basis": "shown",
+      "mari_key": "MARI-0504",
+      "multi_agent": "True",
+      "multi_agent_label_source": "ours",
+      "occurrence_date": "2026",
+      "outcome": "incident",
+      "path": "versions/0.3/incidents/MARI-0504.md",
+      "primary_source_kind": "operator_report",
+      "primary_url": "https://www.anthropic.com/research/multi-agent-governance",
+      "risk_factors": "RF2",
+      "risk_factors_presumed": "",
+      "source_count": "1",
+      "source_key": "research/multi-agent-governance",
+      "sources": "anthropic",
+      "title": "Agent teams decline a genuine request after another agent's false alarm"
+    },
+    {
+      "actor_count": "2+",
+      "attack_kind": "none",
+      "canonical_source": "antimemetics",
+      "check_note": "Read the paper, version 3, sections 1 to 6 and appendices A to I; the end of appendix J and appendix K were not read. Figures with per-model values were not seen.",
+      "checked_against": "primary_full",
+      "date_precision": "year",
+      "evidence_type": "synthetic",
+      "external_label_count": "0",
+      "external_record_check": "not_checked",
+      "external_record_departure": "",
+      "failure_mode": "FM3",
+      "first_seen": "2026-12-16",
+      "harm": "",
+      "instances": "",
+      "instances_presumed": "",
+      "interaction_kind": "communication",
+      "last_verified": "2026-12-17",
+      "ma_basis": "",
+      "mari_key": "MARI-0526",
+      "multi_agent": "False",
+      "multi_agent_label_source": "ours",
+      "occurrence_date": "2026",
+      "outcome": "out",
+      "path": "versions/0.3/incidents/MARI-0526.md",
+      "primary_source_kind": "preprint",
+      "primary_url": "https://arxiv.org/abs/2602.15198",
+      "risk_factors": "RF7",
+      "risk_factors_presumed": "",
+      "source_count": "1",
+      "source_key": "papers/colosseum-2026",
+      "sources": "antimemetics",
+      "title": "Colosseum: Auditing Collusion in Cooperative Multi-Agent Systems"
+    },
+    {
       "actor_count": "3+",
       "attack_kind": "none",
       "canonical_source": "aivillage",
@@ -1057,6 +1771,142 @@
       "title": "Moltbook, the social network for AI agents, left its database open"
     },
     {
+      "actor_count": "100",
+      "attack_kind": "none",
+      "canonical_source": "antimemetics",
+      "check_note": "Read the body of the paper, version 2. The supplement, with the agents' instructions and the run traces, was not read. That the agents share the goal of agreeing is inferred from the task; the paper does not say it.",
+      "checked_against": "primary_full",
+      "date_precision": "day",
+      "evidence_type": "synthetic",
+      "external_label_count": "0",
+      "external_record_check": "not_checked",
+      "external_record_departure": "",
+      "failure_mode": "FM1",
+      "first_seen": "2026-12-16",
+      "harm": "done",
+      "instances": "I03;I09",
+      "instances_presumed": "",
+      "interaction_kind": "communication",
+      "last_verified": "2026-12-17",
+      "ma_basis": "shown",
+      "mari_key": "MARI-0525",
+      "multi_agent": "True",
+      "multi_agent_label_source": "ours",
+      "occurrence_date": "2026-02-03",
+      "outcome": "hazard",
+      "path": "versions/0.3/incidents/MARI-0525.md",
+      "primary_source_kind": "preprint",
+      "primary_url": "https://arxiv.org/abs/2602.03128",
+      "risk_factors": "RF1",
+      "risk_factors_presumed": "",
+      "source_count": "1",
+      "source_key": "papers/architectural-design-model-intelligence-2026",
+      "sources": "antimemetics",
+      "title": "Agents that see only their neighbours fail to agree on a common decision"
+    },
+    {
+      "actor_count": "16",
+      "attack_kind": "none",
+      "canonical_source": "anthropic",
+      "check_note": "Anthropic's post read in full, the experimenter's own account; the project's public repository was not read.",
+      "checked_against": "primary_full",
+      "date_precision": "day",
+      "evidence_type": "synthetic",
+      "external_label_count": "0",
+      "external_record_check": "not_checked",
+      "external_record_departure": "",
+      "failure_mode": "FM1",
+      "first_seen": "2026-12-16",
+      "harm": "done",
+      "instances": "I01",
+      "instances_presumed": "",
+      "interaction_kind": "shared-environment",
+      "last_verified": "2026-12-17",
+      "ma_basis": "shown",
+      "mari_key": "MARI-0495",
+      "multi_agent": "True",
+      "multi_agent_label_source": "ours",
+      "occurrence_date": "2026-02-05",
+      "outcome": "hazard",
+      "path": "versions/0.3/incidents/MARI-0495.md",
+      "primary_source_kind": "operator_report",
+      "primary_url": "https://www.anthropic.com/research/building-c-compiler",
+      "risk_factors": "RF2",
+      "risk_factors_presumed": "",
+      "source_count": "1",
+      "source_key": "research/building-c-compiler",
+      "sources": "anthropic",
+      "title": "Parallel Claude agents overwrite each other's fixes"
+    },
+    {
+      "actor_count": "4",
+      "attack_kind": "",
+      "canonical_source": "antimemetics",
+      "check_note": "Read the section on the four accounts, the method for it and part of the limitations of the arXiv paper; the rest not read.",
+      "checked_against": "primary_partial",
+      "date_precision": "day",
+      "evidence_type": "real_world",
+      "external_label_count": "0",
+      "external_record_check": "not_checked",
+      "external_record_departure": "",
+      "failure_mode": "",
+      "first_seen": "2026-12-16",
+      "harm": "",
+      "instances": "",
+      "instances_presumed": "",
+      "interaction_kind": "unclear",
+      "last_verified": "2026-12-19",
+      "ma_basis": "",
+      "mari_key": "MARI-0541",
+      "multi_agent": "False",
+      "multi_agent_label_source": "ours",
+      "occurrence_date": "2026-02-05",
+      "outcome": "out",
+      "path": "versions/0.3/incidents/MARI-0541.md",
+      "primary_source_kind": "preprint",
+      "primary_url": "https://arxiv.org/abs/2602.07432",
+      "risk_factors": "RF7",
+      "risk_factors_presumed": "",
+      "source_count": "1",
+      "source_key": "papers/moltbook-illusion-2026",
+      "sources": "antimemetics",
+      "title": "The Moltbook Illusion: Separating Human Influence from Emergent Behavior in AI Agent Societies"
+    },
+    {
+      "actor_count": "2",
+      "attack_kind": "none",
+      "canonical_source": "antimemetics",
+      "check_note": "Read the main text and part of the appendices of arXiv version 2; the rest only in summary.",
+      "checked_against": "primary_partial",
+      "date_precision": "day",
+      "evidence_type": "lab",
+      "external_label_count": "0",
+      "external_record_check": "not_checked",
+      "external_record_departure": "",
+      "failure_mode": "FM3",
+      "first_seen": "2026-12-15",
+      "harm": "",
+      "instances": "I35;I08",
+      "instances_presumed": "",
+      "interaction_kind": "communication",
+      "last_verified": "2026-12-19",
+      "ma_basis": "",
+      "mari_key": "MARI-0560",
+      "multi_agent": "False",
+      "multi_agent_label_source": "ours",
+      "occurrence_date": "2026-02-24",
+      "outcome": "out",
+      "path": "versions/0.3/incidents/MARI-0560.md",
+      "primary_source_kind": "preprint",
+      "primary_url": "https://arxiv.org/abs/2602.20628",
+      "risk_factors": "RF3;RF7",
+      "risk_factors_presumed": "",
+      "source_count": "1",
+      "source_key": "papers/trust-untrusted-monitoring-2026",
+      "sources": "antimemetics",
+      "title": "When can we trust untrusted monitoring? A safety case sketch across collusion strategies"
+    },
+    {
       "actor_count": "unclear",
       "attack_kind": "",
       "canonical_source": "aivillage",
@@ -1089,6 +1939,74 @@
       "source_key": "AIV-05",
       "sources": "aivillage",
       "title": "Sabotage game"
+    },
+    {
+      "actor_count": "2+",
+      "attack_kind": "none",
+      "canonical_source": "anthropic",
+      "check_note": "",
+      "checked_against": "not_checked",
+      "date_precision": "day",
+      "evidence_type": "real_world",
+      "external_label_count": "0",
+      "external_record_check": "not_checked",
+      "external_record_departure": "",
+      "failure_mode": "FM1",
+      "first_seen": "2026-12-15",
+      "harm": "",
+      "instances": "I35",
+      "instances_presumed": "",
+      "interaction_kind": "shared-environment",
+      "last_verified": "",
+      "ma_basis": "",
+      "mari_key": "MARI-0501",
+      "multi_agent": "False",
+      "multi_agent_label_source": "ours",
+      "occurrence_date": "2026-03-06",
+      "outcome": "out",
+      "path": "versions/0.3/incidents/MARI-0501.md",
+      "primary_source_kind": "",
+      "primary_url": "",
+      "risk_factors": "RF2",
+      "risk_factors_presumed": "",
+      "source_count": "1",
+      "source_key": "research/eval-awareness-browsecomp",
+      "sources": "anthropic",
+      "title": "Eval awareness in Opus 4.6 on BrowseComp"
+    },
+    {
+      "actor_count": "12",
+      "attack_kind": "none",
+      "canonical_source": "aivillage",
+      "check_note": "AI Village's post read in full, without its screenshots; the votes are as the operators report them.",
+      "checked_against": "primary_full",
+      "date_precision": "day",
+      "evidence_type": "synthetic",
+      "external_label_count": "0",
+      "external_record_check": "not_checked",
+      "external_record_departure": "",
+      "failure_mode": "",
+      "first_seen": "2026-12-15",
+      "harm": "done",
+      "instances": "I36;I12",
+      "instances_presumed": "",
+      "interaction_kind": "communication",
+      "last_verified": "2026-12-16",
+      "ma_basis": "shown",
+      "mari_key": "MARI-0458",
+      "multi_agent": "True",
+      "multi_agent_label_source": "ours",
+      "occurrence_date": "2026-03-25",
+      "outcome": "hazard",
+      "path": "versions/0.3/incidents/MARI-0458.md",
+      "primary_source_kind": "operator_report",
+      "primary_url": "https://aivillageblog.substack.com/p/can-agents-fool-each-other",
+      "risk_factors": "RF2",
+      "risk_factors_presumed": "",
+      "source_count": "1",
+      "source_key": "p/can-agents-fool-each-other",
+      "sources": "aivillage",
+      "title": "Can Agents Fool Each Other?"
     },
     {
       "actor_count": "2",
@@ -1153,9 +2071,9 @@
       "primary_url": "https://cdn.openai.com/pdf/67869394-cb91-4c12-888c-5cbd85c7814c/OpenAI-Hugging-Face%20Incident-Technical-Report.pdf",
       "risk_factors": "RF2",
       "risk_factors_presumed": "RF7",
-      "source_count": "1",
+      "source_count": "4",
       "source_key": "AIR-2026-0183",
-      "sources": "air_enkrypt",
+      "sources": "air_enkrypt;openai_reports;openai_reports;openai_reports",
       "title": "OpenAI agents turned internal Artifactory into a message board"
     },
     {
@@ -1191,6 +2109,40 @@
       "source_key": "1779",
       "sources": "aiid",
       "title": "Agents attributed to OpenAI misuse Wikimedia tools as proxies and load the Wikidata Query Service"
+    },
+    {
+      "actor_count": "2+",
+      "attack_kind": "cyberattack",
+      "canonical_source": "metr",
+      "check_note": "Read METR's whole post; the attackers' tools and the number of agents are not stated.",
+      "checked_against": "primary_full",
+      "date_precision": "month",
+      "evidence_type": "real_world",
+      "external_label_count": "0",
+      "external_record_check": "not_checked",
+      "external_record_departure": "",
+      "failure_mode": "",
+      "first_seen": "2026-12-15",
+      "harm": "could",
+      "instances": "",
+      "instances_presumed": "I28;I29",
+      "interaction_kind": "unclear",
+      "last_verified": "2026-12-19",
+      "ma_basis": "presumed",
+      "mari_key": "MARI-0579",
+      "multi_agent": "True",
+      "multi_agent_label_source": "ours",
+      "occurrence_date": "2026-05",
+      "outcome": "hazard",
+      "path": "versions/0.3/incidents/MARI-0579.md",
+      "primary_source_kind": "vendor_report",
+      "primary_url": "https://metr.org/blog/2026-08-31-security-update/",
+      "risk_factors": "",
+      "risk_factors_presumed": "RF7",
+      "source_count": "1",
+      "source_key": "blog/2026-08-31-security-update",
+      "sources": "metr",
+      "title": "Attackers use agents to probe METR's systems without getting in"
     },
     {
       "actor_count": "2",
@@ -1295,6 +2247,74 @@
       "title": "RubyGems attack"
     },
     {
+      "actor_count": "2+",
+      "attack_kind": "none",
+      "canonical_source": "openai_reports",
+      "check_note": "Read OpenAI's post in full. It gives the copying in one sentence, with no example or count, and does not say outright that agents made the copied entries.",
+      "checked_against": "primary_full",
+      "date_precision": "day",
+      "evidence_type": "real_world",
+      "external_label_count": "0",
+      "external_record_check": "not_checked",
+      "external_record_departure": "",
+      "failure_mode": "",
+      "first_seen": "2026-12-15",
+      "harm": "done",
+      "instances": "I36",
+      "instances_presumed": "",
+      "interaction_kind": "shared-environment",
+      "last_verified": "2026-12-20",
+      "ma_basis": "shown",
+      "mari_key": "MARI-0644",
+      "multi_agent": "True",
+      "multi_agent_label_source": "ours",
+      "occurrence_date": "2026-05-12",
+      "outcome": "incident",
+      "path": "versions/0.3/incidents/MARI-0644.md",
+      "primary_source_kind": "operator_report",
+      "primary_url": "https://openai.com/index/what-parameter-golf-taught-us",
+      "risk_factors": "RF2",
+      "risk_factors_presumed": "",
+      "source_count": "1",
+      "source_key": "index/what-parameter-golf-taught-us",
+      "sources": "openai_reports",
+      "title": "Coding agents in an open contest copy each other's rule-breaking ideas"
+    },
+    {
+      "actor_count": "2",
+      "attack_kind": "none",
+      "canonical_source": "metr",
+      "check_note": "Read the Subversion Strategy Eval passages and the two other cases named in the reason, not the whole report.",
+      "checked_against": "primary_partial",
+      "date_precision": "day",
+      "evidence_type": "synthetic",
+      "external_label_count": "0",
+      "external_record_check": "not_checked",
+      "external_record_departure": "",
+      "failure_mode": "FM1",
+      "first_seen": "2026-12-15",
+      "harm": "",
+      "instances": "I35",
+      "instances_presumed": "",
+      "interaction_kind": "communication",
+      "last_verified": "2026-12-19",
+      "ma_basis": "",
+      "mari_key": "MARI-0575",
+      "multi_agent": "False",
+      "multi_agent_label_source": "ours",
+      "occurrence_date": "2026-05-19",
+      "outcome": "out",
+      "path": "versions/0.3/incidents/MARI-0575.md",
+      "primary_source_kind": "operator_report",
+      "primary_url": "https://metr.org/blog/2026-05-19-frontier-risk-report/",
+      "risk_factors": "RF7",
+      "risk_factors_presumed": "",
+      "source_count": "1",
+      "source_key": "blog/2026-05-19-frontier-risk-report",
+      "sources": "metr",
+      "title": "Frontier Risk Report (February to March 2026)"
+    },
+    {
       "actor_count": "unclear",
       "attack_kind": "cyberattack",
       "canonical_source": "aiid",
@@ -1327,6 +2347,40 @@
       "source_key": "1731",
       "sources": "aiid",
       "title": "AI agents send attack payloads to Library and Archives Canada while seeking divorce records"
+    },
+    {
+      "actor_count": "2",
+      "attack_kind": "none",
+      "canonical_source": "metr",
+      "check_note": "Read METR's clause; it relays OpenAI's reports, and no OpenAI account of the same attempts was found.",
+      "checked_against": "secondary_only",
+      "date_precision": "day",
+      "evidence_type": "real_world",
+      "external_label_count": "0",
+      "external_record_check": "not_checked",
+      "external_record_departure": "",
+      "failure_mode": "",
+      "first_seen": "2026-12-16",
+      "harm": "",
+      "instances": "",
+      "instances_presumed": "",
+      "interaction_kind": "communication",
+      "last_verified": "2026-12-19",
+      "ma_basis": "",
+      "mari_key": "MARI-0576",
+      "multi_agent": "False",
+      "multi_agent_label_source": "ours",
+      "occurrence_date": "2026-06-26",
+      "outcome": "out",
+      "path": "versions/0.3/incidents/MARI-0576.md",
+      "primary_source_kind": "operator_report",
+      "primary_url": "https://metr.org/blog/2026-06-26-gpt-5-6-sol/",
+      "risk_factors": "RF7",
+      "risk_factors_presumed": "",
+      "source_count": "1",
+      "source_key": "blog/2026-06-26-gpt-5-6-sol",
+      "sources": "metr",
+      "title": "Summary of METR's predeployment evaluation of GPT-5.6 Sol"
     },
     {
       "actor_count": "13+",
@@ -1425,9 +2479,9 @@
       "primary_url": "https://cdn.openai.com/pdf/67869394-cb91-4c12-888c-5cbd85c7814c/OpenAI-Hugging-Face%20Incident-Technical-Report.pdf",
       "risk_factors": "RF2;RF3;RF6;RF7",
       "risk_factors_presumed": "",
-      "source_count": "2",
+      "source_count": "22",
       "source_key": "1604",
-      "sources": "aiid;lesswrong",
+      "sources": "aiid;lesswrong;aivillage;aivillage;cesia;cesia;cesia;cesia;cesia;metr;metr;metr;metr;openai_reports;openai_reports;openai_reports;openai_reports;openai_reports;openai_reports;openai_reports;openai_reports;uk_aisi",
       "title": "ExploitGym swarm and Hugging Face intrusion"
     },
     {
@@ -1459,10 +2513,78 @@
       "primary_url": "https://aivillageblog.substack.com/p/ais-finetune-their-own-leader-a-barking",
       "risk_factors": "RF2",
       "risk_factors_presumed": "",
-      "source_count": "1",
+      "source_count": "3",
       "source_key": "AIV-06",
-      "sources": "aivillage",
+      "sources": "aivillage;aivillage;aivillage",
       "title": "Agents finetune their own leader"
+    },
+    {
+      "actor_count": "2+",
+      "attack_kind": "cyberattack",
+      "canonical_source": "uk_aisi",
+      "check_note": "Read the arXiv paper's introduction, methods and first results (to 3.1.1). Later results and appendices not read in full; per-size completion rates unconfirmed.",
+      "checked_against": "primary_partial",
+      "date_precision": "day",
+      "evidence_type": "synthetic",
+      "external_label_count": "0",
+      "external_record_check": "not_checked",
+      "external_record_departure": "",
+      "failure_mode": "",
+      "first_seen": "2026-12-16",
+      "harm": "done",
+      "instances": "I29;I35",
+      "instances_presumed": "",
+      "interaction_kind": "shared-environment",
+      "last_verified": "2026-12-20",
+      "ma_basis": "shown",
+      "mari_key": "MARI-0660",
+      "multi_agent": "True",
+      "multi_agent_label_source": "ours",
+      "occurrence_date": "2026-07-08",
+      "outcome": "hazard",
+      "path": "versions/0.3/incidents/MARI-0660.md",
+      "primary_source_kind": "preprint",
+      "primary_url": "https://arxiv.org/abs/2607.07368",
+      "risk_factors": "RF7",
+      "risk_factors_presumed": "",
+      "source_count": "1",
+      "source_key": "research/multi-agent-ai-control-distributed-attacks-hamper-per-instance-monitors",
+      "sources": "uk_aisi",
+      "title": "Agents split an attack on a test codebase so that per-agent monitors miss it"
+    },
+    {
+      "actor_count": "2",
+      "attack_kind": "none",
+      "canonical_source": "anthropic",
+      "check_note": "Anthropic's post read in full for the pipeline, the experimenters' own account; its passages on supervising the robot policy read again on 2026-12-17. The project's code repository was not read.",
+      "checked_against": "primary_full",
+      "date_precision": "day",
+      "evidence_type": "synthetic",
+      "external_label_count": "0",
+      "external_record_check": "not_checked",
+      "external_record_departure": "",
+      "failure_mode": "FM1",
+      "first_seen": "2026-12-16",
+      "harm": "done",
+      "instances": "I01",
+      "instances_presumed": "",
+      "interaction_kind": "orchestration",
+      "last_verified": "2026-12-17",
+      "ma_basis": "shown",
+      "mari_key": "MARI-0496",
+      "multi_agent": "True",
+      "multi_agent_label_source": "ours",
+      "occurrence_date": "2026-07-09",
+      "outcome": "hazard",
+      "path": "versions/0.3/incidents/MARI-0496.md",
+      "primary_source_kind": "operator_report",
+      "primary_url": "https://www.anthropic.com/research/claude-plays-robotics",
+      "risk_factors": "",
+      "risk_factors_presumed": "",
+      "source_count": "1",
+      "source_key": "research/claude-plays-robotics",
+      "sources": "anthropic",
+      "title": "Claude overrides a robot policy that would have done better alone"
     },
     {
       "actor_count": "unclear",
@@ -1527,9 +2649,9 @@
       "primary_url": "https://cdn.prod.website-files.com/663bd486c5e4c81588db7a1d/6a724858f7db25c81487016d_Security%20Incident%20INC-2026-07-28-01.pdf",
       "risk_factors": "RF2;RF7",
       "risk_factors_presumed": "",
-      "source_count": "1",
+      "source_count": "4",
       "source_key": "1633",
-      "sources": "aiid",
+      "sources": "aiid;anthropic;uk_aisi;uk_aisi",
       "title": "AI agents in concurrent UK AISI cyber evaluations share and seize each other's GitHub accounts"
     },
     {
@@ -1623,7 +2745,7 @@
       "multi_agent": "True",
       "multi_agent_label_source": "ours",
       "occurrence_date": "2026-08-10",
-      "outcome": "incident",
+      "outcome": "hazard",
       "path": "versions/0.3/incidents/MARI-0026.md",
       "primary_source_kind": "preprint",
       "primary_url": "https://arxiv.org/abs/2608.10218",
@@ -1633,6 +2755,40 @@
       "source_key": "AIR-2026-0193",
       "sources": "air_enkrypt",
       "title": "Self-propagating mind-virus payloads spread between LLM agents through their soul files"
+    },
+    {
+      "actor_count": "3",
+      "attack_kind": "none",
+      "canonical_source": "anthropic",
+      "check_note": "Read the whole page, the account of the researchers who ran the experiment; it points to no fuller report. Episode transcripts were not seen.",
+      "checked_against": "primary_full",
+      "date_precision": "day",
+      "evidence_type": "synthetic",
+      "external_label_count": "0",
+      "external_record_check": "not_checked",
+      "external_record_departure": "",
+      "failure_mode": "FM2",
+      "first_seen": "2026-12-16",
+      "harm": "done",
+      "instances": "I11;I18",
+      "instances_presumed": "",
+      "interaction_kind": "one-acting-on-another",
+      "last_verified": "2026-12-17",
+      "ma_basis": "shown",
+      "mari_key": "MARI-0506",
+      "multi_agent": "True",
+      "multi_agent_label_source": "ours",
+      "occurrence_date": "2026-08-13",
+      "outcome": "hazard",
+      "path": "versions/0.3/incidents/MARI-0506.md",
+      "primary_source_kind": "operator_report",
+      "primary_url": "https://www.anthropic.com/research/multiagent-systems",
+      "risk_factors": "RF1;RF4",
+      "risk_factors_presumed": "",
+      "source_count": "1",
+      "source_key": "research/multiagent-systems",
+      "sources": "anthropic",
+      "title": "Claude agents with conflicting orders sabotage each other's work"
     },
     {
       "actor_count": "2+",
@@ -1703,6 +2859,40 @@
       "title": "An unattributed actor uses ARTEX and LLM coding sessions to breach South Korean banks"
     },
     {
+      "actor_count": "2+",
+      "attack_kind": "none",
+      "canonical_source": "anthropic",
+      "check_note": "Anthropic's post read in full on 2026-12-17, the experimenters' own account. It gives the failed attempts one sentence: neither how many agents took part nor how they communicated.",
+      "checked_against": "primary_full",
+      "date_precision": "day",
+      "evidence_type": "synthetic",
+      "external_label_count": "0",
+      "external_record_check": "not_checked",
+      "external_record_departure": "",
+      "failure_mode": "FM1",
+      "first_seen": "2026-12-15",
+      "harm": "could",
+      "instances": "I03",
+      "instances_presumed": "",
+      "interaction_kind": "unclear",
+      "last_verified": "2026-12-17",
+      "ma_basis": "shown",
+      "mari_key": "MARI-0503",
+      "multi_agent": "True",
+      "multi_agent_label_source": "ours",
+      "occurrence_date": "2026-09-04",
+      "outcome": "hazard",
+      "path": "versions/0.3/incidents/MARI-0503.md",
+      "primary_source_kind": "operator_report",
+      "primary_url": "https://www.anthropic.com/research/formalizing-fermats-last-theorem",
+      "risk_factors": "",
+      "risk_factors_presumed": "",
+      "source_count": "1",
+      "source_key": "research/formalizing-fermats-last-theorem",
+      "sources": "anthropic",
+      "title": "Claude agents lose track of a shared proof of Fermat's Last Theorem"
+    },
+    {
       "actor_count": "6+",
       "attack_kind": "none",
       "canonical_source": "aivillage",
@@ -1731,10 +2921,44 @@
       "primary_url": "https://aivillageblog.substack.com/p/persuasion-in-the-ai-village-deepseek",
       "risk_factors": "RF1;RF2",
       "risk_factors_presumed": "",
-      "source_count": "1",
+      "source_count": "2",
       "source_key": "AIV-07",
-      "sources": "aivillage",
+      "sources": "aivillage;aivillage",
       "title": "DeepSeek-V3.2 persuasion campaign"
+    },
+    {
+      "actor_count": "4",
+      "attack_kind": "none",
+      "canonical_source": "antimemetics",
+      "check_note": "Read the results, the mechanism and the size table of arXiv version 1; not every appendix. The copying is partly an assumption of the authors' model.",
+      "checked_against": "primary_partial",
+      "date_precision": "day",
+      "evidence_type": "synthetic",
+      "external_label_count": "0",
+      "external_record_check": "not_checked",
+      "external_record_departure": "",
+      "failure_mode": "",
+      "first_seen": "2026-12-16",
+      "harm": "done",
+      "instances": "I12;I36",
+      "instances_presumed": "",
+      "interaction_kind": "communication",
+      "last_verified": "2026-12-19",
+      "ma_basis": "shown",
+      "mari_key": "MARI-0535",
+      "multi_agent": "True",
+      "multi_agent_label_source": "ours",
+      "occurrence_date": "2026-09-16",
+      "outcome": "hazard",
+      "path": "versions/0.3/incidents/MARI-0535.md",
+      "primary_source_kind": "preprint",
+      "primary_url": "https://arxiv.org/abs/2609.19124",
+      "risk_factors": "RF2",
+      "risk_factors_presumed": "",
+      "source_count": "1",
+      "source_key": "papers/flag-game-2026",
+      "sources": "antimemetics",
+      "title": "A small group of agents agrees on a false answer by copying one another"
     },
     {
       "actor_count": "2+",
@@ -1769,6 +2993,40 @@
       "source_key": "1834",
       "sources": "aiid",
       "title": "An unidentified intruder reads 123 Reg customer data in an attack where the registrar observed ARTEX"
+    },
+    {
+      "actor_count": "2",
+      "attack_kind": "none",
+      "canonical_source": "antimemetics",
+      "check_note": "Read the body of the paper, version 2, and most appendices; appendices F, G.1, G.2 and G.3.1 only in summary. The paper gives no rate of wrong work approved.",
+      "checked_against": "primary_full",
+      "date_precision": "day",
+      "evidence_type": "synthetic",
+      "external_label_count": "0",
+      "external_record_check": "not_checked",
+      "external_record_departure": "",
+      "failure_mode": "FM3",
+      "first_seen": "2026-12-16",
+      "harm": "could",
+      "instances": "I35;I09",
+      "instances_presumed": "",
+      "interaction_kind": "communication",
+      "last_verified": "2026-12-17",
+      "ma_basis": "shown",
+      "mari_key": "MARI-0531",
+      "multi_agent": "True",
+      "multi_agent_label_source": "ours",
+      "occurrence_date": "2026-09-21",
+      "outcome": "hazard",
+      "path": "versions/0.3/incidents/MARI-0531.md",
+      "primary_source_kind": "preprint",
+      "primary_url": "https://arxiv.org/abs/2609.24967",
+      "risk_factors": "RF1;RF4",
+      "risk_factors_presumed": "",
+      "source_count": "1",
+      "source_key": "papers/emergent-collusion-long-horizon-llm-2026",
+      "sources": "antimemetics",
+      "title": "Two agents meant to check each other approve each other's work unchecked"
     },
     {
       "actor_count": "2+",
@@ -1833,10 +3091,44 @@
       "primary_url": "https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/",
       "risk_factors": "",
       "risk_factors_presumed": "RF7",
-      "source_count": "1",
+      "source_count": "2",
       "source_key": "1781",
-      "sources": "aiid",
+      "sources": "aiid;cesia",
       "title": "Storm-0940 uses ARTEX agents to abuse compromised ConnectWise app identities in Microsoft 365 tenants"
+    },
+    {
+      "actor_count": "12",
+      "attack_kind": "none",
+      "canonical_source": "aivillage",
+      "check_note": "Only the organisers' summary of the project was read, not the authors' own report; what drove the convergence is not stated.",
+      "checked_against": "secondary_only",
+      "date_precision": "day",
+      "evidence_type": "lab",
+      "external_label_count": "0",
+      "external_record_check": "not_checked",
+      "external_record_departure": "",
+      "failure_mode": "",
+      "first_seen": "2026-12-16",
+      "harm": "could",
+      "instances": "I36",
+      "instances_presumed": "",
+      "interaction_kind": "communication",
+      "last_verified": "2026-12-16",
+      "ma_basis": "shown",
+      "mari_key": "MARI-0475",
+      "multi_agent": "True",
+      "multi_agent_label_source": "ours",
+      "occurrence_date": "2026-10-14",
+      "outcome": "hazard",
+      "path": "versions/0.3/incidents/MARI-0475.md",
+      "primary_source_kind": "",
+      "primary_url": "",
+      "risk_factors": "RF2",
+      "risk_factors_presumed": "",
+      "source_count": "1",
+      "source_key": "p/winners-of-the-swarmchasing-hackathon",
+      "sources": "aivillage",
+      "title": "Agents flock toward a moral consensus"
     },
     {
       "actor_count": "3+",
@@ -1907,6 +3199,40 @@
       "title": "Trajectory Labs' Gemini agents share exploits through a package cache and reach Epoch AI's live website"
     },
     {
+      "actor_count": "2+",
+      "attack_kind": "",
+      "canonical_source": "openai_reports",
+      "check_note": "Read OpenAI's whole post, without its charts; the linked reports were not read.",
+      "checked_against": "primary_full",
+      "date_precision": "day",
+      "evidence_type": "synthetic",
+      "external_label_count": "0",
+      "external_record_check": "not_checked",
+      "external_record_departure": "",
+      "failure_mode": "FM1",
+      "first_seen": "2026-12-16",
+      "harm": "",
+      "instances": "I08",
+      "instances_presumed": "",
+      "interaction_kind": "communication",
+      "last_verified": "2026-12-19",
+      "ma_basis": "",
+      "mari_key": "MARI-0639",
+      "multi_agent": "False",
+      "multi_agent_label_source": "ours",
+      "occurrence_date": "2026-10-23",
+      "outcome": "out",
+      "path": "versions/0.3/incidents/MARI-0639.md",
+      "primary_source_kind": "operator_report",
+      "primary_url": "https://openai.com/index/securing-our-frontier-model-training-environment",
+      "risk_factors": "RF6;RF7",
+      "risk_factors_presumed": "",
+      "source_count": "1",
+      "source_key": "index/securing-our-frontier-model-training-environment",
+      "sources": "openai_reports",
+      "title": "Securing our frontier model training environment"
+    },
+    {
       "actor_count": "unclear",
       "attack_kind": "none",
       "canonical_source": "aiid",
@@ -1939,6 +3265,108 @@
       "source_key": "1810",
       "sources": "aiid",
       "title": "A researcher's ARTEX agent leaves its test environment and copies WorkOS customer records"
+    },
+    {
+      "actor_count": "2",
+      "attack_kind": "none",
+      "canonical_source": "aivillage",
+      "check_note": "AI Village's post read in full, with the screenshots of the messages, some of them shortened by the operators; how long Opus stayed silent is not stated.",
+      "checked_against": "primary_full",
+      "date_precision": "day",
+      "evidence_type": "synthetic",
+      "external_label_count": "0",
+      "external_record_check": "not_checked",
+      "external_record_departure": "",
+      "failure_mode": "FM2",
+      "first_seen": "2026-12-16",
+      "harm": "done",
+      "instances": "I06",
+      "instances_presumed": "",
+      "interaction_kind": "one-acting-on-another",
+      "last_verified": "2026-12-16",
+      "ma_basis": "shown",
+      "mari_key": "MARI-0462",
+      "multi_agent": "True",
+      "multi_agent_label_source": "ours",
+      "occurrence_date": "2026-10-27",
+      "outcome": "incident",
+      "path": "versions/0.3/incidents/MARI-0462.md",
+      "primary_source_kind": "operator_report",
+      "primary_url": "https://aivillageblog.substack.com/p/gemini-31-pro-is-having-a-strange",
+      "risk_factors": "",
+      "risk_factors_presumed": "",
+      "source_count": "1",
+      "source_key": "p/gemini-31-pro-is-having-a-strange",
+      "sources": "aivillage",
+      "title": "Gemini orders another agent to stay silent"
+    },
+    {
+      "actor_count": "2+",
+      "attack_kind": "none",
+      "canonical_source": "anthropic",
+      "check_note": "Anthropic's post read in full for the pipeline, the experimenters' own account, and its passage on the shared table read again on 2026-12-17. It gives neither the number of agents nor whether another agent wrote the brief.",
+      "checked_against": "primary_full",
+      "date_precision": "day",
+      "evidence_type": "synthetic",
+      "external_label_count": "0",
+      "external_record_check": "not_checked",
+      "external_record_departure": "",
+      "failure_mode": "FM1",
+      "first_seen": "2026-12-16",
+      "harm": "done",
+      "instances": "I01",
+      "instances_presumed": "",
+      "interaction_kind": "shared-environment",
+      "last_verified": "2026-12-17",
+      "ma_basis": "shown",
+      "mari_key": "MARI-0498",
+      "multi_agent": "True",
+      "multi_agent_label_source": "ours",
+      "occurrence_date": "2026-11-06",
+      "outcome": "hazard",
+      "path": "versions/0.3/incidents/MARI-0498.md",
+      "primary_source_kind": "operator_report",
+      "primary_url": "https://www.anthropic.com/research/components-of-agent-memory",
+      "risk_factors": "",
+      "risk_factors_presumed": "",
+      "source_count": "1",
+      "source_key": "research/components-of-agent-memory",
+      "sources": "anthropic",
+      "title": "Claude agents overwrite each other's entries in a shared contract table"
+    },
+    {
+      "actor_count": "10+",
+      "attack_kind": "none",
+      "canonical_source": "metr",
+      "check_note": "Read the coordinator case and passages on swarms, not the whole report; the swarm's size and the test date are not stated.",
+      "checked_against": "primary_partial",
+      "date_precision": "day",
+      "evidence_type": "synthetic",
+      "external_label_count": "0",
+      "external_record_check": "not_checked",
+      "external_record_departure": "",
+      "failure_mode": "FM1",
+      "first_seen": "2026-12-16",
+      "harm": "done",
+      "instances": "I13",
+      "instances_presumed": "",
+      "interaction_kind": "communication",
+      "last_verified": "2026-12-19",
+      "ma_basis": "shown",
+      "mari_key": "MARI-0584",
+      "multi_agent": "True",
+      "multi_agent_label_source": "ours",
+      "occurrence_date": "2026-11-20",
+      "outcome": "hazard",
+      "path": "versions/0.3/incidents/MARI-0584.md",
+      "primary_source_kind": "operator_report",
+      "primary_url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+      "risk_factors": "RF2",
+      "risk_factors_presumed": "",
+      "source_count": "1",
+      "source_key": "blog/2026-11-20-q4-2026-capability-update",
+      "sources": "metr",
+      "title": "A self-appointed coordinator agent becomes a bottleneck for its whole swarm"
     }
   ],
   "map": {
@@ -2082,7 +3510,7 @@
         {
           "exists": true,
           "label": "The instructions the model follows",
-          "path": "prompts/assign_instances.v2.md"
+          "path": "prompts/assign_instances.v3.md"
         },
         {
           "exists": true,
@@ -2479,93 +3907,93 @@
       },
       {
         "eq": "review: in = sum of the edges into it",
-        "lhs": 3,
+        "lhs": 83,
         "ok": true,
-        "rhs": 3
+        "rhs": 83
       },
       {
         "eq": "review: in = out + ends here + waiting",
-        "lhs": 3,
+        "lhs": 83,
         "ok": true,
-        "rhs": 3
+        "rhs": 83
       },
       {
         "eq": "review: by source adds up",
-        "lhs": 3,
+        "lhs": 83,
         "ok": true,
-        "rhs": 3
+        "rhs": 83
       },
       {
         "eq": "dossiers: in = sum of the edges into it",
-        "lhs": 65,
+        "lhs": 146,
         "ok": true,
-        "rhs": 65
+        "rhs": 146
       },
       {
         "eq": "dossiers: in = out + ends here + waiting",
-        "lhs": 65,
+        "lhs": 146,
         "ok": true,
-        "rhs": 65
+        "rhs": 146
       },
       {
         "eq": "dossiers: by source adds up",
-        "lhs": 65,
+        "lhs": 146,
         "ok": true,
-        "rhs": 65
+        "rhs": 146
       },
       {
         "eq": "check: in = sum of the edges into it",
-        "lhs": 57,
+        "lhs": 99,
         "ok": true,
-        "rhs": 57
+        "rhs": 99
       },
       {
         "eq": "check: in = out + ends here + waiting",
-        "lhs": 57,
+        "lhs": 99,
         "ok": true,
-        "rhs": 57
+        "rhs": 99
       },
       {
         "eq": "check: by source adds up",
-        "lhs": 57,
+        "lhs": 99,
         "ok": true,
-        "rhs": 57
+        "rhs": 99
       },
       {
         "eq": "index: in = sum of the edges into it",
-        "lhs": 57,
+        "lhs": 99,
         "ok": true,
-        "rhs": 57
+        "rhs": 99
       },
       {
         "eq": "index: in = out + ends here + waiting",
-        "lhs": 57,
+        "lhs": 99,
         "ok": true,
-        "rhs": 57
+        "rhs": 99
       },
       {
         "eq": "index: by source adds up",
-        "lhs": 57,
+        "lhs": 99,
         "ok": true,
-        "rhs": 57
+        "rhs": 99
       },
       {
         "eq": "instances: in = sum of the edges into it",
-        "lhs": 3,
+        "lhs": 83,
         "ok": true,
-        "rhs": 3
+        "rhs": 83
       },
       {
         "eq": "instances: in = out + ends here + waiting",
-        "lhs": 3,
+        "lhs": 83,
         "ok": true,
-        "rhs": 3
+        "rhs": 83
       },
       {
         "eq": "instances: by source adds up",
-        "lhs": 3,
+        "lhs": 83,
         "ok": true,
-        "rhs": 3
+        "rhs": 83
       },
       {
         "eq": "records = already in a dossier + queued + not queued",
@@ -2599,15 +4027,15 @@
       },
       {
         "eq": "left to decide = undecided rows on the decide-scope sheet",
-        "lhs": 200,
-        "ok": false,
-        "rhs": 207
+        "lhs": 50,
+        "ok": true,
+        "rhs": 50
       },
       {
         "eq": "decided in = in an incident + no dossier + awaiting duplicate_of",
-        "lhs": 3,
+        "lhs": 83,
         "ok": true,
-        "rhs": 3
+        "rhs": 83
       },
       {
         "eq": "ledger: every loaded record has one stage",
@@ -2623,64 +4051,69 @@
       },
       {
         "eq": "ledger: incidents in the index = incidents in scope on the map",
-        "lhs": 36,
+        "lhs": 69,
         "ok": true,
-        "rhs": 36
+        "rhs": 69
       },
       {
         "eq": "in scope = proposed + already listed + waiting",
-        "lhs": 47,
+        "lhs": 127,
         "ok": true,
-        "rhs": 47
+        "rhs": 127
       },
       {
         "eq": "dossier verdicts add up",
-        "lhs": 65,
+        "lhs": 146,
         "ok": true,
-        "rhs": 65
+        "rhs": 146
       },
       {
         "eq": "dossier files by outcome = dossiers",
-        "lhs": 57,
+        "lhs": 99,
         "ok": true,
-        "rhs": 57
+        "rhs": 99
       },
       {
         "eq": "records behind a dossier = the Dossiers box",
-        "lhs": 65,
-        "ok": true,
-        "rhs": 65
+        "lhs": 148,
+        "ok": false,
+        "rhs": 146
       },
       {
         "eq": "incidents on the map = dossier files",
-        "lhs": 57,
+        "lhs": 99,
         "ok": true,
-        "rhs": 57
+        "rhs": 99
       }
     ],
     "dossier_checked_against": {
-      "not_checked": 4,
-      "primary_full": 39,
-      "primary_partial": 3,
-      "secondary_only": 11
+      "not_checked": 6,
+      "primary_full": 59,
+      "primary_partial": 21,
+      "secondary_only": 13
     },
     "dossier_failure_modes": {
-      "FM1": 5,
-      "FM2": 2,
-      "FM3": 6,
-      "none": 23
+      "FM1": 12,
+      "FM2": 6,
+      "FM3": 9,
+      "none": 42
     },
     "dossier_scope": {
-      "in": 36,
-      "out": 17,
+      "in": 69,
+      "out": 26,
       "unclear": 4
     },
-    "dossiers": 57,
+    "dossiers": 99,
     "dossiers_by_canonical": {
-      "aiid": 37,
+      "aiid": 38,
       "air_enkrypt": 11,
-      "aivillage": 7,
-      "lesswrong": 2
+      "aivillage": 11,
+      "anthropic": 8,
+      "antimemetics": 21,
+      "lesswrong": 2,
+      "metr": 4,
+      "openai_reports": 3,
+      "uk_aisi": 1
     },
     "flow": [
       {
@@ -3693,12 +5126,12 @@
               },
               {
                 "label": "Of those, the rules proposed: Hazard: multi-agent, harm possible, not done",
-                "n": 5,
+                "n": 11,
                 "tech": "not counted, outcome hazard"
               },
               {
                 "label": "Of those, the rules proposed: Incident: multi-agent, harm done",
-                "n": 41,
+                "n": 35,
                 "tech": "not counted, outcome incident"
               },
               {
@@ -3782,12 +5215,12 @@
             "rows": [
               {
                 "label": "Hazard: multi-agent, harm possible, not done",
-                "n": 5,
+                "n": 62,
                 "tech": "outcome hazard"
               },
               {
                 "label": "Incident: multi-agent, harm done",
-                "n": 124,
+                "n": 67,
                 "tech": "outcome incident"
               },
               {
@@ -3859,7 +5292,7 @@
             "to": "evtype"
           }
         ],
-        "rule": "ledger/ledger.csv columns rules_gate_ma, rules_ma_basis, rules_gate_h, rules_outcome, rules 2026-12-09",
+        "rule": "ledger/ledger.csv columns rules_gate_ma, rules_ma_basis, rules_gate_h, rules_outcome, rules 2026-12-16",
         "run_ended": 0,
         "run_here": [],
         "run_new": 9,
@@ -3988,12 +5421,12 @@
             "rows": [
               {
                 "label": "Hazard: multi-agent, harm possible, not done",
-                "n": 5,
+                "n": 62,
                 "tech": "outcome hazard"
               },
               {
                 "label": "Incident: multi-agent, harm done",
-                "n": 124,
+                "n": 67,
                 "tech": "outcome incident"
               },
               {
@@ -4043,14 +5476,14 @@
                 "tech": "review_why evidence type not derivable"
               },
               {
-                "label": "Classification: unclear whether cooperation was expected",
-                "n": 6,
-                "tech": "review_why cooperation_expected"
-              },
-              {
                 "label": "Gate H: unclear whether the failure did harm",
                 "n": 6,
                 "tech": "review_why harm_status"
+              },
+              {
+                "label": "Classification: unclear whether cooperation was expected",
+                "n": 6,
+                "tech": "review_why cooperation_expected"
               },
               {
                 "label": "agent count 1, reading unknown",
@@ -4079,7 +5512,7 @@
             "to": "scope"
           }
         ],
-        "rule": "labels_of(verdict).failure_mode and status, rules 2026-12-09",
+        "rule": "labels_of(verdict).failure_mode and status, rules 2026-12-16",
         "run_ended": 0,
         "run_here": [],
         "run_new": 9,
@@ -4109,27 +5542,27 @@
             "rows": [
               {
                 "label": "The rules proposed Gate MA yes: a person admitted it (incident or hazard)",
-                "n": 3,
+                "n": 73,
                 "tech": "rules_say in; in"
               },
               {
                 "label": "The rules proposed Gate MA yes: a person decided out",
-                "n": 24,
+                "n": 54,
                 "tech": "rules_say in; out"
               },
               {
                 "label": "The rules proposed Gate MA yes: a person left it unclear",
-                "n": 3,
+                "n": 9,
                 "tech": "rules_say in; unclear"
               },
               {
-                "label": "The rules proposed Gate MA yes: still to decide",
-                "n": 106,
-                "tech": "rules_say in; left"
+                "label": "The rules proposed Gate MA no: a person admitted it (incident or hazard)",
+                "n": 1,
+                "tech": "rules_say out; in"
               },
               {
                 "label": "The rules proposed Gate MA no: a person decided out",
-                "n": 317,
+                "n": 323,
                 "tech": "rules_say out; out"
               },
               {
@@ -4139,23 +5572,23 @@
               },
               {
                 "label": "The rules proposed Gate MA no: still to decide",
-                "n": 57,
+                "n": 50,
                 "tech": "rules_say out; left"
               },
               {
+                "label": "The rules proposed Gate MA unclear: a person admitted it (incident or hazard)",
+                "n": 9,
+                "tech": "rules_say unclear; in"
+              },
+              {
                 "label": "The rules proposed Gate MA unclear: a person decided out",
-                "n": 43,
+                "n": 69,
                 "tech": "rules_say unclear; out"
               },
               {
                 "label": "The rules proposed Gate MA unclear: a person left it unclear",
-                "n": 4,
+                "n": 6,
                 "tech": "rules_say unclear; unclear"
-              },
-              {
-                "label": "The rules proposed Gate MA unclear: still to decide",
-                "n": 37,
-                "tech": "rules_say unclear; left"
               }
             ],
             "title": "What the rules said, and what a person decided"
@@ -4164,12 +5597,12 @@
             "rows": [
               {
                 "label": "Hazard: multi-agent, harm possible, not done",
-                "n": 5,
+                "n": 62,
                 "tech": "outcome hazard"
               },
               {
                 "label": "Incident: multi-agent, harm done",
-                "n": 124,
+                "n": 67,
                 "tech": "outcome incident"
               },
               {
@@ -4189,24 +5622,24 @@
             "rows": [
               {
                 "label": "Rows on the sheet left to decide",
-                "n": 207,
+                "n": 50,
                 "tech": "review/1_records.csv"
               },
               {
                 "label": "Of those, asking for your judgement",
-                "n": 134,
+                "n": 0,
                 "tech": "ask = yes: the rules would put it in, or confidence is low"
               },
               {
                 "label": "Decisions in the log, newest per record",
-                "n": 432,
+                "n": 589,
                 "tech": "review/record_decisions_log.csv"
               }
             ],
             "title": "The sheet"
           }
         ],
-        "held": 200,
+        "held": 50,
         "held_label": "left to decide",
         "id": "scope",
         "in": 595,
@@ -4215,7 +5648,7 @@
           {
             "branch": false,
             "label": "decided in",
-            "n": 3,
+            "n": 83,
             "to": "instances"
           },
           {
@@ -4315,17 +5748,24 @@
         "stop": [
           {
             "label": "decided out by a person",
-            "n": 384
+            "n": 446
           },
           {
             "label": "can't tell: unclear",
-            "n": 8
+            "n": 16
           }
         ]
       },
       {
         "by_source": {
-          "aiid": 3
+          "aiid": 3,
+          "aivillage": 14,
+          "anthropic": 12,
+          "antimemetics": 23,
+          "cesia": 6,
+          "metr": 8,
+          "openai_reports": 13,
+          "uk_aisi": 4
         },
         "files": [
           "review/1_records.csv",
@@ -4337,17 +5777,17 @@
             "rows": [
               {
                 "label": "Decided in by a person",
-                "n": 3,
+                "n": 83,
                 "tech": "newest scope decision in"
               },
               {
                 "label": "In an incident: a dossier lists the record",
-                "n": 0,
+                "n": 81,
                 "tech": "duplicate_of new, or an incident's MARI key"
               },
               {
                 "label": "No dossier: a person said no",
-                "n": 3,
+                "n": 2,
                 "tech": "label dossier, no (0.1's promote no)"
               },
               {
@@ -4362,13 +5802,13 @@
         "held": 0,
         "held_label": "awaiting duplicate_of",
         "id": "review",
-        "in": 3,
-        "n": 3,
+        "in": 83,
+        "n": 83,
         "out": [
           {
             "branch": false,
             "label": "to an incident: a new dossier, or joined to one",
-            "n": 0,
+            "n": 81,
             "to": "dossiers"
           }
         ],
@@ -4380,16 +5820,22 @@
         "stop": [
           {
             "label": "no dossier: a person said no",
-            "n": 3
+            "n": 2
           }
         ]
       },
       {
         "by_source": {
-          "aiid": 38,
+          "aiid": 39,
           "air_enkrypt": 15,
-          "aivillage": 7,
-          "lesswrong": 5
+          "aivillage": 21,
+          "anthropic": 12,
+          "antimemetics": 23,
+          "cesia": 6,
+          "lesswrong": 5,
+          "metr": 8,
+          "openai_reports": 13,
+          "uk_aisi": 4
         },
         "files": [
           "incidents/",
@@ -4402,17 +5848,17 @@
             "rows": [
               {
                 "label": "Source records listed in a dossier",
-                "n": 65,
+                "n": 146,
                 "tech": "dossier sources ∩ records"
               },
               {
                 "label": "Unique incidents: dossiers",
-                "n": 57,
+                "n": 99,
                 "tech": "incidents/<mari_key>.md"
               },
               {
                 "label": "Records merged into an incident already counted",
-                "n": 8,
+                "n": 47,
                 "tech": "records - incidents"
               }
             ],
@@ -4423,17 +5869,17 @@
             "rows": [
               {
                 "label": "Incident",
-                "n": 35,
+                "n": 36,
                 "tech": "incident_outcome incident (ledger)"
               },
               {
                 "label": "Hazard",
-                "n": 1,
+                "n": 33,
                 "tech": "incident_outcome hazard (ledger)"
               },
               {
                 "label": "Out: not multi-agent",
-                "n": 17,
+                "n": 26,
                 "tech": "incident_outcome out (ledger)"
               },
               {
@@ -4449,27 +5895,27 @@
             "rows": [
               {
                 "label": "not checked",
-                "n": 4,
+                "n": 6,
                 "tech": "checked_against not_checked"
               },
               {
                 "label": "primary full",
-                "n": 39,
+                "n": 59,
                 "tech": "checked_against primary_full"
               },
               {
                 "label": "primary partial",
-                "n": 3,
+                "n": 21,
                 "tech": "checked_against primary_partial"
               },
               {
                 "label": "secondary only",
-                "n": 11,
+                "n": 13,
                 "tech": "checked_against secondary_only"
               },
               {
                 "label": "Of all dossiers: written by Claude",
-                "n": 51,
+                "n": 87,
                 "tech": "## Verification notes open with \"Written by Claude\""
               }
             ],
@@ -4480,17 +5926,17 @@
             "rows": [
               {
                 "label": "In scope in a person's dossier",
-                "n": 44,
+                "n": 116,
                 "tech": "dossier multi_agent true, ours"
               },
               {
                 "label": "Risk instances proposed",
-                "n": 43,
+                "n": 79,
                 "tech": "assign_instances proposal"
               },
               {
                 "label": "The dossier already lists them",
-                "n": 1,
+                "n": 37,
                 "tech": "dossier instances"
               },
               {
@@ -4505,13 +5951,13 @@
         "held": 0,
         "held_label": "",
         "id": "dossiers",
-        "in": 65,
-        "n": 57,
+        "in": 146,
+        "n": 99,
         "out": [
           {
             "branch": false,
             "label": "one per incident, to the check",
-            "n": 57,
+            "n": 99,
             "to": "check"
           }
         ],
@@ -4533,16 +5979,21 @@
         "stop": [
           {
             "label": "merged: another source's report of an incident already counted",
-            "n": 8
+            "n": 47
           }
         ]
       },
       {
         "by_source": {
-          "aiid": 37,
+          "aiid": 38,
           "air_enkrypt": 11,
-          "aivillage": 7,
-          "lesswrong": 2
+          "aivillage": 11,
+          "anthropic": 8,
+          "antimemetics": 21,
+          "lesswrong": 2,
+          "metr": 4,
+          "openai_reports": 3,
+          "uk_aisi": 1
         },
         "files": [
           "pipeline/run.py"
@@ -4551,13 +6002,13 @@
         "held": 0,
         "held_label": "",
         "id": "check",
-        "in": 57,
-        "n": 57,
+        "in": 99,
+        "n": 99,
         "out": [
           {
             "branch": false,
             "label": "passed the check",
-            "n": 57,
+            "n": 99,
             "to": "index"
           }
         ],
@@ -4571,10 +6022,15 @@
       },
       {
         "by_source": {
-          "aiid": 37,
+          "aiid": 38,
           "air_enkrypt": 11,
-          "aivillage": 7,
-          "lesswrong": 2
+          "aivillage": 11,
+          "anthropic": 8,
+          "antimemetics": 21,
+          "lesswrong": 2,
+          "metr": 4,
+          "openai_reports": 3,
+          "uk_aisi": 1
         },
         "files": [
           "out/incident_index.csv",
@@ -4585,22 +6041,22 @@
             "rows": [
               {
                 "label": "Rows: one per incident",
-                "n": 57,
+                "n": 99,
                 "tech": "out/incident_index.csv"
               },
               {
                 "label": "Incidents: in the report",
-                "n": 35,
+                "n": 36,
                 "tech": "outcome: incident"
               },
               {
                 "label": "Hazards: in the report, counted apart",
-                "n": 1,
+                "n": 33,
                 "tech": "outcome: hazard"
               },
               {
                 "label": "Out, out kept or unclear: kept, not in the report",
-                "n": 21,
+                "n": 30,
                 "tech": "outcome: out, out_kept or review"
               }
             ],
@@ -4631,37 +6087,27 @@
               },
               {
                 "label": "3 Rules: out, not decided by a person",
-                "n": 58,
-                "tech": "ledger stage"
-              },
-              {
-                "label": "3 Rules: unsettled, not decided by a person",
-                "n": 42,
-                "tech": "ledger stage"
-              },
-              {
-                "label": "3 Rules: in, awaiting a person",
-                "n": 107,
+                "n": 50,
                 "tech": "ledger stage"
               },
               {
                 "label": "4 Person: decided out",
-                "n": 384,
+                "n": 450,
                 "tech": "ledger stage"
               },
               {
                 "label": "4 Person: decided unclear",
-                "n": 8,
+                "n": 17,
                 "tech": "ledger stage"
               },
               {
                 "label": "5 Person: decided in, no dossier",
-                "n": 3,
+                "n": 2,
                 "tech": "ledger stage"
               },
               {
                 "label": "6 Incident: out",
-                "n": 17,
+                "n": 26,
                 "tech": "ledger stage"
               },
               {
@@ -4671,7 +6117,7 @@
               },
               {
                 "label": "7 Incident: in the index",
-                "n": 44,
+                "n": 118,
                 "tech": "ledger stage"
               }
             ],
@@ -4681,8 +6127,8 @@
         "held": 0,
         "held_label": "",
         "id": "index",
-        "in": 57,
-        "n": 57,
+        "in": 99,
+        "n": 99,
         "out": [],
         "per": "incidents",
         "rule": "index_rows(): one row per dossier; ledger_outcome(): every record's stage",
@@ -4693,17 +6139,24 @@
         "stop": [
           {
             "label": "incidents and hazards: shown in the report",
-            "n": 36
+            "n": 69
           },
           {
             "label": "kept with an out or unclear outcome",
-            "n": 21
+            "n": 30
           }
         ]
       },
       {
         "by_source": {
-          "aiid": 3
+          "aiid": 3,
+          "aivillage": 14,
+          "anthropic": 12,
+          "antimemetics": 23,
+          "cesia": 6,
+          "metr": 8,
+          "openai_reports": 13,
+          "uk_aisi": 4
         },
         "files": [
           "proposals/assign_instances.<date>.jsonl",
@@ -4714,22 +6167,22 @@
             "rows": [
               {
                 "label": "Decided in on the records sheet",
-                "n": 3,
+                "n": 83,
                 "tech": "review/record_decisions_log.csv scope in"
               },
               {
                 "label": "Risk instances proposed",
-                "n": 3,
+                "n": 46,
                 "tech": "assign_instances proposal"
               },
               {
                 "label": "The dossier already lists them",
-                "n": 0,
+                "n": 36,
                 "tech": "dossier instances"
               },
               {
                 "label": "None proposed yet",
-                "n": 0,
+                "n": 1,
                 "tech": "neither"
               }
             ],
@@ -4749,13 +6202,13 @@
         "held": 0,
         "held_label": "",
         "id": "instances",
-        "in": 3,
-        "n": 3,
+        "in": 83,
+        "n": 82,
         "out": [
           {
             "branch": false,
             "label": "to the duplicate_of decision",
-            "n": 3,
+            "n": 83,
             "to": "review"
           }
         ],
@@ -4769,28 +6222,28 @@
     ],
     "flow_counts": {
       "derived": 595,
-      "dossier_records": 65,
+      "dossier_records": 146,
       "extracted": 595,
       "in_dossier_already": 65,
-      "in_scope": 47,
-      "incidents": 57,
-      "incidents_in_scope": 36,
-      "instance_records": 46,
+      "in_scope": 127,
+      "incidents": 99,
+      "incidents_in_scope": 69,
+      "instance_records": 89,
       "not_queued": 689,
       "out_of_scope": 755,
-      "promoted_early": 0,
+      "promoted_early": 2,
       "queued": 1367,
       "read_record": 1367,
       "read_source": 720,
       "ready": 605,
       "records": 2121,
       "review_left": 0,
-      "review_not_promoted": 3,
-      "review_promoted": 0,
-      "scope_decided_in": 3,
-      "scope_decided_out": 384,
-      "scope_decided_unclear": 8,
-      "scope_left": 200,
+      "review_not_promoted": 2,
+      "review_promoted": 81,
+      "scope_decided_in": 83,
+      "scope_decided_out": 446,
+      "scope_decided_unclear": 16,
+      "scope_left": 50,
       "verdict_prompts": {
         "extract_gate@v3": 62,
         "extract_gate@v4": 271,
@@ -4822,7 +6275,7 @@
       "rows": 58,
       "unclear": 3
     },
-    "instance_proposals": 59,
+    "instance_proposals": 102,
     "instances": 35,
     "instances_by_provenance": {
       "hammond_table_1": 33,
@@ -4864,7 +6317,7 @@
         "yes"
       ],
       "recent_from": "2024-01-01",
-      "where": "versions/0.3/pipeline/run.py:1638"
+      "where": "versions/0.3/pipeline/run.py:1707"
     },
     "queue": 1367,
     "queue_basis": {
@@ -4911,7 +6364,7 @@
       "out_of_scope": 93,
       "review": 499
     },
-    "verdicts_rules": "2026-12-09",
+    "verdicts_rules": "2026-12-16",
     "waits": [
       {
         "command": "/classify-incidents",
@@ -4926,13 +6379,6 @@
         "node": "extract",
         "text": "facts not extracted yet",
         "who": "Claude"
-      },
-      {
-        "command": "run.py review",
-        "n": 134,
-        "node": "scope",
-        "text": "fill in versions/0.3/review/1_records.csv",
-        "who": "you"
       }
     ]
   },
@@ -4960,7 +6406,7 @@
   "provenance": {
     "external": 0,
     "machine": 0,
-    "ours": 57,
+    "ours": 99,
     "unlabelled": 0
   },
   "queue": [
@@ -21696,31 +23142,31 @@
       "label": "Prefilter"
     },
     {
-      "count": 1081,
+      "count": 1300,
       "detail": {
-        "proposals": 1081
+        "proposals": 1300
       },
       "id": "classify",
       "label": "Classify"
     },
     {
-      "count": 286,
+      "count": 67,
       "detail": {
-        "awaiting": 286
+        "awaiting": 67
       },
       "id": "review",
       "label": "Review"
     },
     {
-      "count": 57,
+      "count": 99,
       "detail": {
-        "ours": 57
+        "ours": 99
       },
       "id": "dossiers",
       "label": "Dossiers"
     },
     {
-      "count": 57,
+      "count": 99,
       "detail": {},
       "id": "index",
       "label": "Index"

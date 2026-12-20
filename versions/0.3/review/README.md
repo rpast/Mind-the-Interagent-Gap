@@ -221,6 +221,20 @@ reads nothing and decides nothing; what you typed and no review has read yet sta
 cells for the next review. A sheet open in LibreOffice (it leaves a `.~lock` file
 beside it) is left alone.
 
+## Two incidents that are one event
+
+Sheet 1 asks `duplicate_of` only of a record that is not an incident yet. When two incidents
+turn out to be one event, a person decides which stays, and one command carries it out:
+
+    python versions/0.3/pipeline/run.py merge MARI-0468 MARI-0001 --reason "why they are one event"
+
+The sources of the first join the second, which keeps its key, labels, facts and prose.
+Each moved record gets a `duplicate_of` row in `record_decisions_log.csv` with the reason.
+The first one's dossier moves to `../incidents/merged/`, unchanged but for a note of the
+merge, and its key is not used again. Anything worth keeping from its prose is added to the
+other dossier by hand. An incident with an AIID record can only be the one that stays, unless
+both have one.
+
 ## Before 0.2
 
 The three sheets of 0.1 (`1_decide_scope`, `2_promote`, `3_edit_dossiers`) and their logs
