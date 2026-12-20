@@ -69,6 +69,10 @@ the method, the page. The commit history holds the detail.
   §3 Instances; §4 Trends, formerly Time; §5 the table; §6 Method; §7 Data dictionary.
   Figures are numbered by their section.
 - On a phone, the folded top bar keeps the report's name in view.
+- Trends shows how many cases each quarter adds, as bars, with the running total as an
+  option, and splits them by evidence type, by source or not at all. The month view is gone.
+  The caption warns that a few cases a quarter say little and that part of a rise may come
+  from reading more sources.
 - Text that holds for both kinds says *case*, defined in the introduction as an entry in the
   index, an incident or a hazard: the method, the sources, the table's title column and the
   definitions. The table's heading and its link in the top bar follow the outcome type, so a

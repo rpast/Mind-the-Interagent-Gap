@@ -99,10 +99,12 @@
   <section id="time">
     <details class="fold" open><summary><span class="lab">§4 · Trends</span>
     <h2>When they happened.</h2></summary>
-    <p class="note oc">Incidents in the index by event date, cumulative, by quarter or by month. Studies are placed at their publication date.</p>
+    <p class="note oc">Incidents in the index by event date: how many each quarter, or the running total, in all or split by evidence type or by source. Studies are placed at their publication date.</p>
     <div class="gt" data-g="time"></div>
-    <div class="timebtns"><button type="button" class="chip" id="timeearly" aria-controls="chart" aria-expanded="false"></button>
-    <button type="button" class="chip" id="timestep" aria-controls="chart"></button></div>
+    <div class="timebtns"><span class="chips" id="timemode" role="group" aria-label="Count"><button type="button" class="chip" data-v="bars">Per quarter</button><button type="button" class="chip" data-v="cum">Cumulative</button></span>
+    <span class="chips" id="timesplit" role="group" aria-label="Split"><button type="button" class="chip" data-v="total">Total</button><button type="button" class="chip" data-v="tier">Evidence type</button><button type="button" class="chip" data-v="src">Source</button></span>
+    <button type="button" class="chip" id="timeearly" aria-controls="chart" aria-expanded="false"></button></div>
+    <div class="key" id="timekey"></div>
     <div class="chart" id="chart"></div>
     <p class="cap" id="timecap"></p>
   </details></section>

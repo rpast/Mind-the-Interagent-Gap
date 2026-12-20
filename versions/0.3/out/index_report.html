@@ -259,7 +259,21 @@ svg .ar { fill: var(--wash); opacity: .5; }
 svg .ln.sampled { stroke-dasharray: 4 3; }
 svg .ar.sampled { opacity: .25; }
 svg .part { fill: var(--tone); opacity: .18; }
-.timebtns { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.timebtns { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-bottom: 8px; align-items: center; }
+.timebtns .chips { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+#timekey:empty { display: none; }
+/* §4 fills: the evidence types as in the other charts; the sources in the palette's blues */
+svg .tb { stroke: var(--accent); stroke-width: 1; }
+svg .tf-total, svg .tf-real_world, svg .sf-0 { fill: var(--accent); }
+svg .tf-synthetic, svg .sf-1 { fill: var(--wash); }
+svg .tf-lab, svg .sf-3 { fill: var(--paper); }
+svg .sf-2 { fill: var(--tone); }
+svg .tv { fill: var(--ink); font-size: 11px; }
+svg .fade { fill: var(--paper); opacity: .55; pointer-events: none; }
+.sw.tf-real_world, .sw.sf-0 { background: var(--accent); }
+.sw.tf-synthetic, .sw.sf-1 { background: var(--wash); box-shadow: inset 0 0 0 1px var(--accent); }
+.sw.tf-lab, .sw.sf-3 { background: var(--paper); box-shadow: inset 0 0 0 1px var(--accent); }
+.sw.sf-2 { background: var(--tone); }
 
 /* §4 instances */
 .ig { display: grid; gap: 18px; }
@@ -648,10 +662,12 @@ footer { margin-top: 64px; padding-top: 12px; border-top: 1px solid var(--ink); 
   <section id="time">
     <details class="fold" open><summary><span class="lab">§4 · Trends</span>
     <h2>When they happened.</h2></summary>
-    <p class="note oc">Incidents in the index by event date, cumulative, by quarter or by month. Studies are placed at their publication date.</p>
+    <p class="note oc">Incidents in the index by event date: how many each quarter, or the running total, in all or split by evidence type or by source. Studies are placed at their publication date.</p>
     <div class="gt" data-g="time"></div>
-    <div class="timebtns"><button type="button" class="chip" id="timeearly" aria-controls="chart" aria-expanded="false"></button>
-    <button type="button" class="chip" id="timestep" aria-controls="chart"></button></div>
+    <div class="timebtns"><span class="chips" id="timemode" role="group" aria-label="Count"><button type="button" class="chip" data-v="bars">Per quarter</button><button type="button" class="chip" data-v="cum">Cumulative</button></span>
+    <span class="chips" id="timesplit" role="group" aria-label="Split"><button type="button" class="chip" data-v="total">Total</button><button type="button" class="chip" data-v="tier">Evidence type</button><button type="button" class="chip" data-v="src">Source</button></span>
+    <button type="button" class="chip" id="timeearly" aria-controls="chart" aria-expanded="false"></button></div>
+    <div class="key" id="timekey"></div>
     <div class="chart" id="chart"></div>
     <p class="cap" id="timecap"></p>
   </details></section>
@@ -1082,87 +1098,125 @@ presBtn.addEventListener("click", () => {
   render();
 });
 
-// §4 cumulative by event date. One step of the axis is a slot, and each slot is a click band:
-// a quarter, or a month when the reader asks for months. A year with incidents dated to the
-// year alone ends in a slot of their own, since no quarter can be given them.
+// §4 trends by event date, by quarter. Two switches: per quarter (how many cases each quarter
+// adds) or cumulative (the running total), and the split: total, by evidence type, or by
+// canonical source. Each quarter is a click band that filters the report. A year with cases
+// dated to the year alone ends in a slot of its own, since no quarter can be given them.
 // The axis opens at FULL, the first fully screened year. The sampled years before it fold
-// behind a button that names their count; opened, each is one slot, whatever the step.
-const FULL = 2024, MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+// behind a button that names their count; opened, each is one slot, a year, drawn faded.
+const FULL = 2024;
 const firstYear = () => Math.min(...charted().map(x => +x.d.slice(0, 4)));
 let y0 = firstYear();
 // the axis runs to the index's date, or to its latest dossier, the same for incidents and hazards, and stays put under the filters
 const endM = [D.asof.slice(0, 7), ...ALL.map(x => x.d.slice(0, 7)).filter(d => d.length === 7)].sort().pop();
 // drawn at the width the page gives it, so it never scrolls; redrawn when that width changes
-const chartEl = document.getElementById("chart"), earlyBtn = document.getElementById("timeearly"), stepBtn = document.getElementById("timestep");
-let W = 840, early = false, byMonth = false;
+const chartEl = document.getElementById("chart"), earlyBtn = document.getElementById("timeearly");
+let W = 840, early = false, tMode = "bars", tSplit = "tier";
 const H = 244, L = 34, R = 14, T = 36, B = 38;
 const slotsOf = () => {
   const out = [];
-  if (early) for (let y = y0; y < FULL; y++) out.push({y, lab: "", key: `year:${y}`, name: `${y}`});
+  if (early) for (let y = y0; y < FULL; y++) out.push({y, lab: "", key: `year:${y}`, name: `${y}`, early: true});
   for (let y = FULL; y <= +endM.slice(0, 4); y++) {
-    for (let m = 1; m <= 12; m += byMonth ? 1 : 3) {
+    for (let m = 1; m <= 12; m += 3) {
       const ym = `${y}-${String(m).padStart(2, "0")}`;
       if (ym > endM) break;
-      out.push(byMonth ? {y, lab: MON[m - 1][0], key: `month:${ym}`, name: `${MON[m - 1]} ${y}`}
-        : {y, lab: `Q${(m + 2) / 3}`, key: `q:${qOf(ym)}`, name: `Q${(m + 2) / 3} ${y}`});
+      out.push({y, lab: `Q${(m + 2) / 3}`, key: `q:${qOf(ym)}`, name: `Q${(m + 2) / 3} ${y}`});
     }
     if (charted().some(x => x.d === `${y}`)) out.push({y, lab: "?", key: `yearonly:${y}`, name: `${y}, month not known`});
   }
   return out;
 };
 const nOf = (n, what) => `${n} ${what}${n === 1 ? "" : "s"}`;
+// the groups a split stacks, bottom first, each with its fill: evidence types in their own
+// colours; sources, the three that give the most cases, then the rest together
+const groupsOf = V => {
+  if (tSplit === "tier") return TIERS.map(([t, l]) => ({id: t, name: l, cls: `tf-${t}`, test: x => x.e === t}));
+  if (tSplit === "src") {
+    const by = {}; V.forEach(x => by[x.c] = (by[x.c] || 0) + 1);
+    const top = Object.keys(by).sort((a, b) => by[b] - by[a] || a.localeCompare(b)).slice(0, 3);
+    const g = top.map((c, i) => ({id: c, name: SHORT[c] || c, cls: `sf-${i}`, test: x => x.c === c}));
+    if (Object.keys(by).length > 3) g.push({id: "other", name: "Other sources", cls: "sf-3", test: x => !top.includes(x.c)});
+    return g;
+  }
+  return [{id: "all", name: "", cls: "tf-total", test: () => true}];
+};
 const TIMECAP = (before, slots) => {
   const un = slots.filter(s => s.lab === "?");
-  return `<b>Fig. 4</b> Click a ${byMonth ? "month" : "quarter"} or a year to filter.` +
-    (y0 < FULL ? ` ${nOf(before, "incident")} predate${before === 1 ? "s" : ""} ${FULL}, when full AIID sourcing begins; each was flagged or found by hand, so the years before ${FULL} are sampled, not screened. ${early ? `They are drawn dashed, one step a year, where a step after them is a ${byMonth ? "month" : "quarter"}.` : "The line starts at their count."}` : "") +
-    (un.length ? ` A step marked ? holds the incidents whose source gives the year only (${un.map(s => s.y).join(", ")}); it stands after the year's last ${byMonth ? "month" : "quarter"}, not at a date.` : "") +
-    ` The index runs to ${D.asof}, so the last ${byMonth ? "month" : "quarter"} is partial${ocChip === "hazard" ? `. Most hazards are studies, placed at their publication date: the line shows when they were published, not how often such failures happen.` : `, and AIID adds incidents some time after they happen, so the latest ones are undercounted. The counts are frequencies among reported events, not rates: the number of multi-agent deployments is unknown, and the sources do not hold every report.`}`;
+  return `<b>Fig. 4</b> ${tMode === "bars" ? "Incidents each quarter" : "The running total of incidents"}${tSplit === "tier" ? ", by evidence type" : tSplit === "src" ? ", by canonical source; the three that give the most, then the rest together" : ""}. Click a quarter or a year to filter.` +
+    (y0 < FULL ? ` ${nOf(before, "incident")} predate${before === 1 ? "s" : ""} ${FULL}, when full AIID sourcing begins; each was flagged or found by hand, so the years before ${FULL} are sampled, not screened. ${early ? "They are drawn faded, one slot a year." : tMode === "bars" ? "They are not drawn; the button shows them." : "The line starts at their count."}` : "") +
+    (un.length ? ` A slot marked ? holds the incidents whose source gives the year only (${un.map(s => s.y).join(", ")}); it stands after the year's last quarter, not at a date.` : "") +
+    ` The index runs to ${D.asof}, so the last quarter is partial${ocChip === "hazard" ? `. Most hazards are studies, placed at their publication date: the bars show when they were published, not how often such failures happen.` : `, and AIID adds incidents some time after they happen, so the latest ones are undercounted.`}` +
+    ` With a few incidents a quarter, one quarter says little. The counts are frequencies among reported events, not rates: the number of multi-agent deployments is unknown, the sources do not hold every report, and part of any rise may come from this index reading more sources, not from more failures.`;
 };
 function drawTime() {
 y0 = firstYear(); if (y0 >= FULL) early = false;
 W = Math.round(Math.min(840, Math.max(280, chartEl.clientWidth || 840)));
-const V = view("time"), N = Math.max(1, V.length), slots = slotsOf(), S = slots.length;
+const V = view("time"), slots = slotsOf(), S = slots.length, G = groupsOf(V);
 const before = V.filter(x => +x.d.slice(0, 4) < FULL).length;
 earlyBtn.hidden = y0 >= FULL;
 earlyBtn.setAttribute("aria-expanded", early);
 earlyBtn.textContent = early ? `Hide ${y0}–${FULL - 1}` : `◂ ${before} before ${FULL}: show ${y0}–${FULL - 1}`;
-stepBtn.textContent = byMonth ? "Show quarters" : "Show months";
+document.querySelectorAll("#timemode button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === tMode));
+document.querySelectorAll("#timesplit button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === tSplit));
+// each slot's count per group
+slots.forEach(s => { const [k, v] = parts(s.key)[0]; const l = V.filter(PRED[k](v)); s.n = l.length; s.g = G.map(g => l.filter(g.test).length); });
+const cum0 = early || tMode === "bars" ? 0 : before;
+const g0 = G.map(g => early || tMode === "bars" ? 0 : V.filter(x => +x.d.slice(0, 4) < FULL && g.test(x)).length);
+const N = Math.max(1, tMode === "bars" ? Math.max(...slots.map(s => s.n)) : cum0 + slots.reduce((a, s) => a + s.n, 0));
 const w = (W - L - R) / S, X = i => +(L + i * w).toFixed(1), Y = n => +(T + (1 - n / N) * (H - T - B)).toFixed(1);
-slots.forEach(s => { const [k, v] = parts(s.key)[0]; s.n = V.filter(PRED[k](v)).length; });
-const cum0 = early ? 0 : before, iFull = slots.findIndex(s => s.y >= FULL), xF = X(iFull);
-let cum = cum0; const pts = [[X(0), Y(cum)]];
-slots.forEach((s, i) => { cum += s.n; pts.push([X(i), Y(cum)], [X(i + 1), Y(cum)]); });
-const d = "M" + pts.map(p => p.join(" ")).join("L"), area = `M${X(0)} ${Y(0)}L${d.slice(1)}L${X(S)} ${Y(0)}Z`;
+const iFull = slots.findIndex(s => s.y >= FULL), xF = X(iFull);
 const tick = N > 25 ? 10 : N > 10 ? 5 : N > 4 ? 2 : 1, ticksY = [];
 for (let n = 0; n <= N; n += tick) ticksY.push(n);
+let marks = "", total = cum0;
+if (tMode === "bars") {
+  // stacked bars, a gap either side; the total above each bar where it fits
+  const bw = Math.max(2, Math.min(w - Math.min(8, w * .3), 44)), off = (w - bw) / 2;
+  marks = slots.map((s, i) => { let acc = 0;
+    return s.g.map((k, j) => { if (!k) return ""; const y1 = Y(acc + k), y2 = Y(acc); acc += k;
+      return `<rect class="tb ${G[j].cls}" x="${(X(i) + off).toFixed(1)}" y="${y1}" width="${bw.toFixed(1)}" height="${(y2 - y1).toFixed(1)}"/>`; }).join("") +
+      (s.n && w >= 12 ? `<text class="tv" x="${X(i + 0.5)}" y="${Y(s.n) - 4}" text-anchor="middle">${s.n}</text>` : ""); }).join("");
+  total = V.length;
+} else {
+  // stacked step areas, one band per group; the total as a line on top
+  const cums = G.map((g, j) => { let c = g0[j]; return [c, ...slots.map(s => (c += s.g[j]))]; });
+  const stackAt = (j, t) => cums.slice(0, j + 1).reduce((a, c) => a + c[t], 0);
+  const stepPath = j => { const pts = [[X(0), Y(stackAt(j, 0))]];
+    slots.forEach((s, i) => pts.push([X(i), Y(stackAt(j, i + 1))], [X(i + 1), Y(stackAt(j, i + 1))])); return pts; };
+  const lower = j => j ? stepPath(j - 1) : [[X(0), Y(0)], [X(S), Y(0)]];
+  marks = G.length > 1 ? G.map((g, j) => { const up = stepPath(j), lo = lower(j).slice().reverse();
+    return `<path class="tb ${g.cls}" d="M${up.map(p => p.join(" ")).join("L")}L${lo.map(p => p.join(" ")).join("L")}Z"/>`; }).join("") : "";
+  const top = stepPath(G.length - 1), d = "M" + top.map(p => p.join(" ")).join("L");
+  if (G.length === 1) marks = `<path class="ar" d="M${X(0)} ${Y(0)}L${d.slice(1)}L${X(S)} ${Y(0)}Z"/>`;
+  total = stackAt(G.length - 1, S);
+  marks += `<path class="ln" d="${d}"/>` + `<circle cx="${X(S)}" cy="${Y(total)}" r="3.5" fill="var(--accent)"/><text x="${X(S)}" y="${Y(total) - 8}" text-anchor="end" style="fill:var(--ink)">${total}</text>` +
+    (cum0 ? `<text x="${X(0) + 4}" y="${Y(cum0) - 6}">${cum0} earlier</text>` : "");
+}
 // slot labels only where they fit; year labels below, the early ones thinned so they never touch
-const bands = slots.map((s, i) => `<g class="band${s.n ? "" : " empty"}"${s.n ? ` data-f="${s.key}" tabindex="0" role="button" aria-label="${s.name}: ${say(nOf(s.n, "incident"))}"` : ""}><rect x="${X(i)}" y="${T}" width="${w.toFixed(1)}" height="${H - T - B}"/><title>${s.name}: ${say(nOf(s.n, "incident"))}</title>${s.lab === "?" || s.lab && w >= s.lab.length * 7 + 2 ? `<text x="${X(i + 0.5)}" y="${H - B + 15}" text-anchor="middle">${s.lab}</text>` : ""}</g>`).join("");
+const bands = slots.map((s, i) => `<g class="band${s.n ? "" : " empty"}"${s.n ? ` data-f="${s.key}" tabindex="0" role="button" aria-label="${s.name}: ${say(nOf(s.n, "incident"))}"` : ""}><rect x="${X(i)}" y="${T}" width="${w.toFixed(1)}" height="${H - T - B}"/><title>${s.name}: ${say(nOf(s.n, "incident"))}${G.length > 1 && s.n ? " · " + G.map((g, j) => s.g[j] ? `${g.name} ${s.g[j]}` : "").filter(Boolean).join(", ") : ""}</title>${s.lab === "?" || s.lab && w >= s.lab.length * 7 + 2 ? `<text x="${X(i + 0.5)}" y="${H - B + 15}" text-anchor="middle">${s.lab}</text>` : ""}</g>`).join("");
 const thin = Math.ceil(36 / w);
 const years = [...new Set(slots.map(s => s.y))].map(y => {
   const a = slots.findIndex(s => s.y === y), n = slots.filter(s => s.y === y).length;
   if (y < FULL && (FULL - 2 - y) % thin) return "";
   return `<g class="band" data-f="year:${y}" tabindex="0" role="button" aria-label="Year ${y}"><text x="${X(a + n / 2)}" y="${H - 6}" text-anchor="middle">${y}</text></g>` +
     (y > FULL ? `<line class="ax" x1="${X(a)}" x2="${X(a)}" y1="${T}" y2="${H - B + 18}"/>` : ""); }).join("");
-const iPart = slots.findIndex(s => s.key === (byMonth ? `month:${D.asof.slice(0, 7)}` : `q:${qOf(D.asof)}`));
-chartEl.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="group" aria-label="Cumulative ${say("incidents")} by ${byMonth ? "month" : "quarter"}, ${slots[0].name} to ${slots[S - 1].name}">
+const iPart = slots.findIndex(s => s.key === `q:${qOf(D.asof)}`);
+chartEl.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="group" aria-label="${tMode === "bars" ? say("Incidents") + " each quarter" : "Cumulative " + say("incidents")}, ${slots[0].name} to ${slots[S - 1].name}">
   ${ticksY.map(n => `<line class="ax" x1="${L}" x2="${W - R}" y1="${Y(n)}" y2="${Y(n)}"/><text x="${L - 8}" y="${Y(n) + 4}" text-anchor="end">${n}</text>`).join("")}
-  <defs><clipPath id="tc-s"><rect x="0" y="0" width="${xF}" height="${H}"/></clipPath>
-    <clipPath id="tc-f"><rect x="${xF}" y="0" width="${W - xF}" height="${H}"/></clipPath></defs>
   ${iPart >= 0 ? `<rect class="part" x="${X(iPart)}" y="${T}" width="${w.toFixed(1)}" height="${H - T - B}"/><text x="${X(iPart + 1)}" y="${T - 22}" text-anchor="end">partial</text>` : ""}
   ${years}
-  ${early ? `<path class="ar sampled" clip-path="url(#tc-s)" d="${area}"/><path class="ln sampled" clip-path="url(#tc-s)" d="${d}"/>` : ""}
-  <path class="ar" clip-path="url(#tc-f)" d="${area}"/><path class="ln" clip-path="url(#tc-f)" d="${d}"/>
-  ${cum0 ? `<text x="${X(0) + 4}" y="${Y(0) - Y(cum0) >= 16 ? Y(cum0) + 14 : Y(cum0) - 6}">${cum0} earlier</text>` : ""}
+  ${marks}
+  ${early ? `<rect class="fade" x="${L}" y="${T - 2}" width="${(xF - L).toFixed(1)}" height="${H - T - B + 2}"/>` : ""}
   ${bands}
   ${early ? `<line class="mark" x1="${xF}" x2="${xF}" y1="${T - 14}" y2="${H - B}"/>
   <text class="marktx" x="${xF - 6}" y="${T - 4}" text-anchor="end">${xF > 200 ? `Full AIID sourcing from ${FULL}` : `AIID from ${FULL}`}</text>` : ""}
-  <circle cx="${X(S)}" cy="${Y(cum)}" r="3.5" fill="var(--accent)"/>
-  <text x="${X(S)}" y="${Y(cum) - 8}" text-anchor="end" style="fill:var(--ink)">${cum}</text></svg>`;
+  ${tMode === "bars" && !early && before ? `<text x="${L + 4}" y="${T - 4}">${before} earlier, not drawn</text>` : ""}</svg>`;
 chartEl.querySelectorAll("[data-f]").forEach(el => el.classList.toggle("sel", el.dataset.f === sel));
+document.getElementById("timekey").innerHTML = G.length > 1 ? G.map(g => `<span class="keyitem"><i class="sw ${g.cls}"></i>${esc(g.name)}</span>`).join("") : "";
 document.getElementById("timecap").innerHTML = say(TIMECAP(before, slots));
 }
 earlyBtn.addEventListener("click", () => { early = !early; drawTime(); });
-stepBtn.addEventListener("click", () => { byMonth = !byMonth; drawTime(); });
+document.getElementById("timemode").addEventListener("click", e => { const b = e.target.closest("button[data-v]"); if (b) { tMode = b.dataset.v; drawTime(); } });
+document.getElementById("timesplit").addEventListener("click", e => { const b = e.target.closest("button[data-v]"); if (b) { tSplit = b.dataset.v; drawTime(); } });
 let lastW = chartEl.clientWidth;
 window.addEventListener("resize", () => { if (chartEl.clientWidth !== lastW) { lastW = chartEl.clientWidth; drawTime(); } });
 

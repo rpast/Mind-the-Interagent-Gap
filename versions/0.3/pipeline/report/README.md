@@ -82,6 +82,11 @@ report too.
 - Sections, in order: the headline results, §1 Sources (Incidents by source as Fig. 1, then
   the citations), §2 Risk categories, §3 Instances, §4 Trends, §5 the table, §6 Method, §7
   Data dictionary. A figure is numbered by its section: Fig. 2, 2b, 2c in §2.
+- §4 Trends counts by quarter only. Two switches: Per quarter (stacked bars, the default) or
+  Cumulative (stacked step areas, the total as a line on top); and Total, Evidence type (the
+  default) or Source, the three canonical sources that give the most cases in view and the
+  rest together. The years before 2024 stay folded behind their button; opened, one slot a
+  year, faded behind a mark at 2024. Per quarter leaves them out while folded and says so.
 - Light by default; the switch left of the fold button turns the page dark, kept in the
   browser (`mari-theme`), set before the page draws by a line in `head.html`. The dark theme
   keeps the five colour roles with darker or lighter values of the same hues.
@@ -94,7 +99,7 @@ report too.
   captions, the table's heading and its link in the top bar. Text about incidents alone (the
   findings, AIID's screened share) says so, or is hidden for hazards (`inconly`).
 - One set of filters for the whole page, the global filters: the evidence type, a label picked
-  by a click on any label, number, bar, quarter, month or year, and column filters. Every column but the key, the title, the
+  by a click on any label, number, bar, quarter or year, and column filters. Every column but the key, the title, the
   date and the outcome has one: a list where any number of values can be ticked, any of which
   passes, or for Agents a slider with a lower and an upper end that moves over the agent counts
   there are (n+ counts as n; an unclear count passes only the full range). A column filter is
