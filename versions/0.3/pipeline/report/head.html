@@ -120,14 +120,30 @@ svg .marktx { fill: var(--ink-2); }
 h1 { font: 500 clamp(32px, 6vw, 52px)/1.08 var(--sans); letter-spacing: -.02em; margin: 14px 0 10px; text-wrap: balance; }
 .subtitle { max-width: 48ch; margin: 0 0 24px; font-size: 19px; line-height: 1.4; color: var(--ink-2); text-wrap: balance; }
 .lede { max-width: 60ch; color: var(--ink-2); margin: 0; }
-.figs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); margin-top: 36px; }
-.figs > div { padding: 14px 14px 14px 0; display: grid; gap: 4px; align-content: start; }
-.figs > div + div { padding-left: 14px; border-left: 1px solid var(--rule); }
+/* two rows, incidents and hazards; in each the total branches into three figures. The branch is
+   drawn by the figures themselves: a rail along the top, a drop into each */
+.figs { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); margin-top: 36px; }
+.figrow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 18px 0; }
+.figrow + .figrow { border-top: 1px solid var(--rule); }
+.figrow > div { position: relative; padding: 0 14px 0 0; display: grid; gap: 4px; align-content: start; }
+.figrow > .br { padding: 30px 14px 0 14px; }
+.figrow > .br::before { content: ""; position: absolute; top: 14px; left: 0; right: 0; border-top: 1px solid var(--tone); }
+.figrow > .br:last-child::before { right: auto; width: 24px; }
+.figrow > .br::after { content: ""; position: absolute; top: 14px; left: 24px; height: 11px; border-left: 1px solid var(--tone); }
+.figrow > .tot .v { position: relative; z-index: 1; justify-self: start; background: var(--paper); padding-right: 10px; }
+.figrow > .tot::before { content: ""; position: absolute; top: 14px; left: 0; right: 0; border-top: 1px solid var(--tone); }
 .figs .v { font: 500 30px/1 var(--mono); font-variant-numeric: tabular-nums; }
 .figs .v small { font-size: 15px; color: var(--ink-2); }
 /* four tiles in one row; two by two on a narrow screen; one column on a phone */
-@media (max-width: 860px) { .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .figs > div:nth-child(odd) { padding-left: 0; border-left: 0; } .figs > div:nth-child(n+3) { border-top: 1px solid var(--rule); } }
-@media (max-width: 480px) { .figs { grid-template-columns: 1fr; } .figs > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); } }
+@media (max-width: 860px) {
+  .figrow { grid-template-columns: 1fr; padding: 16px 0 18px; }
+  .figrow > div { padding: 0; }
+  .figrow > .br { margin-left: 8px; padding: 18px 0 0 24px; }
+  .figrow > .br::before { left: 0; right: auto; top: 0; width: 14px; height: 34px; border-top: 0; border-left: 1px solid var(--tone); border-bottom: 1px solid var(--tone); }
+  .figrow > .br:not(:last-child)::after { left: 0; top: 0; height: 100%; }
+  .figrow > .br:last-child::before { width: 14px; }
+  .figrow > .br:last-child::after, .figrow > .tot::before { content: none; }
+}
 
 section { padding-top: 84px; scroll-margin-top: calc(var(--barh, 92px) - 36px); }
 /* each report section is a window that folds: the § label, on the tab above its frame, and the

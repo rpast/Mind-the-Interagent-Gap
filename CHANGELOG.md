@@ -58,7 +58,9 @@ the method, the page. The commit history holds the detail.
   with any of them, show only the ticked rows, and sort the rows by the All column.
 - The choice between incidents and hazards, now called Outcome type and first in Filters,
   changes the charts, not only the table. Each chart says which it counts. The two are never
-  added up, and the headline results always count incidents.
+  added up.
+- The headline figures show incidents and hazards in two rows. In each, the total branches
+  into failure modes, risk factors and attacks.
 - The dossiers of the older incidents now tell the context, the mechanism and the response,
   which many of them left empty.
 - New colours: black, white and three blues. A teal tag, not red, marks a risk or an instance

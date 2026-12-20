@@ -27,7 +27,8 @@ one file with the data inlined; it opens on file://. The data is
 The report shows the incidents and hazards in the index: the dossiers whose decided Gate MA
 and Gate H make them admitted (`in_index`). Those decided out, out kept or unclear are left
 out of it entirely; they stay in `versions/0.3/out/incident_index.csv` with their outcome,
-and in their dossiers. The headline results are over incidents. The outcome switch
+and in their dossiers. The headline figures show both, each in its
+own row; the findings are over incidents. The outcome switch
 in Filters sets what the charts and the table count: incidents or hazards. The two are never
 added up in a chart: on "both" the table lists them all and the charts count incidents. With no
 hazard yet, the chip says "none yet" and cannot be clicked into an empty table.
@@ -73,13 +74,14 @@ report too.
   incident's `risk_factors`, decided by a person on sheet 2; no incident is given one through
   its instances or its failure mode, and no figure links the two. §1 counts them in rows of
   their own below the failure modes; an incident with several counts in each.
-- The four result figures sit in one row; two by two below 860px, one column below 480px.
+- The result figures sit in two rows, incidents and hazards; in each the total branches into
+  failure modes, risk factors and attacks. Below 860px each row stands as a vertical tree.
 - One set of filters for the whole page, the global filters: the evidence type, a label picked
   by a click on any label, number, bar, quarter, month or year, and one filter per table column. They are set
   in the Filters menu under the top bar's button and apply to every chart and to the table.
   Each chart and the table has its own switch that sets them aside for it alone. The table's
   outcome switch (incidents, hazards or both) and the presumed-instances switch live in the
-  same menu; the outcome switch filters the table only, since every chart counts incidents.
+  same menu; the outcome switch sets what the table and the charts count.
   The table itself carries no filters. The lede, the findings and the check line describe the
   whole index and are not filtered.
 - The instance matrix (§2) lists instances flat, in id order, against two groups of columns

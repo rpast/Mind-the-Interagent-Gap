@@ -6,7 +6,7 @@
 </div>
   <div class="fmenu" id="fmenu" hidden role="dialog" aria-label="Filters">
     <p class="fm-note">These filters apply to every chart and to the table. Each chart, and the table, has its own switch to set them aside. <span id="f-n"></span></p>
-    <div class="fm-sec"><span class="lab">Outcome type</span><div class="chips" id="f-oc"></div><p class="fm-note">The charts and the table follow this choice. Both lists the two in the table; the charts then count incidents, since the two are never added up. The headline results always count incidents.</p></div>
+    <div class="fm-sec"><span class="lab">Outcome type</span><div class="chips" id="f-oc"></div><p class="fm-note">The charts and the table follow this choice. Both lists the two in the table; the charts then count incidents, since the two are never added up. The headline figures show both, each in its own row.</p></div>
     <div class="fm-sec"><span class="lab">Evidence type</span><div class="chips" id="f-tier"></div></div>
     <div class="fm-sec"><span class="lab">Counting method</span><div class="chips"><button type="button" class="chip" id="presumed" aria-pressed="true" title="I28 or I29, presumed by rule for an attack whose mechanism the source does not state: counted once, as its own row, or not at all">Presumed instances: counted</button></div></div>
     <div class="fm-sec"><span class="lab">Picked label</span><div id="f-sel"></div></div>
@@ -106,7 +106,7 @@
     <h2>How an incident gets here.</h2></summary>
     <p class="note">Every record takes the same path. Scripts move and count data, a model reads sources and writes down facts with quotes, fixed rules turn those facts into labels, and a human analyst makes every decision that puts an incident in the index.</p>
     <div class="intro rules">
-      <p><b>What enters the index.</b> A record is admitted if it meets two criteria: the failure needed several agents, and it caused harm or could have caused it. It is an <b>incident</b> if it did harm on real stakes: people, money, data or working systems. It is a <b>hazard</b> if it could have done harm and did not, or did harm only where the stakes were not real, as in an experiment or a simulation. Hazards are counted separately and never added to incidents: the headline results count incidents, and each chart counts one or the other, as you choose in Filters. An incident reported by more than one source is counted once.</p>
+      <p><b>What enters the index.</b> A record is admitted if it meets two criteria: the failure needed several agents, and it caused harm or could have caused it. It is an <b>incident</b> if it did harm on real stakes: people, money, data or working systems. It is a <b>hazard</b> if it could have done harm and did not, or did harm only where the stakes were not real, as in an experiment or a simulation. Hazards are counted separately and never added to incidents: the headline figures show each in its own row, and each chart counts one or the other, as you choose in Filters. An incident reported by more than one source is counted once.</p>
       <p><b>What counts as multi-agent.</b> We first ask whether one agent acting on its surroundings could have caused the failure. If it could, the record is out, even when its target was another agent.</p>
       <ul>
         <li><b>Attacks on agents</b> count when the attack passes on from one agent to another, not when it only reaches one, or many one by one.</li>
