@@ -7,7 +7,7 @@ instances.
 
 ## Read the report: the Multi-Agent Risk Index
 
-**[Latest report, version 0.2.5.1](https://rpast.github.io/Mind-the-Interagent-Gap/)** ·
+**[Latest report, version 0.3](https://rpast.github.io/Mind-the-Interagent-Gap/)** ·
 [changelog](CHANGELOG.md) · [also on claude.ai](https://claude.ai/artifact/G3KdUPig9twkMrjEjBtdD8)
 
 > **Work in progress.** The report is still being built. Its incidents, labels and counts
@@ -43,9 +43,9 @@ The full goal, definitions and plan: [docs/project_outline.md](docs/project_outl
 
 | | |
 |---|---|
-| **Report** | 0.2.5.1, published 2026-12-13: 35 incidents, 1 hazard |
+| **Report** | 0.3, 2026-12-20: 36 incidents, 33 hazards |
 | **Build** | [`versions/0.3/`](versions/0.3/README.md), the live pipeline. Everything new goes here. |
-| **Next** | report 0.3: new sources beside the AI Incident Database, then an analysis of the taxonomy: see the plan in the outline |
+| **Next** | the leads listed in `OPEN.md`, then an analysis of the taxonomy: see the plan in the outline |
 
 ## Versions
 

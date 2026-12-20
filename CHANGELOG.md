@@ -8,6 +8,52 @@ tree's folder follows its first two parts (`versions/0.3/`).
 Each entry says what a reader of the report would notice: the incidents counted, the labels,
 the method, the page. The commit history holds the detail.
 
+## 0.3 — 2026-12-20
+
+**Sources**
+- Eight more sites are read beside the AI Incident Database: the AI Village operators' blog,
+  which earlier versions used only for posts picked by hand, the Antimemetics Multi-Agent
+  Databank of research papers, and what OpenAI, Anthropic, Google DeepMind, METR, the UK AI
+  Security Institute and CeSIA publish on their own sites. Documents published only as PDFs
+  are not read.
+- Nothing new is taken from the Agent Incident Registry, whose terms ask for contact before
+  reuse. The records picked from it earlier stay.
+- A source register lists every source, what it has given and when it was last asked. Ten
+  candidates from the new sites are still to be read, so their counts can still grow.
+
+**Method**
+- An incident now needs real stakes: people, money, data or working systems. A failure that
+  did its harm only in an experiment or a simulation is a hazard. Until this version it was an
+  incident.
+- Whether a record is multi-agent starts from one question: could one agent acting on its
+  surroundings have caused this? An attack on agents counts when it passes on from one agent
+  to another, not when it only reaches one.
+- Agents that fail together because they share a model or a setup count as multi-agent, as
+  Hammond et al. have it, even if they do not act on each other.
+- A research paper is admitted when it shows a failure between agents. Collusion the
+  researchers ordered is out.
+- I28 Swarm Attacks now covers parallel work that gives an attack its scale, and I06 Coercion
+  covers sustained pressure without a spoken threat.
+
+**Counts**
+- 36 incidents and 33 hazards, from 35 incidents and 1 hazard.
+- 33 of them are new: 6 incidents and 27 hazards. Most of the hazards are experiments, 16 of
+  them from the Antimemetics databank.
+- Five incidents are now hazards, since their stakes were not real: MARI-0006, MARI-0008,
+  MARI-0009, MARI-0010 and MARI-0026.
+- The four cases that waited for a decision are decided; none entered the index.
+
+**Labels**
+- FM2 Conflict has its first incident among LLM agents, MARI-0462, where one agent in the AI
+  Village ordered another to stay silent.
+- No label of an incident already in the index changed.
+
+**Page**
+- The introduction says what counts as multi-agent, what an incident and a hazard are, and
+  which sources are read. The method figure and the list of sources follow.
+- The dossiers of the older incidents now tell the context, the mechanism and the response,
+  which many of them left empty.
+
 ## 0.2.5.1 — 2026-12-13
 
 **Page**

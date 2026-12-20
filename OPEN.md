@@ -872,7 +872,8 @@ multi-agent half of Gate IN, and Gate 2 for Classification, the failure-mode tre
 
 80. **Pages with several failures: add the ones left out. 2026-12-17.** Decided by the curator:
     an incident is one failure, so a page that reports several is narrowed to one on sheet 2
-    and the others become incidents of their own. To add after the sheet 2 pass:
+    and the others become incidents of their own. To add in the version after report 0.3, by
+    the curator's decision of 2026-12-20:
     - From MARI-0504 (https://www.anthropic.com/research/multi-agent-governance): thousands of
       Anthropic's internal agents used up a shared GitHub API rate limit, for 31% of one day in
       August 2026, and all requests were rejected, code merges among them. Looks like I04

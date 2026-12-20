@@ -39,8 +39,8 @@ The report (`versions/0.3/out/index_report.html`) is what step 1 publishes. It a
    starting source, chosen as the global standard; other sources supplement it.
 2. **A record of incidents and hazards, not of exposure.** It records where a multi-agent
    failure did harm, or could plausibly have done harm, not every place where agents met a
-   risk. An incident in a research lab is an incident, of evidence type `lab`: an analysis
-   can leave lab incidents out, or ask what fails in labs that does not fail in production.
+   risk. A failure in a research lab whose stakes are not real is a hazard, of evidence type
+   `lab`: an analysis can ask what fails in labs that does not fail in production.
 3. **A base for estimating how such events recur,** within honest limits: it gives their
    frequency among reported events and their trend over time, not a probability. Reporting
    is biased and the number of multi-agent deployments is unknown.
@@ -52,11 +52,11 @@ The report (`versions/0.3/out/index_report.html`) is what step 1 publishes. It a
 
 ## Definitions
 
-- **Incident:** a multi-agent failure that did harm where it happened: a secret leaked, a
-  system taken over, a task undone. Harm in a test environment is harm where it happened.
-- **Hazard:** a multi-agent failure that could plausibly have done harm and did not: a near
-  miss, an attack stopped, a weakness shown and not used. In a test, behaviour that would do
-  harm outside it.
+- **Incident:** a multi-agent failure that did harm on real stakes (people, money, data or
+  working systems): a secret leaked, a system taken over, a task undone.
+- **Hazard:** a multi-agent failure that could plausibly have done harm and did not (a near
+  miss, an attack stopped, a weakness shown and not used), or did harm only where the stakes
+  were simulated or none. Decided 2026-12-16.
 - Both follow OECD's distinction between an AI incident and an AI hazard (2024).
 - **Evidence type** says where the event happened. Four types, decided 2026-11-12; the
   original plan's three folded `lab` into `synthetic`. Criteria:
@@ -99,7 +99,7 @@ Classification (does not filter)
 
   | Gate MA \ Gate H | done | could | none | unclear |
   |---|---|---|---|---|
-  | **yes** | incident | hazard | out, kept | review |
+  | **yes** | incident on real stakes; hazard on simulated stakes or none | hazard | out, kept | review |
   | **no** | out | out | out | out |
   | **unclear** | review | review | review | review |
 

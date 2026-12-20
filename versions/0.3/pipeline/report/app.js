@@ -1,11 +1,11 @@
 const {risks, inst, src} = D;
 // The index holds incidents and hazards (Gate IN, 0.2.5): a hazard is a multi-agent failure
-// that could have done harm and did not. Every count, figure and chart is over incidents;
+// that could have done harm, or did it only where the stakes were not real. Every count, figure and chart is over incidents;
 // hazards are counted apart and shown in the table by its outcome switch.
 const ALL = D.inc;
 const inc = ALL.filter(x => x.o !== "hazard"), haz = ALL.filter(x => x.o === "hazard");
-const OUTCOME = {incident: ["incident", "A multi-agent failure that did harm where it happened."],
-  hazard: ["hazard", "A multi-agent failure that could have done harm and did not: stopped, found before it had an effect, or shown in a demonstration. Counted apart from incidents."]};
+const OUTCOME = {incident: ["incident", "A multi-agent failure that did harm on real stakes: people, money, data or working systems."],
+  hazard: ["hazard", "A multi-agent failure that could have done harm and did not, or did harm only where the stakes were not real, as in an experiment or a simulation. Counted apart from incidents."]};
 const MB = {shown: ["shown", "The source shows the agents acting on each other."],
   presumed: ["presumed", "An attack run by several agents whose source does not say what their number added: multi-agent by presumption, not shown."]};
 // An incident's instances: x.q quoted from the source, x.ip presumed by rule for an attack run
@@ -67,7 +67,8 @@ const GATE = [
 const gv = v => v ? v.replace(/-/g, " ").replace(/_/g, " ") : "";
 const SK = Object.fromEntries((D.kinds || []).map(k => [k.id, k]));
 const skName = k => SK[k]?.n || (k ? k.replace(/_/g, " ") : "");
-const SHORT = {aiid: "AIID", air_enkrypt: "Agent Incident Registry", aivillage: "AI Village", lesswrong: "LessWrong"};
+const SHORT = {aiid: "AIID", air_enkrypt: "Agent Incident Registry", aivillage: "AI Village", lesswrong: "LessWrong",
+  antimemetics: "Antimemetics Databank", openai_reports: "OpenAI", metr: "METR", uk_aisi: "UK AISI", anthropic: "Anthropic", deepmind: "Google DeepMind", cesia: "CeSIA"};
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 const instOf = Object.fromEntries([...inst, PRES].map(i => [i.id, i]));
 const instLabel = id => id === PRES.id ? "I28 or I29" : id;
@@ -147,7 +148,7 @@ const srcIds = [...new Set(inc.flatMap(x => x.s))];
 document.getElementById("ver").textContent = `v${D.version}`;
 document.getElementById("footver").textContent = D.version;
 document.getElementById("dates").textContent = [`Version ${D.version}`,
-  D.refreshed && `Sources last refreshed ${D.refreshed}`, `index as of ${D.asof}`].filter(Boolean).join(" · ");
+  D.refreshed && `AIID last fetched ${D.refreshed}, the other sites 2026-12-13`, `index as of ${D.asof}`].filter(Boolean).join(" · ");
 document.getElementById("ninst").textContent = D.inst.length;
 document.getElementById("srckey").innerHTML = `<span><i class="sw t-real_world"></i>Canonical source</span><span><i class="sw t-lab"></i>Also reported here</span>`;
 function drawSrc() {
@@ -195,11 +196,11 @@ document.getElementById("figs").innerHTML =
 const fm3 = inc.filter(x => x.fm === "FM3"), fm3w = fm3.filter(x => x.e === "real_world");
 const yrs = l => [...new Set(l.map(x => x.d.slice(0, 4)))].sort().join(", ");
 const fm3o = fm3w.filter(x => x.i.includes("I35"));   // I35 is this index's own instance, not the paper's
-const fm2 = inc.filter(x => x.fm === "FM2");
+const fm2 = inc.filter(x => x.fm === "FM2"), fm2old = fm2.filter(x => x.d < "2022");
 const xs = inc.filter(x => x.x !== "not_checked"), dep = xs.filter(x => x.x === "departs").length;
 document.getElementById("findings").innerHTML = [
   `${hit("fm:FM3;tier:real_world", `FM3 collusion in the real world`)}: ${fm3w.length} of ${fm3.length} FM3 incidents in this sample, dated ${yrs(fm3w)}. AIID is screened in full only from 2024, so the dates do not show that collusion is new.${fm3o.length ? ` ${fm3o.length === fm3w.length ? `All ${fm3w.length}` : `${fm3o.length} of the ${fm3w.length}`} carry ${hit("inst:I35", `I35 ${esc(instOf.I35.n)}`)}, an instance this index added to the paper's; the failure mode does not depend on it.` : ""}`,
-  `${hit("fm:FM2", "FM2 conflict")} has no case among LLM agents in this sample. It rests on ${fm2.length} incidents among pre-LLM trading and pricing bots, from ${yrs(fm2)}: too few to say that LLM agents do not come into conflict.`,
+  `${hit("fm:FM2", "FM2 conflict")} rests on ${fm2.length} incidents: ${fm2old.length} among pre-LLM trading and pricing bots, from ${yrs(fm2old)}, and ${fm2.length - fm2old.length} among LLM agents. Among the hazards, shown in experiments, ${haz.filter(x => x.fm === "FM2").length} more are conflicts between LLM agents. Too few to say how often LLM agents come into conflict.`,
   `${hit("x:departs", "The external record departs from the primary source")} in ${dep} of the ${xs.length} incidents where the two were compared: AIID and the Agent Incident Registry are leads, not evidence.`,
 ].map(t => `<li>${t}</li>`).join("");
 const nv = k => inc.filter(x => x.v === k).length;
@@ -632,7 +633,7 @@ const dd = (t, d) => `<dt>${t}</dt><dd>${d}</dd>`;
 const group = (title, items, n = items.length) => `<details class="sub"><summary><span class="lab">${title}</span><span class="cnt">${n}</span></summary><dl class="defs">${items.join("")}</dl></details>`;
 document.getElementById("defs").innerHTML =
   group("Columns", [
-    dd("Outcome", "Incident: a multi-agent failure that did harm where it happened. Hazard: one that could have done harm and did not, counted apart from incidents and in no incident count or chart. Both are decided by a person, from two questions: Gate MA, did the failure need several interacting agents, and Gate H, did it do harm."),
+    dd("Outcome", "Incident: a multi-agent failure that did harm on real stakes: people, money, data or working systems. Hazard: one that could have done harm and did not, or did harm only where the stakes were not real, as in an experiment or a simulation; counted apart from incidents and in no incident count or chart. A person decides two questions, Gate MA, did the failure need several agents, and Gate H, did it do harm, and the stakes; the outcome follows by rule."),
     dd("Multi-agent", "What the multi-agent answer rests on: shown, the source shows the agents acting on each other; presumed, an attack run by several agents whose source does not say what their number added."),
     dd("Key", "MARI-nnnn, the index's own incident key. Given once, never reused. Until version 0.2.5.1 it was written MIG-nnnn, with the same number. Click it to open the incident's dossier: what happened, the mechanism, the agents and the sources."),
     dd("FM", "The incident's failure mode, derived by rule. Blank when the facts read do not settle it."),

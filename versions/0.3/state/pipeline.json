@@ -1,6 +1,6 @@
 {
   "generated": "2026-12-20",
-  "generated_at": "2026-12-20T16:19",
+  "generated_at": "2026-12-20T16:24",
   "incidents": [
     {
       "actor_count": "2+",
@@ -2692,8 +2692,8 @@
       "actor_count": "unclear",
       "attack_kind": "",
       "canonical_source": "air_enkrypt",
-      "check_note": "Not checked: recorded before verification notes were kept.",
-      "checked_against": "not_checked",
+      "check_note": "Two Zenity Labs posts by the talk's speakers read in full; the DEF CON talk itself was not seen, and that the posts are its content is inferred.",
+      "checked_against": "primary_partial",
       "date_precision": "day",
       "evidence_type": "lab",
       "external_label_count": "0",
@@ -2705,7 +2705,7 @@
       "instances": "I13;I28",
       "instances_presumed": "",
       "interaction_kind": "unclear",
-      "last_verified": "2026-10-25",
+      "last_verified": "2026-12-20",
       "ma_basis": "",
       "mari_key": "MARI-0025",
       "multi_agent": "False",
@@ -4087,9 +4087,9 @@
       }
     ],
     "dossier_checked_against": {
-      "not_checked": 6,
+      "not_checked": 5,
       "primary_full": 59,
-      "primary_partial": 21,
+      "primary_partial": 22,
       "secondary_only": 13
     },
     "dossier_failure_modes": {
@@ -5895,7 +5895,7 @@
             "rows": [
               {
                 "label": "not checked",
-                "n": 6,
+                "n": 5,
                 "tech": "checked_against not_checked"
               },
               {
@@ -5905,7 +5905,7 @@
               },
               {
                 "label": "primary partial",
-                "n": 21,
+                "n": 22,
                 "tech": "checked_against primary_partial"
               },
               {

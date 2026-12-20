@@ -48,8 +48,9 @@ notes" are left out of the page.
 - **Work in progress.** A notice at the top of the page says the report is still being
   built and its values can change, and links to the changelog. It stays until the curator
   decides the report is stable.
-- **Sources last refreshed** is the AIID fetch date in `versions/0.3/raw/aiid/FETCHED.md`. Sources
-  added by hand have no fetch date, so the page shows none for them.
+- **AIID last fetched** is the AIID fetch date in `versions/0.3/raw/aiid/FETCHED.md`. Sources
+  added by hand have no fetch date, so the page shows none for them. The date of the other
+  sites is written in `app.js`: change it by hand when `discover` reads them again.
 - **Index as of** is `generated_at` in `versions/0.3/state/pipeline.json`, written by `index`.
 
 ## Publishing

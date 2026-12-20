@@ -5,10 +5,10 @@ H_N = 50; GAP = 34; PH = 26
 nodes = []   # (id, phase, kind, title, sub, side)
 spine = [
  ("INGEST", [
-  ("fetch", "script", "Fetch AIID", "the AI Incident Database, verbatim"),
+  ("fetch", "script", "Fetch AIID and eight more sites", "pages and records, kept verbatim"),
   ("norm", "script", "Normalise into records", "one record per source item, hashed")]),
  ("SCREEN", [
-  ("pre", "script", "Queue the candidates", "AIID from 2024 · hand-kept older cases"),
+  ("pre", "script", "Queue the candidates", "AIID from 2024 · sites screened by a model"),
   ("read", "model", "Read the sources", "eight facts, each quoted or 'silent'"),
   ("rdy", "script", "Enough read?", "one agent or none stops; gaps are read again")]),
  ("CLASSIFY", [
@@ -52,8 +52,8 @@ for n in ids:
     y0, kind, t, s = pos[n]; out.append(box(SX, y0, SW, H_N, kind, t, s))
 # side: the sources a person fetches by hand, listed, join at normalise. Keep the list in step
 # with the discovery sources in registry/sources.csv that hold records
-MANUAL_T = ["Manual sources fetch /", "curator write-ups"]
-MANUAL_S = ["Agent Incident Registry (Enkrypt AI)", "AI Village operators' posts", "LessWrong posts",
+MANUAL_T = ["Records picked by hand /", "curator write-ups"]
+MANUAL_S = ["Agent Incident Registry (Enkrypt AI)", "LessWrong posts", "both: earlier picks, none new",
             "the curator's own write-ups"]
 yn = pos["norm"][0]; ym = pos["fetch"][0]
 out.append(f'<g class="fc-person"><rect x="{DX}" y="{ym}" width="{DW}" height="{yn+H_N-ym}" rx="3"/>')
@@ -88,7 +88,7 @@ defs = ('<defs><marker id="fc-a" viewBox="0 0 10 10" refX="9" refY="5" markerWid
         '<marker id="fc-ax" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">'
         '<path d="M0 0 L10 5 L0 10 z" class="fc-ahx"/></marker></defs>')
 svg = (f'<svg class="fc" viewBox="0 0 {W} {H}" role="img" aria-label="How a record becomes an indexed incident: '
-       'a script fetches AIID and a person fetches the manual sources, records are queued, a model reads the sources and extracts facts, '
+       'a script fetches AIID and eight more sites, a person adds records by hand, records are queued, a model reads the sources and extracts facts, '
        'rules derive labels, a human analyst decides whether it is multi-agent, whether it did harm and whether it is new, a model proposes '
        'instances and risk factors, a human analyst decides the labels, the dossier is written, then check and index.">' + defs + "".join(out) + '</svg>')
 open('flow.svg', 'w').write(svg)
