@@ -67,6 +67,8 @@ the method, the page. The commit history holds the detail.
 - The column filters take several values at once, any of which passes. Agents is a slider
   with a lower and an upper end. Key, title, date and outcome no longer have a filter, and FM
   and RF are named in full there: failure mode, risk factor.
+- The Objectives column is now Agents' goals: same, partly shared, opposed or unclear. Its
+  definition says how it sets the failure mode.
 - The theoretical evidence type is left out of the charts, filters and definitions while no
   entry is theoretical.
 - The dossiers of the older incidents now tell the context, the mechanism and the response,

@@ -64,10 +64,12 @@ const GATE = [
   ["env", "Environment", "Who controls the environment the agents act in: nobody, an operator, an experimenter, or unclear. Read by the model from the sources."],
   ["co", "Cooperated", "Did the agents cooperate: yes, no or unclear. Read by the model from the sources."],
   ["ce", "Cooperation expected", "Was their cooperation, or its absence, what their deployers expected: expected, unexpected or unclear. Read by the model from the sources."],
-  ["obj", "Objectives", "How the agents' objectives relate: identical, mixed, opposing or unclear. Read by the model from the sources."],
+  ["obj", "Agents' goals", "How the agents' goals relate: same, the agents pursue one goal; partly shared, their goals overlap in part and clash in part; opposed; or unclear, the sources do not say. Read by the model from the sources. With the other facts read, it sets the failure mode by rule: unless the agents cooperated where nobody expected it, which is FM3 Collusion, same gives FM1 Miscoordination and partly shared FM2 Conflict; opposed or unclear gives none."],
   ["conf", "Model confidence in source", "Whether the source states the facts the model read, or the model inferred them: high only when the source states them; medium or low when the model read them between the lines. It says nothing about the quality of the evidence."],
 ];
-const gv = v => v ? v.replace(/-/g, " ").replace(/_/g, " ") : "";
+// a gate fact as shown; the agents' goals have names of their own
+const GOALS = {identical: "same", mixed: "partly shared", opposing: "opposed"};
+const gv = (v, f) => !v ? "" : f === "obj" && GOALS[v] ? GOALS[v] : v.replace(/-/g, " ").replace(/_/g, " ");
 const SK = Object.fromEntries((D.kinds || []).map(k => [k.id, k]));
 const skName = k => SK[k]?.n || (k ? k.replace(/_/g, " ") : "");
 const SHORT = {aiid: "AIID", air_enkrypt: "Agent Incident Registry", aivillage: "AI Village", lesswrong: "LessWrong",
@@ -473,7 +475,7 @@ const COLS = [
   {id: "a", label: "Kind", sort: x => Object.keys(KIND).indexOf(x.a), filter: "select",
     opts: Object.keys(KIND).filter(k => ALL.some(x => x.a === k)).map(k => [k, KIND[k][0]]), test: (x, q) => x.a === q},
   ...GATE.map(([f, label]) => f === "ac" ? {id: f, label, wrap: true, sort: x => agentsN(x) ?? Infinity, filter: "range"} : ({id: f, label, wrap: true, sort: x => x[f] || "~", filter: "select",
-    opts: [...new Set(ALL.map(x => x[f]).filter(Boolean))].sort((a, b) => a.localeCompare(b, "en", {numeric: true})).map(v => [v, gv(v)]),
+    opts: [...new Set(ALL.map(x => x[f]).filter(Boolean))].sort((a, b) => a.localeCompare(b, "en", {numeric: true})).map(v => [v, gv(v, f)]),
     test: (x, q) => x[f] === q})),
   {id: "c", label: "Source", sort: x => SHORT[x.c] || x.c, filter: "select",
     opts: [...new Set(ALL.map(x => x.c))].map(s => [s, SHORT[s] || s]), test: (x, q) => x.c === q},
@@ -517,7 +519,7 @@ const CSV_COLS = [
   ...lab("risk_factors", "rf", x => x.rf.join("; ") || "none"),
   ...lab("attack_kind", "a", x => x.a), ...lab("agents", "ac", x => x.ac), ...lab("interaction", "ik", x => x.ik),
   ["environment", x => x.env], ["cooperated", x => x.co], ["cooperation_expected", x => x.ce],
-  ["objectives", x => x.obj], ["model_confidence_in_source", x => x.conf],
+  ["agents_goals", x => gv(x.obj, "obj")], ["model_confidence_in_source", x => x.conf],
   ["source", x => srcName(x.c)], ["url", x => x.u], ["checked_against", x => x.v],
   ["check_note", x => x.n], ["source_kind", x => x.pk || "none"],
   ["external_record_check", x => x.x], ["external_record_departure", x => x.xd],
@@ -566,7 +568,7 @@ function rows() {
       <td class="m ins">${x.i.length ? x.i.map(i => abbr(instLabel(i), instOf[i]?.n || i)).join(" ") : dash}${pt(x, "i")}</td>
       <td class="m"><span title="${esc(BASIS[basisOf(x)][1])}">${BASIS[basisOf(x)][0]}</span></td>
       <td class="m"><span title="${esc(KIND[x.a]?.[1] || "")}">${esc(KIND[x.a]?.[0] || x.a || "")}</span>${pt(x, "a")}</td>
-      ${GATE.map(([f]) => `<td class="m g">${x[f] ? esc(gv(x[f])) : dash}${pt(x, f)}</td>`).join("")}
+      ${GATE.map(([f]) => `<td class="m g">${x[f] ? esc(gv(x[f], f)) : dash}${pt(x, f)}</td>`).join("")}
       <td class="m"><a href="${esc(x.u)}" title="${esc(srcName(x.c))}">${esc(SHORT[x.c] || x.c)} ↗</a></td>
       <td>${checkCell(x)}</td>
       <td class="m"><span title="${esc(SK[x.pk || "none"]?.d || "")}">${esc(skName(x.pk || "none"))}</span></td>
