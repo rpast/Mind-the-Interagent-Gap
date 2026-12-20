@@ -117,9 +117,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .rr input[type=range]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 2px var(--ink); }
 .fm-act { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
 /* each chart's and the table's own switch for the global filters */
-.gt { display: flex; justify-content: flex-end; margin: 8px 0 4px; }
-.gcount { font: 10.5px/1.4 var(--mono); letter-spacing: .06em; color: var(--ink-2); margin-right: 10px; align-self: center; }
-.gtog { font: 10.5px var(--mono); letter-spacing: .06em; background: var(--paper); color: var(--ink-2); border: 1px solid var(--rule); border-radius: 3px; padding: 3px 8px; cursor: pointer; }
+.gt { display: flex; justify-content: flex-end; align-items: center; gap: 10px; margin: 8px 0 6px; min-height: 24px; }
+.gcount { font: 10.5px/1 var(--mono); letter-spacing: .06em; color: var(--ink-2); }
+.gtog { display: inline-flex; align-items: center; gap: 6px; height: 24px; box-sizing: border-box; font: 10.5px/1 var(--mono); letter-spacing: .06em; background: var(--paper); color: var(--ink-2); border: 1px solid var(--rule); border-radius: 3px; padding: 0 8px; cursor: pointer; white-space: nowrap; }
 .gtog[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
 .gtog[aria-pressed="false"] { color: var(--ink); border-color: var(--ink); background: var(--wash-2); }
 .gtog.idle { opacity: .5; }
@@ -268,12 +268,16 @@ svg .tf-total, svg .tf-real_world, svg .sf-0 { fill: var(--accent); }
 svg .tf-synthetic, svg .sf-1 { fill: var(--wash); }
 svg .tf-lab, svg .sf-3 { fill: var(--paper); }
 svg .sf-2 { fill: var(--tone); }
+svg .sf-4 { fill: var(--gap); }
+svg .plc { fill: url(#plh); stroke: none; pointer-events: none; }
+svg .plh { stroke: var(--ink); stroke-width: 1.4; opacity: .55; }
 svg .tv { fill: var(--ink); font-size: 11px; }
 svg .fade { fill: var(--paper); opacity: .55; pointer-events: none; }
 .sw.tf-real_world, .sw.sf-0 { background: var(--accent); }
 .sw.tf-synthetic, .sw.sf-1 { background: var(--wash); box-shadow: inset 0 0 0 1px var(--accent); }
 .sw.tf-lab, .sw.sf-3 { background: var(--paper); box-shadow: inset 0 0 0 1px var(--accent); }
 .sw.sf-2 { background: var(--tone); }
+.sw.sf-4 { background: var(--gap); box-shadow: inset 0 0 0 1px var(--accent); }
 
 /* §4 instances */
 .ig { display: grid; gap: 18px; }

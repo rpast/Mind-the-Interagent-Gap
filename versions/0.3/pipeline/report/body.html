@@ -99,10 +99,10 @@
   <section id="time">
     <details class="fold" open><summary><span class="lab">§4 · Trends</span>
     <h2>When they happened.</h2></summary>
-    <p class="note oc">Incidents in the index by event date: how many each quarter, or the running total, in all or split by evidence type or by source. Studies are placed at their publication date.</p>
+    <p class="note oc">Incidents in the index by event date: how many each quarter, or the running total, in all or split by evidence type, source, kind of attack or number of agents. Studies are placed at their publication date.</p>
     <div class="gt" data-g="time"></div>
     <div class="timebtns"><span class="chips" id="timemode" role="group" aria-label="Count"><button type="button" class="chip" data-v="bars">Per quarter</button><button type="button" class="chip" data-v="cum">Cumulative</button></span>
-    <span class="chips" id="timesplit" role="group" aria-label="Split"><button type="button" class="chip" data-v="total">Total</button><button type="button" class="chip" data-v="tier">Evidence type</button><button type="button" class="chip" data-v="src">Source</button></span>
+    <span class="chips" id="timesplit" role="group" aria-label="Split"><button type="button" class="chip" data-v="total">Total</button><button type="button" class="chip" data-v="tier">Evidence type</button><button type="button" class="chip" data-v="src">Source</button><button type="button" class="chip" data-v="kind">Kind</button><button type="button" class="chip" data-v="agents">Agents</button></span>
     <button type="button" class="chip" id="timeearly" aria-controls="chart" aria-expanded="false"></button></div>
     <div class="key" id="timekey"></div>
     <div class="chart" id="chart"></div>
@@ -133,6 +133,7 @@
         <li><b>Research papers</b> count when they show a failure between agents, not when they only propose a method or a benchmark. Collusion that the researchers ordered is out.</li>
       </ul>
       <p><b>Kinds of evidence.</b> We distinguish four and report them separately: real-world cases, simulated environments built by researchers, lab experiments on real models, and theoretical arguments where no AI system was run. No entry in this version is theoretical, so the report shows only the other three.</p>
+      <p id="undated"><b>Undated events.</b> A case keeps the date its sources give, which may be a year alone. In the trend chart, a case with no month in any source is placed at the last month of the period its source gives, such as "between May and August", or, where the source gives none, at the month the source was published, which can only be later than the event. Such a case is drawn hatched, and the table shows the month it is placed at.</p>
       <p id="gap"><b>Known gap: AIID before 2024.</b> We screen every AIID record dated 2024 or later. Of the older records, we read only <span class="nold">34</span>, picked because an outside label or a keyword suggested several agents. The other <span class="nunread">685</span>, dated <span class="nfrom">1983</span> to 2023, have not been screened. We do not know how many true multi-agent incidents or hazards we miss as a result: the recall of those labels and keywords has not been measured. Counts for the years before 2024 are therefore a sample, and the lack of older cases is not evidence that they did not happen. We aim to close this gap in future updates of the index.</p>
     </div>
     <figure class="flow">

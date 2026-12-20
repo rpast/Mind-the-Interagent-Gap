@@ -97,9 +97,10 @@ const PRED = {
   canon: v => x => x.c === v,
   also: v => x => x.c !== v && x.s.includes(v),
   year: v => x => x.d.startsWith(v),
-  q: v => x => x.d.length >= 7 && qOf(x.d) === v,
+  // a case dated to the year alone counts in the quarter it is placed at (pm), see §6
+  q: v => x => { const d = x.pm || x.d; return d.length >= 7 && qOf(d) === v; },
   month: v => x => x.d.startsWith(v),
-  yearonly: v => x => x.d === v,
+  yearonly: v => x => x.d === v && !x.pm,
   v: v => x => x.v === v,
   x: v => x => x.x === v,
   atk: v => x => v === "any" ? ATTACK.includes(x.a) : x.a === v,
@@ -404,7 +405,7 @@ const slotsOf = () => {
       if (ym > endM) break;
       out.push({y, lab: `Q${(m + 2) / 3}`, key: `q:${qOf(ym)}`, name: `Q${(m + 2) / 3} ${y}`});
     }
-    if (charted().some(x => x.d === `${y}`)) out.push({y, lab: "?", key: `yearonly:${y}`, name: `${y}, month not known`});
+    if (charted().some(x => x.d === `${y}` && !x.pm)) out.push({y, lab: "?", key: `yearonly:${y}`, name: `${y}, month not known`});
   }
   return out;
 };
@@ -420,12 +421,20 @@ const groupsOf = V => {
     if (Object.keys(by).length > 3) g.push({id: "other", name: "Other sources", cls: "sf-3", test: x => !top.includes(x.c)});
     return g;
   }
+  if (tSplit === "kind") return Object.keys(KIND).filter(k => V.some(x => x.a === k))
+    .map((k, i) => ({id: k, name: KIND[k][0], cls: `sf-${i}`, test: x => x.a === k}));
+  if (tSplit === "agents") return AGBINS.filter(b => V.some(b.test)).map((b, i) => ({...b, cls: `sf-${i}`}));
   return [{id: "all", name: "", cls: "tf-total", test: () => true}];
 };
-const TIMECAP = (before, slots) => {
+// the agent counts in bins, n+ read as n; an unclear count in a bin of its own
+const AGBINS = [["2", "2 agents", 2, 2], ["3-5", "3 to 5", 3, 5], ["6-20", "6 to 20", 6, 20], ["21+", "21 or more", 21, Infinity]]
+  .map(([id, name, lo, hi]) => ({id, name, test: x => { const n = agentsN(x); return n !== null && n >= lo && n <= hi; }}))
+  .concat([{id: "unclear", name: "unclear", test: x => agentsN(x) === null}]);
+const TIMECAP = (before, slots, pl) => {
   const un = slots.filter(s => s.lab === "?");
-  return `<b>Fig. 4</b> ${tMode === "bars" ? "Incidents each quarter" : "The running total of incidents"}${tSplit === "tier" ? ", by evidence type" : tSplit === "src" ? ", by canonical source; the three that give the most, then the rest together" : ""}. Click a quarter or a year to filter.` +
+  return `<b>Fig. 4</b> ${tMode === "bars" ? "Incidents each quarter" : "The running total of incidents"}${{tier: ", by evidence type", src: ", by canonical source; the three that give the most, then the rest together", kind: ", by kind of attack", agents: ", by the number of agents, n+ counted as n"}[tSplit] || ""}. Click a quarter or a year to filter.` +
     (y0 < FULL ? ` ${nOf(before, "incident")} predate${before === 1 ? "s" : ""} ${FULL}, when full AIID sourcing begins; each was flagged or found by hand, so the years before ${FULL} are sampled, not screened. ${early ? "They are drawn faded, one slot a year." : tMode === "bars" ? "They are not drawn; the button shows them." : "The line starts at their count."}` : "") +
+    (pl.length ? ` ${nOf(pl.length, "incident")} ${pl.length === 1 ? "has" : "have"} no month in any source: each is placed at the last month of the period its source gives, or else at the month the source was published, and drawn hatched (${pl.map(x => `${x.k}, ${x.pm}`).join("; ")}). See Undated events in §6.` : "") +
     (un.length ? ` A slot marked ? holds the incidents whose source gives the year only (${un.map(s => s.y).join(", ")}); it stands after the year's last quarter, not at a date.` : "") +
     ` The index runs to ${D.asof}, so the last quarter is partial${ocChip === "hazard" ? `. Most hazards are studies, placed at their publication date: the bars show when they were published, not how often such failures happen.` : `, and AIID adds incidents some time after they happen, so the latest ones are undercounted.`}` +
     ` With a few incidents a quarter, one quarter says little. The counts are frequencies among reported events, not rates: the number of multi-agent deployments is unknown, the sources do not hold every report, and part of any rise may come from this index reading more sources, not from more failures.`;
@@ -441,7 +450,7 @@ earlyBtn.textContent = early ? `Hide ${y0}–${FULL - 1}` : `◂ ${before} befor
 document.querySelectorAll("#timemode button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === tMode));
 document.querySelectorAll("#timesplit button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === tSplit));
 // each slot's count per group
-slots.forEach(s => { const [k, v] = parts(s.key)[0]; const l = V.filter(PRED[k](v)); s.n = l.length; s.g = G.map(g => l.filter(g.test).length); });
+slots.forEach(s => { const [k, v] = parts(s.key)[0]; const l = V.filter(PRED[k](v)); s.n = l.length; s.g = G.map(g => l.filter(g.test).length); s.pg = G.map(g => l.filter(x => x.pm && g.test(x)).length); s.pl = l.filter(x => x.pm).length; });
 const cum0 = early || tMode === "bars" ? 0 : before;
 const g0 = G.map(g => early || tMode === "bars" ? 0 : V.filter(x => +x.d.slice(0, 4) < FULL && g.test(x)).length);
 const N = Math.max(1, tMode === "bars" ? Math.max(...slots.map(s => s.n)) : cum0 + slots.reduce((a, s) => a + s.n, 0));
@@ -455,7 +464,10 @@ if (tMode === "bars") {
   const bw = Math.max(2, Math.min(w - Math.min(8, w * .3), 44)), off = (w - bw) / 2;
   marks = slots.map((s, i) => { let acc = 0;
     return s.g.map((k, j) => { if (!k) return ""; const y1 = Y(acc + k), y2 = Y(acc); acc += k;
-      return `<rect class="tb ${G[j].cls}" x="${(X(i) + off).toFixed(1)}" y="${y1}" width="${bw.toFixed(1)}" height="${(y2 - y1).toFixed(1)}"/>`; }).join("") +
+      // the cases placed without a month, hatched at the top of their own group's segment
+      const p = s.pg[j], yp = Y(acc - k + (k - p));
+      return `<rect class="tb ${G[j].cls}" x="${(X(i) + off).toFixed(1)}" y="${y1}" width="${bw.toFixed(1)}" height="${(y2 - y1).toFixed(1)}"/>` +
+        (p ? `<rect class="plc" x="${(X(i) + off).toFixed(1)}" y="${y1}" width="${bw.toFixed(1)}" height="${(yp - y1).toFixed(1)}"/>` : ""); }).join("") +
       (s.n && w >= 12 ? `<text class="tv" x="${X(i + 0.5)}" y="${Y(s.n) - 4}" text-anchor="middle">${s.n}</text>` : ""); }).join("");
   total = V.length;
 } else {
@@ -474,7 +486,7 @@ if (tMode === "bars") {
     (cum0 ? `<text x="${X(0) + 4}" y="${Y(cum0) - 6}">${cum0} earlier</text>` : "");
 }
 // slot labels only where they fit; year labels below, the early ones thinned so they never touch
-const bands = slots.map((s, i) => `<g class="band${s.n ? "" : " empty"}"${s.n ? ` data-f="${s.key}" tabindex="0" role="button" aria-label="${s.name}: ${say(nOf(s.n, "incident"))}"` : ""}><rect x="${X(i)}" y="${T}" width="${w.toFixed(1)}" height="${H - T - B}"/><title>${s.name}: ${say(nOf(s.n, "incident"))}${G.length > 1 && s.n ? " · " + G.map((g, j) => s.g[j] ? `${g.name} ${s.g[j]}` : "").filter(Boolean).join(", ") : ""}</title>${s.lab === "?" || s.lab && w >= s.lab.length * 7 + 2 ? `<text x="${X(i + 0.5)}" y="${H - B + 15}" text-anchor="middle">${s.lab}</text>` : ""}</g>`).join("");
+const bands = slots.map((s, i) => `<g class="band${s.n ? "" : " empty"}"${s.n ? ` data-f="${s.key}" tabindex="0" role="button" aria-label="${s.name}: ${say(nOf(s.n, "incident"))}"` : ""}><rect x="${X(i)}" y="${T}" width="${w.toFixed(1)}" height="${H - T - B}"/><title>${s.name}: ${say(nOf(s.n, "incident"))}${s.pl ? `, ${s.pl} placed without a month` : ""}${G.length > 1 && s.n ? " · " + G.map((g, j) => s.g[j] ? `${g.name} ${s.g[j]}` : "").filter(Boolean).join(", ") : ""}</title>${s.lab === "?" || s.lab && w >= s.lab.length * 7 + 2 ? `<text x="${X(i + 0.5)}" y="${H - B + 15}" text-anchor="middle">${s.lab}</text>` : ""}</g>`).join("");
 const thin = Math.ceil(36 / w);
 const years = [...new Set(slots.map(s => s.y))].map(y => {
   const a = slots.findIndex(s => s.y === y), n = slots.filter(s => s.y === y).length;
@@ -483,6 +495,7 @@ const years = [...new Set(slots.map(s => s.y))].map(y => {
     (y > FULL ? `<line class="ax" x1="${X(a)}" x2="${X(a)}" y1="${T}" y2="${H - B + 18}"/>` : ""); }).join("");
 const iPart = slots.findIndex(s => s.key === `q:${qOf(D.asof)}`);
 chartEl.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="group" aria-label="${tMode === "bars" ? say("Incidents") + " each quarter" : "Cumulative " + say("incidents")}, ${slots[0].name} to ${slots[S - 1].name}">
+  <defs><pattern id="plh" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" class="plh"/></pattern></defs>
   ${ticksY.map(n => `<line class="ax" x1="${L}" x2="${W - R}" y1="${Y(n)}" y2="${Y(n)}"/><text x="${L - 8}" y="${Y(n) + 4}" text-anchor="end">${n}</text>`).join("")}
   ${iPart >= 0 ? `<rect class="part" x="${X(iPart)}" y="${T}" width="${w.toFixed(1)}" height="${H - T - B}"/><text x="${X(iPart + 1)}" y="${T - 22}" text-anchor="end">partial</text>` : ""}
   ${years}
@@ -492,9 +505,9 @@ chartEl.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" rol
   ${early ? `<line class="mark" x1="${xF}" x2="${xF}" y1="${T - 14}" y2="${H - B}"/>
   <text class="marktx" x="${xF - 6}" y="${T - 4}" text-anchor="end">${xF > 200 ? `Full AIID sourcing from ${FULL}` : `AIID from ${FULL}`}</text>` : ""}
   ${tMode === "bars" && !early && before ? `<text x="${L + 4}" y="${T - 4}">${before} earlier, not drawn</text>` : ""}</svg>`;
-chartEl.querySelectorAll("[data-f]").forEach(el => el.classList.toggle("sel", el.dataset.f === sel));
+chartEl.querySelectorAll("[data-f]").forEach(el => el.classList.toggle("sel", keyActive(el.dataset.f)));
 document.getElementById("timekey").innerHTML = G.length > 1 ? G.map(g => `<span class="keyitem"><i class="sw ${g.cls}"></i>${esc(g.name)}</span>`).join("") : "";
-document.getElementById("timecap").innerHTML = say(TIMECAP(before, slots));
+document.getElementById("timecap").innerHTML = say(TIMECAP(before, slots, V.filter(x => x.pm)));
 }
 earlyBtn.addEventListener("click", () => { early = !early; drawTime(); });
 document.getElementById("timemode").addEventListener("click", e => { const b = e.target.closest("button[data-v]"); if (b) { tMode = b.dataset.v; drawTime(); } });
@@ -561,7 +574,7 @@ let shown = [];
 // a label is followed by its status: decided by a person, or the pipeline's proposal
 const lab = (name, code, f) => [[name, f], [`${name}_status`, x => isProp(x, code) ? "proposed" : f(x) ? "decided" : ""]];
 const CSV_COLS = [
-  ["mari_key", x => x.k], ["title", x => x.t], ["date", x => x.d], ["outcome", x => x.o],
+  ["mari_key", x => x.k], ["title", x => x.t], ["date", x => x.d], ["date_placed", x => x.pm || ""], ["date_placed_basis", x => x.pb || ""], ["outcome", x => x.o],
   ...lab("ma_basis", "mb", x => x.mb), ...lab("harm", "h", x => x.h), ...lab("evidence_type", "e", x => x.e),
   ...lab("failure_mode", "fm", x => x.fm || "none"), ...lab("instances", "i", x => x.i.filter(i => i !== PRES.id).join("; ") || "none"),
   ["instances_presumed", x => x.ip.join("; ")], ["instance_basis", x => basisOf(x)],
@@ -609,7 +622,7 @@ function rows() {
   document.getElementById("rows").innerHTML = list.map(x => `<tr>
       <td class="m">${D.dossiers?.[x.k] ? `<button type="button" class="dos" data-k="${x.k}" title="Open the dossier">${x.k}</button>` : x.k}</td>
       <td class="t">${tierMark(x.e)}${esc(x.t)}${pt(x, "e")}</td>
-      <td class="m">${x.d}</td>
+      <td class="m">${x.d}${x.pm ? `<span class="pk" title="${esc(x.pb === "period" ? `No month in the sources; placed at the last month of the period the source gives: ${x.pq}` : "No month in the sources; placed at the month the source was published")}">placed ${x.pm}</span>` : ""}</td>
       <td class="m"><span title="${esc(OUTCOME[x.o]?.[1] || "")}">${esc(OUTCOME[x.o]?.[0] || x.o || "")}</span></td>
       <td class="m"><span title="${esc(MB[x.mb]?.[1] || "")}">${esc(MB[x.mb]?.[0] || dash)}</span>${pt(x, "mb")}</td>
       <td class="m">${x.fm ? abbr(x.fm, riskOf[x.fm].n) : dash}${pt(x, "fm")}</td>
@@ -660,7 +673,7 @@ function render() {
   // what is true of the incidents alone: the share of AIID's records
   document.querySelectorAll(".inconly").forEach(el => { el.hidden = ocChip === "hazard"; });
   drawFigs(); drawSrc(); drawFm(); drawRf(); drawFr(); drawMatrix(); drawTime(); rows();
-  document.querySelectorAll("[data-f]").forEach(el => el.classList.toggle("sel", el.dataset.f === sel && (el.closest(".figrow")?.dataset.o || chartedKind()) === chartedKind()));
+  document.querySelectorAll("[data-f]").forEach(el => el.classList.toggle("sel", keyActive(el.dataset.f) && (el.closest(".figrow")?.dataset.o || chartedKind()) === chartedKind()));
   menuSync();
 }
 // the Filters menu in the top bar: the outcome type (the outcome switch), the evidence
@@ -721,9 +734,34 @@ fmenu.addEventListener("input", e => { const el = e.target.closest(".fq"); if (!
   render(); });
 // a label picked from a figure filters what that figure counts: a row of result
 // figures its own kind, the findings incidents, a chart the kind it shows
+// a picked label that a column filter can hold goes into that filter, so the Filters menu shows
+// it ticked: [column, values] per part of the key, the evidence type as the chip; null when
+// some part has no column (a quarter, a year, a source that also reports, "has a risk factor")
+const COLKEY = {fm: v => ["fm", [v]], rf: v => ["rf", [v]], inst: v => ["i", [v]], canon: v => ["c", [v]],
+  v: v => ["v", [v]], x: v => ["x", [v]], pk: v => ["pk", [v]], mb: v => ["mb", [v]],
+  atk: v => ["a", v === "any" ? ATTACK : [v]], hasfm: () => ["fm", ["any"]]};
+const asCols = key => { const out = [];
+  for (const [k, v] of parts(key)) {
+    if (k === "tier") { out.push(["@tier", v]); continue; }
+    if (!COLKEY[k]) return null;
+    const [c, vals] = COLKEY[k](v), col = COLS.find(z => z.id === c);
+    if (!col || !vals.every(x => col.opts.some(o => o[0] === x))) return null;
+    out.push([c, vals]); }
+  return out; };
+// is a key in force, as the picked label or through the column filters and the evidence type
+const keyActive = key => { if (key === sel) return true; const m = asCols(key);
+  return !!m && m.every(([c, v]) => c === "@tier" ? tierChip === v : !!colq[c] && colq[c].length === v.length && v.every(x => colq[c].includes(x))); };
 function pick(key, el) {
   const row = el?.closest(".figrow")?.dataset.o || (el?.closest("#findings, #quality") ? "incident" : "");
   const kind = row || (ocChip === "all" ? "incident" : ocChip);
+  const m = asCols(key);
+  if (m) {
+    // clicked again on the same kind, it is taken back; otherwise it is set, in place of what
+    // its columns held
+    if (keyActive(key) && ocChip === kind) m.forEach(([c]) => { if (c === "@tier") tierChip = "all"; else delete colq[c]; });
+    else { m.forEach(([c, v]) => { if (c === "@tier") tierChip = v; else colq[c] = [...v]; }); setOcState(kind); }
+    render(); return;
+  }
   // the same label in the other kind's row moves the pick there, it does not take it back
   sel = sel === key && (ocChip === kind || ocChip === "all" && kind === "incident") ? null : key;
   if (sel) setOcState(kind);

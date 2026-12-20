@@ -70,9 +70,17 @@ the method, the page. The commit history holds the detail.
   Figures are numbered by their section.
 - On a phone, the folded top bar keeps the report's name in view.
 - Trends shows how many cases each quarter adds, as bars, with the running total as an
-  option, and splits them by evidence type, by source or not at all. The month view is gone.
+  option, and splits them by evidence type, source, kind of attack, number of agents in bins,
+  or not at all. The month view is gone.
   The caption warns that a few cases a quarter say little and that part of a rise may come
   from reading more sources.
+- A case whose sources give no month keeps its year as its date, and the trend chart places
+  it at the last month of the period its source gives, or else at the month the source was
+  published. It is drawn hatched, the table shows the month, and the method states the rule.
+  Four cases are placed so.
+- A label clicked anywhere in the report now shows ticked in its list in Filters, such as
+  FM2 under Failure mode; clicks on different labels add up as filters.
+- The global filters switch on each chart sits level with what the chart counts.
 - Text that holds for both kinds says *case*, defined in the introduction as an entry in the
   index, an incident or a hazard: the method, the sources, the table's title column and the
   definitions. The table's heading and its link in the top bar follow the outcome type, so a

@@ -591,6 +591,26 @@ ecological validity.
 Like the failure mode, the evidence type is derived **in code** (`derive.py`) from extracted facts —
 the setting, the stakes, and who controlled the environment — not asked for directly.
 
+## Dates
+
+An incident's `occurrence_date` is the event date its sources give, or the publication date
+for a study, as precise as they give it: a year alone stays a year. A publication date is
+never written in as the event date.
+
+**Undated events (decided 2026-12-20).** For the report's trend chart only, an incident whose
+sources give no month is placed at a month, without changing its date:
+
+1. the last month of the period its source gives, when the source bounds the event ("between
+   May and August 2026", "this summer"), kept by hand with the quote in
+   `versions/0.3/registry/date_placements.csv`;
+2. otherwise, the month its canonical record was published, which can only be later than the
+   event.
+
+The report draws a placed incident hatched, shows the month it is placed at beside its date,
+and says so in its method. The CSV carries the month as `date_placed`, and the rule as
+`date_placed_basis` (`period` or `publication`). First applied to MARI-0048 and MARI-0441
+(publication) and MARI-0051 and MARI-0504 (period).
+
 ## Label provenance
 
 Three sources of a label, never merged:

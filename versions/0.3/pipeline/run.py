@@ -5237,7 +5237,20 @@ def report_data():
             else:
                 out.append(dict(l=[[code, final]], r=text, d=row["decided_on"]))
         return out
-    inc = [dict(k=r["incident_key"], t=r["incident_title"], d=r["occurrence_date"],
+    # a case dated to the year alone is placed, in the charts, at the last month of the period
+    # its source gives (registry/date_placements.csv, kept by hand), or else at the month its
+    # canonical record was published; its date stays the year
+    placed = {p["mari_key"]: p for p in read_csv(TREE / "registry" / "date_placements.csv")} \
+        if (TREE / "registry" / "date_placements.csv").exists() else {}
+    def placement(r):
+        if len(r["occurrence_date"]) != 4:
+            return {}
+        p = placed.get(r["incident_key"])
+        if p:
+            return dict(pm=p["placed_month"], pb="period", pq=p["quote"])
+        pub = r["date"][:7]
+        return dict(pm=pub, pb="publication") if len(pub) == 7 and pub.startswith(r["occurrence_date"]) else {}
+    inc = [dict(k=r["incident_key"], t=r["incident_title"], d=r["occurrence_date"], **placement(r),
                 o=r["incident_outcome"], mb=eff(r, "incident_ma_basis"),
                 h=eff(r, "incident_harm"), p=proposed(r), why=reasons(r),
                 e=eff(r, "evidence_type"),

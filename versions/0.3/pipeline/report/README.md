@@ -87,6 +87,17 @@ report too.
   default) or Source, the three canonical sources that give the most cases in view and the
   rest together. The years before 2024 stay folded behind their button; opened, one slot a
   year, faded behind a mark at 2024. Per quarter leaves them out while folded and says so.
+  Kind and Agents (bins: 2, 3 to 5, 6 to 20, 21 or more, unclear) are splits too.
+- A case dated to the year alone carries `pm`, the month the charts place it at, and `pb`,
+  why: `period`, from `registry/date_placements.csv` (kept by hand, with the quote), or
+  `publication`, its canonical record's date. `PRED.q` counts it in that quarter; it is drawn
+  hatched in its group's segment and the table shows "placed". Rule:
+  `versions/0.3/docs/definitions.md` § Dates.
+- A click on a label that a column filter can hold (failure mode, risk factor, instance,
+  canonical source, check, record, source kind, multi-agent basis, attack kind, or the
+  evidence type chip) sets that filter, so the Filters menu shows it ticked; a second click on
+  the same label takes it back. Only labels with no column (a quarter, a year, a source that
+  also reports, "has a risk factor") stay a picked label. `keyActive` marks what is in force.
 - Light by default; the switch left of the fold button turns the page dark, kept in the
   browser (`mari-theme`), set before the page draws by a line in `head.html`. The dark theme
   keeps the five colour roles with darker or lighter values of the same hues.
