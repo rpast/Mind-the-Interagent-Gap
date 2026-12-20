@@ -593,8 +593,8 @@ function render() {
   document.querySelectorAll("[data-f]").forEach(el => el.classList.toggle("sel", el.dataset.f === sel));
   menuSync();
 }
-// the Filters menu in the top bar: the object type (the outcome switch), the counting
-// method (presumed instances), the evidence type, the picked key and the column filters. Built once; menuSync shows the state.
+// the Filters menu in the top bar: the object type (the outcome switch), the evidence
+// type, the counting method (presumed instances), the picked key and the column filters. Built once; menuSync shows the state.
 const fbtn = document.getElementById("fbtn"), fmenu = document.getElementById("fmenu");
 document.getElementById("f-tier").innerHTML = [["all", "All"], ...TIERS].map(([t, l]) => `<button class="chip" type="button" data-t="${t}">${l}<span class="tn"></span></button>`).join("");
 const OCCHIPS = [["incident", "Incidents", inc.length], ["hazard", "Hazards", haz.length], ["all", "Both", ALL.length]];

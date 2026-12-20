@@ -497,8 +497,8 @@ footer { margin-top: 64px; padding-top: 12px; border-top: 1px solid var(--ink); 
   <div class="fmenu" id="fmenu" hidden role="dialog" aria-label="Filters">
     <p class="fm-note">These filters apply to every chart and to the table. Each chart, and the table, has its own switch to set them aside. <span id="f-n"></span></p>
     <div class="fm-sec"><span class="lab">Object type</span><div class="chips" id="f-oc"></div><p class="fm-note">The charts and the table follow this choice. Both lists the two in the table; the charts then count incidents, since the two are never added up. The headline results always count incidents.</p></div>
-    <div class="fm-sec"><span class="lab">Counting method</span><div class="chips"><button type="button" class="chip" id="presumed" aria-pressed="true" title="I28 or I29, presumed by rule for an attack whose mechanism the source does not state: counted once, as its own row, or not at all">Presumed instances: counted</button></div></div>
     <div class="fm-sec"><span class="lab">Evidence type</span><div class="chips" id="f-tier"></div></div>
+    <div class="fm-sec"><span class="lab">Counting method</span><div class="chips"><button type="button" class="chip" id="presumed" aria-pressed="true" title="I28 or I29, presumed by rule for an attack whose mechanism the source does not state: counted once, as its own row, or not at all">Presumed instances: counted</button></div></div>
     <div class="fm-sec"><span class="lab">Picked label</span><div id="f-sel"></div></div>
     <div class="fm-sec"><span class="lab">Columns</span><div class="fm-cols" id="f-cols"></div></div>
     <div class="fm-act"><button type="button" class="chip" id="f-clear">Clear all filters</button><button type="button" class="chip" id="f-close">Close</button></div>
@@ -1232,8 +1232,8 @@ function render() {
   document.querySelectorAll("[data-f]").forEach(el => el.classList.toggle("sel", el.dataset.f === sel));
   menuSync();
 }
-// the Filters menu in the top bar: the object type (the outcome switch), the counting
-// method (presumed instances), the evidence type, the picked key and the column filters. Built once; menuSync shows the state.
+// the Filters menu in the top bar: the object type (the outcome switch), the evidence
+// type, the counting method (presumed instances), the picked key and the column filters. Built once; menuSync shows the state.
 const fbtn = document.getElementById("fbtn"), fmenu = document.getElementById("fmenu");
 document.getElementById("f-tier").innerHTML = [["all", "All"], ...TIERS].map(([t, l]) => `<button class="chip" type="button" data-t="${t}">${l}<span class="tn"></span></button>`).join("");
 const OCCHIPS = [["incident", "Incidents", inc.length], ["hazard", "Hazards", haz.length], ["all", "Both", ALL.length]];
