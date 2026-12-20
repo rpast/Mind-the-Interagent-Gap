@@ -469,7 +469,7 @@ const TIMECAP = (before, slots, pl, V) => {
   return `<b>Fig. 4</b> ${tMode === "bars" ? "Incidents each quarter" : "The running total of incidents"}${{tier: ", by evidence type", src: ", by canonical source; the three that give the most, then the rest together", kind: ", by attack kind", agents: ", by the number of agents, n+ counted as n"}[tSplit] || ""}. Click a quarter or a year to filter.<ul class="capnotes">` +
     (inYl.length * 3 > V.length && V.length > 4 ? li(`The latest year`, `${inYl.length} of ${V.length} incidents are dated ${yl}, ${inYl.filter(x => x.c === "aiid").length} of them from AIID. The sources read change over time, so a cluster in the latest year is not by itself a trend.`) : "") +
     (y0 < FULL ? li(`Before ${FULL}`, `${nOf(before, "incident")} predate${before === 1 ? "s" : ""} ${FULL}, when full AIID sourcing begins. Each was flagged or found by hand, so the years before ${FULL} are sampled, not screened. ${early ? "They are drawn faded, one slot a year." : tMode === "bars" ? "They are not drawn; the button shows them." : "The line starts at their count."}`) : "") +
-    (pl.length ? li("No month", `${nOf(pl.length, "incident")} ${pl.length === 1 ? "has" : "have"} no month in any source. Each is placed at the last month of the period its source gives, or else at the month the source was published, and drawn hatched: ${pl.map(x => `${x.k}, ${x.pm}`).join("; ")}. See <a href="#undated">Undated events</a> in §6.`) : "") +
+    (pl.length ? li("No month", `${nOf(pl.length, "incident")} ${pl.length === 1 ? "has" : "have"} no month in any source. Each is placed at the last month of the period its source gives, or else at the month the source was published${tMode === "bars" ? `, and drawn hatched <i class="sw plsw" aria-hidden="true"></i> within its group` : ""}: ${pl.map(x => `${x.k}, ${x.pm}`).join("; ")}. See <a href="#undated">Undated events</a> in §6.`) : "") +
     (un.length ? li("The ? slot", `It holds the incidents whose source gives the year only, in ${un.map(s => s.y).join(", ")}. It stands after the year's last quarter, not at a date.`) : "") +
     li("The last quarter", `The index runs to ${D.asof}, so the last quarter is partial${ocChip === "hazard" ? `. Most hazards are studies, placed at their publication date: the bars show when they were published, not how often such failures happen.` : `. AIID adds incidents some time after they happen, so the latest ones are undercounted.`}`) +
     li("Reading the counts", `With a few incidents a quarter, one quarter says little. The counts are frequencies among reported events, not rates. The number of multi-agent deployments is unknown, and the sources do not hold every report. Part of any rise may come from this index reading more sources, not from more failures.`) + `</ul>`;
@@ -541,9 +541,8 @@ chartEl.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" rol
   <text class="marktx" x="${xF - 6}" y="${T - 4}" text-anchor="end">${xF > 200 ? `Full AIID sourcing from ${FULL}` : `AIID from ${FULL}`}</text>` : ""}
   ${tMode === "bars" && !early && before ? `<text x="${L + 4}" y="${T - 4}">${before} earlier, not drawn</text>` : ""}</svg>`;
 chartEl.querySelectorAll("[data-f]").forEach(el => el.classList.toggle("sel", keyActive(el.dataset.f)));
-const plN = V.filter(x => x.pm).length;
-document.getElementById("timekey").innerHTML = (G.length > 1 ? G.map(g => `<span class="keyitem"><i class="sw ${g.cls}"></i>${esc(g.name)}</span>`).join("") : "") +
-  (plN && tMode === "bars" ? `<span class="keyitem"><i class="sw plsw"></i>Placed without a month</span>` : "");
+// the legend holds the split's groups only; the hatch is not a group, its swatch is in the caption's note
+document.getElementById("timekey").innerHTML = G.length > 1 ? G.map(g => `<span class="keyitem"><i class="sw ${g.cls}"></i>${esc(g.name)}</span>`).join("") : "";
 document.getElementById("timecap").innerHTML = say(TIMECAP(before, slots, V.filter(x => x.pm), V));
 }
 earlyBtn.addEventListener("click", () => { early = !early; drawTime(); });

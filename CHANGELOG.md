@@ -125,8 +125,9 @@ the method, the page. The commit history holds the detail.
   kind, and Source kind is Source type. The method figure is Fig. 5.
 - The instance matrix folds away the instances no case carries, says how many there are, and
   shows them on request.
-- Trends labels its switches, Count and Split by, joins each into one control, and gives the
-  hatch for undated cases a legend entry. The partial quarter is a dashed outline.
+- Trends labels its switches, Count and Split by, and joins each into one control. The hatch
+  for undated cases shows on every fill, and its swatch stands in the caption's note. The
+  partial quarter is a dashed outline.
 - On a phone the table becomes one card per case, sorted by a select.
 - Small text is at least 11px, zero cells and dark-mode fills and rules have more contrast,
   and a keyboard user keeps focus on the item they picked.

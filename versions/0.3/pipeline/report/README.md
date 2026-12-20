@@ -99,8 +99,9 @@ report too.
   most cases in view and the rest together), Attack kind or Agents (bins: 2, 3 to 5, 6 to 20,
   21 or more, unclear). The years before 2024 stay folded behind a link-like button; opened,
   one slot a year, faded behind a mark at 2024. Per quarter leaves them out while folded and
-  says so. The hatch is a dark and a light stripe, so it shows on every fill, and has its own
-  legend entry; the partial quarter is a dashed outline.
+  says so. The hatch is a dark and a light stripe, so it shows on every fill. It is not a group,
+  so it stays out of the legend, which holds only the split's groups; its swatch stands in the
+  caption's note on undated cases. The partial quarter is a dashed outline.
 - A case dated to the year alone carries `pm`, the month the charts place it at, and `pb`,
   why: `period`, from `registry/date_placements.csv` (kept by hand, with the quote), or
   `publication`, its canonical record's date. `PRED.q` counts it in that quarter; it is drawn
