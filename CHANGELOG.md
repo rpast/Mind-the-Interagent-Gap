@@ -66,6 +66,10 @@ the method, the page. The commit history holds the detail.
 - The headline figures always show the whole index: the filters no longer change them.
 - Incidents by source has moved from the headline to §7 Sources, as Fig. 7.
 - On a phone, the folded top bar keeps the report's name in view.
+- Text that holds for both kinds says *case*, defined in the introduction as an entry in the
+  index, an incident or a hazard: the method, the sources, the table's title column and the
+  definitions. The §4 heading and its link in the top bar follow the outcome type, so a
+  reader viewing hazards reads "All hazards". The findings say they count incidents only.
 - The headline figures show incidents and hazards in two rows. In each, the total branches
   into failure modes, risk factors and attacks.
 - The column filters take several values at once, any of which passes. Agents is a slider

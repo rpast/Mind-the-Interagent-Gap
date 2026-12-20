@@ -83,6 +83,11 @@ report too.
 - Beside the Filters button the bar names the outcome type chosen and how many of it the
   filters leave, in a tag: Baltic Blue for incidents, Pacific Blue for hazards. Folded below
   640px the bar keeps the title on a line of its own.
+- Words. Text true of both kinds says *case*: an entry in the index, an incident or a hazard,
+  defined in the introduction. Text about what is on screen, in class `oc`, is written for
+  incidents and turned to hazards by `say()` when hazards are chosen: the chart notes and
+  captions, the §4 heading and its link in the top bar. Text about incidents alone (the
+  findings, AIID's screened share) says so, or is hidden for hazards (`inconly`).
 - One set of filters for the whole page, the global filters: the evidence type, a label picked
   by a click on any label, number, bar, quarter, month or year, and column filters. Every column but the key, the title, the
   date and the outcome has one: a list where any number of values can be ticked, any of which

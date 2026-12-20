@@ -54,12 +54,12 @@ const KIND = {cyberattack: ["cyberattack", "Agents used to break into, steal fro
   social_engineering: ["social engineering", "Agents used to deceive or manipulate people: fraud, impersonation, influence operations."],
   none: ["no attack", "No adversary used or attacked the agents: the harm arose from the agents' own interaction."],
   unclear: ["unclear", "The sources read do not say whether an adversary was involved."]};
-const RECORD = {matches: ["matches", "The external record the incident came from, AIID or the Agent Incident Registry, agrees with the primary source."],
+const RECORD = {matches: ["matches", "The external record the case came from, AIID or the Agent Incident Registry, agrees with the primary source."],
   departs: ["departs", "The external record says something the primary source does not. Click to see what it gets wrong."],
   not_checked: ["not checked", "The external record was not compared with the primary source."]};
 // the gate facts shown as columns: [field, heading, what it says]; values are shown as read
 const GATE = [
-  ["ac", "Agents", "How many AI agents the incident involves, as decided on the incidents sheet. n+ means at least n. In the Filters menu a slider sets the lowest and the highest count; n+ counts as n there, and an incident whose count is unclear drops out once either end moves."],
+  ["ac", "Agents", "How many AI agents the case involves, as decided on the incidents sheet. n+ means at least n. In the Filters menu a slider sets the lowest and the highest count; n+ counts as n there, and a case whose count is unclear drops out once either end moves."],
   ["ik", "Interaction", "How the agents interact: communication, one acting on another, orchestration, a shared environment, none or unclear. As decided on the incidents sheet."],
   ["env", "Environment", "Who controls the environment the agents act in: nobody, an operator, an experimenter, or unclear. Read by the model from the sources."],
   ["co", "Cooperated", "Did the agents cooperate: yes, no or unclear. Read by the model from the sources."],
@@ -459,7 +459,7 @@ const dash = `<span style="color:var(--ink-2)">·</span>`;
 const VRANK = Object.fromEntries(Object.keys(CHECK).map((k, i) => [k, i]));
 const COLS = [
   {id: "k", label: "Key", sort: x => x.k},
-  {id: "t", label: "Incident", sort: x => x.t.toLowerCase()},
+  {id: "t", label: "Case", sort: x => x.t.toLowerCase()},
   {id: "d", label: "Date", sort: x => x.d},
   {id: "o", label: "Outcome", sort: x => x.o},
   {id: "mb", label: "Multi-agent", sort: x => x.mb || "~", filter: "select",
@@ -750,17 +750,17 @@ document.getElementById("defs").innerHTML =
   group("Columns", [
     dd("Outcome", "Incident: a multi-agent failure that did harm on real stakes: people, money, data or working systems. Hazard: one that could have done harm and did not, or did harm only where the stakes were not real, as in an experiment or a simulation; counted apart from incidents and never added to them: a chart counts one or the other. A person decides two questions, Gate MA, did the failure need several agents, and Gate H, did it do harm, and the stakes; the outcome follows by rule."),
     dd("Multi-agent", "What the multi-agent answer rests on: shown, the source shows the agents acting on each other; presumed, an attack run by several agents whose source does not say what their number added."),
-    dd("Key", "MARI-nnnn, the index's own incident key. Given once, never reused. Until version 0.2.5.1 it was written MIG-nnnn, with the same number. Click it to open the incident's dossier: what happened, the mechanism, the agents and the sources."),
-    dd("FM · Failure mode", "The incident's failure mode, derived by rule. Blank when the facts read do not settle it."),
-    dd("RF · Risk factor", "The incident's risk factors, decided by a person on their own, not derived from the failure mode or the instances. An incident can have several or none."),
-    dd("Instances", "The mechanisms assigned to the incident, each quoted from the source. Each instance sits under the risk where the paper discusses it; that placement gives the incident no label. Includes the instances presumed by rule unless they are switched off in the Filters menu."),
-    dd("Instance basis", "Where the incident's instances come from: from source, each quoted from the source; presumed, by rule, for an attack run by a fleet of agents whose mechanism the source does not state, I28 or I29, not known which; both; or none."),
+    dd("Key", "MARI-nnnn, the index's own case key. Given once, never reused. Until version 0.2.5.1 it was written MIG-nnnn, with the same number. Click it to open the case's dossier: what happened, the mechanism, the agents and the sources."),
+    dd("FM · Failure mode", "The case's failure mode, derived by rule. Blank when the facts read do not settle it."),
+    dd("RF · Risk factor", "The case's risk factors, decided by a person on their own, not derived from the failure mode or the instances. A case can have several or none."),
+    dd("Instances", "The mechanisms assigned to the case, each quoted from the source. Each instance sits under the risk where the paper discusses it; that placement gives the case no label. Includes the instances presumed by rule unless they are switched off in the Filters menu."),
+    dd("Instance basis", "Where the case's instances come from: from source, each quoted from the source; presumed, by rule, for an attack run by a fleet of agents whose mechanism the source does not state, I28 or I29, not known which; both; or none."),
     dd("Kind", "Whether an adversary used the agents, or attacked them, and to what end: cyberattack, social engineering, or no attack. Set apart from Gate MA, Gate H and the failure mode, which it does not change."),
     dd("Proposed", "A label tagged proposed has not been decided by a person yet: it is the pipeline's proposal, from fixed rules and the facts the model read, and can change. An untagged label is a person's decision."),
     ...GATE.map(([, label, d]) => dd(label, d)),
-    dd("Source", "Link to the incident in its canonical source."),
-    dd("Source kind", "The kind of source the incident rests on: the best one a person checked it against. A description, not a score."),
-    dd("Record", "Whether the external record the incident came from, AIID or the Agent Incident Registry, agrees with the primary source: matches, departs or not checked. Click a departs to see what the record gets wrong.")]) +
+    dd("Source", "Link to the case in its canonical source."),
+    dd("Source kind", "The kind of source the case rests on: the best one a person checked it against. A description, not a score."),
+    dd("Record", "Whether the external record the case came from, AIID or the Agent Incident Registry, agrees with the primary source: matches, departs or not checked. Click a departs to see what the record gets wrong.")]) +
   group("Kind", Object.entries(KIND).map(([k, [n, d]]) => dd(n, d))) +
   group("Check", [...Object.entries(CHECK).map(([k, v]) => dd(`<span class="vf ${k}">${CHECKLBL[k]}</span>`, v)),
     dd("Note", "Click a check to open its note: in one sentence, what was read and what is still unconfirmed.")]) +
