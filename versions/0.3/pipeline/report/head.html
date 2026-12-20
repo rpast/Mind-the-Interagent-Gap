@@ -74,6 +74,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .fsel { margin-block: 8px 4px; align-self: center; font: 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); white-space: nowrap; }
 /* the light and dark switch, left of the fold button */
 .btheme { position: absolute; bottom: 13px; right: calc(max(16px, env(safe-area-inset-right, 0px)) + 40px); width: 32px; height: 28px; padding: 0; font: 14px/1 var(--mono); background: var(--paper); color: var(--ink); border: 1px solid var(--ink); border-radius: 3px; cursor: pointer; }
+.btheme svg { display: block; margin: auto; }
 .btheme:hover, .btheme:focus-visible { border-color: var(--accent); color: var(--accent); }
 .bar.min .btheme { bottom: 6px; }
 /* folded on a narrow screen: the title keeps a line of its own, Filters and the selection below */

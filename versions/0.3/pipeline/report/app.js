@@ -297,8 +297,11 @@ barRo.observe(barEl);
 // the bar folds to one line; the reader's choice is kept in this browser, where it can be
 // the light and dark switch: light unless the reader picks dark, kept in the browser
 const themeBtn = document.getElementById("btheme");
+// solid shapes, no outline, in the text colour
+const MOON = `<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M10.5 1.2a6.8 6.8 0 1 0 4.3 11.6A5.6 5.6 0 0 1 10.5 1.2z"/></svg>`;
+const SUN = `<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="3.4" fill="currentColor"/><g fill="currentColor">${[0, 45, 90, 135, 180, 225, 270, 315].map(a => `<rect x="7.2" y="0.6" width="1.6" height="2.6" rx=".8" transform="rotate(${a} 8 8)"/>`).join("")}</g></svg>`;
 const themeSync = () => { const dark = document.documentElement.dataset.theme === "dark";
-  themeBtn.textContent = dark ? "☀" : "☾"; themeBtn.setAttribute("aria-label", dark ? "Light theme" : "Dark theme"); themeBtn.title = dark ? "Switch to the light theme" : "Switch to the dark theme"; };
+  themeBtn.innerHTML = dark ? SUN : MOON; themeBtn.setAttribute("aria-label", dark ? "Light theme" : "Dark theme"); themeBtn.title = dark ? "Switch to the light theme" : "Switch to the dark theme"; };
 themeBtn.addEventListener("click", () => { const dark = document.documentElement.dataset.theme !== "dark";
   if (dark) document.documentElement.dataset.theme = "dark"; else delete document.documentElement.dataset.theme;
   try { localStorage.setItem("mari-theme", dark ? "dark" : "light"); } catch (e) {} themeSync(); });
