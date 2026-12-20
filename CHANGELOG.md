@@ -49,8 +49,9 @@ the method, the page. The commit history holds the detail.
 - No label of an incident already in the index changed.
 
 **Page**
-- The introduction says what counts as multi-agent, what an incident and a hazard are, and
-  which sources are read. The method figure and the list of sources follow.
+- §5 Method now gives the rules: what enters the index, what counts as multi-agent and the
+  kinds of evidence. The introduction keeps a short definition of an incident and a hazard,
+  and names the sources read. The method figure and the list of sources follow.
 - The dossiers of the older incidents now tell the context, the mechanism and the response,
   which many of them left empty.
 - The page is always light; it no longer turns dark with the reader's system.
