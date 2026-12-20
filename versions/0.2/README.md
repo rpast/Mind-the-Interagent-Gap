@@ -1,5 +1,10 @@
 # 0.2
 
+> **Frozen on 2026-12-14**, at the state of report 0.2.5.1. This tree was copied whole to
+> `versions/0.3/`, which is the live build and carries its data on. `versions/0.2/` still
+> runs, but gets no new data and no new features; do not write to it. Its docs below
+> describe it as it was.
+
 **Owner:** [@rpast](https://github.com/rpast)
 
 The current build. It began on 2026-11-25 as a copy of `versions/mvp/` (started from zero on

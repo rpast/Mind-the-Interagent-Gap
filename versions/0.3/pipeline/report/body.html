@@ -1,0 +1,174 @@
+<div class="bar"><div class="wrap">
+  <div class="brow">
+    <b>Multi-Agent Risk Index <span class="ver" id="ver"></span></b>
+    <span class="chips seg" id="ocsw" role="group" aria-label="Show incidents or hazards"></span>
+    <button type="button" class="fbtn" id="fbtn" aria-expanded="false" aria-controls="fmenu">Filters</button>
+    <span class="fsel" id="fsel" aria-live="polite"></span>
+    <span class="bbtns"><button type="button" class="btheme" id="btheme"></button><button type="button" class="bmin" id="barmin" aria-controls="barnav"></button></span>
+  </div>
+  <nav id="barnav" aria-label="Sections"><a href="#results">Results</a><a href="#sources">§1 Sources</a><a href="#fms">§2 Risk categories</a><a href="#matrix">§3 Instances</a><a href="#time">§4 Trends</a><a href="#incidents" class="oc">§5 All incidents</a><a href="#method">§6 Method</a><a href="#dictionary">§7 Data dictionary</a></nav>
+</div>
+  <div class="fchips" id="fchips" hidden><div class="wrap" id="fchipsin" aria-live="polite"></div></div>
+  <div class="fmenu" id="fmenu" hidden role="dialog" aria-label="Filters">
+    <p class="fm-note">These filters apply to every chart and to the table, never to the headline results. Each section's switch, top right of its frame, sets them aside for that section. <span id="f-n"></span></p>
+    <div class="fm-sec"><span class="lab">Evidence type</span><div class="chips" id="f-tier"></div></div>
+    <div class="fm-sec"><span class="lab">Counting method</span><div class="chips"><button type="button" class="chip" id="presumed" aria-pressed="true" title="I28 or I29, presumed by rule for an attack whose mechanism the source does not state: counted once, as its own row, or not at all">Presumed instances: counted</button></div></div>
+    <div class="fm-sec"><span class="lab">Picked label</span><div id="f-sel"></div></div>
+    <div class="fm-sec"><span class="lab">Columns</span><div class="fm-cols" id="f-cols"></div></div>
+    <div class="fm-act"><button type="button" class="chip" id="f-clear">Clear all filters</button><button type="button" class="chip" id="f-close">Close</button></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <p class="wip" role="note"><b>Work in progress.</b> This report is still being built. The cases, their labels and every count shown here can change from one version to the next, as sources are added, records are re-read and the method is refined. Each version's changes are in the <a href="https://github.com/rpast/Mind-the-Interagent-Gap/blob/main/CHANGELOG.md">changelog</a>.</p>
+  <p class="proposal">Click any label, number, bar, quarter or year to filter; click it again to remove it. Active filters show under the top bar, where each can be removed. They apply to every chart and to the table, not to the headline results, which always show the whole index. Incidents or hazards: the switch in the top bar. Each section has a switch at the top right of its frame to set the filters aside for itself.</p>
+
+  <header class="hero">
+    <span class="lab"><span id="dates"></span></span>
+    <h1>Multi-Agent Risk Index</h1>
+    <p class="subtitle">Documented multi-agent AI incidents, mapped to the taxonomy of Hammond et al. 2025</p>
+    <div class="intro">
+      <p><b>Context.</b> <a href="https://arxiv.org/abs/2502.14143">Hammond et al. 2025, <i>Multi-Agent Risks from Advanced AI</i></a> set out a comprehensive taxonomy of the risks that arise when AI agents interact. It names three failure modes, coded FM1 to FM3, and seven risk factors, coded RF1 to RF7; this report calls them together "risk categories". For each category, the taxonomy lists common instances that describe how the risk could manifest, such as agents copying a peer's choice or a compromised agent passing an attack on.</p>
+      <p><b>Terms.</b> An <b>incident</b> is a failure that needed several agents and did harm on real stakes. A <b>hazard</b> could have done harm, or did it only in an experiment or a simulation; hazards are counted apart. A <b>case</b> is an entry in the index: an incident or a hazard.</p>
+      <p>As AI agents built on large language models (LLMs) grow more capable and agentic interfaces become more widespread, we expect multi-agent risks to manifest more often and to pose a growing threat to current systems, infrastructure and security more broadly. The index and this report are meant in part to test that expectation.</p>
+      <p>Several AI incident trackers already label some incidents as multi-agent, but few of them specialize in multi-agent risk. What each one captures depends on its own methodology, and labels are applied inconsistently. For instance, in the <a href="https://incidentdatabase.ai/">AI Incident Database</a> (AIID), our main source, the one multi-agent label has not been applied to any incident dated after 2024. What is missing is a tracker with one unified view of emerging multi-agent risks.</p>
+      <p><b>Goal.</b> We deliver two things: the Multi-Agent Risk Index, a dataset of multi-agent incidents and hazards mapped onto the Hammond et al. taxonomy, and this report, which presents the index and summarizes what it shows. Together they are meant to serve as a map of documented risks for decision-makers and researchers. They also apply the taxonomy to real-world cases, producing data that can refine it and reveal new patterns in multi-agent failure modes, risk factors and their instances.</p>
+      <p><b>Setup.</b> We use the AI Incident Database (AIID) as our main source. Every AIID record dated 2024 or later is screened; older ones only in part (see <a href="#gap">Known gap</a> in §6). Since version 0.3 we also read the sites of eight more sources. They are the <a href="https://aivillageblog.substack.com/archive">AI Village</a> operators' write-ups, the <a href="https://databank.antimemetics.institute">Antimemetics Multi-Agent Databank</a> of research papers, and the publications of OpenAI, Anthropic, Google DeepMind, METR, the UK AI Security Institute and CeSIA. Documents they publish only as PDFs are not read. A few records picked by hand from the <a href="https://air.enkryptai.com/">Agent Incident Registry</a> (Enkrypt AI) and LessWrong stay in the index; nothing new is taken from these two. <a href="#sources">§1</a> lists every source.</p>
+      <p>A model reads each screened record and a human analyst decides what enters the index. <a href="#method">§6 Method</a> gives the rules and each step.</p>
+    </div>
+  </header>
+
+  <section id="results" class="results">
+    <details class="fold" open><summary><span class="lab">Headline results</span></summary>
+    <p class="lede" id="lede"></p>
+    <p class="ledenote">AIID, the main source, is screened in full only from 2024: <span class="nunread">685</span> older AIID records were not read, so the years before 2024 are a sample (<a href="#gap">Known gap</a>).</p>
+    <div class="figs" id="figs"></div>
+    <p class="cap fnote">The findings count incidents; where one speaks of hazards, it says so.</p>
+    <ul class="findings" id="findings"></ul>
+    <p class="cap quality" id="quality"></p>
+  </details></section>
+
+  <section id="sources">
+    <details class="fold" open><summary><span class="lab">§1 · Sources</span>
+    <h2>Where the cases and the taxonomy come from, and how they are cited.</h2></summary>
+    <div class="gt" data-g="src"></div>
+    <div class="srcfig first">
+      <span class="lab oc">Incidents by source</span>
+      <div class="key" id="srckey"></div>
+      <div class="srcs" id="srcs"></div>
+      <p class="cap oc"><b>Fig. 1</b> The solid part counts incidents whose canonical source this is. The outlined part counts incidents this source also reports.<span id="srcnote"></span><span class="inconly"> AIID also shows its incidents of either kind against the records screened from it. The other sources show no such share: they were chosen because they report on agents or AI safety, so it would measure the choice, not how often incidents are multi-agent.</span></p>
+    </div>
+    <div class="cites">
+      <p><b>Hammond et al. 2025.</b> Lewis Hammond et al., <i>Multi-Agent Risks from Advanced AI</i>, Cooperative AI Foundation, arXiv:2502.14143, 2025. <a href="https://arxiv.org/abs/2502.14143">https://arxiv.org/abs/2502.14143</a>. The taxonomy every case is mapped onto.</p>
+      <p><b>AI Incident Database.</b> Each case from it links to its record, <code>incidentdatabase.ai/cite/&lt;id&gt;</code>, in the Source column. <a href="https://incidentdatabase.ai/">https://incidentdatabase.ai/</a>.</p>
+      <p><b>Agent Incident Registry.</b> Enkrypt AI. Agent Incident Registry (AIR), v1. <a href="https://air.enkryptai.com/">https://air.enkryptai.com/</a> (accessed 2026-12-08). Nothing new is taken from it since version 0.3: its terms ask for contact before reuse. Its records are cited one by one, as the registry asks: by id and permalink, in the form <i>Enkrypt AI. "Title". AIR, AIR-YYYY-NNNN. Permalink (accessed date).</i> Each case that draws on it gives that line at the end of its dossier. The registry's data are © Enkrypt AI, all rights reserved.</p>
+      <p><b>AI Village.</b> The operators' write-ups of what the agents in their AI Village did, read on Substack. Each case from them links to its post in the Source column. <a href="https://aivillageblog.substack.com/archive">https://aivillageblog.substack.com/archive</a>.</p>
+      <p><b>Antimemetics Multi-Agent Databank.</b> A library of research papers on systems of several language-model agents. It holds experiments, not reports of events, so what comes from it is mostly a hazard. <a href="https://databank.antimemetics.institute">https://databank.antimemetics.institute</a>.</p>
+      <p><b>AI developers and evaluators.</b> What they publish on their own sites: <a href="https://openai.com/">OpenAI</a>, <a href="https://www.anthropic.com/news">Anthropic</a>, <a href="https://deepmind.google/">Google DeepMind</a>, <a href="https://metr.org/">METR</a>, the <a href="https://www.aisi.gov.uk/">UK AI Security Institute</a> and <a href="https://cesia.org/">CeSIA</a>, the French Center for AI Safety. A developer's report on its own models is its own account, not an independent one. Google DeepMind and CeSIA are no case's main source so far. Every source, with its counts and the date it was last asked, is in the <a href="https://github.com/rpast/Mind-the-Interagent-Gap/blob/main/versions/0.3/docs/source_register.md">source register</a>.</p>
+      <p><b>LessWrong.</b> Posts that also report a case taken from another source. A lead only: no case has LessWrong as its canonical source. <a href="https://www.lesswrong.com/">https://www.lesswrong.com/</a>.</p>
+    </div>
+  </details></section>
+
+  <section id="fms">
+    <details class="fold" open><summary><span class="lab">§2 · Risk categories: failure modes and risk factors</span>
+    <h2 class="oc">Where the incidents land.</h2></summary>
+    <div class="gt" data-g="fm,rf,fr"></div>
+    <p class="note oc">Incidents per failure mode, split by evidence type. Rules derive the failure mode from the facts read in each source. An incident has at most one. If the facts do not settle it, the incident is counted apart, under No failure mode, not forced into a mode.</p>
+    <div class="key" id="key"></div>
+    <div class="risks" id="riskrows"></div>
+    <p class="cap" id="fmcap"></p>
+    <h3 class="subhead">Risk factors</h3>
+    <p class="note oc">Incidents per risk factor of Hammond et al. 2025, split by evidence type. A person decides an incident's risk factors on their own: they are not derived from the failure mode or the instances, and an incident can carry several or none.</p>
+    <div class="key" id="rfkey"></div>
+    <div class="risks" id="rfrows"></div>
+    <p class="cap" id="rfcap"></p>
+    <h3 class="subhead">Failure modes by risk factor</h3>
+    <p class="note oc">The two labels of Figs. 2 and 2b set against each other. A cell counts incidents that carry both. A dashed frame marks a pair that Hammond et al. 2025 link in the paper, whether or not this index has an incident there.</p>
+    <div class="mxw"><table class="mx2 fr" id="fr"></table></div>
+    <p class="cap" id="frcap"></p>
+  </details></section>
+
+  <section id="matrix">
+    <details class="fold" open><summary><span class="lab">§3 · Instances</span>
+    <h2>Which mechanisms show up, by risk.</h2></summary>
+    <div class="gt" data-g="mx"></div>
+    <p class="note oc">Rows are the instances, in id order unless you sort them by All. Tick rows to count only incidents that carry at least one of them.</p>
+    <ul class="howto oc">
+      <li><b>Cells.</b> A cell counts incidents that carry both the instance and the column's label. All counts each incident with the instance once.</li>
+      <li><b>Failure-mode columns.</b> An incident has at most one failure mode, so these columns, None included, add up to All.</li>
+      <li><b>Risk-factor columns.</b> An incident can have several risk factors, so these columns can add up to more than All.</li>
+      <li><b>Independent labels.</b> Instances are assigned on their own. They give an incident no failure mode or risk factor.</li>
+      <li><b>Presumed.</b> An attack whose source does not state its mechanism is presumed I28 or I29, not known which. It is counted once, in its own row after I29, never under either, unless switched off in the Filters menu.</li>
+      <li><b>Placement.</b> <a href="#dictionary">§7</a> lists the risk under which the paper discusses each instance.</li>
+    </ul>
+    <div class="mxtick" id="mxtick"></div>
+    <div class="mxw"><table class="mx2" id="mx2"></table></div>
+    <p class="cap oc"><b>Fig. 3</b> Two labels on one incident are a count, not a link. Failure modes and risk factors map one to many: Hammond et al. associate each failure mode with several risk factors, and a risk factor can recur under more than one mode. The columns follow no such link, and rows are not grouped by failure mode or risk factor. A teal tag marks an instance with no incident. Instances marked <span class="mono">added</span> are not in the paper. This index added them because reported failures showed behaviour the paper's Table 1 does not name.<span id="mxnote"></span></p>
+  </details></section>
+
+  <section id="time">
+    <details class="fold" open><summary><span class="lab">§4 · Trends</span>
+    <h2>When they happened.</h2></summary>
+    <div class="gt" data-g="time"></div>
+    <p class="note oc">Incidents in the index by event date: how many each quarter, or the running total, in all or split by evidence type, source, attack kind or number of agents. Studies are placed at their publication date.</p>
+    <div class="timebtns">
+      <div class="tgrp"><span class="lab">Count</span><span class="chips seg" id="timemode" role="group" aria-label="Count"><button type="button" class="chip" data-v="bars">Per quarter</button><button type="button" class="chip" data-v="cum">Cumulative</button></span></div>
+      <div class="tgrp"><span class="lab">Split by</span><span class="chips seg" id="timesplit" role="group" aria-label="Split by"><button type="button" class="chip" data-v="total">None</button><button type="button" class="chip" data-v="tier">Evidence type</button><button type="button" class="chip" data-v="src">Source</button><button type="button" class="chip" data-v="kind">Attack kind</button><button type="button" class="chip" data-v="agents">Agents</button></span></div>
+    </div>
+    <button type="button" class="linkbtn" id="timeearly" aria-controls="chart" aria-expanded="false"></button>
+    <div class="key" id="timekey"></div>
+    <div class="chart" id="chart"></div>
+    <div class="cap" id="timecap"></div>
+  </details></section>
+
+  <section id="incidents">
+    <details class="fold" open><summary><span class="lab oc">§5 · All incidents</span>
+    <h2 class="oc">All incidents.</h2></summary>
+    <div class="gt" data-g="tbl"></div>
+    <p class="note">One row per dossier. A label a person has not yet decided shows the pipeline's proposal, marked <span class="prop">proposed</span>; an unmarked label is decided. Click a key to open its dossier. Click a column heading to sort. Filter the rows in Filters, and choose incidents or hazards with the switch, both in the top bar. Hover a code for its name. Codes are listed in <a href="#dictionary">§7</a>. Download CSV saves the rows shown, with the codes as in §7.</p>
+    <p class="tblstate cap" id="tblstate" aria-live="polite"></p>
+    <div class="msort"><label for="msort" class="lab">Sort by</label> <select id="msort"></select> <button type="button" class="chip" id="msortdir"></button></div>
+    <div class="sbar" id="sbar" hidden aria-hidden="true"><i></i></div>
+    <div class="tbl-wrap" id="tblwrap"><table class="inc"><thead id="thead"></thead><tbody id="rows"></tbody></table></div>
+  </details></section>
+
+  <section id="method">
+    <details class="fold" open><summary><span class="lab">§6 · Method</span>
+    <h2>How a case gets here.</h2></summary>
+    <p class="note">Every record takes the same path. Scripts move and count data, a model reads sources and writes down facts with quotes, fixed rules turn those facts into labels, and a human analyst makes every decision that puts a case in the index.</p>
+    <div class="intro rules">
+      <p><b>What enters the index.</b> A record is admitted if it meets two criteria: the failure needed several agents, and it caused harm or could have caused it. It is an <b>incident</b> if it did harm on real stakes: people, money, data or working systems. It is a <b>hazard</b> if it could have done harm and did not, or did harm only where the stakes were not real, as in an experiment or a simulation. Hazards are counted separately and never added to incidents: the headline figures show each in its own row, and each chart counts one or the other, as you choose in Filters. An incident reported by more than one source is counted once.</p>
+      <p><b>What counts as multi-agent.</b> We first ask whether one agent acting on its surroundings could have caused the failure. If it could, the record is out, even when its target was another agent.</p>
+      <ul>
+        <li><b>Attacks on agents</b> count when the attack passes on from one agent to another, not when it only reaches one, or many one by one.</li>
+        <li><b>Attacks by agents</b> count when they are run by a fleet or a swarm. Where the source does not say what the number of agents added, we presume that it mattered and mark the record <i>presumed</i>.</li>
+        <li><b>Agents that share a model or a setup</b> count when several of them fail together because of what they share, even without acting on each other.</li>
+        <li><b>Research papers</b> count when they show a failure between agents, not when they only propose a method or a benchmark. Collusion that the researchers ordered is out.</li>
+      </ul>
+      <p><b>Evidence types.</b> We distinguish four and report them separately: <b>real world</b>, deployed systems acting on real stakes; <b>synthetic</b>, a simulated environment built by researchers; <b>lab</b>, a controlled experiment on real models; and <b>theoretical</b>, an argument where no AI system was run. No entry in this version is theoretical, so the report shows only the other three.</p>
+      <p id="undated"><b>Undated events.</b> A case keeps the date its sources give, which may be a year alone. In the trend chart, a case with no month in any source is placed at the last month of the period its source gives, such as "between May and August". If the source gives no period, the case is placed at the month the source was published, which can only be later than the event. The chart's caption names each such case, and the table shows the month it is placed at.</p>
+      <p id="gap"><b>Known gap: AIID before 2024.</b> We screen every AIID record dated 2024 or later. Of the older records, we read only <span class="nold">34</span>, picked because an outside label or a keyword suggested several agents. The other <span class="nunread">685</span>, dated <span class="nfrom">1983</span> to 2023, have not been screened. We do not know how many true multi-agent cases we miss as a result, because we have not measured how well those labels and keywords find them. Counts for the years before 2024 are therefore a sample, and the lack of older cases is not evidence that they did not happen. We aim to close this gap in future updates of the index.</p>
+    </div>
+    <figure class="flow">
+      <div class="fcw"><svg class="fc" viewBox="0 0 680 1274" role="img" aria-label="How a record becomes an indexed case: a script fetches AIID and eight more sites, a person adds records by hand, records are queued, a model reads the sources and extracts facts, rules derive labels, a human analyst decides whether it is multi-agent, whether it did harm and whether it is new, a model proposes instances and risk factors, a human analyst decides the labels, the dossier is written, then check and index."><defs><marker id="fc-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="fc-ah"/></marker><marker id="fc-ax" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="fc-ahx"/></marker></defs><line class="fc-band" x1="0" x2="680" y1="68" y2="68"/><text class="fc-ph" x="0" y="86">INGEST</text><line class="fc-band" x1="0" x2="680" y1="268" y2="268"/><text class="fc-ph" x="0" y="286">SCREEN</text><line class="fc-band" x1="0" x2="680" y1="552" y2="552"/><text class="fc-ph" x="0" y="570">CLASSIFY</text><line class="fc-band" x1="0" x2="680" y1="1004" y2="1004"/><text class="fc-ph" x="0" y="1022">RECORD</text><line class="fc-e" x1="262" y1="140" x2="262" y2="172" marker-end="url(#fc-a)"/><text class="fc-el" x="272" y="161">raw copy, never edited</text><line class="fc-e" x1="262" y1="224" x2="262" y2="288" marker-end="url(#fc-a)"/><text class="fc-el" x="272" y="261">records</text><line class="fc-e" x1="262" y1="340" x2="262" y2="372" marker-end="url(#fc-a)"/><text class="fc-el" x="272" y="361">queued, some flagged</text><line class="fc-e" x1="262" y1="424" x2="262" y2="456" marker-end="url(#fc-a)"/><text class="fc-el" x="272" y="445">facts read</text><line class="fc-e" x1="262" y1="508" x2="262" y2="572" marker-end="url(#fc-a)"/><text class="fc-el" x="272" y="545">ready</text><line class="fc-e" x1="262" y1="624" x2="262" y2="656" marker-end="url(#fc-a)"/><text class="fc-el" x="272" y="645">facts with quotes</text><line class="fc-e" x1="262" y1="708" x2="262" y2="740" marker-end="url(#fc-a)"/><text class="fc-el" x="272" y="729">proposals and reasons</text><line class="fc-e" x1="262" y1="792" x2="262" y2="824" marker-end="url(#fc-a)"/><text class="fc-el" x="272" y="813">incident or hazard</text><line class="fc-e" x1="262" y1="876" x2="262" y2="908" marker-end="url(#fc-a)"/><text class="fc-el" x="272" y="897">new</text><line class="fc-e" x1="262" y1="960" x2="262" y2="1024" marker-end="url(#fc-a)"/><text class="fc-el" x="272" y="997">proposals and reasons</text><line class="fc-e" x1="262" y1="1076" x2="262" y2="1108" marker-end="url(#fc-a)"/><text class="fc-el" x="272" y="1097">labels and facts</text><line class="fc-e" x1="262" y1="1160" x2="262" y2="1192" marker-end="url(#fc-a)"/><text class="fc-el" x="272" y="1181">dossier, with what it was checked against</text><g class="fc-script"><rect x="112" y="90" width="300" height="50" rx="3"/><text class="fc-t" x="124" y="112">Fetch AIID and eight more sites</text><text class="fc-s" x="124" y="128">pages and records, kept verbatim</text></g><g class="fc-script"><rect x="112" y="174" width="300" height="50" rx="3"/><text class="fc-t" x="124" y="196">Normalise into records</text><text class="fc-s" x="124" y="212">one record per source item, hashed</text></g><g class="fc-script"><rect x="112" y="290" width="300" height="50" rx="3"/><text class="fc-t" x="124" y="312">Queue the candidates</text><text class="fc-s" x="124" y="328">AIID from 2024 · sites screened by a model</text></g><g class="fc-model"><rect x="112" y="374" width="300" height="50" rx="3"/><text class="fc-t" x="124" y="396">Read the sources</text><text class="fc-s" x="124" y="412">eight facts, each quoted or &#x27;silent&#x27;</text></g><g class="fc-script"><rect x="112" y="458" width="300" height="50" rx="3"/><text class="fc-t" x="124" y="480">Enough read?</text><text class="fc-s" x="124" y="496">one agent or none stops; gaps are read again</text></g><g class="fc-model"><rect x="112" y="574" width="300" height="50" rx="3"/><text class="fc-t" x="124" y="596">Extract the gate facts</text><text class="fc-s" x="124" y="612">agents, interaction, harm, cooperation, goals</text></g><g class="fc-rule"><rect x="112" y="658" width="300" height="50" rx="3"/><text class="fc-t" x="124" y="680">Derive labels by rule</text><text class="fc-s" x="124" y="696">multi-agent? harm? failure mode, evidence type</text></g><g class="fc-person"><rect x="112" y="742" width="300" height="50" rx="3"/><text class="fc-t" x="124" y="764">Decide: multi-agent? harm?</text><text class="fc-s" x="124" y="780">Gate MA and Gate H: incident, hazard or out</text></g><g class="fc-person"><rect x="112" y="826" width="300" height="50" rx="3"/><text class="fc-t" x="124" y="848">Decide: new or already known?</text><text class="fc-s" x="124" y="864">a script proposes likely duplicates</text></g><g class="fc-model"><rect x="112" y="910" width="300" height="50" rx="3"/><text class="fc-t" x="124" y="932">Propose instances and risk factors</text><text class="fc-s" x="124" y="948">each with a quote from the source</text></g><g class="fc-person"><rect x="112" y="1026" width="300" height="50" rx="3"/><text class="fc-t" x="124" y="1048">Decide the labels</text><text class="fc-s" x="124" y="1064">failure mode, instances, risk factors, evidence</text></g><g class="fc-person"><rect x="112" y="1110" width="300" height="50" rx="3"/><text class="fc-t" x="124" y="1132">Write the dossier</text><text class="fc-s" x="124" y="1148">by hand or drafted by a model on request</text></g><g class="fc-script"><rect x="112" y="1194" width="300" height="50" rx="3"/><text class="fc-t" x="124" y="1216">Check, index, report</text><text class="fc-s" x="124" y="1232">the build fails on any broken rule</text></g><g class="fc-person"><rect x="452" y="90" width="220" height="134" rx="3"/><text class="fc-t" x="464" y="112">Records picked by hand /</text><text class="fc-t" x="464" y="128">curator write-ups</text><text class="fc-s" x="464" y="152">· Agent Incident Registry (Enkrypt AI)</text><text class="fc-s" x="464" y="170">· LessWrong posts</text><text class="fc-s" x="464" y="188">· both: earlier picks, none new</text><text class="fc-s" x="464" y="206">· the curator&#x27;s own write-ups</text></g><path class="fc-e" d="M452 199 H414" marker-end="url(#fc-a)"/><path class="fc-x" d="M412 315 H450" marker-end="url(#fc-ax)"/><g class="fc-out"><rect x="452" y="290" width="220" height="50" rx="3"/><text class="fc-t" x="464" y="312">Not queued</text><text class="fc-s" x="464" y="328">pre-2024, or rated single-agent</text></g><path class="fc-x" d="M412 483 H450" marker-end="url(#fc-ax)"/><g class="fc-out"><rect x="452" y="458" width="220" height="50" rx="3"/><text class="fc-t" x="464" y="480">Out: one agent or none</text><text class="fc-s" x="464" y="496">if flagged, after a fuller reading</text></g><path class="fc-x" d="M412 767 H450" marker-end="url(#fc-ax)"/><g class="fc-out"><rect x="452" y="742" width="220" height="50" rx="3"/><text class="fc-t" x="464" y="764">Out, or still unclear</text><text class="fc-s" x="464" y="780">logged with the reason</text></g><path class="fc-x" d="M412 851 H450" marker-end="url(#fc-ax)"/><g class="fc-out"><rect x="452" y="826" width="220" height="50" rx="3"/><text class="fc-t" x="464" y="848">Joins a known case</text><text class="fc-s" x="464" y="864">as a further source, counted once</text></g><path class="fc-e" d="M112 483 H90 V399 H110" marker-end="url(#fc-a)"/><text class="fc-el" x="86" y="445" text-anchor="end">read more</text><g class="fc-script"><rect x="0" y="14" width="22" height="14" rx="2"/></g><text class="fc-lg" x="30" y="25">script</text><g class="fc-model"><rect x="98" y="14" width="22" height="14" rx="2"/></g><text class="fc-lg" x="128" y="25">model, quotes its source</text><g class="fc-rule"><rect x="322" y="14" width="22" height="14" rx="2"/></g><text class="fc-lg" x="352" y="25">fixed rule</text><g class="fc-person"><rect x="448" y="14" width="22" height="14" rx="2"/></g><text class="fc-lg" x="478" y="25">human analyst</text></svg></div>
+      <figcaption class="cap"><b>Fig. 5</b> From source to index. Only a human analyst puts a case in. The rules propose two answers, and a person decides both: Gate MA, does the failure need several agents, and Gate H, did it do harm.
+        <ul class="capnotes">
+          <li><b>Read before judged.</b> A record not yet read deeply enough for a decision goes back to be read further, so nothing is judged on a fact nobody looked for.</li>
+          <li><b>Flagged records.</b> A record is flagged when an outside label or a keyword suggests several agents. Most records found to show one agent or none stop on the record's own text; a flagged one stops only after a fuller reading.</li>
+          <li><b>The eight sites.</b> For the sites read since 0.3, a program collects the pages and a small model screens each one before it is queued.</li>
+          <li><b>By hand.</b> Records picked by hand skip the queue, and are read and judged like the rest. Records the curator writes up count as multi-agent on the curator's word, which is a human verdict. Their other labels are still judged. No case in the index comes from one yet.</li>
+        </ul>
+        Detail in <code>versions/0.3/docs/how_it_works.md</code>.</figcaption>
+    </figure>
+  </details></section>
+
+  <section id="dictionary">
+    <details class="fold" open><summary><span class="lab">§7 · Data dictionary</span>
+    <h2>What each code and label means.</h2></summary>
+    <div class="subs" id="defs"></div>
+  </details></section>
+
+
+  <footer class="cap">Multi-Agent Risk Index, report <span id="footver"></span>, part of the project Mind the Interagent Gap by <a href="https://github.com/rpast">rpast</a>. The data, the dossiers and the method are on <a href="https://github.com/rpast/Mind-the-Interagent-Gap">GitHub</a>; <a href="https://github.com/rpast/Mind-the-Interagent-Gap/blob/main/CHANGELOG.md">changelog</a>. Found a mistake, or an incident we missed? <a href="https://github.com/rpast/Mind-the-Interagent-Gap/issues">Open an issue</a>.</footer>
+</div>
+<dialog class="dossier" id="dossier" aria-label="Dossier"></dialog>

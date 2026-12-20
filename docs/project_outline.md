@@ -1,6 +1,6 @@
 # Project outline: Mind the Interagent Gap
 
-**Owner:** [@rpast](https://github.com/rpast) · **Current step:** 1, the incident index (build `versions/0.2/`) · **Revised:**
+**Owner:** [@rpast](https://github.com/rpast) · **Current step:** 1, the incident index (build `versions/0.3/`) · **Revised:**
 2026-12-08, the goal of step 1 and the classification structure agreed with the curator.
 
 ## Problem and theory of change
@@ -31,7 +31,7 @@ the management of risk in multi-agent systems, before steps 2 and 3 exist.
 
 ## The goal of step 1: the report
 
-The report (`versions/0.2/out/index_report.html`) is what step 1 publishes. It aims to be:
+The report (`versions/0.3/out/index_report.html`) is what step 1 publishes. It aims to be:
 
 1. **A single source of truth for multi-agent incidents, in safety and security,** under
    one taxonomy, Hammond et al.'s. Security alone would miss most of the paper:
@@ -39,8 +39,8 @@ The report (`versions/0.2/out/index_report.html`) is what step 1 publishes. It a
    starting source, chosen as the global standard; other sources supplement it.
 2. **A record of incidents and hazards, not of exposure.** It records where a multi-agent
    failure did harm, or could plausibly have done harm, not every place where agents met a
-   risk. An incident in a research lab is an incident, of evidence type `lab`: an analysis
-   can leave lab incidents out, or ask what fails in labs that does not fail in production.
+   risk. A failure in a research lab whose stakes are not real is a hazard, of evidence type
+   `lab`: an analysis can ask what fails in labs that does not fail in production.
 3. **A base for estimating how such events recur,** within honest limits: it gives their
    frequency among reported events and their trend over time, not a probability. Reporting
    is biased and the number of multi-agent deployments is unknown.
@@ -52,15 +52,15 @@ The report (`versions/0.2/out/index_report.html`) is what step 1 publishes. It a
 
 ## Definitions
 
-- **Incident:** a multi-agent failure that did harm where it happened: a secret leaked, a
-  system taken over, a task undone. Harm in a test environment is harm where it happened.
-- **Hazard:** a multi-agent failure that could plausibly have done harm and did not: a near
-  miss, an attack stopped, a weakness shown and not used. In a test, behaviour that would do
-  harm outside it.
+- **Incident:** a multi-agent failure that did harm on real stakes (people, money, data or
+  working systems): a secret leaked, a system taken over, a task undone.
+- **Hazard:** a multi-agent failure that could plausibly have done harm and did not (a near
+  miss, an attack stopped, a weakness shown and not used), or did harm only where the stakes
+  were simulated or none. Decided 2026-12-16.
 - Both follow OECD's distinction between an AI incident and an AI hazard (2024).
 - **Evidence type** says where the event happened. Four types, decided 2026-11-12; the
   original plan's three folded `lab` into `synthetic`. Criteria:
-  `versions/0.2/taxonomy/evidence_types.csv`.
+  `versions/0.3/taxonomy/evidence_types.csv`.
   - `real_world`: deployed systems acting on real stakes, outside an experimenter's control.
   - `synthetic`: agents acting in a simulated or researcher-built world.
   - `lab`: a controlled experiment on real models in a narrow task, with no world to act in.
@@ -70,7 +70,7 @@ The report (`versions/0.2/out/index_report.html`) is what step 1 publishes. It a
 ## Classification structure
 
 Agreed 2026-12-08; built in 0.2.5 (2026-12-09). The rules are in
-`versions/0.2/docs/definitions.md`.
+`versions/0.3/docs/definitions.md`.
 
 ```
 Gate IN: scope (filters)
@@ -99,7 +99,7 @@ Classification (does not filter)
 
   | Gate MA \ Gate H | done | could | none | unclear |
   |---|---|---|---|---|
-  | **yes** | incident | hazard | out, kept | review |
+  | **yes** | incident on real stakes; hazard on simulated stakes or none | hazard | out, kept | review |
   | **no** | out | out | out | out |
   | **unclear** | review | review | review | review |
 
@@ -133,9 +133,9 @@ Classification (does not filter)
   failure mode, so the test reaches few incidents.
 - **FM is independent of I,** so FM and RF together are the cleanest place to look for
   structure. Count only labels the text shows, never presumed ones.
-- **Observations never enter `versions/0.2/taxonomy/associations.csv`,** which records what Hammond
+- **Observations never enter `versions/0.3/taxonomy/associations.csv`,** which records what Hammond
   et al. say. Observed co-occurrence goes in a separate layer of hypotheses.
-- **Lessons from review go on review cards** (`versions/0.2/review/cards/`), not into definitions tuned
+- **Lessons from review go on review cards** (`versions/0.3/review/cards/`), not into definitions tuned
   to a golden set.
 
 ## Plan for step 1
@@ -146,7 +146,7 @@ Classification (does not filter)
 1. Build Gate IN (Gate MA, Gate H, `ma_basis`) and Classification: the `extract_gate`
    prompt, the rules in `derive.py`, the ledger columns, sheet 1. Move the existing
    decisions: an `in` before 0.2.5 is Gate H `done` as a rule, since that Gate IN asked
-   for realised harm. Done in 0.2.5 (`versions/0.2/docs/plan_0.2.5.md`).
+   for realised harm. Done in 0.2.5.
 2. Strengthen the sources:
    - document how AIID selects incidents against our criteria;
    - add sources that close other gaps: OECD AI Incidents Monitor, MITRE ATLAS, AVID,

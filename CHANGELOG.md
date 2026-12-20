@@ -2,11 +2,136 @@
 
 Versions of the published report, the *Multi-Agent Risk Index* (until 0.2.5.1 *Multi-agent AI
 incidents taxonomy mapping*), newest first. The report is work in progress: incidents, labels and counts can change from one
-version to the next. A version's number is in `versions/0.2/pipeline/report/VERSION`; the build
-tree's folder follows its first two parts (`versions/0.2/`).
+version to the next. A version's number is in `versions/0.3/pipeline/report/VERSION`; the build
+tree's folder follows its first two parts (`versions/0.3/`).
 
 Each entry says what a reader of the report would notice: the incidents counted, the labels,
 the method, the page. The commit history holds the detail.
+
+## 0.3 — 2026-12-20
+
+**Sources**
+- Eight more sites are read beside the AI Incident Database: the AI Village operators' blog,
+  which earlier versions used only for posts picked by hand, the Antimemetics Multi-Agent
+  Databank of research papers, and what OpenAI, Anthropic, Google DeepMind, METR, the UK AI
+  Security Institute and CeSIA publish on their own sites. Documents published only as PDFs
+  are not read.
+- Nothing new is taken from the Agent Incident Registry, whose terms ask for contact before
+  reuse. The records picked from it earlier stay.
+- A source register lists every source, what it has given and when it was last asked. Ten
+  candidates from the new sites are still to be read, so their counts can still grow.
+
+**Method**
+- An incident now needs real stakes: people, money, data or working systems. A failure that
+  did its harm only in an experiment or a simulation is a hazard. Until this version it was an
+  incident.
+- Whether a record is multi-agent starts from one question: could one agent acting on its
+  surroundings have caused this? An attack on agents counts when it passes on from one agent
+  to another, not when it only reaches one.
+- Agents that fail together because they share a model or a setup count as multi-agent, as
+  Hammond et al. have it, even if they do not act on each other.
+- A research paper is admitted when it shows a failure between agents. Collusion the
+  researchers ordered is out.
+- I28 Swarm Attacks now covers parallel work that gives an attack its scale, and I06 Coercion
+  covers sustained pressure without a spoken threat.
+- A paragraph in the method names a known gap: AIID records dated before 2024 are read
+  only when a hand-kept list holds them, so 685 older records have not been screened and the
+  true incidents among them are unknown. Closing it is a goal for later updates.
+
+**Counts**
+- 36 incidents and 33 hazards, from 35 incidents and 1 hazard.
+- 33 of them are new: 6 incidents and 27 hazards. Most of the hazards are experiments, 16 of
+  them from the Antimemetics databank.
+- Five incidents are now hazards, since their stakes were not real: MARI-0006, MARI-0008,
+  MARI-0009, MARI-0010 and MARI-0026.
+- The four cases that waited for a decision are decided; none entered the index.
+
+**Labels**
+- FM2 Conflict has its first incident among LLM agents, MARI-0462, where one agent in the AI
+  Village ordered another to stay silent.
+- No label of an incident already in the index changed.
+
+**Page**
+- The method section now gives the rules: what enters the index, what counts as multi-agent and the
+  kinds of evidence. The introduction keeps a short definition of an incident and a hazard,
+  and names the sources read. The method figure and the list of sources follow.
+- A new figure, Fig. 2c, sets risk factors against failure modes and marks the pairs
+  that Hammond et al. link.
+- In the instance matrix, Fig. 3, a reader can tick several instances, which filters the whole report to incidents
+  with any of them, show only the ticked rows, and sort the rows by the All column.
+- The choice between incidents and hazards, now a switch in the top bar,
+  changes the charts, not only the table. It shows one or
+  the other: the choice of both is gone. Beside the Filters button the top bar says which is
+  chosen and how many of it the filters leave.
+- The headline figures always show the whole index: the filters no longer change them.
+- The sections are reordered and renamed: §1 Sources, now right after the headline results,
+  with Incidents by source as Fig. 1; §2 Risk categories, failure modes and risk factors;
+  §3 Instances; §4 Trends, formerly Time; §5 the table; §6 Method; §7 Data dictionary.
+  Figures are numbered by their section.
+- On a phone, the folded top bar keeps the report's name in view.
+- Trends shows how many cases each quarter adds, as bars, with the running total as an
+  option, and splits them by evidence type, source, kind of attack, number of agents in bins,
+  or not at all. The month view is gone.
+  The caption warns that a few cases a quarter say little and that part of a rise may come
+  from reading more sources.
+- A case whose sources give no month keeps its year as its date, and the trend chart places
+  it at the last month of the period its source gives, or else at the month the source was
+  published. The chart's caption names each such case with its month, the table shows the
+  month, and the method states the rule.
+  Four cases are placed so.
+- A label clicked anywhere in the report now shows ticked in its list in Filters, such as
+  FM2 under Failure mode; clicks on different labels add up as filters.
+- Each section has one switch for the global filters, a tab on the top right of its frame,
+  across from the section's name; in §2 it covers all three charts.
+- Text that holds for both kinds says *case*, defined in the introduction as an entry in the
+  index, an incident or a hazard: the method, the sources, the table's title column and the
+  definitions. The table's heading and its link in the top bar follow the outcome type, so a
+  reader viewing hazards reads "All hazards". The findings say they count incidents, unless
+  one names hazards.
+- The headline figures show incidents and hazards in two rows. In each, the total branches
+  into failure modes, risk factors and attacks.
+- The column filters take several values at once, any of which passes. Agents is a slider
+  with a lower and an upper end. Key, title, date and outcome no longer have a filter, and FM
+  and RF are named in full there: failure mode, risk factor.
+- The Objectives column is now Agents' goals: same, partly shared, opposed or unclear. Its
+  definition says how it sets the failure mode.
+- The theoretical evidence type is left out of the charts, filters and definitions while no
+  entry is theoretical.
+- The dossiers of the older incidents now tell the context, the mechanism and the response,
+  which many of them left empty.
+- New colours: black, white and three blues. A teal tag, not red, marks a risk or an instance
+  with no incident.
+- The page is light, on a white background, whatever the reader's system asks for. A switch
+  in the top bar turns it dark; the choice is kept in the browser.
+- The findings open with what most shapes the index: attacks are 22 of the 36 incidents, 18
+  of them with no failure mode, and every incident with a presumed multi-agent basis or with
+  RF7 is an attack. A second finding sets incidents, mostly from deployed systems, against
+  hazards, mostly from experiments. The captions now say what each figure shows: the share of
+  the two largest sources, the attacks among the incidents with no failure mode, the two
+  largest risk factors, the largest cell outside the three failure modes, and the cluster of
+  incidents in 2026. A line under the headline states that AIID before 2024 is not screened.
+- The top bar is two rows, not three or four: the title with Incidents | Hazards, now a
+  switch in the bar rather than in Filters, Filters, the selection, the theme switch and a
+  sections button (≡); then the section links, the one in view underlined. On a phone the
+  links start hidden behind ≡.
+- The filters in force are named under the top bar, each with its own × to remove it.
+- The global filters switch reads clearly: solid with a filled dot when on, dashed and grey
+  when off.
+- Captions are set in the prose face, and the long ones (Fig. 4, the method figure, the
+  instance matrix's how-to-read) are split into a first line and short notes. The
+  introduction defines incident, hazard and case first, and names the codes FM1 to FM3 and
+  RF1 to RF7.
+- Words that meant two things are split: an instance this index added to the paper's is
+  marked *added*, and *proposed* means only an undecided label; the Kind column is Attack
+  kind, and Source kind is Source type. The method figure is Fig. 5.
+- The instance matrix folds away the instances no case carries, says how many there are, and
+  shows them on request.
+- Trends labels its switches, Count and Split by, and joins each into one control. Splits
+  other than evidence type are shades of one blue, darkest first, with unclear in grey; teal,
+  which marks a gap, no longer fills a group. The partial quarter is a dashed outline.
+- On a phone the table becomes one card per case, sorted by a select.
+- Small text is at least 11px, zero cells and dark-mode fills and rules have more contrast,
+  and a keyboard user keeps focus on the item they picked.
 
 ## 0.2.5.1 — 2026-12-13
 
@@ -136,7 +261,7 @@ the method, the page. The commit history holds the detail.
 - MIG-0382 (DisMech curation agent) is out: one agent could have taken the relayed task
   alone.
 - The 284 AIID records left undecided on the record sheet are decided out, on a stratified
-  spot check of 43 that found no wrong out (`versions/0.2/review/spot_checks.md`).
+  spot check of 43 that found no wrong out (`versions/0.3/review/spot_checks.md`).
 
 **Labels**
 - Instances revised on review: MIG-0016 is I35, with I28 dropped; MIG-0017 carries I28,

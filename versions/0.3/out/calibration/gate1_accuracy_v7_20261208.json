@@ -1,0 +1,78 @@
+{
+  "gold_rows": 58,
+  "scorable": 55,
+  "excluded_unclear": [
+    "G-007",
+    "G-025",
+    "G-031"
+  ],
+  "classifier_run": {
+    "input": "0.2/out/calibration/extract_gate_v7_gold_20261208.jsonl",
+    "rules_version": "2026-12-08",
+    "rows": 55,
+    "review_items": 48,
+    "wrong": [
+      "G-011 FN",
+      "G-012 FN",
+      "G-014 FP"
+    ]
+  },
+  "predictors": {
+    "ceiling_hand_curation": {
+      "n": 23,
+      "tp": 19,
+      "fp": 4,
+      "fn": 0,
+      "tn": 0,
+      "precision": 0.8260869565217391,
+      "recall": 1.0,
+      "accuracy": 0.8260869565217391,
+      "f1": 0.9047619047619047
+    },
+    "aiid_csetv1": {
+      "n": 5,
+      "tp": 1,
+      "fp": 4,
+      "fn": 0,
+      "tn": 0,
+      "precision": 0.2,
+      "recall": 1.0,
+      "accuracy": 0.2,
+      "f1": 0.33333333333333337
+    },
+    "keyword_arm": {
+      "n": 26,
+      "tp": 0,
+      "fp": 13,
+      "fn": 0,
+      "tn": 13,
+      "precision": 0.0,
+      "recall": null,
+      "accuracy": 0.5,
+      "f1": null
+    },
+    "classifier": {
+      "n": 55,
+      "tp": 20,
+      "fp": 1,
+      "fn": 2,
+      "tn": 32,
+      "precision": 0.9523809523809523,
+      "recall": 0.9090909090909091,
+      "accuracy": 0.9454545454545454,
+      "f1": 0.9302325581395349,
+      "review_items": 48
+    },
+    "classifier_settled": {
+      "n": 7,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 7,
+      "precision": null,
+      "recall": null,
+      "accuracy": 1.0,
+      "f1": null
+    }
+  }
+}
