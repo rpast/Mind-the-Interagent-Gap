@@ -54,6 +54,8 @@ the method, the page. The commit history holds the detail.
   and names the sources read. The method figure and the list of sources follow.
 - A new figure in §1, Fig. 1c, sets risk factors against failure modes and marks the pairs
   that Hammond et al. link.
+- In Fig. 2 a reader can tick several instances, which filters the whole report to incidents
+  with any of them, show only the ticked rows, and sort the rows by the All column.
 - The dossiers of the older incidents now tell the context, the mechanism and the response,
   which many of them left empty.
 - The page is always light; it no longer turns dark with the reader's system.

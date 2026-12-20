@@ -242,6 +242,12 @@ table.mx2 { border-collapse: collapse; width: 100%; font-size: 13.5px; table-lay
 .mx2 td.num .d3 { background: var(--ink); color: var(--paper); }
 .mx2 td.num.zero { color: var(--rule); }
 .mx2 td.tot { border-left: 1px solid var(--rule); }
+.mx2 td.id label { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; }
+.mx2 td.id input { margin: 0; accent-color: var(--accent); cursor: pointer; }
+.mx2 td.id input:disabled { cursor: default; opacity: .4; }
+.mxsort { font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; background: none; border: 0; padding: 2px 0; cursor: pointer; white-space: nowrap; }
+.mxsort:hover, .mxsort:focus-visible, th[aria-sort$="ending"] .mxsort { color: var(--accent); }
+.mxtick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 28px; margin: 4px 0 8px; font: 11px var(--mono); color: var(--ink-2); }
 /* Fig. 1c, risk factor x failure mode: a dashed frame is a pair the paper links */
 table.mx2.fr { max-width: 720px; }
 .fr thead th.num, .fr td.num { width: 88px; }

@@ -137,8 +137,12 @@ const pool = () => ocChip === "all" ? ALL : ocChip === "hazard" ? haz : inc;
 // Filters menu in the top bar. They apply to every chart and to the table; each of those has a
 // switch (USE) that sets them aside for it alone.
 const colTest = x => COLS.every(c => !colq[c.id] || c.test(x, c.filter === "text" ? colq[c.id].toLowerCase() : colq[c.id]));
-const matches = x => (!sel || parts(sel).every(([k, v]) => PRED[k](v)(x))) && (tierChip === "all" || x.e === tierChip) && colTest(x);
-const nActive = () => (sel ? parts(sel).length : 0) + (tierChip === "all" ? 0 : 1) + COLS.filter(c => colq[c.id]).length;
+// the instances ticked in Fig. 2: a global filter like the others, an incident passes with any one
+// of them. onlyTicked and mxSort shape Fig. 2's rows alone: 0 id order, -1 most first, 1 fewest first
+const ticked = new Set();
+let onlyTicked = false, mxSort = 0;
+const matches = x => (!ticked.size || x.i.some(i => ticked.has(i))) && (!sel || parts(sel).every(([k, v]) => PRED[k](v)(x))) && (tierChip === "all" || x.e === tierChip) && colTest(x);
+const nActive = () => (sel ? parts(sel).length : 0) + (tierChip === "all" ? 0 : 1) + (ticked.size ? 1 : 0) + COLS.filter(c => colq[c.id]).length;
 const USE = {figs: true, src: true, fm: true, rf: true, fr: true, mx: true, time: true, tbl: true};
 const view = o => USE[o] ? inc.filter(matches) : inc;
 const hit = (key, inner, cls = "") => `<span class="hit ${cls}" data-f="${key}" tabindex="0" role="button">${inner}</span>`;
@@ -293,19 +297,25 @@ const gmax = g => Math.max(1, ...instRows().flatMap(i => cols.filter(c => c.g ==
 const cmax = {fm: gmax("fm"), rf: gmax("rf")};
 const dens = (n, g) => n === 0 ? "" : n >= Math.ceil(cmax[g] * 2 / 3) ? "d3" : n >= Math.ceil(cmax[g] / 3) ? "d2" : "d1";
 let mx = `<thead><tr class="grp"><th colspan="2"></th><th class="g0" colspan="${cols.filter(c => c.g === "fm").length}">Failure mode</th><th class="g0" colspan="${cols.filter(c => c.g === "rf").length}">Risk factor</th><th class="g0"></th></tr>` +
-  `<tr><th colspan="2">Instance</th>${cols.map(c => `<th class="num${gcls(c)}" title="${esc(c.n)}">${hit(`${c.g}:${c.id}`, c.id === "none" ? "None" : c.id)}</th>`).join("")}<th class="num g0">All</th></tr></thead>`;
+  `<tr><th colspan="2">Instance</th>${cols.map(c => `<th class="num${gcls(c)}" title="${esc(c.n)}">${hit(`${c.g}:${c.id}`, c.id === "none" ? "None" : c.id)}</th>`).join("")}<th class="num g0" aria-sort="${["descending", "none", "ascending"][mxSort + 1]}"><button type="button" class="mxsort" title="Incidents that carry the instance, each counted once. Click to sort: most first, fewest first, id order">All${["↓", "↕", "↑"][mxSort + 1]}</button></th></tr></thead>`;
 // one flat list in id order: grouping rows by the paper's FM/RF placement would cross RF blocks with FM columns
 const placed = i => i.p === "ours" ? `Proposed: not in the paper. Added by this index, placed under ${i.r} ${riskOf[i.r].n}` : `Discussed under ${i.r} ${riskOf[i.r].n} in the paper`;
 mx += `<tbody>`;
-for (const i of instRows()) {
-  const tot = L.filter(x => x.i.includes(i.id)).length;
-  mx += `<tr class="${tot ? "" : "z"}${i === PRES ? " pres" : ""}"><td class="id">${instLabel(i.id)}</td><td class="nm" title="${esc(i === PRES ? PRES.d : placed(i))}">${tot ? hit("inst:" + i.id, esc(i.n)) : esc(i.n)}${i.p === "ours" ? `<span class="ours">proposed</span>` : i === PRES ? `<span class="ours">presumed</span>` : ""}</td>` +
+const all = id => L.filter(x => x.i.includes(id)).length;
+const shown = instRows().filter(i => !onlyTicked || ticked.has(i.id));
+if (mxSort) shown.sort((a, b) => mxSort * (all(a.id) - all(b.id)));
+for (const i of shown) {
+  const tot = all(i.id), any = inc.some(x => x.i.includes(i.id));
+  mx += `<tr class="${tot ? "" : "z"}${i === PRES ? " pres" : ""}"><td class="id"><label><input type="checkbox" data-tick="${i.id}"${ticked.has(i.id) ? " checked" : ""}${any ? "" : " disabled"} aria-label="Tick ${esc(instLabel(i.id))} ${esc(i.n)}">${instLabel(i.id)}</label></td><td class="nm" title="${esc(i === PRES ? PRES.d : placed(i))}">${tot ? hit("inst:" + i.id, esc(i.n)) : esc(i.n)}${i.p === "ours" ? `<span class="ours">proposed</span>` : i === PRES ? `<span class="ours">presumed</span>` : ""}</td>` +
     cols.map(c => { const n = L.filter(x => inCol(x, c) && x.i.includes(i.id)).length;
       return `<td class="num${n ? "" : " zero"}${gcls(c)}">${n ? hit(`inst:${i.id};${c.g}:${c.id}`, n, dens(n, c.g)) : "<span>·</span>"}</td>`; }).join("") +
     `<td class="num tot g0">${tot ? hit("inst:" + i.id, tot) : "<span>0</span>"}</td></tr>`;
 }
 mx += `</tbody>`;
 document.getElementById("mx2").innerHTML = mx;
+document.getElementById("mxtick").innerHTML = ticked.size
+  ? `<span>${ticked.size} ticked</span><button type="button" class="chip" id="mxonly" aria-pressed="${onlyTicked}">Show only ticked</button><button type="button" class="chip" id="mxnone">Untick all</button>`
+  : `<span>Tick instances to filter the report by them.</span>`;
 pinHead();
 document.getElementById("mxnote").textContent = atkNote(L) + (pn(L, "i") ? ` Instances${pn(L, "i")}.` : "");
 }
@@ -330,7 +340,9 @@ const presBtn = document.getElementById("presumed");
 const presLabel = () => { presBtn.setAttribute("aria-pressed", withPresumed); presBtn.textContent = `Presumed instances: ${withPresumed ? "counted" : "not counted"}`; };
 presLabel();
 presBtn.addEventListener("click", () => {
-  withPresumed = !withPresumed; presLabel(); setInstances(); render();
+  withPresumed = !withPresumed; presLabel(); setInstances();
+  if (!withPresumed && ticked.delete(PRES.id) && !ticked.size) onlyTicked = false;
+  render();
 });
 
 // §3 cumulative by event date. One step of the axis is a slot, and each slot is a click band:
@@ -537,6 +549,7 @@ function rows() {
   const bits = [];
   if (USE.tbl && sel) bits.push(esc(parts(sel).map(([k, v]) => DESC[k](v)[0]).join(" × ")));
   if (USE.tbl && tierChip !== "all") bits.push(tierName(tierChip));
+  if (USE.tbl && ticked.size) bits.push(`any of ${[...ticked].map(instLabel).join(", ")}`);
   if (USE.tbl && colsActive().length) bits.push(colsActive().map(c => `${c.label}: ${esc(colq[c.id])}`).join(", "));
   requestAnimationFrame(syncBar);
   document.getElementById("tblstate").innerHTML = `Showing ${list.length} of ${pool().length} ${ocChip === "hazard" ? "hazards" : ocChip === "all" ? "incidents and hazards" : "incidents"}${bits.length ? " · " + bits.join(" · ") : ""}` +
@@ -592,13 +605,15 @@ function menuSync() {
   document.getElementById("f-sel").innerHTML = sel
     ? parts(sel).map(([kk, v]) => DESC[kk](v)).map(([tt, d]) => `<p><b>${esc(tt)}</b> <span>${esc(d)}</span></p>`).join("") + `<button type="button" class="chip" id="f-sel-x">Clear the picked label</button>`
     : `<p class="quiet">None. Click a label, number, bar, quarter or year anywhere in the report to pick one.</p>`;
+  if (ticked.size) document.getElementById("f-sel").insertAdjacentHTML("beforeend",
+    `<p><b>Ticked instances</b> <span>Any of: ${[...ticked].map(i => esc(i === PRES.id ? "I28 or I29, presumed" : `${i} ${instOf[i].n}`)).join(", ")}</span></p><button type="button" class="chip" data-untick>Untick all</button>`);
   document.getElementById("f-n").textContent = `${inc.filter(matches).length} of ${inc.length} incidents match.`;
   // each chart's and the table's own switch
   document.querySelectorAll(".gt").forEach(el => { const g = el.dataset.g, on = USE[g];
     el.innerHTML = `<button type="button" class="gtog${k ? "" : " idle"}" data-g="${g}" aria-pressed="${on}" title="${on ? `Set the global filters aside for ${OBJ[g]} only` : `Apply the global filters to ${OBJ[g]} again`}">Global filters ${on ? "on" : "off"}${on && k ? ` · ${k}` : ""}</button>`; });
 }
 const setMenu = open => { fmenu.hidden = !open; fbtn.setAttribute("aria-expanded", open); };
-const clearAll = () => { sel = null; tierChip = "all"; for (const c in colq) delete colq[c]; render(); };
+const clearAll = () => { sel = null; ticked.clear(); onlyTicked = false; tierChip = "all"; for (const c in colq) delete colq[c]; render(); };
 fmenu.addEventListener("input", e => { const el = e.target.closest("[data-q]"); if (!el) return; colq[el.dataset.q] = el.value.trim(); render(); });
 // every figure and chart that carries a filter counts incidents, so picking one leaves the hazard pool
 function pick(key) { sel = sel === key ? null : key; if (sel) setOcState("incident"); render(); }
@@ -641,7 +656,18 @@ document.addEventListener("click", e => {
   if (csvb) { saveCsv(csvb); return; }
   // Clear goes back to no filter and the default pool, the incidents
   if (e.target.closest("#clear-all, #f-clear")) { setOcState("incident"); clearAll(); return; }
+  if (e.target.closest(".mxsort")) { mxSort = mxSort === 0 ? -1 : mxSort === -1 ? 1 : 0; render(); document.querySelector(".mxsort").focus({preventScroll: true}); return; }
+  if (e.target.closest("#mxonly")) { onlyTicked = !onlyTicked; render(); document.getElementById("mxonly").focus({preventScroll: true}); return; }
+  if (e.target.closest("#mxnone, [data-untick]")) { ticked.clear(); onlyTicked = false; render(); return; }
   const el = e.target.closest("[data-f]"); if (el) pick(el.dataset.f);
+});
+// Fig. 2's ticks. The table counts incidents, as for any label picked from a figure
+document.addEventListener("change", e => {
+  const id = e.target.dataset?.tick; if (!id) return;
+  if (e.target.checked) ticked.add(id); else ticked.delete(id);
+  if (ticked.size) setOcState("incident"); else onlyTicked = false;
+  render();
+  document.querySelector(`[data-tick="${id}"]`)?.focus({preventScroll: true});
 });
 document.addEventListener("keydown", e => {
   if (e.key === "Escape" && dlg.open) return;     // the dialog closes itself
