@@ -53,6 +53,7 @@ the method, the page. The commit history holds the detail.
   which sources are read. The method figure and the list of sources follow.
 - The dossiers of the older incidents now tell the context, the mechanism and the response,
   which many of them left empty.
+- The page is always light; it no longer turns dark with the reader's system.
 
 ## 0.2.5.1 — 2026-12-13
 
